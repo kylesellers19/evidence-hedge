@@ -102,5 +102,23 @@
       "corpusAllen": "the corpus copy of Allen (PMC text): references 28 and markers resolved 19 of 45, unchanged"
     },
     "checks": "npm run check passes (468 PASS plus the new linkage tests) and npm run build succeeds"
+  },
+  "addendum": {
+    "_comment": "Found after the predictions above were committed (484be4a), before any fix code: committed on its own before the code.",
+    "step0b": "AUTHOR_YEAR_PAIR pairs one surname with one year, so a year list after one author ('(Kajtar et al. 2003, 2006)', '(…; Satish et al. 2004, 2008; …)') resolves only its first year. Scan of every document above: only the Satish upload has the form, in 3 author-year tokens. The narrative form 'Kajtar et al. (2003, 2006)' (2 claims, Satish) gets no token from the same-sentence detector (its 'year' pattern is one year), so it makes no marker link at all.",
+    "fix": "resolveMarker reads a year list after one author as one cite per year. The narrative year list is left for later: giving it a token changes the citations grading reads.",
+    "predictions": {
+      "markerLinks": {
+        "_basis": "replaces predictions.uploads.markerLinks: 3 more cites on the Satish upload",
+        "allen-ehp-2016": [34, 34],
+        "satish-ehp-2012": [55, 55]
+      },
+      "markerLinksResolved": {
+        "_basis": "replaces predictions.uploads.markerLinksResolved",
+        "allen-ehp-2016": [30, 34],
+        "satish-ehp-2012": [50, 55]
+      },
+      "otherDocuments": "no change from the year list on any other document (none has the form)"
+    }
   }
 }

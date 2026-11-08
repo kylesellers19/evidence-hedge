@@ -120,5 +120,18 @@
       },
       "otherDocuments": "no change from the year list on any other document (none has the form)"
     }
+  },
+  "addendum2": {
+    "_comment": "Found while running the fix code (uncommitted) on the two uploads, before this piece was written: committed on its own before its code. The uploads' other numbers were already seen at this point (Allen 39 references, 32 of 34 markers resolved; Satish 45, 55 of 55; JCU unchanged); this addendum predicts only what the ranking change moves.",
+    "step0c": "resolveMarker accepts an entry whose first author is the cited surname, or whose first 100 characters contain it, and takes the first hit in list order. On the Satish upload 'Satish et al. 2009' hits 'Krishnamurthy S, Satish U, … 2009' (Satish as co-author) before 'Satish U, … 2009', so it resolves to the wrong entry, with low confidence; 2 links there are ambiguous. Current ambiguous resolved links elsewhere: Fixture A 1 of 41, corpus Allen 3 of 19 (its PMC entries parse no first author).",
+    "fix": "Entries whose first author is the cited surname outrank entries that only contain it; ambiguity is counted within the winning group.",
+    "predictions": {
+      "satishAmbiguous": [0, 1],
+      "satishSatish2009": "resolves to the 'Satish U, … 2009' entry, high confidence",
+      "allenAmbiguous": [0, 0],
+      "resolvedCounts": "unchanged everywhere (ranking changes the target, not whether one is found)",
+      "fixture-a-cadre": "resolved 41 of 88 unchanged; ambiguous [0, 1]; flags and score unchanged",
+      "corpusAllen": "unchanged (19 resolved, 3 ambiguous)"
+    }
   }
 }

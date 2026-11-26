@@ -27,7 +27,7 @@
 //   meta.json      engine identity, counts, unplaced sentences and claims
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { readFileSync, writeFileSync, appendFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, appendFileSync, readdirSync, existsSync, mkdirSync, openSync, writeSync, closeSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ROOT } from '../checks/lib/corpus.mjs'
@@ -157,7 +157,12 @@ function merge() {
   docs.sort(byOrder('x'))
   const claims = keep(read('claims')).sort(byOrder('claim_index'))
   const units = keep(read('units')).sort(byOrder('unit_index'))
-  for (const [f, rows] of [['docs', docs], ['claims', claims], ['units', units]]) writeFileSync(join(OUT, `${f}.jsonl`), rows.map((r) => JSON.stringify(r)).join('\n') + '\n')
+  // Line by line: the units file is larger than one JavaScript string can hold.
+  for (const [f, rows] of [['docs', docs], ['claims', claims], ['units', units]]) {
+    const fd = openSync(join(OUT, `${f}.jsonl`), 'w')
+    for (const r of rows) writeSync(fd, JSON.stringify(r) + '\n')
+    closeSync(fd)
+  }
   const ok = docs.filter((d) => d.report_id)
   const meta = {
     tag: TAG, baseline: BASE, engine: ENGINE, engine_content_sha256: engineContentHash(ROOT), ingest_key: ingestKey,

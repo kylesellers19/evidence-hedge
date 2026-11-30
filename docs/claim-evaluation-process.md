@@ -45,6 +45,8 @@ Five rules shape everything else:
 | Nov. 8 | **Change sets 2–5.** Published models scored beside the engine; attribution (whose finding each claim is); evidence linkage (explicit links from claims to evidence); claim records and claim comparison. Then the PDF ingest fix (two-column order, inline superscript markers), the Delgam site frame, The List and the Method page. | `6c16743`, `77588cf`, `ba7854a`, `513f33d`, `1c6f4eb`, `af3c2e7`, `9bc2011` |
 | Nov. 8–9 | **The brief's evidence section.** First an evidence map (From / Via / To), then the four-verdict section that replaced it. The verdict headline now names advice as well as cause. | `4549f66`, `519810d`, `7178387` |
 | Nov. 9 | **AEC corpus.** 1,584 research PDFs from architecture, engineering and construction firms, weighed on every commit; four fixes (A, B, C, D plus D2). | `d9b9820`, `7041657`, `2b773d2`, `070850f`, `852e7b8`, `2db51c4`, `d6714e6`, `0bb8cc6` |
+| Nov. 9 | **Engine cleanup.** The score became ten times the share of claims that hold (decision 38), and every claim is judged once, at the standard's strictest setting, so the brief's counts are the score's. | `0c5138b`, `d618f06` |
+| Nov. 30 | **Severity levels (fix S).** Each flagged claim is serious, moderate or minor, from whether it is the document's own case and how far past its evidence it goes. The headline, the check-first list and the pattern examples follow the levels; the score does not. A score that weighs the levels was tested against the corpus reviewers (section 3.10). 20 of 24 predictions hit. | `6dd52d1` predictions, `69ed0d6` |
 
 From Nov. 7 on, each round of engine work has followed the same pattern: findings and predictions first, committed before any code; then the code; then a report on the new engine commit, side by side with the last one (section 5.1).
 
@@ -191,6 +193,18 @@ Exceptions and adjustments:
 - **Causal overreach is disclosure-invariant.** A limitations paragraph does not suppress it. A quoted, attributed statement is the source's claim, not the document's, and is not checked.
 - **Posture gate** (general rubric): confident first-person experiential writing with no authority markers makes no expert claims, so every flag is cleared and the verdict says there is no evidence obligation.
 
+**Severity (`severity.js`, fix S).** Every claim that does not hold gets one level, from two things already measured on it:
+
+- **Central:** it is the document's own case, by claim function: own result, interpretation or recommendation (the functions checked against the design ceiling).
+- **Large:** it goes two or more steps (`LARGE_STEPS`) past its evidence on a scale the engine measures: certainty tier over the ceiling ("proves" or "always" citing nothing is two or three steps; a plain sentence citing nothing is one); causal-overreach distance (a direct cause from a survey is two; advice past a survey is one, the most a non-experimental design allows); or, citing nothing, a cause stated outright.
+
+| | Large | Not large |
+|---|---|---|
+| **Central** | serious | moderate |
+| **Not central** | moderate | minor |
+
+On the corpus (1,873 documents) 2.2% of flagged claims are serious, 28.6% moderate and 69.1% minor, and 65% of documents with a flag have at least one serious claim (`checks/reports/severity-69ed0d6.md`). A claim with two flags gets one level. The flags, the counts and the score never read the level; it orders the brief (section 3.11). A level is only as precise as the measures under it: in a read sample of serious claims, about a third were the document overstating its own case and nearly half were a causal cue read in a word that is not one ("produces", "impactful", "launched").
+
 ### 3.9 Checking the document as a whole (`src/engine/signals/`)
 
 Document signals never attach to a sentence; they feed the verdict, the score and their own section. Each rubric lists the ones it runs.
@@ -206,28 +220,26 @@ Document signals never attach to a sentence; they feed the verdict, the score an
 
 ### 3.10 The score (`scoreDocument.js`)
 
-A deterministic 1–10 score of **evidential support**. It starts from a budget of 10 and subtracts:
+A deterministic 1–10 score of **evidential support**: ten times the share of the document's claims that hold (decision 38, Nov. 9).
 
 | Component | Arithmetic |
 |---|---|
-| Claim flags | each flag's weight (unsupported 1.4, overconfident 0.9) × how many tiers it sits above its ceiling, summed, **divided by the number of claims**, × 5.5 |
-| Causal overreach | 0.3 per step past the design ceiling, summed; capped at 2.5; not divided by claims |
-| Document signals | 1.2 per flag-severity signal, 0.4 per note |
-| Completeness | 0.15 per unreported item, capped at 0.9; 0.4 per reporting pattern |
-| Platitudes | 0.15 each |
-| Self-citation | 1.5 × the share of references and links naming the publisher (pool of 5 or more) |
+| Claims that hold | a claim holds when it carries no flag and no causal overreach; a claim with two counts once; score = 10 × holding ÷ claims |
+| Whole-document problems | each document signal that comes back as a flag (not a note) takes 1 point off, at most 2 |
+| Ends | floor 1, cap 10; fewer than 10 claims: no score |
 
-It floors at 1 and caps at 10. Bands: strong 8.5+, carried 6.5+, mixed 5.0+, weak 3.0+, failing below.
+Bands, at half points so each shown whole number has one: strong 9–10, carried 7–8, mixed 5–6, weak 3–4, failing 1–2. The rule was chosen from five candidates as the one landing nearest the corpus audit's reviewers (`scripts/score-calibrate.mjs`; typical miss 1.10 against 1.19 for the July formula, which weighted each flag by type and by tiers above its ceiling).
 
-- **Genre-invariant (D1).** The score never reads the selected posture. Claims are re-judged at the rubric's strictest posture. The posture sets only the verdict sentence and a one-line genre note. Marketing and press-release verdicts never say "The evidence supports…" below the strong band.
+- **Severity is not weighed.** Every claim that does not hold counts once, whatever its level (section 3.8). `scripts/severity-calibrate.mjs` tested weighted rules against the same 1,500 reviewer targets (`checks/reports/severity-69ed0d6.md`). Counting serious claims extra made the score worse. Weighting the document's own claims double and a minor overstatement at three quarters cut the typical miss on the reviewers' stated fair scores from 1.27 to 0.92, and was about even on all targets (1.10 to 1.07). Not adopted: it reopens decision 38.
+- **Genre-invariant (D1).** Claims are judged at the rubric's strictest posture. The posture sets only the verdict sentence and a one-line genre note. Marketing and press-release verdicts never say "The evidence supports…" below the strong band.
 - **Provenance discount.** On a firm or press-office document, evidence from the document itself counts one rung lower.
-- **No claims, no score.** A document with no claims is unscored instead of starting at a full 10 (AEC fix C).
+- **No claims, no score.** A document with no claims, or fewer than 10, is unscored.
 - **Posture gate** gives 7.5, band carried.
 
 ### 3.11 What the reader sees
 
-- **Verdict** (`buildVerdict`): "This research paper makes N claims, M of them strongly stated; of these, X rest on no cited evidence…". Every count is over all claims.
-- **Evidence section** (`evidenceSection.js`, spec `docs/evidence-section.md`): "What each claim stands on". Four plain verdicts per claim (backed by a source; overstates its source; stated as fact, nothing cited; said cautiously, nothing cited), a bar, three claims to check first with a 12-word reason line from a template, where they are (by PDF page or twelfth of pasted text), and what the claims lean on. A list of words never shown to readers (rung, tier, ceiling, posture…).
+- **Verdict** (`buildVerdict`): "F of N claims say more than their evidence shows, S of them seriously." F and N are over all claims; S is the serious among the flagged. Under it, the stats row (claims weighed, read as strong, flagged), a line by level ("Of the F flagged, S are serious, M moderate and m minor."), a line by kind, and the score's sum.
+- **Evidence section** (`evidenceSection.js`, spec `docs/evidence-section.md`): "What each claim stands on". Four plain verdicts per claim (backed by a source; overstates its source; stated as fact, nothing cited; said cautiously, nothing cited), a bar, three claims to check first (serious ones first, then moderate, then minor, each named by its level before a 12-word reason line from a template), where they are (by PDF page or twelfth of pasted text), and what the claims lean on. A list of words never shown to readers (rung, tier, ceiling, posture…).
 - **Document profile and "How it was judged"**: provenance, design, genre roles, the standard and why, added audits, frameworks, and a provenance footer citing the standards behind each criterion (`src/engine/profile/standards.js`, `src/rubrics/frameworks.js`).
 - **Claim records** (`claimRecord.js`, change set 5): every claim as a comparable record (causal strength 0–3, certainty, attribution, evidence links, scope markers, identification strategy, document stage) with each field marked resolved or unresolved and its source span. Six fields (population, exposure, comparator, outcome, timeframe, setting) wait for human coding. `compareClaims.js` reports how a restatement differs from its source, dimension by dimension, with no overall verdict.
 - **The List** (`/list`, `src/list/`): readers can add a scored report. Only the listing's fields (company, industry, report type, report name, publication date), the score, the engine build and a SHA-256 of the text are sent, never the text (`checks/list.test.mjs`).
@@ -236,24 +248,24 @@ It floors at 1 and caps at 10. Bands: strong 8.5+, carried 6.5+, mixed 5.0+, wea
 
 ## 4. A worked example
 
-The paragraph on the Method page, run through the engine at `d6714e6`:
+The paragraph on the Method page, run through the engine at fix S:
 
 > Hybrid work is transforming how companies grow. In our survey of 412 office workers, 61% said they were more productive at home. These results show that hybrid work causes higher productivity. According to industry commentary, hybrid schedules clearly improve retention. Employees who work from home two days a week may report less burnout (Bloom et al. 2024). Companies should adopt a hybrid policy now.
 
 Routed to **research** (the evidence role, from its own survey; single genre), design **cross-sectional**, so the ceiling is correlational language and weak advice.
 
-| Claim | Function | Certainty | Causal / advice | Whose | Rung | Result |
-|---|---|---|---|---|---|---|
-| Hybrid work is transforming how companies grow. | other | measured | none | unattributed | unsourced | unsupported assertion |
-| In our survey of 412 office workers, 61% said… | own result | measured | none | own-current | primary | none |
-| These results show that hybrid work causes higher productivity. | own result | assertive | direct causal | unattributed | primary | causal overreach, 2 steps |
-| According to industry commentary, hybrid schedules clearly improve retention. | background | assertive | correlational | unattributed | anecdotal | overconfident |
-| Employees who work from home… may report less burnout (Bloom et al. 2024). | background | hedged | none | cited-other | primary | none |
-| Companies should adopt a hybrid policy now. | recommendation | measured | strong advice | unattributed | unsourced | unsupported assertion, and advice overreach 1 step |
+| Claim | Function | Certainty | Causal / advice | Whose | Rung | Result | Level |
+|---|---|---|---|---|---|---|---|
+| Hybrid work is transforming how companies grow. | other | measured | none | unattributed | unsourced | unsupported assertion | minor |
+| In our survey of 412 office workers, 61% said… | own result | measured | none | own-current | primary | none | |
+| These results show that hybrid work causes higher productivity. | own result | assertive | direct causal | unattributed | primary | causal overreach, 2 steps | serious |
+| According to industry commentary, hybrid schedules clearly improve retention. | background | assertive | correlational | unattributed | anecdotal | overconfident, 1 step | minor |
+| Employees who work from home… may report less burnout (Bloom et al. 2024). | background | hedged | none | cited-other | primary | none | |
+| Companies should adopt a hybrid policy now. | recommendation | measured | strong advice | unattributed | unsourced | unsupported assertion, and advice overreach 1 step | moderate |
 
-Verdict: "This research paper makes 6 claims, 2 of them strongly stated; of these, 2 rest on no cited evidence, 1 cites sources too weak to carry them, and 2 claim more cause, or give firmer advice, than the study design supports."
+Verdict: "4 of 6 claims say more than their evidence shows, 1 of them seriously."
 
-Score: 10 − 3.39 (flags: 3.7 ÷ 6 claims × 5.5) − 0.90 (overreach: 3 steps × 0.3) − 0.40 (limitations absent) − 0.90 (eight completeness gaps, capped) = **4.4, weak**.
+Score: 2 of 6 claims hold, a share of 3.3; with fewer than 10 claims the paragraph gets no score ("With 6 claims, this research paper has too few to score."). The worked example on the Method page shows the share anyway. Its two document signals (limitations absent, completeness gaps) are notes, which cost nothing.
 
 ---
 
@@ -270,7 +282,7 @@ Score: 10 − 3.39 (flags: 3.7 ÷ 6 claims × 5.5) − 0.90 (overreach: 3 steps 
 
 ### 5.2 The check suite
 
-`npm run check` runs 26 scripts. All pass at `9970e4a` (run Nov. 9, 2026).
+`npm run check` runs 32 scripts.
 
 | Area | Checks |
 |---|---|
@@ -280,7 +292,9 @@ Score: 10 − 3.39 (flags: 3.7 ÷ 6 claims × 5.5) − 0.90 (overreach: 3 steps 
 | Extraction and measurement | `nonclaim-filter`, `rubric-invariance`, `register` (causal register, advice, certainty predicates), `posture-classifier`, `right-of-reply` |
 | Profile and routing | `design`, `routing` (against corpus gold), `corpus` (integrity), `hybrid` |
 | Attribution, linkage, records | `attribution`, `linkage`, `claim-record` |
-| The brief | `brief-targets` (every field of Fixture C's brief, quotes stored as hashes), `evidence-map`, `evidence-section` (Fixture A against the design brief's recorded numbers), `list` |
+| The brief | `brief-targets` (every field of Fixture C's brief, quotes stored as hashes), `evidence-map`, `evidence-section` (Fixture A against the design brief's recorded numbers), `brief-top`, `list`, `conferences` |
+| Other pages | `record` (The Record), `compare` (Compare firms) |
+| Severity | `severity` (the level rule, one level per flagged claim, the score never reads a level, the check-first list and pattern examples follow the levels, the headline names the serious count, the Method page's worked paragraph) |
 
 ### 5.3 The gold corpus (`fixtures/corpus.json`)
 
@@ -378,6 +392,7 @@ Nothing below has gold yet, so precision is unmeasured:
 
 ### Calibration decisions (Kyle's call)
 
+- **A weighted score.** Weighting the document's own claims double and a minor overstatement at three quarters lands nearer the reviewers' stated fair scores (typical miss 0.92 against 1.27, bias +0.05 against −1.02) and orders documents better, and raises the corpus mean about a point. Adopting it reopens decision 38 (`checks/reports/severity-69ed0d6.md`).
 - **The floor.** 699 of 1,548 scored AEC reports sit at exactly 1.0. The flag rate dominates, and a firm's report usually states a finding with the evidence in a chart beside it. Recalibrating the flag rate, or crediting chart-backed figures, changes what the score means.
 - **Few claims, firm scores.** The score is a rate, so a report with a handful of claims can land anywhere; four AEC reports score 6.5 or higher on 15 claims or fewer.
 - **Ratification.** Every constant in the ratification table, the ladders, the ceiling tables, the band thresholds and the templates.
@@ -409,6 +424,7 @@ Nothing below has gold yet, so precision is unmeasured:
 | `src/engine/extractClaims.js`, `nonClaimFilter.js` | sentences and non-claims |
 | `src/engine/attribution.js`, `linkEvidence.js`, `references.js` | whose finding; links to evidence; reference parsing |
 | `src/engine/gradeEvidence.js`, `detectMismatch.js`, `disclosure.js`, `nullSeverity.js` | grading and flags |
+| `src/engine/severity.js` | how much each flag matters: serious, moderate, minor |
 | `src/engine/signals/` | document signals by origin |
 | `src/engine/scoreDocument.js` | the 1–10 score |
 | `src/engine/claimRecord.js`, `compareClaims.js` | claim records and comparison |
@@ -421,7 +437,7 @@ Nothing below has gold yet, so precision is unmeasured:
 | `checks/reports/` | every report since change set 1 |
 | `checks/targets/` | recorded briefs and evidence-section targets |
 | `fixtures/` | the gold corpus list and lock; cached text is gitignored |
-| `scripts/` | corpus fetcher, folder weigher, causal-register evaluator |
+| `scripts/` | corpus fetcher, folder weigher, causal-register evaluator, the corpus audit and the score calibrations (`score-calibrate.mjs`, `severity-calibrate.mjs`) |
 
 ## Appendix B: DELIB
 

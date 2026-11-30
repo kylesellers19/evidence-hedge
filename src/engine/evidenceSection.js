@@ -16,12 +16,14 @@
 //   method      (counted, not shown)            a method statement
 //   backed      Backed by a source              rung rank > 0
 //   cautious    Said cautiously, nothing cited  rung rank 0
-// "Needs checking" is fact plus overstates. Reason lines come from fixed
-// templates, 12 words or fewer. Rankings and the quotable filter are
+// "Needs checking" is fact plus overstates. Each claim that needs checking also
+// carries its level (severity.js): serious, moderate or minor. Reason lines come
+// from fixed templates, 12 words or fewer. Rankings and the quotable filter are
 // PROVISIONAL — not ratified.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { buildEvidenceMap } from './evidenceMap.js'
+import { LEVELS } from './severity.js'
 import { termSpans } from './measure/certainty.js'
 import { causalCueSpans, registerRank } from './measure/causalRegister.js'
 import { pageLocator } from './pages.js'
@@ -34,6 +36,8 @@ export const VERDICTS = [
   { key: 'cautious', label: 'Said cautiously, nothing cited', bar: ['said cautiously, nothing cited', 'said cautiously, nothing cited'], needs: false },
 ]
 const NEEDS = new Set(VERDICTS.filter((v) => v.needs).map((v) => v.key))
+/** A claim's level, as the section names it beside the claim. */
+export const LEVEL_LABELS = { serious: 'Serious', moderate: 'Moderate', minor: 'Minor' }
 export const GATED_SENTENCE = 'Written from experience, so no claim here owes a source.'
 export const CHECK_FIRST = 6   // PROVISIONAL — not ratified (3 shown, then 3 more)
 export const PARTS = 12        // twelfths of pasted text
@@ -315,6 +319,7 @@ export function buildEvidenceSection(result, rubric, options = {}) {
       firm: c.tier.weight,
       cues: underline.length,
       group: NEEDS.has(verdict) ? groupOf(c, m, verdict) : null,
+      level: NEEDS.has(verdict) ? c.severity?.level || null : null,
     }
   })
 
@@ -322,9 +327,10 @@ export function buildEvidenceSection(result, rubric, options = {}) {
   for (const c of claims) counts[c.verdict]++
   const needs = claims.filter((c) => c.needs)
 
-  // Check these first: quotable claims that need checking, taken in turn from
-  // each kind of problem so the first three are not all alike; within a kind,
-  // the firmest first (tier, then the words that make it firm), then the
+  // Check these first: quotable claims that need checking, the serious ones
+  // first, then the moderate, then the minor. Within a level, taken in turn
+  // from each kind of problem so the first three are not all alike; within a
+  // kind, the firmest first (tier, then the words that make it firm), then the
   // shortest, then document order. With fewer than three quotable, sentences of
   // the right shape fill in.
   let ranked = rankNeeds(needs.filter((c) => c.quotable))
@@ -333,11 +339,12 @@ export function buildEvidenceSection(result, rubric, options = {}) {
   const rankOf = new Map(ranked.map((c, i) => [c.index, i]))
 
   // Where they are.
-  const places = Array.from({ length: where.count }, (_, k) => ({ key: k, label: where.label(k), claims: [], needs: 0 }))
+  const places = Array.from({ length: where.count }, (_, k) => ({ key: k, label: where.label(k), claims: [], needs: 0, serious: 0 }))
   for (const c of claims) {
     if (c.verdict === 'method') continue
     places[c.place].claims.push(c.index)
     if (c.needs) places[c.place].needs++
+    if (c.level === 'serious') places[c.place].serious++
   }
   for (const p of places) {
     const examples = p.claims.filter((i) => rankOf.has(i)).sort((a, b) => rankOf.get(a) - rankOf.get(b))
@@ -408,7 +415,11 @@ function groupOf(c, m, verdict) {
   if (c.register?.register === 'direct-causal') return 'cause'
   return 'fact'
 }
+// The most serious first; within a level, the kinds of problem in turn.
 function rankNeeds(list) {
+  return [...LEVELS, null].flatMap((level) => inTurn(list.filter((c) => (c.level || null) === level)))
+}
+function inTurn(list) {
   const queues = GROUP_ORDER.map((g) => list.filter((c) => c.group === g)
     .sort((a, b) => b.firm - a.firm || b.cues - a.cues || a.text.length - b.text.length || a.index - b.index))
   const out = []

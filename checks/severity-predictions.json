@@ -1,0 +1,79 @@
+{
+  "_comment": "Severity levels (fix S): not every overstatement is judged alike. Step 0 findings and predictions, committed before any fix code entered src/. Corpus: the documents scripts/audit-corpus.mjs lists (AEC PDFs as uploads, the gold corpus, Fixture C, one academic PDF), run as the site runs them (siteRun). Every value PROVISIONAL — not ratified.",
+  "baseline": {
+    "app": "aabc47f (engine identical to 90fa8b3)",
+    "corpus": "checks/data/audit/ledger-prop-base-90fa8b3.jsonl: 1,880 documents, 1,854 ok",
+    "score": "scoreDocument: 10 × the share of claims that hold, less a point for each whole-document problem flagged (at most two). Every claim with a flag counts once, whatever its size or role (decision 38, Nov. 9).",
+    "brief": "The headline counts flagged claims over all claims. The stats note splits the flagged by kind (cites nothing, cites too little, claims more cause). Check these first takes quotable claims in turn from six kinds of problem, firmest first. Each pattern's examples are its first three in document order."
+  },
+  "step0": {
+    "rule": "A flagged claim is CENTRAL when it is the document's own result, its reading of its results, or its advice (claim function own-result, interpretation, recommendation: the functions analyze() already checks against the design's limits). It is LARGE when it goes two or more steps past what its evidence allows on a scale the engine measures: how firmly it is stated (tier weight minus the ceiling for its evidence), how much cause or how firm the advice (causal-overreach distance), or, citing nothing, a cause stated outright (direct-causal register). Central and large: serious. One of the two: moderate. Neither: minor.",
+    "firstCandidate": "Large as any causal overreach at all. On every 10th document (186): serious 4,544 of 34,434 flagged (13.2%), 174 of 186 documents with one, a median of 9 each. 2,969 of the 4,544 were advice past the design by one step (strong advice from a survey or no reported study, the most a non-experimental design can be overstepped on advice), many of them not advice at all ('patients may need to rely on the emergency department'). Rejected: one step is the size of a plain sentence with nothing cited.",
+    "sample": {
+      "documents": 186,
+      "flagged": 34434,
+      "serious": 1050,
+      "moderate": 10534,
+      "minor": 22850,
+      "shares": { "serious": 3.0, "moderate": 30.6, "minor": 66.4 },
+      "documentsWithSerious": 119,
+      "seriousPerDocument": { "median": 1, "p90": 7, "max": 172 },
+      "checkFirstListsWithFirstSerious": "20 of 184 (the current ranking)",
+      "composition": "Minor: 19,732 plain claims of function other, 3,121 background. Moderate: 4,054 other and 633 background claims that are large (proven, always, or a cause with nothing cited); 3,566 recommendations, 2,151 interpretations and 130 own results one step past. Serious: mostly interpretations and recommendations stating a cause outright (direct-causal on a survey or no reported study), then own results stating one, then central claims stated as proven."
+    },
+    "reading20": "Twenty quotable serious claims drawn at random from a second tenth (documents i % 10 = 3; 664 quotable serious), read by Claude, not gold: about 6 are the document overstating its own case ('found to increase its internal rate of return by 3%', 'largely due to the balancing market design', 'outperforming battery technology', 'Any negative impact on sentiment will further delay recovery', 'a proven track record'); about 9 are misreads upstream, mostly a causal cue read in a word that is not one ('produces' gaskets, an 'impactful' lecture, a program 'launched', a method sentence on 'the impact of'), or a requirement read as advice ('must achieve NR15'); about 5 are borderline. Every one already carries a causal-overreach or overconfident flag today; the levels move them to the top of the list.",
+    "fixtures": {
+      "A": { "claims": 318, "flagged": 212, "serious": 9, "moderate": 82, "minor": 121, "score": 2.3, "checkFirstLevelsNow": "moderate, serious, serious, moderate, minor, moderate", "quotableSerious": 6 },
+      "B": { "claims": 259, "flagged": 64, "serious": 2, "moderate": 12, "minor": 50, "score": 7.5, "checkFirstLevelsNow": "moderate, serious, minor, moderate, minor, moderate", "quotableSerious": 1 },
+      "C": { "claims": 416, "flagged": 228, "serious": 1, "moderate": 31, "minor": 196, "score": 3.5, "checkFirstLevelsNow": "moderate, moderate, minor, minor, moderate, moderate", "quotableSerious": 1 }
+    }
+  },
+  "seenBeforeWriting": "Scratch scripts, not committed: the candidate rule written outside src/ and applied to the claims analyze() returns at aabc47f, on every 10th listed document (186 run), on a second tenth for the reading, and on the three benchmark fixtures. Nothing was run through the checks, the brief recorder, or a scoring candidate.",
+  "plan": {
+    "S": "src/engine/severity.js gives every flagged claim one level by the step 0 rule; analyze() records it on the claim and counts the levels. Flags, verdicts, counts and the score do not read it.",
+    "brief": "The headline adds how many of the flagged are serious ('212 of 318 claims say more than their evidence shows, 9 of them seriously.'). A line under the stats row splits the flagged by level, each linked to its definition on the Method page. Check these first takes serious claims first, then moderate, then minor, and within a level takes the six kinds of problem in turn as now. Every claim the section shows names its level. A page's panel says how many of its claims are serious. Each pattern's examples lead with its most serious. The Method page defines the three levels and says the score does not read them.",
+    "scoreTest": "scripts/severity-calibrate.mjs runs every document with a reviewer target (the targets scripts/score-calibrate.mjs uses) through the engine once and scores it under candidate rules: each claim weighs C if central and 1 if not, and a claim that does not hold loses its weight times S if serious, 1 if moderate, M if minor; score = 10 × (1 − losses ÷ weights), less the whole-document penalty, floor 1. Candidates (C, S, M): flat (1, 1, 1); central weighted (1.5, 1, 1), (2, 1, 1), (3, 1, 1); serious weighted (1, 2, 1), (1, 3, 1); minor discounted (1, 1, 0.75); combined (2, 2, 1), (2, 1, 0.75). Nothing is adopted without Kyle: a change reopens decision 38."
+  },
+  "predictions": {
+    "S": {
+      "engine": {
+        "_note": "Over every ok document in the corpus run: per claim the tier, rung, flag and overreach distance, the claim count and the score are unchanged (audit-corpus engineSig).",
+        "flagsChanged": 0,
+        "scoresChanged": 0,
+        "claimCountsChanged": 0
+      },
+      "corpus": {
+        "seriousSharePct": [2.5, 3.5],
+        "moderateSharePct": [28, 33],
+        "minorSharePct": [64, 69],
+        "documentsWithSeriousPct": [58, 70],
+        "seriousPerDocumentMedian": [1, 2],
+        "seriousPerDocumentP90": [5, 9],
+        "everyFlaggedClaimHasOneLevel": true
+      },
+      "headline": {
+        "changed": "every document with a flagged claim and no posture gate; the others keep theirs",
+        "maxWords": 15
+      },
+      "checkFirst": {
+        "firstIsSeriousWhereAQuotableSeriousClaimExists": "all",
+        "levelsNeverRiseAlongTheList": "all",
+        "firstClaimChangedPct": [35, 60]
+      },
+      "fixtures": {
+        "A": { "serious": 9, "moderate": 82, "minor": 121, "headline": "212 of 318 claims say more than their evidence shows, 9 of them seriously.", "checkFirstFirstLevel": "serious", "score": 2.3 },
+        "B": { "serious": 2, "moderate": 12, "minor": 50, "headline": "64 of 259 claims say more than their evidence shows, 2 of them seriously.", "checkFirstFirstLevel": "serious", "score": 7.5 },
+        "C": { "serious": 1, "moderate": 31, "minor": 196, "headline": "228 of 416 claims say more than their evidence shows, 1 of them seriously.", "checkFirstFirstLevel": "serious", "score": 3.5 }
+      },
+      "briefTargetsThatMove": "Fixture C's brief: the headline, the new level line, the check-first claims and their order, the open page's panel line, the source row examples where a serious claim now ranks first, and the pattern examples. Its counts, bar, source row counts, score and verdict sentence stay. checks/targets/evidence-section.json: check-first lists move; counts and rows stay."
+    },
+    "scoreTest": {
+      "_note": "Typical miss is the mean absolute difference from the reviewer's target; bias is the mean signed difference; Spearman is the rank correlation with the targets. All targets, as score-calibrate.mjs takes them.",
+      "flat": { "typicalMiss": [1.0, 1.25], "bias": [-0.85, -0.45], "within1Pct": [52, 62] },
+      "centralWeighted": "each of (1.5, 1, 1), (2, 1, 1), (3, 1, 1) within 0.08 of flat's typical miss; bias moves less than 0.3",
+      "seriousWeighted": "(1, 2, 1) and (1, 3, 1) lower scores (bias more negative by 0.02 to 0.2) and miss by 0.00 to 0.10 more than flat: serious claims are about 3% of the flagged",
+      "minorDiscounted": "(1, 1, 0.75) scores high: bias +0.5 or more, typical miss at least 0.15 worse than flat (the cleanup measured +0.92 and 1.36 for a plain uncited statement at three quarters)",
+      "best": "No candidate beats flat by more than 0.05 typical miss or 0.03 Spearman. If that holds, the recommendation is to keep the score flat and let the levels order the brief."
+    }
+  }
+}

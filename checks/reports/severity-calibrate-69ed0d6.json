@@ -1,0 +1,213 @@
+{
+  "summary": {
+    "documents": 1500,
+    "statedTargets": 1012,
+    "skipped": 29,
+    "flatEqualsEngine": true,
+    "flatMismatches": 0,
+    "centralShareOfClaims": 0.15,
+    "centralHoldRate": 0.249,
+    "peripheralHoldRate": 0.266,
+    "documentsWithSerious": 1048
+  },
+  "candidates": [
+    {
+      "name": "flat (adopted)",
+      "C": 1,
+      "S": 1,
+      "M": 1,
+      "all": {
+        "n": 1500,
+        "typicalMiss": 1.1,
+        "bias": -0.65,
+        "within1Pct": 58,
+        "spearman": 0.552,
+        "meanScore": 2.31
+      },
+      "stated": {
+        "n": 1012,
+        "typicalMiss": 1.27,
+        "bias": -1.02,
+        "within1Pct": 51,
+        "spearman": 0.493,
+        "meanScore": 2.44
+      }
+    },
+    {
+      "name": "central ×1.5",
+      "C": 1.5,
+      "S": 1,
+      "M": 1,
+      "all": {
+        "n": 1500,
+        "typicalMiss": 1.09,
+        "bias": -0.66,
+        "within1Pct": 58,
+        "spearman": 0.56,
+        "meanScore": 2.3
+      },
+      "stated": {
+        "n": 1012,
+        "typicalMiss": 1.27,
+        "bias": -1.03,
+        "within1Pct": 51,
+        "spearman": 0.511,
+        "meanScore": 2.43
+      }
+    },
+    {
+      "name": "central ×2",
+      "C": 2,
+      "S": 1,
+      "M": 1,
+      "all": {
+        "n": 1500,
+        "typicalMiss": 1.09,
+        "bias": -0.67,
+        "within1Pct": 59,
+        "spearman": 0.561,
+        "meanScore": 2.3
+      },
+      "stated": {
+        "n": 1012,
+        "typicalMiss": 1.27,
+        "bias": -1.03,
+        "within1Pct": 52,
+        "spearman": 0.518,
+        "meanScore": 2.42
+      }
+    },
+    {
+      "name": "central ×3",
+      "C": 3,
+      "S": 1,
+      "M": 1,
+      "all": {
+        "n": 1500,
+        "typicalMiss": 1.1,
+        "bias": -0.68,
+        "within1Pct": 58,
+        "spearman": 0.555,
+        "meanScore": 2.29
+      },
+      "stated": {
+        "n": 1012,
+        "typicalMiss": 1.28,
+        "bias": -1.04,
+        "within1Pct": 51,
+        "spearman": 0.524,
+        "meanScore": 2.42
+      }
+    },
+    {
+      "name": "serious ×2",
+      "C": 1,
+      "S": 2,
+      "M": 1,
+      "all": {
+        "n": 1500,
+        "typicalMiss": 1.14,
+        "bias": -0.78,
+        "within1Pct": 56,
+        "spearman": 0.551,
+        "meanScore": 2.18
+      },
+      "stated": {
+        "n": 1012,
+        "typicalMiss": 1.36,
+        "bias": -1.16,
+        "within1Pct": 49,
+        "spearman": 0.489,
+        "meanScore": 2.29
+      }
+    },
+    {
+      "name": "serious ×3",
+      "C": 1,
+      "S": 3,
+      "M": 1,
+      "all": {
+        "n": 1500,
+        "typicalMiss": 1.2,
+        "bias": -0.89,
+        "within1Pct": 55,
+        "spearman": 0.531,
+        "meanScore": 2.07
+      },
+      "stated": {
+        "n": 1012,
+        "typicalMiss": 1.46,
+        "bias": -1.28,
+        "within1Pct": 46,
+        "spearman": 0.461,
+        "meanScore": 2.17
+      }
+    },
+    {
+      "name": "minor ×0.75",
+      "C": 1,
+      "S": 1,
+      "M": 0.75,
+      "all": {
+        "n": 1500,
+        "typicalMiss": 1.14,
+        "bias": 0.58,
+        "within1Pct": 51,
+        "spearman": 0.571,
+        "meanScore": 3.54
+      },
+      "stated": {
+        "n": 1012,
+        "typicalMiss": 0.96,
+        "bias": 0.19,
+        "within1Pct": 61,
+        "spearman": 0.523,
+        "meanScore": 3.65
+      }
+    },
+    {
+      "name": "central ×2, serious ×2",
+      "C": 2,
+      "S": 2,
+      "M": 1,
+      "all": {
+        "n": 1500,
+        "typicalMiss": 1.18,
+        "bias": -0.87,
+        "within1Pct": 56,
+        "spearman": 0.547,
+        "meanScore": 2.09
+      },
+      "stated": {
+        "n": 1012,
+        "typicalMiss": 1.43,
+        "bias": -1.25,
+        "within1Pct": 46,
+        "spearman": 0.491,
+        "meanScore": 2.2
+      }
+    },
+    {
+      "name": "central ×2, minor ×0.75",
+      "C": 2,
+      "S": 1,
+      "M": 0.75,
+      "all": {
+        "n": 1500,
+        "typicalMiss": 1.07,
+        "bias": 0.43,
+        "within1Pct": 54,
+        "spearman": 0.579,
+        "meanScore": 3.39
+      },
+      "stated": {
+        "n": 1012,
+        "typicalMiss": 0.92,
+        "bias": 0.05,
+        "within1Pct": 64,
+        "spearman": 0.542,
+        "meanScore": 3.5
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { buildEvidenceSection, VERDICTS } from '../../engine/evidenceSection.js'
+import { buildEvidenceSection, VERDICTS, LEVEL_LABELS } from '../../engine/evidenceSection.js'
 import '../../styles/evidence-section.css'
 
 // What each claim stands on: the brief's evidence section (docs/evidence-section.md).
@@ -12,6 +12,8 @@ const SHOW_MORE = 3
 const LIST_STEP = 20
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`
 const needLine = (n) => `${n} ${n === 1 ? 'needs' : 'need'} checking`
+// ", 1 of them serious" after a page's count, when it has a serious claim.
+const seriousOf = (p) => (p.serious ? (p.needs === 1 ? ', and it is serious' : `, ${p.serious === p.needs ? 'all' : p.serious} of them serious`) : '')
 
 // A claim's text with the words that make it firm underlined.
 function Quote({ c, marks = true }) {
@@ -27,11 +29,16 @@ function Quote({ c, marks = true }) {
   return <>“{parts}”</>
 }
 
+// A claim that needs checking names its level (serious, moderate, minor) before its reason.
+function Reason({ c }) {
+  return c.level ? <><span className="es-lvl">{LEVEL_LABELS[c.level]}.</span> {c.reason}</> : c.reason
+}
+
 function Example({ c }) {
   return (
     <p className="es-ex">
       <Quote c={c} marks={false} />
-      <span className={c.needs ? 'is-needs' : ''}>{c.reason}</span>
+      <span className={c.needs ? 'is-needs' : ''}><Reason c={c} /></span>
     </p>
   )
 }
@@ -127,7 +134,7 @@ export default function EvidenceSection({ result, rubric, pages }) {
                   <span className="es-num">{k + 1}</span>
                   <div>
                     <p className="es-q"><Quote c={c} /></p>
-                    <p className="es-why">{c.reason}</p>
+                    <p className="es-why"><Reason c={c} /></p>
                     <p className="es-where">{s.where.places[c.place].label}</p>
                   </div>
                 </li>
@@ -146,7 +153,7 @@ export default function EvidenceSection({ result, rubric, pages }) {
                 <div key={`${g.place}-${k}`}>
                   <p className="es-group">{s.where.places[g.place].label}</p>
                   {g.claims.map((c) => (
-                    <p key={c.index} className="es-ex"><Quote c={c} /><span className="is-needs">{c.reason}</span></p>
+                    <p key={c.index} className="es-ex"><Quote c={c} /><span className="is-needs"><Reason c={c} /></span></p>
                   ))}
                 </div>
               ))}
@@ -180,7 +187,7 @@ export default function EvidenceSection({ result, rubric, pages }) {
           <p className="es-count">
             {P.claims.length === 0 ? `${P.label}: no claims.`
               : P.needs === 0 ? `${P.label}: none of its ${plural(P.claims.length, 'claim', 'claims')} ${P.claims.length === 1 ? 'needs' : 'need'} checking.`
-                : `${P.label}: ${P.needs} of ${plural(P.claims.length, 'claim', 'claims')} ${P.needs === 1 ? 'needs' : 'need'} checking.`}
+                : `${P.label}: ${P.needs} of ${plural(P.claims.length, 'claim', 'claims')} ${P.needs === 1 ? 'needs' : 'need'} checking${seriousOf(P)}.`}
           </p>
           {P.example != null && <Example c={s.claims[P.example]} />}
         </div>

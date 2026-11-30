@@ -30,6 +30,7 @@ export const ANCHORS = {
   strictest: 'strictest-setting',
   scale: 'scale',
   flag: (key) => `flag-${key}`,
+  level: (key) => `severity-${key}`,
   signal: (id) => `signal-${id}`,
 }
 
@@ -64,6 +65,9 @@ export function statsOf(result) {
     overconfident: fc.overconfident,
     overreach: fc['causal-overreach'] || 0,
     twoFlags: (result.claims || []).filter((c) => c.flag && c.overreach).length,
+    serious: s.severityCounts?.serious || 0,
+    moderate: s.severityCounts?.moderate || 0,
+    minor: s.severityCounts?.minor || 0,
   }
 }
 
@@ -76,10 +80,35 @@ export function statsLabels(st) {
     unsupported: [plural(st.unsupported, 'cites nothing', 'cite nothing'), ANCHORS.flag('unsupported-assertion')],
     overconfident: [plural(st.overconfident, 'cites too little', 'cite too little'), ANCHORS.flag('overconfident')],
     overreach: [plural(st.overreach, 'claims more cause than the study shows', 'claim more cause than the study shows'), ANCHORS.flag('causal-overreach')],
+    serious: ['serious', ANCHORS.level('serious')],
+    moderate: ['moderate', ANCHORS.level('moderate')],
+    minor: ['minor', ANCHORS.level('minor')],
   }
 }
 
-/** The line under the stats row, as text (the page renders it with links). */
+/**
+ * The flagged by level (engine/severity.js), the line under the stats row:
+ * "Of the 117 flagged, 4 are serious, 30 moderate and 83 minor." The levels
+ * present are listed, most serious first; with no serious claim the line ends
+ * "; none is serious". As parts, so the page can link each level.
+ * PROVISIONAL — not ratified (template).
+ */
+export function levelParts(st) {
+  if (!st.flagged) return null
+  const present = ['serious', 'moderate', 'minor'].filter((k) => st[k] > 0).map((k, i) => ({
+    key: k, n: st[k], lead: i === 0 ? (st[k] === 1 ? 'is ' : 'are ') : '',
+  }))
+  return { flagged: st.flagged, present, noneSerious: st.serious === 0 }
+}
+export function levelsText(st) {
+  const p = levelParts(st)
+  if (!p) return null
+  const items = p.present.map((x) => `${x.n} ${x.lead}${x.key}`)
+  const list = items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}` : items[0]
+  return `Of the ${p.flagged} flagged, ${list}${p.noneSerious ? '; none is serious' : ''}.`
+}
+
+/** The line by kind, under the line by level, as text (the page renders it with links). */
 export function breakdownText(st) {
   if (!st.flagged) return null
   const L = statsLabels(st)
@@ -90,7 +119,7 @@ export function breakdownText(st) {
   ].filter(Boolean)
   const list = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts[0]
   const two = st.twoFlags ? ` (${st.twoFlags} ${plural(st.twoFlags, 'claim has', 'claims have')} two flags)` : ''
-  return `Of the ${st.flagged} flagged, ${list}${two}.`
+  return `${list[0].toUpperCase()}${list.slice(1)}${two}.`
 }
 
 /**
@@ -126,6 +155,7 @@ export function briefTop(result, rubric) {
     dek: s?.genreNote || null,
     verdictBox: { score: s && s.score != null ? `${s.display} / 10` : 'No score', summary: s?.summary || null, href: s && s.score != null ? `${METHOD}#${scoreAnchor(s.display)}` : null },
     stats: st,
+    levels: levelsText(st),
     breakdown: breakdownText(st),
     scoreLine: scoreText(result),
   }

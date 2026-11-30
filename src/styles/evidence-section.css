@@ -34,6 +34,9 @@
 .es-q { font: 17px/1.5 var(--eh-serif); color: var(--eh-ink); margin: 0; }
 .es-q u, .es-ex u { text-decoration-color: var(--eh-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .es-why { font: 14px/1.5 var(--eh-sans); color: var(--eh-accent); margin: 6px 0 0; }
+/* A claim's level (engine/severity.js), named in words before its reason. */
+.es-lvl { font-weight: 600; }
+.es-ex span .es-lvl { display: inline; margin: 0; font: inherit; font-weight: 600; color: inherit; }
 .es-where { font: 12.5px/1.4 var(--eh-sans); color: var(--eh-ink-faint); margin: 4px 0 0; }
 .es-more { display: inline-block; background: none; border: 0; padding: 12px 0 0; font: 600 14px var(--eh-sans); color: var(--eh-ink); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
 .es-all { margin-top: 8px; }

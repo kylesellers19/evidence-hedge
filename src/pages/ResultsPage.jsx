@@ -12,7 +12,7 @@ import RubricProvenance from '../components/results/RubricProvenance.jsx'
 import VerdictMark from '../components/results/VerdictMark.jsx'
 import AddToList from '../components/results/AddToList.jsx'
 import EvidenceSection from '../components/results/EvidenceSection.jsx'
-import { briefTop, statsLabels, scoreParts, METHOD, ANCHORS, standardAnchor } from '../components/results/briefTop.js'
+import { briefTop, statsLabels, levelParts, scoreParts, METHOD, ANCHORS, standardAnchor } from '../components/results/briefTop.js'
 
 // The one-page evidence brief — a standalone editorial report, three layers
 // top to bottom, serving three readers at once (with how it was judged — the
@@ -36,6 +36,7 @@ export default function ResultsPage() {
   const st = top.stats
   const parts = scoreParts(result)
   const L = statsLabels(st)
+  const lv = levelParts(st)
   const toMethod = (anchor) => `${METHOD}#${anchor}`
 
   const onNew = () => {
@@ -85,9 +86,20 @@ export default function ResultsPage() {
           <span><b>{st.strong}</b> <Link to={toMethod(L.strong[1])}>{L.strong[0]}</Link></span>
           <span><b>{st.flagged}</b> <Link to={toMethod(L.flagged[1])}>{L.flagged[0]}</Link></span>
         </p>
+        {lv && (
+          <p className="eh-stats-note">
+            Of the {lv.flagged} flagged,{' '}
+            {lv.present.map((x, i, all) => (
+              <React.Fragment key={x.key}>
+                {i > 0 && (i === all.length - 1 ? ' and ' : ', ')}
+                {x.n} {x.lead}<Link to={toMethod(L[x.key][1])}>{L[x.key][0]}</Link>
+              </React.Fragment>
+            ))}
+            {lv.noneSerious && <>; none is <Link to={toMethod(L.serious[1])}>serious</Link></>}.
+          </p>
+        )}
         {st.flagged > 0 && (
           <p className="eh-stats-note">
-            Of the {st.flagged} flagged,{' '}
             {[
               st.unsupported > 0 && ['unsupported', st.unsupported],
               st.overconfident > 0 && ['overconfident', st.overconfident],

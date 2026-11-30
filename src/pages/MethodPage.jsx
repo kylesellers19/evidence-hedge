@@ -12,6 +12,7 @@ import { STRENGTHS } from '../engine/measure/recommendation.js'
 import { REFERENCE_MIN_POSITION } from '../engine/measure/segment.js'
 import { PRONOUN_REACH } from '../engine/attribution.js'
 import { SCORE_WEIGHTS as W, BAND_THRESHOLDS, SUMMARY, bandFor, READ_AS } from '../engine/scoreDocument.js'
+import { LARGE_STEPS } from '../engine/severity.js'
 import { DESIGNS, DESIGN_CEILINGS, CITATION_DENSE_MIN } from '../engine/profile/design.js'
 import { SHARED_PROVENANCE } from '../engine/profile/standards.js'
 import { SIGNAL_TITLES } from '../engine/signals/titles.js'
@@ -137,6 +138,7 @@ const STEPS = [
 ]
 
 // The paragraph worked through below. The engine reads it as this page renders.
+const STEP_WORDS = ['no', 'one', 'two', 'three', 'four']
 const EXAMPLE = 'Hybrid work is transforming how companies grow. In our survey of 412 office workers, 61% said they were more productive at home. These results show that hybrid work causes higher productivity. According to industry commentary, hybrid schedules clearly improve retention. Employees who work from home two days a week may report less burnout (Bloom et al. 2024). Companies should adopt a hybrid policy now.'
 
 export default function MethodPage() {
@@ -515,6 +517,42 @@ export default function MethodPage() {
             document’s limitations and causal disclaimers changes none of its overreach flags.
           </p>
 
+          <h3 id="severity">How much an overstatement matters</h3>
+          <p>
+            Not every flagged claim matters alike. Each gets one of three levels, from two questions the
+            reading has already answered. Is it the document’s own case: its own result, its reading of its
+            results, or its advice? And is it a large overstatement, {STEP_WORDS[LARGE_STEPS]} or more steps past what
+            its evidence allows? A plain sentence that cites nothing is one step past; “proves” or “always”
+            with nothing cited is two or three. A cause stated outright from a one-time survey, which can show
+            only a link, is two steps past; firm advice from the same survey is one. A cause stated outright
+            with nothing cited counts as large too.
+          </p>
+          <dl className="eh-defs">
+            <dt id={ANCHORS.level('serious')}>Serious</dt>
+            <dd>
+              Both: the document’s own result, reading or advice, overstated by two or more steps. “These
+              results show that hybrid work causes higher productivity,” from a one-time survey.
+            </dd>
+            <dt id={ANCHORS.level('moderate')}>Moderate</dt>
+            <dd>
+              One of the two: the document’s own result, reading or advice one step past its evidence, such as
+              firm advice from a survey; or a passing claim overstated by two or more steps, such as one stated
+              as proven with nothing cited.
+            </dd>
+            <dt id={ANCHORS.level('minor')}>Minor</dt>
+            <dd>
+              Neither: a background or passing sentence one step past its evidence, most often a plain sentence
+              that cites nothing. Most flagged claims are minor.
+            </dd>
+          </dl>
+          <p>
+            The levels order the brief. The headline says how many flagged claims are serious, the claims to
+            check first start with the serious ones, and each pattern’s examples lead with its most serious.
+            The levels do not change the score: every claim that does not hold counts once. A level is only as
+            good as the reading under it, so a word read as a cause when it is not one (“produces,”
+            “impactful”) can make a claim look serious.
+          </p>
+
           {/* ── 8 ─────────────────────────────────────────────────────────── */}
           <h2 id="design">What the study design can carry</h2>
           <p>
@@ -570,7 +608,8 @@ export default function MethodPage() {
             The score is the share of a document’s claims that hold, on a scale of {W.MAX}. A claim{' '}
             <strong>holds</strong> when it carries no flag: it is stated no more firmly than its evidence
             allows, and it claims no more cause, or firmer advice, than the design of the study behind it
-            supports. A claim with two flags counts once.
+            supports. A claim with two flags counts once, and a claim that does not hold counts the same
+            whatever its <a href="#severity">level</a>.
           </p>
           <ol className="eh-steps">
             <li>
@@ -772,6 +811,7 @@ function Example({ route, result }) {
               <th scope="col">Cause claimed</th>
               <th scope="col">Evidence reaches</th>
               <th scope="col">Flag</th>
+              <th scope="col"><a href="#severity">Level</a></th>
             </tr>
           </thead>
           <tbody>
@@ -783,6 +823,7 @@ function Example({ route, result }) {
                 <td>{cap(REGISTER_WORDS[c.register?.register] || 'none')}</td>
                 <td>{c.rung.label}</td>
                 <td className={c.flag || c.overreach ? 'eh-flagged' : undefined}>{flagName(c)}</td>
+                <td>{c.severity ? cap(c.severity.level) : '—'}</td>
               </tr>
             ))}
           </tbody>
@@ -936,7 +977,9 @@ function BriefNumbers({ rubrics }) {
           overreach, each counted once. One claim can be both unsupported and an overreach, so the three counts
           under the row can add up to more than the flagged total; the brief says how many claims have two. The
           headline counts the same claims, as “so many of so many claims say more than their evidence shows,”
-          and the score is made from them: the claims that are not flagged are the claims that hold.
+          and the score is made from them: the claims that are not flagged are the claims that hold. The
+          headline also says how many of the flagged are <a href="#severity">serious</a>, and the line under
+          the row splits them into serious, moderate and minor.
         </dd>
         <dt id={ANCHORS.strictest}>The strictest setting</dt>
         <dd>

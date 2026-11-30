@@ -201,6 +201,8 @@
  * @property {{strength:'none'|'weak'|'strong', cues:string[]}} recommendation
  *   certainty / function / register / recommendation are MEASUREMENT
  *   (engine/measure/): identical under every rubric.
+ * @property {?{level:'serious'|'moderate'|'minor', central:boolean, large:boolean, steps:number, cause:boolean}} severity
+ *   how much an overstatement matters (severity.js); null for a claim that holds
  */
 
 /**
@@ -209,8 +211,9 @@
  * @property {FlagType} key
  * @property {string}   name
  * @property {string}   description   how the writing manufactures false confidence
- * @property {string[]} examples      2–3 verbatim lines from the document
+ * @property {string[]} examples      2–3 verbatim lines from the document, most serious first
  * @property {number}   count
+ * @property {{serious:number, moderate:number, minor:number}} levels  the count by severity
  */
 
 /**
@@ -237,6 +240,7 @@
  * @property {number}    summary.totalClaims
  * @property {number}    summary.strongClaims
  * @property {Object<FlagType, number>} summary.flagCounts
+ * @property {{serious:number, moderate:number, minor:number}} summary.severityCounts  flagged claims by level
  * @property {{ rung: Rung, count: number }[]} summary.distribution
  */
 

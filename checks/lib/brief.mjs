@@ -16,7 +16,7 @@ import { signalTitle } from '../../src/engine/signals/titles.js'
 import { PATTERN_META } from '../../src/engine/patterns.js'
 import { GENRE_LABELS, PROVENANCE_LABELS, roleText } from '../../src/components/genre/labels.js'
 import { textHash } from './units.mjs'
-import { buildEvidenceSection, VERDICTS } from '../../src/engine/evidenceSection.js'
+import { buildEvidenceSection, VERDICTS, LEVEL_LABELS } from '../../src/engine/evidenceSection.js'
 import { briefTop } from '../../src/components/results/briefTop.js'
 
 // Copied from src/components/results/DocumentProfile.jsx (not exported there).
@@ -68,8 +68,8 @@ export function briefOf(run) {
       verdictBox: top.verdictBox.summary,
     },
     verdict: summary.verdict,
-    counts: { claimsWeighed: top.stats.claims, readAsStrong: top.stats.strong, flagged: top.stats.flagged, unsupported: top.stats.unsupported, overconfident: top.stats.overconfident, overreach: top.stats.overreach, twoFlags: top.stats.twoFlags },
-    countsNotes: { breakdown: top.breakdown, scoreLine: top.scoreLine },
+    counts: { claimsWeighed: top.stats.claims, readAsStrong: top.stats.strong, flagged: top.stats.flagged, unsupported: top.stats.unsupported, overconfident: top.stats.overconfident, overreach: top.stats.overreach, twoFlags: top.stats.twoFlags, serious: top.stats.serious, moderate: top.stats.moderate, minor: top.stats.minor },
+    countsNotes: { levels: top.levels, breakdown: top.breakdown, scoreLine: top.scoreLine },
     evidenceSection: evidenceSectionOf(result, rubric, run.loaded?.pages || null),
     howJudged: profile.genre ? {
       reading: 'detected automatically',
@@ -102,7 +102,7 @@ export function briefOf(run) {
       referencesSetAside: refs > 0 ? refs : null,
     },
     signals: (signals || []).map((s) => ({ id: s.id, title: signalTitle(s.id), tag: signalTag(s), summary: s.summary, evidence: s.evidence || [] })),
-    patterns: patterns.map((p) => ({ key: p.key, name: p.name, count: p.count, description: p.description, examples: p.examples })),
+    patterns: patterns.map((p) => ({ key: p.key, name: p.name, count: p.count, levels: p.levels, description: p.description, examples: p.examples })),
     distribution: [...summary.distribution]
       .sort((a, b) => b.rung.rank - a.rung.rank)
       .map(({ rung, count }) => ({ rung: rung.label, count, percent: Math.round((count / total) * 100) })),
@@ -137,7 +137,7 @@ function evidenceSectionOf(result, rubric, pages) {
   if (s.gated) return { sentence: s.sentence }
   const claim = (i) => {
     const c = s.claims[i]
-    return { claim: i + 1, text: c.text, verdict: VERDICT_LABEL[c.verdict], reason: c.reason, where: s.where.places[c.place].label }
+    return { claim: i + 1, text: c.text, verdict: VERDICT_LABEL[c.verdict], level: c.level ? LEVEL_LABELS[c.level] : null, reason: c.reason, where: s.where.places[c.place].label }
   }
   const place = s.where.places[s.where.opensOn]
   const row = s.sources.rows.find((r) => r.key === s.sources.opensOn)
@@ -149,7 +149,7 @@ function evidenceSectionOf(result, rubric, pages) {
     checkFirst: s.checkFirst.map((i) => ({ ...claim(i), underlined: s.claims[i].underline.map(([a, b]) => s.claims[i].text.slice(a, b)) })),
     where: {
       unit: s.where.unit,
-      boxes: s.where.places.map((p) => ({ label: p.label, claims: p.claims.length, needChecking: p.needs })),
+      boxes: s.where.places.map((p) => ({ label: p.label, claims: p.claims.length, needChecking: p.needs, serious: p.serious })),
       opensOn: { label: place.label, example: place.example != null ? claim(place.example) : null },
     },
     sources: {

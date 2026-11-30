@@ -1,7 +1,7 @@
 {
   "fixture": "fixture-c-gensler-fandom-2026",
-  "recorded": "2026-11-10",
-  "engine_commit": "8a2154f",
+  "recorded": "2026-11-30",
+  "engine_commit": "aabc47f-dirty",
   "source": "The brief Kyle pasted on 2026-11-08 from the app at build e3fc8a7 (src unchanged since dc34856), recorded with --write and checked against the paste field by field: header, counts, judgment, profile, the 5 signals, the 3 patterns and their 8 example lines, the distribution and the 21 provenance entries.",
   "brief": {
     "header": {
@@ -13,7 +13,7 @@
       "scoreHref": "/method#score-4",
       "verdictBox": "Much of what this report claims goes beyond its evidence."
     },
-    "verdict": "228 of 416 claims say more than their evidence shows.",
+    "verdict": "228 of 416 claims say more than their evidence shows, 1 of them seriously.",
     "counts": {
       "claimsWeighed": 416,
       "readAsStrong": 11,
@@ -21,10 +21,14 @@
       "unsupported": 217,
       "overconfident": 5,
       "overreach": 16,
-      "twoFlags": 10
+      "twoFlags": 10,
+      "serious": 1,
+      "moderate": 31,
+      "minor": 196
     },
     "countsNotes": {
-      "breakdown": "Of the 228 flagged, 217 cite nothing, 5 cite too little and 16 claim more cause than the study shows (10 claims have two flags).",
+      "levels": "Of the 228 flagged, 1 is serious, 31 moderate and 196 minor.",
+      "breakdown": "217 cite nothing, 5 cite too little and 16 claim more cause than the study shows (10 claims have two flags).",
       "scoreLine": "188 of 416 claims hold, which gives 4.5 of 10, less 1 for a problem with the document as a whole."
     },
     "evidenceSection": {
@@ -51,12 +55,30 @@
       "needChecking": 228,
       "checkFirst": [
         {
+          "claim": 103,
+          "text": {
+            "sha": "ea39a0465096",
+            "chars": 164
+          },
+          "verdict": "Stated as fact, nothing cited",
+          "level": "Serious",
+          "reason": "States a cause. Nothing is cited.",
+          "where": "Page 21",
+          "underlined": [
+            {
+              "sha": "2b35ed6944dd",
+              "chars": 7
+            }
+          ]
+        },
+        {
           "claim": 65,
           "text": {
             "sha": "a3beba1e0f4b",
             "chars": 93
           },
           "verdict": "Stated as fact, nothing cited",
+          "level": "Moderate",
           "reason": "Stated as proven. Nothing is cited.",
           "where": "Page 13",
           "underlined": [
@@ -73,6 +95,7 @@
             "chars": 192
           },
           "verdict": "Stated as fact, nothing cited",
+          "level": "Moderate",
           "reason": "States a cause. Nothing is cited.",
           "where": "Page 54",
           "underlined": [
@@ -87,44 +110,33 @@
           ]
         },
         {
-          "claim": 147,
+          "claim": 47,
           "text": {
-            "sha": "a30536bbd1cc",
-            "chars": 198
+            "sha": "13790fa3f569",
+            "chars": 141
           },
           "verdict": "Overstates its source",
-          "reason": "Cites its own data, but says more than it can show.",
-          "where": "Page 32",
+          "level": "Moderate",
+          "reason": "Gives advice a one-time survey can’t support.",
+          "where": "Page 11",
           "underlined": [
             {
-              "sha": "89512b109040",
-              "chars": 10
-            },
-            {
-              "sha": "e5ff8d2b6809",
+              "sha": "f86b1f62a855",
               "chars": 6
             }
           ]
         },
         {
-          "claim": 19,
+          "claim": 99,
           "text": {
-            "sha": "871c2e1eae91",
-            "chars": 171
+            "sha": "c56dbb904ba9",
+            "chars": 67
           },
           "verdict": "Stated as fact, nothing cited",
+          "level": "Moderate",
           "reason": "Stated as fact. Nothing is cited.",
-          "where": "Page 6",
-          "underlined": [
-            {
-              "sha": "ca4264faf597",
-              "chars": 5
-            },
-            {
-              "sha": "53d477e80224",
-              "chars": 9
-            }
-          ]
+          "where": "Page 20",
+          "underlined": []
         },
         {
           "claim": 81,
@@ -133,28 +145,13 @@
             "chars": 97
           },
           "verdict": "Stated as fact, nothing cited",
+          "level": "Moderate",
           "reason": "Stated as proven. Nothing is cited.",
           "where": "Page 16",
           "underlined": [
             {
               "sha": "6497e4b3d7be",
               "chars": 5
-            }
-          ]
-        },
-        {
-          "claim": 345,
-          "text": {
-            "sha": "d3f293474f8f",
-            "chars": 62
-          },
-          "verdict": "Stated as fact, nothing cited",
-          "reason": "States a cause. Nothing is cited.",
-          "where": "Page 80",
-          "underlined": [
-            {
-              "sha": "deb72353e699",
-              "chars": 9
             }
           ]
         }
@@ -165,447 +162,536 @@
           {
             "label": "Page 1",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 2",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 3",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 4",
             "claims": 9,
-            "needChecking": 8
+            "needChecking": 8,
+            "serious": 0
           },
           {
             "label": "Page 5",
             "claims": 5,
-            "needChecking": 2
+            "needChecking": 2,
+            "serious": 0
           },
           {
             "label": "Page 6",
             "claims": 3,
-            "needChecking": 1
+            "needChecking": 1,
+            "serious": 0
           },
           {
             "label": "Page 7",
             "claims": 5,
-            "needChecking": 1
+            "needChecking": 1,
+            "serious": 0
           },
           {
             "label": "Page 8",
             "claims": 6,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 9",
             "claims": 6,
-            "needChecking": 3
+            "needChecking": 3,
+            "serious": 0
           },
           {
             "label": "Page 10",
             "claims": 5,
-            "needChecking": 4
+            "needChecking": 4,
+            "serious": 0
           },
           {
             "label": "Page 11",
             "claims": 6,
-            "needChecking": 4
+            "needChecking": 4,
+            "serious": 0
           },
           {
             "label": "Page 12",
             "claims": 6,
-            "needChecking": 2
+            "needChecking": 2,
+            "serious": 0
           },
           {
             "label": "Page 13",
             "claims": 8,
-            "needChecking": 1
+            "needChecking": 1,
+            "serious": 0
           },
           {
             "label": "Page 14",
             "claims": 9,
-            "needChecking": 1
+            "needChecking": 1,
+            "serious": 0
           },
           {
             "label": "Page 15",
             "claims": 3,
-            "needChecking": 2
+            "needChecking": 2,
+            "serious": 0
           },
           {
             "label": "Page 16",
             "claims": 11,
-            "needChecking": 5
+            "needChecking": 5,
+            "serious": 0
           },
           {
             "label": "Page 17",
             "claims": 8,
-            "needChecking": 7
+            "needChecking": 7,
+            "serious": 0
           },
           {
             "label": "Page 18",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 19",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 20",
             "claims": 4,
-            "needChecking": 2
+            "needChecking": 2,
+            "serious": 0
           },
           {
             "label": "Page 21",
             "claims": 7,
-            "needChecking": 3
+            "needChecking": 3,
+            "serious": 1
           },
           {
             "label": "Page 22",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 23",
             "claims": 2,
-            "needChecking": 2
+            "needChecking": 2,
+            "serious": 0
           },
           {
             "label": "Page 24",
             "claims": 1,
-            "needChecking": 1
+            "needChecking": 1,
+            "serious": 0
           },
           {
             "label": "Page 25",
             "claims": 2,
-            "needChecking": 1
+            "needChecking": 1,
+            "serious": 0
           },
           {
             "label": "Page 26",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 27",
             "claims": 9,
-            "needChecking": 6
+            "needChecking": 6,
+            "serious": 0
           },
           {
             "label": "Page 28",
             "claims": 5,
-            "needChecking": 3
+            "needChecking": 3,
+            "serious": 0
           },
           {
             "label": "Page 29",
             "claims": 7,
-            "needChecking": 3
+            "needChecking": 3,
+            "serious": 0
           },
           {
             "label": "Page 30",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 31",
             "claims": 10,
-            "needChecking": 6
+            "needChecking": 6,
+            "serious": 0
           },
           {
             "label": "Page 32",
             "claims": 5,
-            "needChecking": 1
+            "needChecking": 1,
+            "serious": 0
           },
           {
             "label": "Page 33",
             "claims": 6,
-            "needChecking": 2
+            "needChecking": 2,
+            "serious": 0
           },
           {
             "label": "Page 34",
             "claims": 6,
-            "needChecking": 2
+            "needChecking": 2,
+            "serious": 0
           },
           {
             "label": "Page 35",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 36",
             "claims": 5,
-            "needChecking": 2
+            "needChecking": 2,
+            "serious": 0
           },
           {
             "label": "Page 37",
             "claims": 7,
-            "needChecking": 2
+            "needChecking": 2,
+            "serious": 0
           },
           {
             "label": "Page 38",
             "claims": 7,
-            "needChecking": 3
+            "needChecking": 3,
+            "serious": 0
           },
           {
             "label": "Page 39",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 40",
             "claims": 4,
-            "needChecking": 4
+            "needChecking": 4,
+            "serious": 0
           },
           {
             "label": "Page 41",
             "claims": 4,
-            "needChecking": 2
+            "needChecking": 2,
+            "serious": 0
           },
           {
             "label": "Page 42",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 43",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 44",
             "claims": 7,
-            "needChecking": 4
+            "needChecking": 4,
+            "serious": 0
           },
           {
             "label": "Page 45",
             "claims": 8,
-            "needChecking": 6
+            "needChecking": 6,
+            "serious": 0
           },
           {
             "label": "Page 46",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 47",
             "claims": 1,
-            "needChecking": 1
+            "needChecking": 1,
+            "serious": 0
           },
           {
             "label": "Page 48",
             "claims": 11,
-            "needChecking": 10
+            "needChecking": 10,
+            "serious": 0
           },
           {
             "label": "Page 49",
             "claims": 9,
-            "needChecking": 7
+            "needChecking": 7,
+            "serious": 0
           },
           {
             "label": "Page 50",
             "claims": 13,
-            "needChecking": 11
+            "needChecking": 11,
+            "serious": 0
           },
           {
             "label": "Page 51",
             "claims": 10,
-            "needChecking": 7
+            "needChecking": 7,
+            "serious": 0
           },
           {
             "label": "Page 52",
             "claims": 8,
-            "needChecking": 5
+            "needChecking": 5,
+            "serious": 0
           },
           {
             "label": "Page 53",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 54",
             "claims": 11,
-            "needChecking": 7
+            "needChecking": 7,
+            "serious": 0
           },
           {
             "label": "Page 55",
             "claims": 7,
-            "needChecking": 6
+            "needChecking": 6,
+            "serious": 0
           },
           {
             "label": "Page 56",
             "claims": 7,
-            "needChecking": 6
+            "needChecking": 6,
+            "serious": 0
           },
           {
             "label": "Page 57",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 58",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 59",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 60",
             "claims": 4,
-            "needChecking": 2
+            "needChecking": 2,
+            "serious": 0
           },
           {
             "label": "Page 61",
             "claims": 3,
-            "needChecking": 2
+            "needChecking": 2,
+            "serious": 0
           },
           {
             "label": "Page 62",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 63",
             "claims": 3,
-            "needChecking": 2
+            "needChecking": 2,
+            "serious": 0
           },
           {
             "label": "Page 64",
             "claims": 7,
-            "needChecking": 5
+            "needChecking": 5,
+            "serious": 0
           },
           {
             "label": "Page 65",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 66",
             "claims": 5,
-            "needChecking": 2
+            "needChecking": 2,
+            "serious": 0
           },
           {
             "label": "Page 67",
             "claims": 4,
-            "needChecking": 3
+            "needChecking": 3,
+            "serious": 0
           },
           {
             "label": "Page 68",
             "claims": 5,
-            "needChecking": 3
+            "needChecking": 3,
+            "serious": 0
           },
           {
             "label": "Page 69",
             "claims": 5,
-            "needChecking": 3
+            "needChecking": 3,
+            "serious": 0
           },
           {
             "label": "Page 70",
             "claims": 2,
-            "needChecking": 1
+            "needChecking": 1,
+            "serious": 0
           },
           {
             "label": "Page 71",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 72",
             "claims": 4,
-            "needChecking": 3
+            "needChecking": 3,
+            "serious": 0
           },
           {
             "label": "Page 73",
             "claims": 4,
-            "needChecking": 3
+            "needChecking": 3,
+            "serious": 0
           },
           {
             "label": "Page 74",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 75",
             "claims": 5,
-            "needChecking": 2
+            "needChecking": 2,
+            "serious": 0
           },
           {
             "label": "Page 76",
             "claims": 4,
-            "needChecking": 2
+            "needChecking": 2,
+            "serious": 0
           },
           {
             "label": "Page 77",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 78",
             "claims": 3,
-            "needChecking": 1
+            "needChecking": 1,
+            "serious": 0
           },
           {
             "label": "Page 79",
             "claims": 5,
-            "needChecking": 2
+            "needChecking": 2,
+            "serious": 0
           },
           {
             "label": "Page 80",
             "claims": 7,
-            "needChecking": 3
+            "needChecking": 3,
+            "serious": 0
           },
           {
             "label": "Page 81",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 82",
             "claims": 2,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 83",
             "claims": 3,
-            "needChecking": 1
+            "needChecking": 1,
+            "serious": 0
           },
           {
             "label": "Page 84",
             "claims": 4,
-            "needChecking": 4
+            "needChecking": 4,
+            "serious": 0
           },
           {
             "label": "Page 85",
             "claims": 0,
-            "needChecking": 0
+            "needChecking": 0,
+            "serious": 0
           },
           {
             "label": "Page 86",
             "claims": 5,
-            "needChecking": 4
+            "needChecking": 4,
+            "serious": 0
           },
           {
             "label": "Page 87",
             "claims": 6,
-            "needChecking": 4
+            "needChecking": 4,
+            "serious": 0
           },
           {
             "label": "Page 88",
             "claims": 18,
-            "needChecking": 11
+            "needChecking": 11,
+            "serious": 0
           },
           {
             "label": "Page 89",
             "claims": 11,
-            "needChecking": 9
+            "needChecking": 9,
+            "serious": 0
           }
         ],
         "opensOn": {
@@ -617,6 +703,7 @@
               "chars": 97
             },
             "verdict": "Stated as fact, nothing cited",
+            "level": "Minor",
             "reason": "Stated as fact. Nothing is cited.",
             "where": "Page 50"
           }
@@ -689,24 +776,26 @@
           "label": "Nothing",
           "examples": [
             {
+              "claim": 103,
+              "text": {
+                "sha": "ea39a0465096",
+                "chars": 164
+              },
+              "verdict": "Stated as fact, nothing cited",
+              "level": "Serious",
+              "reason": "States a cause. Nothing is cited.",
+              "where": "Page 21"
+            },
+            {
               "claim": 257,
               "text": {
                 "sha": "0db8fa0ed29c",
                 "chars": 192
               },
               "verdict": "Stated as fact, nothing cited",
+              "level": "Moderate",
               "reason": "States a cause. Nothing is cited.",
               "where": "Page 54"
-            },
-            {
-              "claim": 19,
-              "text": {
-                "sha": "871c2e1eae91",
-                "chars": 171
-              },
-              "verdict": "Stated as fact, nothing cited",
-              "reason": "Stated as fact. Nothing is cited.",
-              "where": "Page 6"
             },
             {
               "claim": 34,
@@ -715,6 +804,7 @@
                 "chars": 216
               },
               "verdict": "Said cautiously, nothing cited",
+              "level": null,
               "reason": "Said cautiously (“often”), so it stands without a source.",
               "where": "Page 9"
             }
@@ -885,19 +975,24 @@
         "key": "unsupported-assertion",
         "name": "Unsupported assertion",
         "count": 217,
+        "levels": {
+          "serious": 1,
+          "moderate": 24,
+          "minor": 192
+        },
         "description": "A polished, quotable sentence that reads like a settled conclusion but cites little or nothing. The confidence is rhetorical, not evidential — the line carries no backing a reader could check.",
         "examples": [
           {
-            "sha": "e75cec736b44",
-            "chars": 42
+            "sha": "ea39a0465096",
+            "chars": 164
           },
           {
-            "sha": "ea1451188f2b",
-            "chars": 38
+            "sha": "90a13458ab66",
+            "chars": 203
           },
           {
-            "sha": "3d8f9b47a731",
-            "chars": 67
+            "sha": "c1bb0e1fcf33",
+            "chars": 150
           }
         ]
       },
@@ -905,15 +1000,20 @@
         "key": "overconfident",
         "name": "Overconfident relative to source",
         "count": 5,
+        "levels": {
+          "serious": 0,
+          "moderate": 1,
+          "minor": 4
+        },
         "description": "The claim does cite a source, but asserts more certainty than that grade of evidence can carry — the language outruns what the citation actually establishes.",
         "examples": [
           {
-            "sha": "8af1003c5d42",
-            "chars": 156
-          },
-          {
             "sha": "88b25065f798",
             "chars": 158
+          },
+          {
+            "sha": "8af1003c5d42",
+            "chars": 156
           },
           {
             "sha": "a30536bbd1cc",
@@ -925,8 +1025,17 @@
         "key": "causal-overreach",
         "name": "Causal overreach",
         "count": 16,
+        "levels": {
+          "serious": 1,
+          "moderate": 15,
+          "minor": 0
+        },
         "description": "The claim asserts more cause — or gives firmer advice — than the study design behind it can license. A survey or uncontrolled comparison can show that things move together, not that one produces the other.",
         "examples": [
+          {
+            "sha": "ea39a0465096",
+            "chars": 164
+          },
           {
             "sha": "fb40a53768fe",
             "chars": 223
@@ -934,10 +1043,6 @@
           {
             "sha": "13790fa3f569",
             "chars": 141
-          },
-          {
-            "sha": "756b569001e9",
-            "chars": 210
           }
         ]
       }

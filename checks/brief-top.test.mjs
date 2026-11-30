@@ -3,7 +3,11 @@
 //
 //   1. The headline's counts reconcile with the stats row: "F of N claims…"
 //      names the stats row's flagged and weighed counts, and unsupported +
-//      overconfident + overreach − (claims with two flags) = flagged. Run on
+//      overconfident + overreach − (claims with two flags) = flagged. The
+//      levels (serious + moderate + minor) add up to flagged, the line by level
+//      opens on the flagged count, and the headline's "S of them seriously"
+//      names the serious count (a ledger row from before the levels is held to
+//      the line by kind as it was). Run on
 //      every gold-corpus document and Fixture C, and on every row of the latest
 //      corpus-audit ledger that records the new top (checks/data/audit/, when
 //      present; it is gitignored).
@@ -27,6 +31,7 @@ import { analyze } from '../src/engine/analyze.js'
 import { briefTop, ANCHORS, scoreAnchor, standardAnchor } from '../src/components/results/briefTop.js'
 import { RUBRIC_ORDER, getRubric, HYBRIDS } from '../src/rubrics/index.js'
 import { FLAG_ORDER } from '../src/engine/patterns.js'
+import { LEVELS } from '../src/engine/severity.js'
 
 let ok = true
 const log = (label, pass, extra = '') => { if (!pass) ok = false; console.log(`${pass ? 'PASS ✅' : 'FAIL ❌'}  ${label}${extra ? ' — ' + extra : ''}`) }
@@ -42,8 +47,18 @@ function reconciles(top) {
   else if (st.flagged === 0) head = st.claims === 1 ? /^Its one claim stays/.test(h) : h.startsWith(`All ${st.claims} claims stay`)
   else if (st.flagged === st.claims) head = st.claims === 1 ? /^Its one claim says/.test(h) : h.startsWith(`All ${st.claims} claims say`)
   else head = h.startsWith(`${st.flagged} of ${st.claims} claims`)
-  const breakdown = st.flagged === 0 ? top.breakdown === null : top.breakdown.startsWith(`Of the ${st.flagged} flagged,`)
+  const leveled = st.serious !== undefined
+  let breakdown
+  if (st.flagged === 0) breakdown = top.breakdown === null && (!leveled || top.levels === null)
+  else if (!leveled) breakdown = top.breakdown.startsWith(`Of the ${st.flagged} flagged,`)
+  else breakdown = st.serious + st.moderate + st.minor === st.flagged && top.levels.startsWith(`Of the ${st.flagged} flagged,`) && (/speaks from experience/.test(h) || h.endsWith(seriousClause(st)))
   return { sum, head, breakdown, all: sum && head && breakdown }
+}
+// How the headline ends: how many of the flagged are serious.
+function seriousClause(st) {
+  if (st.flagged === 1) return st.serious ? ', seriously.' : ', though not seriously.'
+  if (!st.serious) return ', none of them seriously.'
+  return `, ${st.serious === st.flagged ? 'all' : st.serious} of them seriously.`
 }
 
 const runs = []
@@ -149,6 +164,7 @@ log('Method has #score-1 through #score-10', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].eve
 const counts = [ANCHORS.readAs, ANCHORS.claims, ANCHORS.strong, ANCHORS.flagged, ANCHORS.strictest]
 log('Method has an anchor for every count label', counts.every((a) => ids.has(a)), counts.filter((a) => !ids.has(a)).join(' '))
 log('Method has an anchor for every flag type', FLAG_ORDER.every((k) => ids.has(ANCHORS.flag(k))), FLAG_ORDER.filter((k) => !ids.has(ANCHORS.flag(k))).join(' '))
+log('Method has an anchor for every severity level', LEVELS.every((k) => ids.has(ANCHORS.level(k))) && ids.has('severity'), LEVELS.filter((k) => !ids.has(ANCHORS.level(k))).join(' '))
 const signalIds = [...new Set([...RUBRIC_ORDER.flatMap((id) => getRubric(id).documentSignals), ...HYBRIDS.flatMap((h) => h.audits)])]
 log('Method has an anchor for every document signal', signalIds.every((id) => ids.has(ANCHORS.signal(id))), signalIds.filter((id) => !ids.has(ANCHORS.signal(id))).join(' '))
 log('Method has an anchor for every standard', RUBRIC_ORDER.every((id) => ids.has(standardAnchor(id))), RUBRIC_ORDER.filter((id) => !ids.has(standardAnchor(id))).join(' '))

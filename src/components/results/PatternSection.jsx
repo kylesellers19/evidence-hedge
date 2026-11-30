@@ -15,6 +15,7 @@ export default function PatternSection({ pattern }) {
         </h3>
         <span className="label-tag whitespace-nowrap">
           {pattern.count} <Link className="eh-score-link" to={`${METHOD}#${ANCHORS.flag(pattern.key)}`}>{pattern.count === 1 ? 'instance' : 'instances'}</Link>
+          {pattern.levels?.serious > 0 && <>, {pattern.levels.serious} <Link className="eh-score-link" to={`${METHOD}#${ANCHORS.level('serious')}`}>serious</Link></>}
         </span>
       </div>
 
@@ -22,6 +23,7 @@ export default function PatternSection({ pattern }) {
         {pattern.description}
       </p>
 
+      {/* The examples lead with the most serious (engine/severity.js). */}
       <p className="label-tag mb-2.5">From this document</p>
       <ul className="space-y-3">
         {pattern.examples.map((line, i) => (

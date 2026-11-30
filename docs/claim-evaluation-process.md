@@ -425,4 +425,4 @@ Nothing below has gold yet, so precision is unmeasured:
 
 ## Appendix B: DELIB
 
-`decision-precision/` holds DELIB, a separate app that shares only this repo: a causal-deliberative graph tool for planning and policy decisions. It generates branching graphs of decisions and consequences and grades causal claims against literature through an LLM interface, with a decision layer specified in `decision-precision/docs/decision-layer.md`. Its evidence grades and LLM grading are not connected to Evidence Hedge's engine, which uses no model.
+DELIB, a causal-deliberative graph tool for planning and policy decisions, is a separate app. A snapshot of it sat in this repository under decision-precision/ from Oct. 24 to Nov. 29, 2026; it was removed on Nov. 29 and DELIB lives in a private repository. Its evidence grades and LLM grading were never connected to Evidence Hedge's engine, which uses no model.

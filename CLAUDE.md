@@ -1,11 +1,10 @@
 # Evidence Hedge repo
 
-Three independent apps share this repo. Each keeps its own dependencies; nothing is shared or hoisted, and there are no npm workspaces.
+Two independent apps share this repo. Each keeps its own dependencies; nothing is shared or hoisted, and there are no npm workspaces.
 
 | Path | What | Stack |
 |---|---|---|
 | `/` (root) | Evidence Hedge: client-only document analyzer, deployed to GitHub Pages on every push to `main` | React 18, Vite 5, Tailwind 3, JS |
-| `decision-precision/` | Decision Precision (DELIB), relocated here with its full history | `backend/`: Python, uv, FastAPI · `frontend/`: React 19, Vite 6, Tailwind 4, TS |
 | `Reference/` | "gigi", a separate reference app (Supabase); not built by CI | React 18, Vite 5 |
 
 ## Commands
@@ -14,28 +13,16 @@ Evidence Hedge (repo root):
 - `npm run check` (27 check scripts) · `npm run build`
 - `node scripts/weigh-folder.mjs <dir>`: weighs a folder of PDFs (manifest-*.json plus reports/) linked and uploaded, as the AEC corpus in the gitignored `checks/data/aec/`; it caches extracted text in `<dir>/text-cache`. When another session is editing the engine, run it from a `git archive` of the commit with `ENGINE_SHA=<sha>`.
 
-DELIB, `decision-precision/backend/`:
-- `uv sync --all-extras` (plain `uv sync` removes the `api`/`llm` extras the tests need)
-- `uv run pytest -q`
-- `uv run uvicorn delib.api:app --reload --port 8000`
-
-DELIB, `decision-precision/frontend/`:
-- `npm ci` · `npx tsc --noEmit` · `npm run build` · `npm run dev`
-
 ## Ports
 
 Every Vite config sets `strictPort: true`, so a busy port fails instead of moving.
 
 | Server | Dev | Preview |
 |---|---|---|
-| DELIB frontend (proxies `/api` to 8000) | 5173 | 4173 |
-| DELIB API | 8000 | — |
 | Evidence Hedge | 5174 | 4174 |
 | Reference | 5175 | 4175 |
 
 ## Notes
-
-- DELIB's decision layer (`decision-precision/backend/src/delib/decision/`) is specified in `decision-precision/docs/decision-layer.md`. Its judgment constants live in `decision/config.py`, are marked `PROVISIONAL — not ratified`, and are listed by `ratification_table()`; a test fails if the spec's table drifts from the code.
 
 - Evidence Hedge judges mixed-genre documents (a firm's research report, a press release about a study, news built on one firm's survey) as hybrids, with no manual choice. `src/engine/profile/genre.js` reads four roles (speaker, form, stake, evidence), and `src/rubrics/hybrids.js` maps the mix to a scenario: one evidence standard, added audits, frameworks (`src/rubrics/frameworks.js`). Spec: `docs/hybrid-genres.md`. Corpus gold carries `genres` and `hybrid`; `npm run check:hybrid` holds them.
 - `checks/targets/<fixture>.brief.json` records what the evidence brief showed for a benchmark fixture, every field of the page (`checks/lib/brief.mjs`); `npm run check:targets` fails on any field that moves. Quotes from the document are stored as hashes, since fixture text stays out of the public repo. A change that moves a brief on purpose re-records it in the same commit with `node checks/brief-targets.test.mjs --write <fixture-id>`. Fixture C's PDF lives in the gitignored `checks/data/`, so without it the check skips.
@@ -46,5 +33,4 @@ Every Vite config sets `strictPort: true`, so a busy port fails instead of movin
 - Compare firms (`/list/compare`, `src/list/compare/`) compares one firm's reports on The List with up to three others': scores by report type, flag rates, trends and generated text, with no language model. One engine build per comparison; the report is the unit; Holm within families; every constant in `COMPARE_CONSTANTS`, PROVISIONAL unless listed in `RATIFIED`. The List's two views, "Reports" and "Compare firms", sit at the top of both pages (`src/list/ListViews.jsx`). Flag counts come from the table once it has docs/the-list.sql's version 3 columns, else from `public/list-flag-counts.json` (`scripts/list-counts-file.mjs`, held by `check:list`). Spec: `docs/compare.md`; build notes: `docs/compare/`. `npm run check:compare` holds the statistics to a Python reference (`scripts/compare-reference.py`) and the text to `checks/targets/compare/`; `checks/compare-browser.mjs` checks the page.
 - The fine print sits in the footer of every page and prints with it (`src/components/layout/SiteLayout.jsx`); its full text is `/legal` (`src/pages/LegalPage.jsx`), linked from the footer and from the add form on the brief. What it says about a document and a visitor's details has to match the code and the Method page's "Your document" section, so a change to where data goes changes all three. No lawyer has reviewed it.
 - The repo is public: anything pushed is published.
-- DELIB's `data/cache/` (~440 MB of SQLite) is ignored only by `decision-precision/.gitignore`; the root `.gitignore` does not cover `*.sqlite`, `.env` or `.venv`.
-- The relocation spec (`DELIB_MERGE.md`) was not present at relocation time. When added, it belongs at `decision-precision/docs/DELIB_MERGE.md`.
+- DELIB (Decision Precision), a separate decision-graph tool, sat in decision-precision/ from Oct. 24 to Nov. 29, 2026 as a snapshot that had stopped tracking DELIB's own repository. It was removed from the tree on Nov. 29 (the public history still holds it) and lives in a private repository; don't add it back here.

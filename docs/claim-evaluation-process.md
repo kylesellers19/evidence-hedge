@@ -46,7 +46,7 @@ Five rules shape everything else:
 | Nov. 8–9 | **The brief's evidence section.** First an evidence map (From / Via / To), then the four-verdict section that replaced it. The verdict headline now names advice as well as cause. | `4549f66`, `519810d`, `7178387` |
 | Nov. 9 | **AEC corpus.** 1,584 research PDFs from architecture, engineering and construction firms, weighed on every commit; four fixes (A, B, C, D plus D2). | `d9b9820`, `7041657`, `2b773d2`, `070850f`, `852e7b8`, `2db51c4`, `d6714e6`, `0bb8cc6` |
 | Nov. 9 | **Engine cleanup.** The score became ten times the share of claims that hold (decision 38), and every claim is judged once, at the standard's strictest setting, so the brief's counts are the score's. | `0c5138b`, `d618f06` |
-| Nov. 30 | **Severity levels (fix S).** Each flagged claim is serious, moderate or minor, from whether it is the document's own case and how far past its evidence it goes. The headline, the check-first list and the pattern examples follow the levels; the score does not. A score that weighs the levels was tested against the corpus reviewers (section 3.10). | `6dd52d1` predictions |
+| Nov. 30 | **Severity levels (fix S).** Each flagged claim is serious, moderate or minor, from whether it is the document's own case and how far past its evidence it goes. The headline, the check-first list and the pattern examples follow the levels; the score does not. A score that weighs the levels was tested against the corpus reviewers (section 3.10). 20 of 24 predictions hit. | `6dd52d1` predictions, `69ed0d6` |
 
 From Nov. 7 on, each round of engine work has followed the same pattern: findings and predictions first, committed before any code; then the code; then a report on the new engine commit, side by side with the last one (section 5.1).
 
@@ -203,7 +203,7 @@ Exceptions and adjustments:
 | **Central** | serious | moderate |
 | **Not central** | moderate | minor |
 
-On the AEC corpus about 3% of flagged claims are serious, 31% moderate and 66% minor (`checks/severity-predictions.json`, report in `checks/reports/`). A claim with two flags gets one level. The flags, the counts and the score never read the level; it orders the brief (section 3.11). A level is only as precise as the measures under it: in a read sample of serious claims, about a third were the document overstating its own case and nearly half were a causal cue read in a word that is not one ("produces", "impactful", "launched").
+On the corpus (1,873 documents) 2.2% of flagged claims are serious, 28.6% moderate and 69.1% minor, and 65% of documents with a flag have at least one serious claim (`checks/reports/severity-69ed0d6.md`). A claim with two flags gets one level. The flags, the counts and the score never read the level; it orders the brief (section 3.11). A level is only as precise as the measures under it: in a read sample of serious claims, about a third were the document overstating its own case and nearly half were a causal cue read in a word that is not one ("produces", "impactful", "launched").
 
 ### 3.9 Checking the document as a whole (`src/engine/signals/`)
 
@@ -230,7 +230,7 @@ A deterministic 1–10 score of **evidential support**: ten times the share of t
 
 Bands, at half points so each shown whole number has one: strong 9–10, carried 7–8, mixed 5–6, weak 3–4, failing 1–2. The rule was chosen from five candidates as the one landing nearest the corpus audit's reviewers (`scripts/score-calibrate.mjs`; typical miss 1.10 against 1.19 for the July formula, which weighted each flag by type and by tiers above its ceiling).
 
-- **Severity is not weighed.** Every claim that does not hold counts once, whatever its level (section 3.8). `scripts/severity-calibrate.mjs` tested weighted rules (central claims weighed more, serious losses counted more, minor ones less) against the same reviewer targets; see the fix S report in `checks/reports/`.
+- **Severity is not weighed.** Every claim that does not hold counts once, whatever its level (section 3.8). `scripts/severity-calibrate.mjs` tested weighted rules against the same 1,500 reviewer targets (`checks/reports/severity-69ed0d6.md`). Counting serious claims extra made the score worse. Weighting the document's own claims double and a minor overstatement at three quarters cut the typical miss on the reviewers' stated fair scores from 1.27 to 0.92, and was about even on all targets (1.10 to 1.07). Not adopted: it reopens decision 38.
 - **Genre-invariant (D1).** Claims are judged at the rubric's strictest posture. The posture sets only the verdict sentence and a one-line genre note. Marketing and press-release verdicts never say "The evidence supports…" below the strong band.
 - **Provenance discount.** On a firm or press-office document, evidence from the document itself counts one rung lower.
 - **No claims, no score.** A document with no claims, or fewer than 10, is unscored.
@@ -391,6 +391,7 @@ Nothing below has gold yet, so precision is unmeasured:
 
 ### Calibration decisions (Kyle's call)
 
+- **A weighted score.** Weighting the document's own claims double and a minor overstatement at three quarters lands nearer the reviewers' stated fair scores (typical miss 0.92 against 1.27, bias +0.05 against −1.02) and orders documents better, and raises the corpus mean about a point. Adopting it reopens decision 38 (`checks/reports/severity-69ed0d6.md`).
 - **The floor.** 699 of 1,548 scored AEC reports sit at exactly 1.0. The flag rate dominates, and a firm's report usually states a finding with the evidence in a chart beside it. Recalibrating the flag rate, or crediting chart-backed figures, changes what the score means.
 - **Few claims, firm scores.** The score is a rate, so a report with a handful of claims can land anywhere; four AEC reports score 6.5 or higher on 15 claims or fewer.
 - **Ratification.** Every constant in the ratification table, the ladders, the ceiling tables, the band thresholds and the templates.

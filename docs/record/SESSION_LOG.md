@@ -152,6 +152,11 @@ Kyle wrote "continue". Main had moved on by 25 commits (Compare firms, severity 
   coined_terms 4097a375ede0). The export is byte-identical on rerun, and the map's build
   hash recomputes to 19ad617a8af2 with today's code.
 - **Project notes.** `CLAUDE.md` now has a note on The Record.
+- **Deploy.** App dbb3525 and c45e559 (screens in `screens/dbb3525` and `screens/c45e559`),
+  full `npm run check` passing, main fast-forwarded from f53c891 to 17b39c0, Pages run
+  47278084488. Live checks pass at four widths, light and dark (`screens/live-17b39c0`);
+  the live `record.json` is byte-identical to the repo's; `checks/site-smoke.mjs` passes
+  for the rest of the site.
 
 Failed, and what was done:
 
@@ -192,6 +197,7 @@ Times are EST.
   second deploy (c08b176), verified live; session summary f4cc21c.
 - 09:35 `record-c11` finished; manifest by offline replay; coverage folded in (0
   independent articles); fourth deploy (80bfd17), verified live.
+- 2026-12-03 and 04: the continuation above (intervals, `record-c11m`, deploy 17b39c0).
 
 ## Failed, and what was done
 

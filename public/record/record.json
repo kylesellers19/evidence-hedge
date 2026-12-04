@@ -1280,7 +1280,7 @@
       "status": "provisional"
      },
      {
-      "detail": "32 reports searched in CC-NEWS, Media Cloud (report titles only, in its United States collections) and for recent reports GDELT (the Global Database of Events, Language and Tone): 10 links at the strictest tier, all the firms’ own press releases, copies of them on wire services and news sites, or the firms’ own pages; 0 independent articles. No gold labels yet.",
+      "detail": "32 reports searched in CC-NEWS and in Media Cloud (report titles only, in its United States collections), and recent ones in GDELT (the Global Database of Events, Language and Tone): 10 links at the strictest tier, all the firms’ own press releases, copies of them on wire services and news sites, or the firms’ own pages; 0 independent articles. No gold labels yet.",
       "name": "News links",
       "status": "too_few"
      },

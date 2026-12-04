@@ -5,7 +5,8 @@ Generated from `record/config.py` and the modules that register constants
 not ratified**. None was moved to make a gate pass; the three changed after a first
 look at the data are marked and explained in the gate reports (map, novelty).
 
-42 constants.
+44 constants. Two were added on 2026-12-04 (`RELEASE_TEXT`, `RELEASE_PATH`: a press release is not
+coverage wherever it is published); `gates/coverage.md` says why.
 
 | Constant | Value | Unit | Stage | Why | Status |
 |---|---|---|---|---|---|
@@ -51,6 +52,8 @@ look at the data are marked and explained in the gate reports (map, novelty).
 | `HALF_LIFE_QUIET_YEARS` | 1.0 | years without a restatement before the window ends | dynamics | A finding last restated within a year of the window's end may still be restated: censored. | PROVISIONAL — not ratified |
 | `REF_TITLE_MATCH` | 90 | rapidfuzz ratio of normalized titles, 0-100 | citations | Report titles are short and series reuse words; 90 accepts punctuation and case differences, not a different edition's year. | PROVISIONAL — not ratified |
 | `REF_YEAR_SLACK` | 1 | years between the reference's year and the target's date | citations | A report dated December is often cited with the next year. | PROVISIONAL — not ratified |
+| `RELEASE_TEXT` | `/PRNewswire(?:-[A-Za-z ]+)?/\|/CNW/\|\(GLOBE NEWSWIRE\)\|\(BUSINESS WIRE\)\|/?EINPresswire\.com/\|\(ACCESSWIRE\)\|/ ACCESSWIRE /\|\(Newsfile Corp\.\|\(PRWEB\)` | regex on an article's text: a wire service's press-release dateline | coverage | A press release is the firm (or someone else) speaking, not a news article, wherever it is published. Added 2026-12-04, after the Media Cloud run's three L1 links were read: all three were PR Newswire releases on news sites whose wire originals were not candidates, so Part B and the syndication groups could not tie them to a release. The rule states what the independence definition already meant; it can only lower a count. | PROVISIONAL — not ratified |
+| `RELEASE_PATH` | `/press[-_]?releases?/\|/pr[-_]?newswire/\|/globe[-_]?newswire/\|/business[-_]?wire/` | regex on an article's URL path: a site's press-release section | coverage | The same rule for an article whose text could not be read. Added 2026-12-04 with RELEASE_TEXT. | PROVISIONAL — not ratified |
 
 Propagation-engine constants the Record reuses (TITLE_MATCH_THRESHOLD, ATTRIBUTION_WINDOW_K,
 M1_CHAR_CONTAINMENT, M2_MIN_IMS, M3_MIN_IMS, NEAR_DUP_JACCARD, MINHASH_PERMUTATIONS and the

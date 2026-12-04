@@ -15,7 +15,10 @@ attack: what breaks, how badly, and what was done. Numbers come from
   organization's documents read as distinct documents. *Fixed:* "possible citations".
 - **Coverage is "found in the sources searched".** One discovery source with results
   (Infini-News), so capture-recapture has nothing to work with. *Stated* on the page
-  ("a floor") and in Method; coverage is Pending until Gate 1 for the map finishes.
+  ("a floor") and in Method. *Since then:* Gate 1 ran for all 32 window reports, with
+  Media Cloud's title queries as a second source (2026-12-04). No independent article
+  in either, so coverage reads "too few to estimate" and the total still cannot be
+  estimated.
 
 ## Censoring and exposure
 
@@ -35,8 +38,9 @@ attack: what breaks, how badly, and what was done. Numbers come from
   plug-in, **collapsed** when every count was zero (a = b = 0; every interval 0 to 0).
   *Fixed:* hyperparameters integrated over a grid.
 - Shares use a Dirichlet posterior that treats findings as independent; findings within
-  one document are not. Intervals for organizations with one long document are too
-  narrow. *Stated* (method.md §2). A document-level bootstrap would widen them; not done.
+  one document are not. Intervals for organizations with one long document were too
+  narrow. *Fixed 2026-12-03:* share intervals, and the rates', now resample documents
+  (method.md §1 and §2). They are 2 to 12 times wider; no value moved.
 
 ## Matcher error flowing into every estimate
 

@@ -1,12 +1,13 @@
 # The Record: session log and summary
 
-Session of 2026-11-27, 01:09 to 09:55 EST, unattended. Spec: "Evidence Hedge: build The
-Record, unattended" (pasted by Kyle). If context is compacted, reread this file first.
+Session of 2026-11-27, 01:09 to 09:55 EST, unattended, and a continuation on 2026-12-03
+and 04 (Kyle: "continue"). Spec: "Evidence Hedge: build The Record, unattended" (pasted by
+Kyle). If context is compacted, reread this file first.
 
 ## Summary
 
-**Shipped and live** at https://evidencehedge.org/record (main = 80bfd17, Pages run
-46018504505; earlier deploys fc48893, c08b176, f4cc21c). The page maps one question, digital tools and data
+**Shipped and live** at https://evidencehedge.org/record (first on 2026-11-27, main 80bfd17
+and 9bde978; the continuation's deploy is in "Continuation" below). The page maps one question, digital tools and data
 in how places are designed, built and run, from 86 corpus documents by 25
 organizations, and measures the 18 with documents in the reporting window
 (2023-01-01 to 2026-11-26). Every organization is unnamed (Organization 1 to 18) and
@@ -18,13 +19,13 @@ every figure is provisional.
 | Map (research `record/`) | Built, map 19ad617a8af2: 20,148 engine claims, 19 sub-questions, dates with sources, designs, stated sample sizes |
 | New findings (anchors + SPICED) | 3,738 findings judged, 3,529 new; ranks robust to the thresholds, levels not |
 | References (GROBID) | 731 entries parsed, none resolve to a map document; 12 text citations, all self-citations |
-| News coverage (propagation Gate 1) | `record-c11` done: 30 reports, 2,074 queries, 754 candidates, 7 L1 links (all the firms' own releases, copies or pages), **0 independent articles**; predictions R1 to R6: 2 hit, 4 miss |
+| News coverage (propagation Gate 1) | `record-c11` (30 reports, CC-NEWS and GDELT) and `record-c11m` (all 32, plus Media Cloud title queries): 2,162 queries, 786 candidates, 10 L1 links, all press releases, copies of them or a firm's own page; **0 independent articles**; predictions R1 to R6: 2 hit, 4 miss; R7 to R12: 5 hit, 1 miss |
 | Parts F and G | Built; run on the propagation pilot's 5 L1 links: 4 pickups, 3 intact, 1 causal upgrade; nothing to match for the map |
-| Measures and models | All nine measure rows; pooled rates; shares; staying power; open ground; "first" claims |
+| Measures and models | All nine measure rows; pooled rates; shares; staying power; open ground; "first" claims. Since 2026-12-03 every share and rate interval resamples whole documents (model version 0.2) |
 | Research analyses | Half-life (Kaplan-Meier, Cox) run; citation-network methods too few; overreach plan written first, too few |
 | AI assistant comparison | Harness and 50 questions built; **not run**: no assistant key configured |
 | Page | Statement table, figure (waits for coverage), switch with four views, light and dark, 360 px up |
-| Checks | `npm run check` (28 scripts) pass; `checks/record-browser.mjs` passes at 1440, 1024, 768, 390 px, light and dark, locally and live; `checks/site-smoke.mjs` live |
+| Checks | `npm run check` (32 scripts on 2026-12-04) pass; `checks/record-browser.mjs` passes at 1440, 1024, 768, 390 px, light and dark, locally and live; `checks/site-smoke.mjs` live |
 | Replay | Offline rebuild of map, analyses and export byte-identical; cold recompute of embeddings byte-identical |
 | Reviews | `reviews/1-design-lead.md`, `2-three-users.md`, `3-adversarial-data-scientist.md` |
 
@@ -50,7 +51,7 @@ Every figure: no input has a gold label yet.
 | Designs and sample sizes | Provisional | sheet |
 | New or made earlier | Provisional | `gates/novelty.md` |
 | Citations | Provisional for the two rates (0 everywhere); too few for every network method | `gates/citations.md` |
-| News links | Too few: 0 independent articles for 16 organizations; pending for 2 not in the run | `gates/coverage.md` |
+| News links | Too few: 0 independent articles for all 18 organizations (none pending since `record-c11m`) | `gates/coverage.md` |
 | Claims repeated in articles | Too few for the map; ran on the pilot | `gates/coverage.md` |
 | Is overreach rewarded | Too few (needs 60 repeated claims in 20 reports; has 0) | `analysis_plan.md` |
 | Assistant comparison | Not run (no keys) | `method.md` §11 |
@@ -58,8 +59,9 @@ Every figure: no input has a gold label yet.
 
 ## Ratification tables
 
-- The Record: `gates/ratification.md`, 42 constants, all PROVISIONAL, generated from
-  `record/config.py` and the modules that register constants.
+- The Record: `gates/ratification.md`, 44 constants, all PROVISIONAL, generated from
+  `record/config.py` and the modules that register constants (42 until 2026-12-04, when
+  `RELEASE_TEXT` and `RELEASE_PATH` were added; see `gates/coverage.md`).
 - Changed after a first look at the data, before any organization was measured, each
   logged with its reason: `CLUSTER_MIN_SILHOUETTE`, `NEW_CLAIM_FUNCTIONS` and
   `NEW_ANCHORED`, `REFERENCE_LINE`. Changed at review: `SUBQ_MIN_SHARE`, label words of
@@ -102,8 +104,17 @@ Research repo, gitignored `data/record/labeling/` (they hold claim text):
 6. **Rates vs shares.** New-finding rates reorder when standardized to one sub-question
    mix (9 of 45 pairs); the page compares shares.
 7. **Volume.** New findings weight long, figure-dense reports.
-8. **Pooled shares' intervals** treat findings as independent; a document-level bootstrap
-   would widen them.
+8. **Pooled shares' intervals** treated findings as independent. *Fixed 2026-12-03:* share
+   and rate intervals resample documents (`method.md` §1 and §2). Pickup rates are not yet
+   reweighted; there are no pickups.
+9. **Small coverage totals.** If a later search finds a handful of independent articles,
+   the share's prior (half an article for each of 18 organizations) will weigh more than
+   the articles: 4 of 7 articles would read as about 27%, with an interval near 1% to 64%.
+   The interval says so, but the value will look odd beside its basis. Kyle may want a
+   minimum number of articles before any share is shown.
+10. **Media Cloud's anchor queries** (1,385; about 11.5 hours and a third of the key's
+    weekly quota) were not run. The command is in `gates/coverage.md`.
+11. **Media Cloud's collections** are the two the engine's note proposed, never ratified.
 
 ## Coverage for the map (done 09:35 to 09:55)
 
@@ -118,6 +129,41 @@ Research repo, gitignored `data/record/labeling/` (they hold claim text):
   `npm run check:record`, build, browser check, fast-forward main.
 - Widening coverage needs sources that hold the trade press: Media Cloud (the propagation
   session now has a client running), or a web search API.
+
+## Continuation, 2026-12-03 and 04
+
+Kyle wrote "continue". Main had moved on by 25 commits (Compare firms, severity levels);
+`record` was fast-forwarded to it, and the page and its checks still passed.
+
+- **Intervals resample documents.** Research 7bbafeb and ba24bd3: a Bayesian bootstrap over
+  the window's 32 documents inside the Dirichlet posterior (shares) and the beta-binomial
+  (rates). No value or field median moved. Share intervals are 2 to 12 times wider (38%:
+  36% to 41% before, 14% to 64% now); rate intervals moved a little. Tests in the research
+  repo's `record/tests/` run on the built map's own counts. Model version
+  EH-Record-Pilot-0.2.
+- **Coverage for all 32 window reports, with Media Cloud.** `record-c11m` (research
+  219f828, c0f48d4, 1b1b7de): predictions R7 to R12 first; Media Cloud title queries only,
+  in its two United States collections. Three new L1 links, all press releases on news
+  sites. A press release now never counts as coverage, wherever it is published
+  (`RELEASE_TEXT`, `RELEASE_PATH`). 0 independent articles; no organization is pending.
+- **Replay.** `record-c11m-replay`, offline from cache, rebuilt all seven tables byte for
+  byte (articles 7db14982bc6e, candidates 4c3b540c04f7, discovery_queries e78ff80f3fd8,
+  doc_links 653e12b25212, press_releases a3b684692379, report_dates d4465cf32c55,
+  coined_terms 4097a375ede0). The export is byte-identical on rerun, and the map's build
+  hash recomputes to 19ad617a8af2 with today's code.
+- **Project notes.** `CLAUDE.md` now has a note on The Record.
+
+Failed, and what was done:
+
+- The first Media Cloud query returned 422: a query must name a collection or a source.
+  The run named the two collections the engine's note proposed; the predictions have a
+  dated amendment written before any story came back.
+- The first count of independent articles (2) was wrong: both were press releases on news
+  sites that the rule could not see. Rule fixed, tested on real articles, logged in
+  `gates/coverage.md` as a change made after reading results.
+- The research cherry-pick of the propagation session's Media Cloud fix (bc3045b) hit one
+  conflict in `gate1.py` (a table-cleanup hunk from a commit this branch does not have);
+  this branch's side was kept.
 
 ## Session record
 

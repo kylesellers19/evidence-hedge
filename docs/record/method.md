@@ -24,16 +24,35 @@ Code: research repo `record/`. Every constant is in `record/config.py`, PROVISIO
 - **Assumes.** Organizations' rates are exchangeable draws from one beta distribution.
 - **Fails when.** One organization is unlike the rest (it is pulled toward them); the
   grid's bounds bind (κ at 10,000 means near-complete pooling).
+- **Intervals resample documents (model version 0.2, 2026-12-03).** The things counted
+  (findings, possible citations, "first" claims) sit inside documents, so they are not
+  independent trials. Each rate's interval is drawn a second time under the document
+  weights of section 2: Beta(a + k*, b + n* − k*), with k* and n* the counts reweighted
+  by document. Values did not move; intervals widened a little (the largest rate of new
+  findings: 90.8% to 94.6% before, 88.3% to 97.5% now). Pickup rates are not yet
+  reweighted: there are no pickups.
 
-## 2. Shares of a total: Dirichlet-multinomial
+## 2. Shares of a total: Dirichlet-multinomial, with intervals that resample documents
 
-- **Weakness.** A share's raw value has no interval.
-- **Method.** Shares of new findings and of coverage: Dirichlet(½ + k) over organizations,
-  marginal Beta per organization; "coverage minus contribution" is the difference of
-  independent posterior draws, in points.
-- **Assumes.** Counts are independent multinomial draws. Findings within one document are
-  not independent, so the intervals are too narrow for organizations with few, long
-  documents.
+- **Weakness.** A share's raw value has no interval. And an interval that treats every
+  finding as its own draw is too narrow: one long report can hold hundreds of findings.
+- **Method.** Shares of new findings and of coverage. The value is the median of the
+  organization's marginal Beta under Dirichlet(½ + k). The interval is a Bayesian
+  bootstrap over the window's documents inside that posterior: each of 2,000 seeded
+  draws gives the 32 window documents weights from Dirichlet(1, …, 1) scaled to mean 1,
+  sums the reweighted counts by organization, and draws the shares from Dirichlet(½ +
+  those sums). The interval is the equal-tailed 95% range of the draws. "Coverage minus
+  contribution" is the difference of the two shares in the same draws, with the same
+  document weights, in points.
+- **Changed 2026-12-03 (model version 0.2).** Until then the interval came from
+  Dirichlet(½ + k) alone (review 3 named it; open item 8). On the first map the
+  document-level intervals are 2 to 12 times wider: the largest share, 38%, went from
+  36% to 41% to 14% to 64%. No value moved.
+- **Citation.** Rubin, "The Bayesian bootstrap", Annals of Statistics 1981.
+- **Assumes.** The window's documents are a fair sample of what each organization
+  publishes on the question.
+- **Fails when.** An organization has one document: its interval is wide and says
+  little more than that.
 
 ## 3. Incomplete denominators: multi-list capture-recapture
 
@@ -47,8 +66,9 @@ Code: research repo `record/`. Every constant is in `record/config.py`, PROVISIO
 - **Assumes.** A closed population; every article catchable by every list; with two lists,
   independence.
 - **Fails when.** Lists index the same outlets (positive dependence, total too small); one
-  list only (nothing to say). Gate 1 ran one source with results (Infini-News), so the
-  coverage share is over what was found, and the page says so.
+  list only (nothing to say). Gate 1 has now run two sources for the map's reports
+  (Infini-News, and Media Cloud's title queries), and neither found an independent
+  article, so there is no capture history to model and the page says so.
 - **Earlier literature.** The same method on two lists of earlier works (the map's 54
   pre-window documents; 485 works its documents cite from before the window) found no
   work on both lists: the estimate (about 26,700) has no upper bound worth stating, and

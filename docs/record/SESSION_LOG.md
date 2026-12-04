@@ -170,6 +170,38 @@ Failed, and what was done:
   conflict in `gate1.py` (a table-cleanup hunk from a commit this branch does not have);
   this branch's side was kept.
 
+## Media Cloud figure search, 2026-12-04 (in progress)
+
+Kyle approved the figure-by-figure search ("Yes, run it"): 1,385 Media Cloud queries, a
+firm's names and one of its report's figures each, for the map's 32 window reports.
+
+Done:
+
+- Predictions R13 to R20 and two stop rules, written and pushed before any figure query
+  (research 9c7bf60, `reports/propagation/predictions.md`, run `record-c11ma`).
+- Known from the plan alone: 1,024 of the 1,385 queries are for the 20 reports with no
+  agreed publication date. The linking rules cannot link an article to such a report on a
+  figure alone, so for them the search can only add an article that links to the report or
+  names its title.
+- Search code (research 70c467c): one request per query (up to 1,000 stories, earliest
+  first); the search stops if more than half of the first 200 figure queries fill their
+  page (S1); at most 3,000 articles that only figure queries found are read, ranked, and
+  the rest are recorded as found and not read (S2). An offline replay of `record-c11m` with
+  the new code rebuilds its seven tables byte for byte.
+- Search started 2026-12-04, in two halves of 700 requests, 30 seconds apart. Log:
+  research `work/propagation/logs/record-c11ma-discovery.log`.
+
+Next:
+
+1. When the first half ends (exit 4), start the same command again; it resumes from cache.
+2. When the search ends (exit 0), read `work/propagation/discovery-record-c11ma.json`,
+   then run the same command without `--discovery-only` to read and link the candidates.
+3. Check R13 to R20, export with `--coverage-tag record-c11ma`, run the checks, deploy,
+   verify live, and write the results into `gates/coverage.md` and this log.
+
+Command (research worktree):
+`PYTHONPATH=. envs/propagation/.venv/bin/python -m propagation.gate1 --manifest data/propagation/record_c11m_manifest.csv --tag record-c11ma --today 2026-11-27 --mediacloud --mediacloud-collections 34412234,38379429 --mediacloud-max-pages 1 --mediacloud-max-live 700 --anchor-read-cap 3000 --discovery-only`
+
 ## Session record
 
 Worktrees: app `Evidence Hedge/.claude/worktrees/record` (branch `record`); research

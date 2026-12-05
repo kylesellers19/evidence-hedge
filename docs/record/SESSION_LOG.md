@@ -170,7 +170,7 @@ Failed, and what was done:
   conflict in `gate1.py` (a table-cleanup hunk from a commit this branch does not have);
   this branch's side was kept.
 
-## Media Cloud figure search, 2026-12-04 (in progress)
+## Media Cloud figure search, 2026-12-04 and 05 (in progress)
 
 Kyle approved the figure-by-figure search ("Yes, run it"): 1,385 Media Cloud queries, a
 firm's names and one of its report's figures each, for the map's 32 window reports.
@@ -191,16 +191,37 @@ Done:
 - Search started 2026-12-04, in two halves of 700 requests, 30 seconds apart. Log:
   research `work/propagation/logs/record-c11ma-discovery.log`.
 
+- The search ended on 2026-12-05 (research `work/propagation/propagation/discovery-record-c11ma.json`):
+  1,385 queries, which are 1,213 different searches and 1,213 requests (a count's query
+  drops its noun, so "13 indicators" and "13 questions" send the same search); 1,140
+  returned a story; 84 were cut off at 1,000 stories; 241,617 stories, which are 47,110
+  candidates and 29,133 different articles that nothing else had found. S1 did not trigger.
+  The laptop slept overnight with the lid closed, which cost about ten hours.
+- Under S2 only 3,000 of those articles would be read. Kyle was shown the counts and that
+  S2's ranking was a poor rule (the articles that match the most figures are mostly
+  stock-market pages) and decided on 2026-12-05: "Yes, read all".
+- Predictions R21 to R25 for the full read, written and pushed before any of those
+  articles was read (research 4f14d8e). Run `record-c11mb`: the same search from the
+  cache, no reading cap. `record-c11ma` (cap 3,000) is rebuilt from the cache afterwards,
+  so the result of the rule set in advance is on record too.
+- One change to reading, set before reading: the earliest Wayback Machine copy is looked
+  up only for a page that could not be fetched live, and for every linked article
+  (`--archive-lookup on-failure`); looking it up for all 29,000, five seconds apart, would
+  take 40 hours. An offline replay of `record-c11m` with the changed code rebuilds its
+  seven tables byte for byte.
+- Pages are fetched first by `propagation/prefetch.py` (research 5a81e50), 24 workers, a
+  site to one worker; started 2026-12-05 18:30 UTC. Log: research
+  `work/propagation/logs/record-c11mb-prefetch.log`.
+
 Next:
 
-1. When the first half ends (exit 4), start the same command again; it resumes from cache.
-2. When the search ends (exit 0), read `work/propagation/discovery-record-c11ma.json`,
-   then run the same command without `--discovery-only` to read and link the candidates.
-3. Check R13 to R20, export with `--coverage-tag record-c11ma`, run the checks, deploy,
+1. When the page fetch ends: `PYTHONPATH=. envs/propagation/.venv/bin/python -m propagation.prefetch archive record-c11mb`
+   (Wayback copies of the pages that failed, one at a time).
+2. Then the run, which reads from the cache:
+   `PYTHONPATH=. envs/propagation/.venv/bin/python -m propagation.gate1 --manifest data/propagation/record_c11m_manifest.csv --tag record-c11mb --today 2026-11-27 --mediacloud --mediacloud-collections 34412234,38379429 --mediacloud-max-pages 1 --archive-lookup on-failure`
+3. The capped pass, offline: the same command with `--tag record-c11ma --anchor-read-cap 3000 --offline`.
+4. Check R13 to R25, export with `--coverage-tag record-c11mb`, run the checks, deploy,
    verify live, and write the results into `gates/coverage.md` and this log.
-
-Command (research worktree):
-`PYTHONPATH=. envs/propagation/.venv/bin/python -m propagation.gate1 --manifest data/propagation/record_c11m_manifest.csv --tag record-c11ma --today 2026-11-27 --mediacloud --mediacloud-collections 34412234,38379429 --mediacloud-max-pages 1 --mediacloud-max-live 700 --anchor-read-cap 3000 --discovery-only`
 
 ## Session record
 

@@ -203,6 +203,11 @@ Done:
   `npm run check` passes; `checks/record-browser.mjs` passes at four widths, light and
   dark (`screens/89c0e5a`).
 
+- **Deploy.** Main fast-forwarded from e0c4924 to 9ce2f21 on 2026-12-06, Pages run
+  47599096250. The live `record.json` is byte-identical to the repo's; live checks pass at
+  four widths, light and dark (`screens/live-9ce2f21`); `checks/site-smoke.mjs` passes for
+  the rest of the site.
+
 Failed, and what was done:
 
 - The Wayback stage (archived copies of the 11,366 pages that could not be fetched) was

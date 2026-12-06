@@ -213,15 +213,36 @@ Done:
   site to one worker; started 2026-12-05 18:30 UTC. Log: research
   `work/propagation/logs/record-c11mb-prefetch.log`.
 
+- The page fetch ended 2026-12-06 01:04 UTC (six and a half hours): of 29,865 addresses,
+  18,499 answered and 11,366 did not (5,972 refused with 403, 2,586 with 429, 1,694 not
+  found, 781 no answer; 3,758 of the failures are on two stock-market sites).
+- An interim pass, `record-c11mb-live` (`--archive-lookup never`), links the 18,499 pages
+  that answered; started 01:15 UTC. Log: research `work/propagation/logs/record-c11mb-live.log`.
+
+Failed, and what was done:
+
+- The Wayback stage (`prefetch archive`, archived copies of the 11,366 failed pages, about
+  a day at five seconds apart) was refused by this session's permission check, as
+  unauthorized access. It was not retried or worked around. Kyle decides whether and how
+  it runs; until then those 11,366 articles are unread, and the coverage gate says so.
+- The laptop slept overnight on 2026-12-04 with the lid closed; the search lost ten hours.
+- The first page fetch (eight workers) was stopped after ten minutes: most of the time
+  went to sites that never answer. Restarted with 24 workers, a site to one worker.
+
 Next:
 
-1. When the page fetch ends: `PYTHONPATH=. envs/propagation/.venv/bin/python -m propagation.prefetch archive record-c11mb`
-   (Wayback copies of the pages that failed, one at a time).
-2. Then the run, which reads from the cache:
-   `PYTHONPATH=. envs/propagation/.venv/bin/python -m propagation.gate1 --manifest data/propagation/record_c11m_manifest.csv --tag record-c11mb --today 2026-11-27 --mediacloud --mediacloud-collections 34412234,38379429 --mediacloud-max-pages 1 --archive-lookup on-failure`
-3. The capped pass, offline: the same command with `--tag record-c11ma --anchor-read-cap 3000 --offline`.
-4. Check R13 to R25, export with `--coverage-tag record-c11mb`, run the checks, deploy,
-   verify live, and write the results into `gates/coverage.md` and this log.
+1. When `record-c11mb-live` ends: check R13 to R25 on it (research predictions.md; the
+   script is in this session's scratchpad, `check_predictions.py`, and reads the tables).
+2. The capped pass as set before the search, offline: the same command with
+   `--tag record-c11ma --anchor-read-cap 3000 --archive-lookup never --offline`. Never run
+   two Gate 1 runs at once (the engine bridge's temporary file is shared).
+3. Export with `--coverage-tag record-c11mb-live`, run the checks, deploy, verify live, and
+   write the results into `gates/coverage.md` and this log.
+4. If Kyle allows the Wayback stage: `python -m propagation.prefetch archive record-c11mb --last benzinga.com,marketbeat.com`,
+   then Gate 1 with `--tag record-c11mb --archive-lookup on-failure`, then export again.
+
+Interim pass command (research worktree):
+`PYTHONPATH=. envs/propagation/.venv/bin/python -m propagation.gate1 --manifest data/propagation/record_c11m_manifest.csv --tag record-c11mb-live --today 2026-11-27 --mediacloud --mediacloud-collections 34412234,38379429 --mediacloud-max-pages 1 --archive-lookup never`
 
 ## Session record
 

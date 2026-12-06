@@ -195,6 +195,13 @@ Done:
   organization.
 - **Labeling sheet** for Kyle: research `data/record/labeling/figure-links-record-c11mb-live.csv`
   (seven rows).
+- **Replay.** `record-c11mb-live-replay`, offline from the cache, rebuilt all seven tables
+  byte for byte (articles f1588de29a0e, candidates d29a1fd1d8e8, discovery_queries
+  232844b74fb2, doc_links faa4727a2d28, press_releases a3b684692379, report_dates
+  d4465cf32c55, coined_terms 4097a375ede0).
+- **Checks.** Research `record/tests` (8) and `propagation/tests` (9) pass; app
+  `npm run check` passes; `checks/record-browser.mjs` passes at four widths, light and
+  dark (`screens/89c0e5a`).
 
 Failed, and what was done:
 

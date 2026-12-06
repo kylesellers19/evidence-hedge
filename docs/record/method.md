@@ -68,7 +68,10 @@ Code: research repo `record/`. Every constant is in `record/config.py`, PROVISIO
 - **Fails when.** Lists index the same outlets (positive dependence, total too small); one
   list only (nothing to say). Gate 1 has now run two sources for the map's reports
   (Infini-News, and Media Cloud's title queries), and neither found an independent
-  article, so there is no capture history to model and the page says so.
+  article, so there is no capture history to model and the page says so. A later search
+  of Media Cloud by each report's figures (1,385 queries, 29,133 more articles, 17,920
+  read) tied seven articles to a report on a number alone; none is counted until Kyle has
+  checked them (`gates/coverage.md`).
 - **Earlier literature.** The same method on two lists of earlier works (the map's 54
   pre-window documents; 485 works its documents cite from before the window) found no
   work on both lists: the estimate (about 26,700) has no upper bound worth stating, and

@@ -1280,7 +1280,7 @@
       "status": "provisional"
      },
      {
-      "detail": "32 reports searched in CC-NEWS and in Media Cloud (report titles only, in its United States collections), and recent ones in GDELT (the Global Database of Events, Language and Tone): 10 links at the strictest tier, all the firms’ own press releases, copies of them on wire services and news sites, or the firms’ own pages; 0 independent articles. No gold labels yet.",
+      "detail": "32 reports searched in CC-NEWS and in Media Cloud (report titles only, in its United States collections), and recent ones in GDELT (the Global Database of Events, Language and Tone): 10 links at the strictest tier, all the firms’ own press releases, copies of them on wire services and news sites, or the firms’ own pages; 0 independent articles. A further search of Media Cloud by each report’s figures found 29,133 more articles, of which 17,920 could be read, some only in part; the rest were refused, gone or gave no answer. The rules tied 7 of them to a report, each because a number in the report also appears in the article; 2 would count as coverage under the rule as written. None is counted until it has been checked by hand. No gold labels yet.",
       "name": "News links",
       "status": "too_few"
      },

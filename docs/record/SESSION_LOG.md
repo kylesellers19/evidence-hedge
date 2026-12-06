@@ -112,8 +112,8 @@ Research repo, gitignored `data/record/labeling/` (they hold claim text):
    the articles: 4 of 7 articles would read as about 27%, with an interval near 1% to 64%.
    The interval says so, but the value will look odd beside its basis. Kyle may want a
    minimum number of articles before any share is shown.
-10. **Media Cloud's anchor queries** (1,385; about 11.5 hours and a third of the key's
-    weekly quota) were not run. The command is in `gates/coverage.md`.
+10. **Media Cloud's anchor queries.** *Run 2026-12-04 to 06:* see "Media Cloud figure
+    search" below and `gates/coverage.md`. No independent article is counted.
 11. **Media Cloud's collections** are the two the engine's note proposed, never ratified.
 
 ## Coverage for the map (done 09:35 to 09:55)
@@ -170,79 +170,59 @@ Failed, and what was done:
   conflict in `gate1.py` (a table-cleanup hunk from a commit this branch does not have);
   this branch's side was kept.
 
-## Media Cloud figure search, 2026-12-04 and 05 (in progress)
+## Media Cloud figure search, 2026-12-04 to 06
 
-Kyle approved the figure-by-figure search ("Yes, run it"): 1,385 Media Cloud queries, a
-firm's names and one of its report's figures each, for the map's 32 window reports.
+Kyle approved the figure-by-figure search ("Yes, run it"), and then, shown the counts,
+reading every article it found ("Yes, read all"). Full account, predictions R13 to R25
+and commands: `gates/coverage.md`.
 
 Done:
 
-- Predictions R13 to R20 and two stop rules, written and pushed before any figure query
-  (research 9c7bf60, `reports/propagation/predictions.md`, run `record-c11ma`).
-- Known from the plan alone: 1,024 of the 1,385 queries are for the 20 reports with no
-  agreed publication date. The linking rules cannot link an article to such a report on a
-  figure alone, so for them the search can only add an article that links to the report or
-  names its title.
-- Search code (research 70c467c): one request per query (up to 1,000 stories, earliest
-  first); the search stops if more than half of the first 200 figure queries fill their
-  page (S1); at most 3,000 articles that only figure queries found are read, ranked, and
-  the rest are recorded as found and not read (S2). An offline replay of `record-c11m` with
-  the new code rebuilds its seven tables byte for byte.
-- Search started 2026-12-04, in two halves of 700 requests, 30 seconds apart. Log:
-  research `work/propagation/logs/record-c11ma-discovery.log`.
-
-- The search ended on 2026-12-05 (research `work/propagation/propagation/discovery-record-c11ma.json`):
-  1,385 queries, which are 1,213 different searches and 1,213 requests (a count's query
-  drops its noun, so "13 indicators" and "13 questions" send the same search); 1,140
-  returned a story; 84 were cut off at 1,000 stories; 241,617 stories, which are 47,110
-  candidates and 29,133 different articles that nothing else had found. S1 did not trigger.
-  The laptop slept overnight with the lid closed, which cost about ten hours.
-- Under S2 only 3,000 of those articles would be read. Kyle was shown the counts and that
-  S2's ranking was a poor rule (the articles that match the most figures are mostly
-  stock-market pages) and decided on 2026-12-05: "Yes, read all".
-- Predictions R21 to R25 for the full read, written and pushed before any of those
-  articles was read (research 4f14d8e). Run `record-c11mb`: the same search from the
-  cache, no reading cap. `record-c11ma` (cap 3,000) is rebuilt from the cache afterwards,
-  so the result of the rule set in advance is on record too.
-- One change to reading, set before reading: the earliest Wayback Machine copy is looked
-  up only for a page that could not be fetched live, and for every linked article
-  (`--archive-lookup on-failure`); looking it up for all 29,000, five seconds apart, would
-  take 40 hours. An offline replay of `record-c11m` with the changed code rebuilds its
-  seven tables byte for byte.
-- Pages are fetched first by `propagation/prefetch.py` (research 5a81e50), 24 workers, a
-  site to one worker; started 2026-12-05 18:30 UTC. Log: research
-  `work/propagation/logs/record-c11mb-prefetch.log`.
-
-- The page fetch ended 2026-12-06 01:04 UTC (six and a half hours): of 29,865 addresses,
-  18,499 answered and 11,366 did not (5,972 refused with 403, 2,586 with 429, 1,694 not
-  found, 781 no answer; 3,758 of the failures are on two stock-market sites).
-- An interim pass, `record-c11mb-live` (`--archive-lookup never`), links the 18,499 pages
-  that answered; started 01:15 UTC. Log: research `work/propagation/logs/record-c11mb-live.log`.
+- **Predictions and stop rules first** (research 9c7bf60, then 4f14d8e for the full
+  read), each pushed before the step it covers.
+- **The search** (2026-12-04 14:38 to 2026-12-05 18:14 UTC): 1,385 queries, 1,213
+  requests, 241,617 stories, 29,133 articles that nothing else had found. The stop rule
+  for broad queries did not trigger.
+- **The page fetch** (six and a half hours, 24 workers, a site to one worker): 18,499 of
+  29,865 addresses answered.
+- **The reading** (`record-c11mb-live`, 33 minutes): 17,920 of the 29,133 articles read.
+  The rules tied seven to a report, each on a number alone: 2 at L2, 5 at L3, none at L1.
+- **The capped pass set before the search** (`record-c11ma`, offline from the cache):
+  3,000 articles admitted, 1,765 read, no link.
+- **The page.** Coverage is still read from `record-c11m`; no figure moved. The "News
+  links" check now describes the figure search and says its seven links are not counted
+  until checked by hand. Under the rule as written two of them would count for one
+  organization.
+- **Labeling sheet** for Kyle: research `data/record/labeling/figure-links-record-c11mb-live.csv`
+  (seven rows).
 
 Failed, and what was done:
 
-- The Wayback stage (`prefetch archive`, archived copies of the 11,366 failed pages, about
-  a day at five seconds apart) was refused by this session's permission check, as
-  unauthorized access. It was not retried or worked around. Kyle decides whether and how
-  it runs; until then those 11,366 articles are unread, and the coverage gate says so.
+- The Wayback stage (archived copies of the 11,366 pages that could not be fetched) was
+  refused by this session's permission check as unauthorized access. Not retried, not
+  worked around. 11,213 of the figure-only articles are unread, and the page says so.
+- The first linking try ran out of memory: the engine harness was given 17,917 texts in
+  one process. The bridge now sends 400 at a time (research 8c1a21d); a text's result is
+  the same alone as in a batch.
 - The laptop slept overnight on 2026-12-04 with the lid closed; the search lost ten hours.
 - The first page fetch (eight workers) was stopped after ten minutes: most of the time
-  went to sites that never answer. Restarted with 24 workers, a site to one worker.
+  went to sites that never answer. Restarted with 24.
+- My estimate of ten hours for reading everything left out the engine's archive lookup
+  for every article (40 hours at five seconds apart). Changed before reading to a lookup
+  only when a live page fails and for linked articles; an offline replay of `record-c11m`
+  with the changed code rebuilds its tables byte for byte.
+- S2's ranking (most figures matched first) was a poor rule; Kyle was told before he
+  decided to read everything, and the capped pass is kept as its record.
+- Four predictions missed (R13 in part, R14, R19, R20); nothing was changed because of one.
 
-Next:
+Open, for Kyle (also in `gates/coverage.md`):
 
-1. When `record-c11mb-live` ends: check R13 to R25 on it (research predictions.md; the
-   script is in this session's scratchpad, `check_predictions.py`, and reads the tables).
-2. The capped pass as set before the search, offline: the same command with
-   `--tag record-c11ma --anchor-read-cap 3000 --archive-lookup never --offline`. Never run
-   two Gate 1 runs at once (the engine bridge's temporary file is shared).
-3. Export with `--coverage-tag record-c11mb-live`, run the checks, deploy, verify live, and
-   write the results into `gates/coverage.md` and this log.
-4. If Kyle allows the Wayback stage: `python -m propagation.prefetch archive record-c11mb --last benzinga.com,marketbeat.com`,
-   then Gate 1 with `--tag record-c11mb --archive-lookup on-failure`, then export again.
-
-Interim pass command (research worktree):
-`PYTHONPATH=. envs/propagation/.venv/bin/python -m propagation.gate1 --manifest data/propagation/record_c11m_manifest.csv --tag record-c11mb-live --today 2026-11-27 --mediacloud --mediacloud-collections 34412234,38379429 --mediacloud-max-pages 1 --archive-lookup never`
+1. Label the seven links.
+2. The 11,213 unread articles: leave them, read archived copies only of pages that are
+   gone or gave no answer, or allow the Wayback stage for all (about a day).
+3. Whether an article that only a figure query found may link on that figure.
+4. Dating the 20 undated reports (925 candidates were set to X for that reason alone).
+5. The engine's query form (a count without its noun; a firm whose name is a common word).
 
 ## Session record
 

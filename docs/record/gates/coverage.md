@@ -165,13 +165,180 @@ links were, as said above.
 `gate1 --offline --tag record-c11m-replay` with the same arguments rebuilds the run from
 cache; see `SESSION_LOG.md` for the table hashes.
 
-### To run the anchor queries later
+## Media Cloud figure queries (`record-c11ma`, `record-c11mb-live`, 2026-12-04 to 06)
 
-In the research worktree, with the key in `work/propagation/secrets.env`:
+Kyle approved the search on 2026-12-04 ("Yes, run it"): the engine's 1,385 anchor queries
+for the map's 32 window reports, a firm's names and one of its report's figures each, in
+the same two Media Cloud collections. Predictions R13 to R20 and two stop rules were
+written and pushed before the first query (research `reports/propagation/predictions.md`).
 
+**The result in one line: no independent article is counted, and coverage stays "too
+few".** The search found 29,133 articles that nothing else had found; 17,920 could be
+read; the rules tied 7 to a report, each on a number alone; none is counted until Kyle
+has checked them.
+
+### What the plan showed before any query
+
+- 1,024 of the 1,385 queries are for the 20 reports with no agreed publication date. The
+  linking rules cannot link an article to such a report on a figure alone (an L2 or L3
+  result becomes X, undated), so for those reports the search could only add an article
+  that names the report's title or links to it. 361 queries are for the 12 dated reports.
+- A query for a count drops the count's noun, so two figures with the same number and
+  different nouns send the same search: the 1,385 queries are 1,213 requests. A firm's
+  name and a bare number is a broad search. That is the engine's query form, left as it
+  was and logged for the propagation engine.
+
+### The search
+
+| | |
+|---|---|
+| Queries | 1,385 (1,213 requests, 30% of the key's weekly 4,000) |
+| Queries that returned a story | 1,140 |
+| Queries cut off at 1,000 stories | 84 |
+| Stories returned | 241,617 |
+| Candidates (a report and an article) that only figure queries found | 47,110, for 30 reports |
+| Different articles among them | 29,133 |
+
+Set before the run: one request per query (up to 1,000 stories, earliest first); stop if
+more than half of the first 200 figure queries fill their page (S1; it did not trigger:
+84 of 1,385); read at most 3,000 of the articles that only figure queries found, ranked,
+and record the rest as found and not read (S2).
+
+### Reading every found article
+
+At 80% of the search Kyle was shown the counts and that S2's ranking was a poor rule
+(the articles that match the most figures are mostly stock-market pages that list a firm
+beside many percentages), and decided on 2026-12-05: "Yes, read all". Predictions R21 to
+R25 were written before any of these articles was read.
+
+- **Archive lookups.** The engine looked up the earliest Wayback Machine copy for every
+  article, five seconds apart: 40 hours for 29,000 articles. Before reading, this was
+  changed to a lookup only when the live page fails, and for every linked article
+  (`--archive-lookup`). For a page fetched live the lookup never fed a link decision. An
+  offline replay of `record-c11m` with the changed code rebuilds its seven tables byte
+  for byte.
+- **The page fetch.** 29,865 addresses, 24 workers, a site to one worker, so no site got
+  more than one request a second (research `propagation/prefetch.py`). 18,499 answered;
+  11,366 did not: 5,972 refused (403), 2,586 rate limited (429), 1,694 not found, 781 no
+  answer, the rest other codes. 3,758 of the failures are on two stock-market sites.
+- **The Wayback stage did not run.** Reading archived copies of the 11,366 failed pages
+  was refused by the session's permission check as unauthorized access (most of those
+  pages had refused the fetch). It was not retried or worked around. Kyle decides
+  whether and how it runs.
+- **So the reading is `record-c11mb-live`** (`--archive-lookup never`): every page that
+  answered is read, and a page that failed is recorded as unavailable. Of the 29,133
+  figure-only articles, 17,920 were read (4,377 of them only in part, behind a paywall)
+  and 11,213 were not.
+
+### What the rules did with the 47,110 candidates
+
+| Outcome | Candidates |
+|---|---|
+| Text unavailable | 21,714 |
+| Read; the figure is not the report's (no title, no anchor) | 14,909 |
+| X: the article is older than the report | 4,194 |
+| X: the figure is shared with another report of the same firm | 3,663 |
+| The firm is named, but not near the figure | 1,692 |
+| X: the report is undated | 925 |
+| X: the figure is one the report cites from elsewhere | 6 |
+| L3: the figure, and the firm is never named | 5 |
+| L2: the figure, with the firm named near it | 2 |
+| L1 | 0 |
+
+**The seven links, as read.** The two at L2 are a newspaper's business story and a
+political column; each names the firm and holds one of the report's numbers (a
+percentage, a dollar amount) about something else. The five at L3 are three shopping
+lists, a product roundup and a science feature, each holding the phrase "100 times".
+None is about the report.
+
+**Why they are not counted.** Under the rule as written (L1 or L2, independent) the two
+L2 links are 2 independent articles for one organization. They are held out of the page,
+and the page says so, for two reasons:
+
+1. That reading above is this session's, and a language model's reading is not allowed
+   to decide anything here. The seven links are on a labeling sheet for Kyle (research
+   `data/record/labeling/figure-links-record-c11mb-live.csv`).
+2. A figure query finds an article because it names the firm and holds one of the
+   report's numbers. An L2 link then rests on that same number near the firm's name. The
+   evidence for the link is the condition of the search, so the link adds nothing to the
+   search that found the article. Whether a figure-only candidate may link on its figure
+   is a linking-rule question for Kyle and the propagation engine (it bears on rules E3).
+
+Nothing in `record.json` moved except the wording of the "News links" check: coverage is
+still read from `record-c11m` (`--coverage-tag record-c11m --figure-search-tag
+record-c11mb-live`), every organization is still "too few", and no threshold was moved.
+
+### The capped pass, as set before the search (`record-c11ma`)
+
+Rebuilt offline from the same cache, with the cap and the ranking set before the search
+and the same archive rule as the pass above, so the result of the rule set in advance is
+on record. The ranking admitted 3,000 articles (and 9 more that another route had also
+found); 1,765 of them could be read. The rules tied none of them to a report (1,377
+candidates X, the rest no link), and 39,984 candidates were recorded as found and not
+read. Under the rule set in advance the answer is the one from before the search: no
+independent article. The ranking was a poor one, as Kyle was told before he decided: the
+articles that match the most figures are local news sites' feeds, a stock-market site
+and sports pages.
+
+### Predictions R13 to R25
+
+| # | Prediction | Result |
+|---|---|---|
+| R13 | More than half of the 933 percentage queries return a story; fewer than a quarter of the 452 other queries do | **Half a miss**: 815 of 933 percentage queries (hit); 325 of the 452 others, 72% (miss) |
+| R14 | Every query for the two firms whose names are also common words (29) fills its page; at most 70 of the other 1,356 do | **Miss**: 12 of the 29; 72 of the others |
+| R15 | The figure queries find more than 3,000 candidates that nothing else found, so S2's cap applies | Hit: 47,110 candidates, 29,133 articles |
+| R16, R21 | At most 3 independent articles across the 32 reports | Hit by the rule as written (2); 0 counted, see above |
+| R17, R25 | No L2 or L3 link for the 20 undated reports; at most 5 L2 links for the 12 dated ones | Hit: 0, and 2 |
+| R18, R22 | At least 95% (97% for the full read) of the figure-only candidates link X or not at all | Hit: 47,103 of 47,110 |
+| R19 | At most 10 of the figure queries' stories were already candidates in `record-c11m` | **Miss**: 16 |
+| R20 | The search sends 1,385 requests, one per query | **Miss, on the low side**: 1,213 (noted after ten queries) |
+| R23 | No independent article on the two sites with the most found articles (two stock-market sites) | Hit, with little read: 3,758 of their pages could not be fetched |
+| R24 | At least a quarter of the articles cannot be fetched live | Hit: 38.1% |
+
+R21 to R25 were to be judged on a run with the archived copies. That run does not exist,
+so they are reported on the pages that answered, with 11,213 articles unread. Nothing
+was changed because of a miss.
+
+### Run parameters, all PROVISIONAL
+
+| Parameter | Value | Set |
+|---|---|---|
+| Media Cloud collections | United States - National (34412234), United States - State & Local (38379429) | before `record-c11m` |
+| Requests per query | 1 (up to 1,000 stories, earliest first) | before the search |
+| S1 | stop if more than half of the first 200 figure queries fill their page | before the search |
+| S2, `MEDIACLOUD_ANCHOR_READ_CAP` | 3,000 articles, ranked: most different figures of the same report, then the smallest query, then the address | before the search; set aside by Kyle's "read all" |
+| Archive lookup | only when the live page fails, and for linked articles; never, in the pass that was run | before reading |
+| Page fetch | 24 workers, a site to one worker; after 5 failures in a row with no answer, a site's other pages get one attempt of 15 seconds | during the fetch, before reading |
+| Engine batch | 400 texts per harness process (memory only; a text's result is the same alone as in a batch) | after the first linking try ran out of memory |
+
+### Open, for Kyle
+
+1. The seven links on the labeling sheet.
+2. The 11,213 unread articles: leave them, read archived copies of the pages that are
+   gone or gave no answer (about 2,560), or allow the Wayback stage for all of them
+   (about a day).
+3. Whether an article that only a figure query found may link on that figure.
+4. Dating the 20 undated reports. 925 candidates matched a figure of an undated report
+   and were set to X for that reason alone; with every page already in the cache,
+   linking again after a change to the date rule takes about half an hour.
+5. The engine's query form: a count without its noun, and a firm whose name is a common
+   word, make broad searches.
+
+### Commands
+
+In the research worktree (`record` at the commit named in `SESSION_LOG.md`):
+
+    # the search (1,213 requests; pauses after 700 and resumes from the cache)
     PYTHONPATH=. envs/propagation/.venv/bin/python -m propagation.gate1 \
       --manifest data/propagation/record_c11m_manifest.csv --tag record-c11ma \
-      --today 2026-11-27 --mediacloud --mediacloud-collections 34412234,38379429
-
-Everything already fetched replays from cache; only the 1,385 anchor queries go out.
-Write predictions for the new tag first.
+      --today 2026-11-27 --mediacloud --mediacloud-collections 34412234,38379429 \
+      --mediacloud-max-pages 1 --mediacloud-max-live 700 --anchor-read-cap 3000 --discovery-only
+    # the page fetch, then the pass over the pages that answered
+    PYTHONPATH=. envs/propagation/.venv/bin/python -m propagation.prefetch live record-c11mb --workers 24
+    PYTHONPATH=. envs/propagation/.venv/bin/python -m propagation.gate1 \
+      --manifest data/propagation/record_c11m_manifest.csv --tag record-c11mb-live \
+      --today 2026-11-27 --mediacloud --mediacloud-collections 34412234,38379429 \
+      --mediacloud-max-pages 1 --archive-lookup never
+    # the export
+    PYTHONPATH=. envs/record/.venv/bin/python -m record.export --app <this checkout> \
+      --coverage-tag record-c11m --figure-search-tag record-c11mb-live

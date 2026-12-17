@@ -223,8 +223,8 @@ R25 were written before any of these articles was read.
   answer, the rest other codes. 3,758 of the failures are on two stock-market sites.
 - **The Wayback stage did not run.** Reading archived copies of the 11,366 failed pages
   was refused by the session's permission check as unauthorized access (most of those
-  pages had refused the fetch). It was not retried or worked around. Kyle decides
-  whether and how it runs.
+  pages had refused the fetch). It was not retried or worked around. Kyle decided on
+  2026-12-17: leave them unread. The stage will not run.
 - **So the reading is `record-c11mb-live`** (`--archive-lookup never`): every page that
   answered is read, and a page that failed is recorded as unavailable. Of the 29,133
   figure-only articles, 17,920 were read (4,377 of them only in part, behind a paywall)
@@ -295,8 +295,9 @@ and sports pages.
 | R23 | No independent article on the two sites with the most found articles (two stock-market sites) | Hit, with little read: 3,758 of their pages could not be fetched |
 | R24 | At least a quarter of the articles cannot be fetched live | Hit: 38.1% |
 
-R21 to R25 were to be judged on a run with the archived copies. That run does not exist,
-so they are reported on the pages that answered, with 11,213 articles unread. Nothing
+R21 to R25 were to be judged on a run with the archived copies. By Kyle's decision that
+run will not be made, so they stand as reported on the pages that answered, with 11,213
+articles unread. Nothing
 was changed because of a miss.
 
 ### Run parameters, all PROVISIONAL
@@ -314,15 +315,16 @@ was changed because of a miss.
 ### Open, for Kyle
 
 1. The seven links on the labeling sheet.
-2. The 11,213 unread articles: leave them, read archived copies of the pages that are
-   gone or gave no answer (about 2,560), or allow the Wayback stage for all of them
-   (about a day).
-3. Whether an article that only a figure query found may link on that figure.
-4. Dating the 20 undated reports. 925 candidates matched a figure of an undated report
+2. Whether an article that only a figure query found may link on that figure.
+3. Dating the 20 undated reports. 925 candidates matched a figure of an undated report
    and were set to X for that reason alone; with every page already in the cache,
    linking again after a change to the date rule takes about half an hour.
-5. The engine's query form: a count without its noun, and a firm whose name is a common
+4. The engine's query form: a count without its noun, and a firm whose name is a common
    word, make broad searches.
+
+Decided: the 11,213 articles that could not be fetched stay unread (Kyle, 2026-12-17).
+The page already says the rest "were refused, gone or gave no answer", so nothing on it
+changes.
 
 ### Commands
 

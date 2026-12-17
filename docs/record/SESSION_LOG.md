@@ -230,11 +230,12 @@ Failed, and what was done:
 Open, for Kyle (also in `gates/coverage.md`):
 
 1. Label the seven links.
-2. The 11,213 unread articles: leave them, read archived copies only of pages that are
-   gone or gave no answer, or allow the Wayback stage for all (about a day).
-3. Whether an article that only a figure query found may link on that figure.
-4. Dating the 20 undated reports (925 candidates were set to X for that reason alone).
-5. The engine's query form (a count without its noun; a firm whose name is a common word).
+2. Whether an article that only a figure query found may link on that figure.
+3. Dating the 20 undated reports (925 candidates were set to X for that reason alone).
+4. The engine's query form (a count without its noun; a firm whose name is a common word).
+
+Decided 2026-12-17: Kyle chose to leave the 11,213 unread articles unread. The Wayback
+stage will not run, and nothing on the page changes.
 
 ## Session record
 

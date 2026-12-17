@@ -13,6 +13,7 @@ import ListPage from './pages/ListPage.jsx'
 import MethodPage from './pages/MethodPage.jsx'
 import ContactPage from './pages/ContactPage.jsx'
 import LegalPage from './pages/LegalPage.jsx'
+import PrivacyPage from './pages/PrivacyPage.jsx'
 
 // Research data and its reader load only when a conference page is opened.
 const ConferenceRoutes = lazy(() => import('./conferences/ConferenceRoutes.jsx'))
@@ -105,6 +106,7 @@ export default function App() {
         <Route path="/method" element={<MethodPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/legal" element={<LegalPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

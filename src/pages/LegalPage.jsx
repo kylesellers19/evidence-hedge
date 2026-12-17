@@ -1,6 +1,13 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { usePageTitle, CONTACT_EMAIL, COPYRIGHT } from '../components/layout/SiteLayout.jsx'
+import {
+  usePageTitle,
+  CONTACT_EMAIL,
+  COPYRIGHT,
+  COMPANY_LEGAL_NAME,
+  COMPANY_ADDRESS_LINE,
+  PRIVACY,
+} from '../components/layout/SiteLayout.jsx'
 
 /**
  * Terms and privacy — the full text behind the fine print in the footer
@@ -15,12 +22,69 @@ import { usePageTitle, CONTACT_EMAIL, COPYRIGHT } from '../components/layout/Sit
  */
 
 // Associated Press style, as every date on the site.
-const UPDATED = 'Nov. 27, 2026'
+export const UPDATED = 'Dec. 17, 2026'
 
-const POLICIES = {
+export const POLICIES = {
   github: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',
   supabase: 'https://supabase.com/privacy',
   jina: 'https://jina.ai/legal',
+}
+
+// Where a document and a visitor's details go: the list under "Your document
+// and your details" here, and the whole of the privacy policy
+// (src/pages/PrivacyPage.jsx). One list, so the two pages cannot disagree.
+export function PrivacyDetails() {
+  return (
+    <ul>
+      <li>
+        <strong>Text and files.</strong> Text you paste and files you upload are read in your browser.
+        They are not sent to us, and nothing is kept once you leave the page.
+      </li>
+      <li>
+        <strong>Links.</strong> When you give a link, its address goes to the site it points to and, for
+        most web pages, to Jina Reader (r.jina.ai), a service another company runs, which fetches the
+        page and returns its text.
+      </li>
+      <li>
+        <strong>The List.</strong> Opening The List asks a database hosted by Supabase for its entries.
+        Adding a report sends the details you confirm, the score, the engine build, how many claims
+        were weighed and how many each flag marks, and a one-way fingerprint of the text, which keeps
+        the same report from being listed twice. The text itself is never sent, and an entry records
+        nothing about the person who added it. Comparing firms reads the same entries and sends nothing.
+      </li>
+      <li>
+        <strong>Conference research.</strong> The public research files are served with the site by
+        GitHub Pages. Search and filtering run in your browser; filter choices appear in the page’s
+        address so you can bookmark or share them. Opening an external source takes you to that
+        source’s website.
+      </li>
+      <li>
+        <strong>No tracking.</strong> The site has no accounts, sets no cookies and runs no analytics or
+        advertising.
+      </li>
+      <li>
+        <strong>The companies that serve the site.</strong> GitHub Pages serves these pages. As any web
+        host does, GitHub, Supabase and Jina receive your internet address and your browser’s details
+        when your browser asks them for something, and each handles them under its own policy:{' '}
+        <a href={POLICIES.github}>GitHub</a>, <a href={POLICIES.supabase}>Supabase</a> and{' '}
+        <a href={POLICIES.jina}>Jina</a>.
+      </li>
+      <li>
+        <strong>Email.</strong> If you write to us, we keep your message and your address so we can
+        answer.
+      </li>
+    </ul>
+  )
+}
+
+// The company that answers for the site, in one sentence, for both pages.
+export function Operator() {
+  return (
+    <p>
+      Evidence Hedge is a product of {COMPANY_LEGAL_NAME}, a New York limited liability company, which
+      is responsible for the details described here.
+    </p>
+  )
 }
 
 export default function LegalPage() {
@@ -94,45 +158,11 @@ export default function LegalPage() {
         </p>
 
         <h2 id="privacy">Your document and your details</h2>
-        <ul>
-          <li>
-            <strong>Text and files.</strong> Text you paste and files you upload are read in your browser.
-            They are not sent to us, and nothing is kept once you leave the page.
-          </li>
-          <li>
-            <strong>Links.</strong> When you give a link, its address goes to the site it points to and, for
-            most web pages, to Jina Reader (r.jina.ai), a service another company runs, which fetches the
-            page and returns its text.
-          </li>
-          <li>
-            <strong>The List.</strong> Opening The List asks a database hosted by Supabase for its entries.
-            Adding a report sends the details you confirm, the score, the engine build, how many claims
-            were weighed and how many each flag marks, and a one-way fingerprint of the text, which keeps
-            the same report from being listed twice. The text itself is never sent, and an entry records
-            nothing about the person who added it. Comparing firms reads the same entries and sends nothing.
-          </li>
-          <li>
-            <strong>Conference research.</strong> The public research files are served with the site by
-            GitHub Pages. Search and filtering run in your browser; filter choices appear in the page’s
-            address so you can bookmark or share them. Opening an external source takes you to that
-            source’s website.
-          </li>
-          <li>
-            <strong>No tracking.</strong> The site has no accounts, sets no cookies and runs no analytics or
-            advertising.
-          </li>
-          <li>
-            <strong>The companies that serve the site.</strong> GitHub Pages serves these pages. As any web
-            host does, GitHub, Supabase and Jina receive your internet address and your browser’s details
-            when your browser asks them for something, and each handles them under its own policy:{' '}
-            <a href={POLICIES.github}>GitHub</a>, <a href={POLICIES.supabase}>Supabase</a> and{' '}
-            <a href={POLICIES.jina}>Jina</a>.
-          </li>
-          <li>
-            <strong>Email.</strong> If you write to us, we keep your message and your address so we can
-            answer.
-          </li>
-        </ul>
+        <Operator />
+        <PrivacyDetails />
+        <p>
+          The same list stands by itself as the <Link to={PRIVACY.to}>{PRIVACY.label.toLowerCase()}</Link>.
+        </p>
 
         <h2 id="adding">Adding a report to The List</h2>
         <p>
@@ -162,7 +192,8 @@ export default function LegalPage() {
         <h2 id="changes">Changes and contact</h2>
         <p>
           We may change these terms, and the date at the top shows when we last did. Using the site after
-          a change means you accept it. Send questions, corrections and legal notices to {mail}.
+          a change means you accept it. Send questions, corrections and legal notices to {mail}, or by post
+          to {COMPANY_LEGAL_NAME}, {COMPANY_ADDRESS_LINE}.
         </p>
       </article>
     </main>

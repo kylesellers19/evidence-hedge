@@ -1,0 +1,49 @@
+{
+  "_comment": "Claim-unit change set: the unit of analysis moves from the sentence to the claim. The Part I predictions as Kyle stated them, with the starting values and the measure each will be read on, committed before any claim-unit code entered src/ and before any run. A contradicted prediction stops the session and is reported; no constant is adjusted to rescue one.",
+  "baseline": {
+    "engine": "90fa8b3 (main at 5b9750f carries 90fa8b3 plus 69ed0d6, severity levels, which change no tier, rung, flag or score)",
+    "corpus": "checks/data/audit/ledger-prop-base-90fa8b3.jsonl and ledger-run15w-90fa8b3.jsonl; every one of the 1,809 live List rows matches a row there on score, claims and flagged",
+    "listRows": 1809,
+    "scoreVsFlagRate": -0.919,
+    "scoreVsLogClaims": -0.177,
+    "flagRate": { "min": 0.2, "median": 0.766 },
+    "flagRateMedianByType": { "Marketing material": 0.816, "Research report": 0.761, "gapPoints": 5.5 },
+    "atFloor": "285 rows score exactly 1.0",
+    "longestDocument": { "id": "aec:engineering/wsp/wind-turbine-noise-guidance-review-2023", "claims": 3561, "flagged": 1918, "score": 3.6 },
+    "fixtures": { "fixture-a-cadre": 2.3, "allen-ehp-2016": 8.3, "fixture-b-pew-html": 8.7 },
+    "measuredOn": "2026-12-19: list rows from the live table; fixture scores from analyze() at 5b9750f"
+  },
+  "gate1": {
+    "approved": "2026-12-19",
+    "sort": "four outcomes: claim, not_a_claim, prescriptive (recommendations: in the claim set, eligible for salience, judged against the design for overreach, exempt from the evidence ceiling), unsupportable",
+    "sections": "a third, read-only section reader for salience alone; trackers A (segment.js) and B (lexicons/attribution.js) untouched",
+    "claimTier": "the strongest member's tier; ceiling through the existing detectMismatch; overreach the largest of the members'; tier spread recorded per claim",
+    "identity": "I1 anchor and I3 lexical only; I2 deferred pending the measured merge gap; I4 research-only",
+    "platitudes": "platitudes.js matches become one input rule to the unsupportable sort; the platitude-density signal retires",
+    "claimIds": "stable only within one identity configuration, whose hash the ledger records beside every claim id; gold set 2 is anchored to sentence hashes",
+    "compare": "taken down before the version 4 SQL block runs; it returns inside the report-page change set"
+  },
+  "predictions": {
+    "P1": {
+      "stated": "Collapsing restatements reduces claim counts most in marketing material and least in research reports, and the flag-rate gap between those two genres widens beyond its current 5.5 points.",
+      "measure": "Per report type (The List's report_type), the median reduction from sentences judged as claims at 90fa8b3 to claim units (sort claim or prescriptive) after identity; marketing material highest, research report lowest of the types with at least 50 rows. Flag-rate gap: median share of claim units that do not hold, marketing material minus research report, in points; wider than 5.5."
+    },
+    "P2": {
+      "stated": "The corpus flag-rate distribution grows a left tail; the minimum falls well below 0.20.",
+      "measure": "Per document, the share of claim units that do not hold. The minimum across the corpus, against 0.20. The statement gives no number for 'well below'; the value is reported and judged at Gate 6."
+    },
+    "P3": {
+      "stated": "The correlation between score and log(claim count), currently -0.177, moves toward zero once the denominator is key claims.",
+      "measure": "Pearson r between the supported share of key claims and log(claim units), across the corpus; |r| below 0.177."
+    },
+    "P4": {
+      "stated": "The 3,561-claim document loses most of its claims to not_a_claim and unsupportable.",
+      "measure": "Of the 3,561 sentences judged as claims at 90fa8b3 in aec:engineering/wsp/wind-turbine-noise-guidance-review-2023, more than half sorted not_a_claim or unsupportable. Readable after Part A."
+    },
+    "P5": {
+      "stated": "Fixture A, Allen et al. and Pew keep their current relative order (2.3 < 8.3 < 8.7 on the old scale, whatever the new scale renders them as).",
+      "measure": "fixture-a-cadre < allen-ehp-2016 < fixture-b-pew-html on the supported share of key claims."
+    }
+  },
+  "stopRule": "Any contradiction stops the session and is reported. Measures above are this session's reading of the stated predictions; Kyle may correct a measure before the Part G run, never after."
+}

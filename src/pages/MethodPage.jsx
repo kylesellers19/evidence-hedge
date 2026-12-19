@@ -90,7 +90,7 @@ const pointsOff = `${W.DOC_PROBLEM} point off (at most ${W.DOC_PROBLEM_CAP} for 
 const COST = {
   flag: () => cap1(pointsOff),
   note: () => 'Nothing; the brief shows it',
-  platitude: () => 'Nothing; the brief counts them',
+  counted: () => 'Nothing; the brief counts them',
   gaps: () => 'Nothing; the brief lists what is missing',
   pattern: () => 'Nothing; the brief shows it',
   none: () => 'Nothing; it is recorded only',
@@ -104,7 +104,7 @@ const SIGNAL_COPY = {
   'limitations-absent': ['The document never states a limitation, a caveat or a need for further research.', 'note'],
   'abstract-body-confidence-delta': ['Claims at the front (the abstract or summary) are stated more confidently than the claims in the body.', 'note'],
   'secondary-evidence-dominance': ['Among the strongly stated claims, more rest on argument (“argued,” “suggested”) than on measurement (“found,” “measured”).', 'note'],
-  'platitude-density': ['Content-free lines such as “now more than ever” recur. They are counted rather than flagged one by one, because no evidence could back them.', 'platitude'],
+  'unsupportable': ['Sentences that no evidence could settle: an effect with no size, scope or test (“design can change lives”), a possibility with nothing that would show it false (“this may have profound implications”), or a stock phrase such as “now more than ever”. A sentence that gives a figure, a group, a period, a method or a comparison can be checked, so it is not one of them; nor is one that says what was not tested.', 'counted'],
   'self-citation-dominance': ['The publisher cites itself at least as often as it cites anyone else.', 'note'],
   'register-mismatch': [`The text borrows the vocabulary of research while ${pct(REGISTER_MISMATCH_SHARE)} or more of its strongly stated claims sit below the third-party rung.`, 'flag'],
   'per-claim-sourcing': ['Fewer than half of the strongly stated claims carry any source.', 'flag'],
@@ -124,6 +124,8 @@ const SIGNAL_COPY = {
   'subject-source-dependence': ['Most of the attributed sentences come from one firm, which is also what the story is about.', 'flag'],
   'undisclosed-interest': ['A firm’s own study, or a publisher with an advocacy mission, states its funding or conflicts of interest.', 'credit-note'],
 }
+// Checks every document gets, whatever it was read as.
+const EVERY_DOCUMENT = ['unsupportable']
 const COMPLETENESS_GROUP = ['completeness-gaps', 'equivalence-from-nonsignificance', 'subgroup-selection', 'covariate-inconsistency', 'self-disclaimed-causality']
 const HYBRID_AUDITS = ['study-traceability', 'sponsorship-disclosure', 'subject-source-dependence', 'undisclosed-interest']
 
@@ -595,14 +597,15 @@ export default function MethodPage() {
           <p>
             Some problems show only across a whole document: a report that never admits a limitation, an
             abstract surer than its body, a story that quotes one side. Each standard runs its own set of these
-            checks, every document that reports its own study runs the reporting checks, and hybrids add the
-            checks their scenarios call for.
+            checks, every document that reports its own study runs the reporting checks, hybrids add the
+            checks their scenarios call for, and every document is checked for sentences no evidence could settle.
           </p>
           {rubrics.map((r, i) => (
             <SignalTable key={r.id} table={i} caption={`${r.label} checks`} ids={r.documentSignals.filter((id) => !COMPLETENESS_GROUP.includes(id))} />
           ))}
           <SignalTable table={rubrics.length} caption="Reporting checks, for a document’s own study" ids={COMPLETENESS_GROUP} />
           <SignalTable table={rubrics.length + 1} caption="Checks hybrids add" ids={HYBRID_AUDITS} />
+          <SignalTable table={rubrics.length + 2} caption="Checks every document gets" ids={EVERY_DOCUMENT} />
 
           {/* ── 10 ────────────────────────────────────────────────────────── */}
           <h2 id="score">From flags to a score</h2>
@@ -798,7 +801,7 @@ const ROLE_WORDS = {
 
 // The first table to list a check holds its anchor (#signal-<id>), which a
 // brief's document signals link to.
-const SIGNAL_TABLES = [...RUBRIC_ORDER.map((id) => getRubric(id).documentSignals.filter((x) => !COMPLETENESS_GROUP.includes(x))), COMPLETENESS_GROUP, HYBRID_AUDITS]
+const SIGNAL_TABLES = [...RUBRIC_ORDER.map((id) => getRubric(id).documentSignals.filter((x) => !COMPLETENESS_GROUP.includes(x))), COMPLETENESS_GROUP, HYBRID_AUDITS, EVERY_DOCUMENT]
 const FIRST_TABLE = {}
 SIGNAL_TABLES.forEach((ids, t) => ids.forEach((id) => { if (!(id in FIRST_TABLE)) FIRST_TABLE[id] = t }))
 

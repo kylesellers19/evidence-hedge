@@ -139,7 +139,7 @@ const allenLike = { speaker: { genre: 'research', kind: 'peer-reviewed-journal' 
 const forced = judgmentFor(allenLike, ['research', 'corporate'])
 log('a genre added with no role behind it holds the speaker’s standard, adds that genre’s own audits, and says so',
   forced.scenarios[0].id === 'mixed' && forced.standard === 'research' && /No hybrid scenario fits/.test(forced.rubric.hybrid.why) &&
-  ['platitude-density', 'self-citation-dominance', 'register-mismatch'].every((id) => forced.rubric.documentSignals.includes(id)))
+  ['self-citation-dominance', 'register-mismatch'].every((id) => forced.rubric.documentSignals.includes(id)))
 const labBlog = judgmentFor({ speaker: { genre: 'research', kind: 'nonprofit-research' } }, ['research', 'general'])
 log('the posture-gate never joins a mix', !labBlog.rubric.documentSignals.includes('posture-gate'))
 

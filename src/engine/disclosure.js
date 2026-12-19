@@ -16,7 +16,7 @@ import { measureCertainty } from './measure/certainty.js'
 export const RIGHT_OF_REPLY =
   /\b(declined to comment|did not respond to (a )?requests? for comment|could not be reached for comment)\b/i
 
-const EXPLICIT_ABSENCE =
+export const EXPLICIT_ABSENCE =
   /\b(declined to comment|did not respond to (a )?requests? for comment|could not be reached for comment|we did not verify|we have not verified|could not (be )?(independently )?verified?|unable to (confirm|verify)|in my experience|no data (were|was) available)\b/i
 
 /**

@@ -1,23 +1,8 @@
 // Corporate document-level signals.
 import { phraseRe } from './util.js'
-import { PLATITUDES } from '../lexicons/platitudes.js'
 import { researchLikeRegister } from '../classifyPosture.js'
 
 /** @typedef {import('../types.js').Signal} Signal */
-
-// 4. platitude-density — content-free filler above threshold. NOT flagged as
-//    unsupported (unsupportable); lowers the verdict's earned-confidence budget.
-function platitudeDensity(doc) {
-  const found = PLATITUDES.filter((p) => phraseRe(p).test(doc))
-  if (found.length < 3) return null
-  return {
-    id: 'platitude-density',
-    severity: 'note',
-    summary: `${found.length} content-free platitudes detected — filler that reads as substance but carries no checkable claim.`,
-    evidence: found.slice(0, 6),
-    count: found.length,
-  }
-}
 
 // Self-referential evidence (the company's own voice standing in for
 // independent evidence). Vendor self-citation already sits a rung below
@@ -68,7 +53,6 @@ function registerMismatch(doc, claims) {
 }
 
 export const signals = {
-  'platitude-density': platitudeDensity,
   'self-citation-dominance': selfCitationDominance,
   'register-mismatch': registerMismatch,
 }

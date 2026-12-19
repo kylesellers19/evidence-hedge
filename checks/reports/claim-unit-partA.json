@@ -1,0 +1,100 @@
+{
+ "_comment": "Claim unit, Part A: the four-way sort over the AEC corpus and the benchmark documents, numbers only. Engine: branch claim-unit at Part A (uncommitted tree run as claimunit-A, the tree of this commit). Baseline: a git archive of 90fa8b3. Rows: checks/data/audit/sentences-*.jsonl (gitignored), written by scripts/sentence-baseline.mjs.",
+ "invariance": {
+  "documents": 1900,
+  "judgedSentences": 455806,
+  "status": {
+   "ok": 1873,
+   "empty": 21,
+   "not-english": 3,
+   "missing": 3
+  },
+  "sameAs90fa8b3": 1900,
+  "tierOrRungMoved": 0,
+  "flagMoved": 0
+ },
+ "judged": {
+  "bySort": {
+   "claim": 382966,
+   "prescriptive": 36938,
+   "unsupportable": 32342,
+   "not_a_claim": 3560
+  },
+  "byRule": {
+   "claim": 382941,
+   "prescriptive:recommendation": 36938,
+   "unsupportable:consequence": 19843,
+   "unsupportable:possibility": 11588,
+   "not_a_claim:quotation": 2902,
+   "unsupportable:platitude": 911,
+   "not_a_claim:definition": 538,
+   "not_a_claim:scope": 120,
+   "claim:admitted-absence": 25
+  },
+  "flaggedShareBySort": {
+   "claim": 0.733,
+   "prescriptive": 0.751,
+   "unsupportable": 0.499,
+   "not_a_claim": 0.181
+  }
+ },
+ "droppedBeforeJudgment": {
+  "total": 364737,
+  "byRule": {
+   "short": 220708,
+   "label": 83370,
+   "low-likelihood": 21469,
+   "title-line": 9012,
+   "data-row": 6995,
+   "caption": 5877,
+   "contents-line": 2901,
+   "signpost": 2761,
+   "correspondence": 2330,
+   "copyright": 1955,
+   "reference-entry": 1757,
+   "affiliation": 1300,
+   "call-to-action": 1281,
+   "contributors": 876,
+   "low-likelihood:title-heading": 642,
+   "low-likelihood:figure-caption": 545,
+   "boilerplate": 281,
+   "self-description": 213,
+   "nav-chrome": 202,
+   "license": 122,
+   "byline-meta": 100,
+   "dates": 31,
+   "chartNote": 9
+  },
+  "note": "16 documents with no judged sentence carry no drop counts in this run (fixed in scripts/sentence-baseline.mjs after it)"
+ },
+ "unsupportableSharePerDocument": {
+  "documents": 1857,
+  "median": 0.068,
+  "p90": 0.139,
+  "max": 0.5
+ },
+ "admittedAbsenceKeptAsClaim": 25,
+ "predictions": {
+  "P4": {
+   "prediction": "The 3,561-claim document loses most of its claims to not_a_claim and unsupportable.",
+   "measure": "of the 3,561 sentences judged at 90fa8b3, more than half sorted not_a_claim or unsupportable (checks/claim-unit-predictions.json)",
+   "document": "aec:engineering/wsp/wind-turbine-noise-guidance-review-2023",
+   "judged": 3561,
+   "bySort": {
+    "claim": 3103,
+    "unsupportable": 158,
+    "prescriptive": 261,
+    "not_a_claim": 39
+   },
+   "notAClaimOrUnsupportable": 197,
+   "share": 0.055,
+   "result": "contradicted",
+   "alsoReported": {
+    "droppedBeforeJudgment": 1957,
+    "shareOfAllSentencesIncludingDrops": 0.39,
+    "note": "reported, not a substitute measure: P4 counts the 3,561 judged sentences"
+   },
+   "P1_P2_P3_P5": "not measurable until Parts B to F"
+  }
+ }
+}

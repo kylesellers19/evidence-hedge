@@ -4,7 +4,7 @@ export const SIGNAL_TITLES = {
   'limitations-absent': 'Limitations absent',
   'abstract-body-confidence-delta': 'Abstract outruns the body',
   'secondary-evidence-dominance': 'Discursive evidence dominance',
-  'platitude-density': 'Platitude density',
+  'unsupportable': 'Sentences no evidence could settle',
   'self-citation-dominance': 'Self-citation dominance',
   'register-mismatch': 'Register mismatch',
   'per-claim-sourcing': 'Per-claim sourcing',

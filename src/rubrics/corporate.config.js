@@ -23,7 +23,7 @@ export const corporate = {
   defaultPosture: 'marketing',
   // A document with no posture signal is held to this, never to marketing.
   strictestPosture: 'research-like', // PROVISIONAL — not ratified
-  documentSignals: ['platitude-density', 'self-citation-dominance', 'register-mismatch', 'completeness-gaps', 'equivalence-from-nonsignificance', 'subgroup-selection', 'covariate-inconsistency', 'self-disclaimed-causality'],
+  documentSignals: ['self-citation-dominance', 'register-mismatch', 'completeness-gaps', 'equivalence-from-nonsignificance', 'subgroup-selection', 'covariate-inconsistency', 'self-disclaimed-causality'],
 
   ladder: [
     { key: 'unsourced', label: 'Unsourced', rank: 0, tint: 'unsupported' },

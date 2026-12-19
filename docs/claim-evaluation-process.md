@@ -212,11 +212,12 @@ Document signals never attach to a sentence; they feed the verdict, the score an
 | From | Signals |
 |---|---|
 | Research | limitations absent · abstract outruns the body · secondary evidence dominates |
-| Corporate | platitude density · self-citation dominance · register mismatch |
+| Corporate | self-citation dominance · register mismatch |
 | Journalism | per-claim sourcing · label transparency · method disclosure · perspective plurality · right of reply (positive) · anonymous sourcing |
 | General | posture gate |
 | Shared (every rubric) | completeness gaps (nine reporting items from STROBE, AXIS, CHERRIES, AAPOR: confidence intervals, fieldwork dates, sample source, response rate, weighting, missing data, preregistration, data availability, funding or conflicts) · equivalence from non-significance · subgroup selection · covariate inconsistency · self-disclaimed causality (zero weight) |
 | Hybrid scenarios only | study traceability · sponsorship disclosure · subject-source dependence · undisclosed interest |
+| Every document (`analyze.js`) | sentences no evidence could settle: the count of sentences the claim sort reads as unsupportable (`src/engine/claims/sort.js`), a note that costs nothing; it replaced platitude density, whose phrases are now one of the sort's rules |
 
 ### 3.10 The score (`scoreDocument.js`)
 

@@ -1,7 +1,7 @@
 {
   "fixture": "fixture-c-gensler-fandom-2026",
-  "recorded": "2026-11-30",
-  "engine_commit": "aabc47f-dirty",
+  "recorded": "2026-12-19",
+  "engine_commit": "f53c891-dirty",
   "source": "The brief Kyle pasted on 2026-11-08 from the app at build e3fc8a7 (src unchanged since dc34856), recorded with --write and checked against the paste field by field: header, counts, judgment, profile, the 5 signals, the 3 patterns and their 8 example lines, the distribution and the 21 provenance entries.",
   "brief": {
     "header": {
@@ -829,7 +829,7 @@
         "Audited / verified disclosure"
       ],
       "auditedFor": {
-        "standard": "Corporate audits (8)",
+        "standard": "Corporate audits (7)",
         "added": [
           {
             "from": "Research",
@@ -968,6 +968,13 @@
             "chars": 12
           }
         ]
+      },
+      {
+        "id": "unsupportable",
+        "title": "Sentences no evidence could settle",
+        "tag": "Note",
+        "summary": "21 sentences say something no evidence could settle: an effect with no size, scope or test, or a possibility with nothing that would show it false.",
+        "evidence": []
       }
     ],
     "patterns": [

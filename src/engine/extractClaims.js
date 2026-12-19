@@ -9,7 +9,7 @@
 // contributor blocks are dropped (measure/segment.js); `onDrop` receives each.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { isDropped, demotionPenalty, isTitleCaseHeading, FINITE_VERB as PROBE_VERB } from './nonClaimFilter.js'
+import { isDropped, demotionPenalty, isTitleCaseHeading, classifyNonClaim, FINITE_VERB as PROBE_VERB } from './nonClaimFilter.js'
 import { nonClaimRule, sectionOpenedBy } from './measure/segment.js'
 import { escapeRe } from './signals/util.js'
 
@@ -150,10 +150,13 @@ function claimLikelihood(sentence) {
 /**
  * @param {string} text
  * @param {ExtractionConfig} extraction
- * @param {{ rubricId?: string, onDrop?: (sentence:string, rule:string) => void, publisher?: string[] }} [options]
- *   rubricId gates the journalism heading exemption; onDrop sees apparatus drops;
- *   publisher names the document's publisher, whose self-description is boilerplate
- * @returns {Array<{ id:number, text:string, citations:Citation[], section:string|null }>}
+ * @param {{ rubricId?: string, onDrop?: (sentence:string, rule:string, k:number) => void, publisher?: string[] }} [options]
+ *   rubricId gates the journalism heading exemption; onDrop sees every sentence
+ *   extraction drops, with the rule that dropped it and its index among the
+ *   split sentences (the claim sort records them as not_a_claim; dropping is
+ *   unchanged); publisher names the document's publisher, whose
+ *   self-description is boilerplate
+ * @returns {Array<{ id:number, k:number, text:string, citations:Citation[], section:string|null }>}
  */
 export function extractClaims(text, extraction, options = {}) {
   const { rubricId, onDrop, publisher = [] } = options
@@ -161,7 +164,8 @@ export function extractClaims(text, extraction, options = {}) {
   const claims = []
   let id = 0
   let section = null
-  for (const whole of sentences) {
+  const drop = (sentence, rule, k) => { if (onDrop) onDrop(sentence, rule, k) }
+  for (const [k, whole] of sentences.entries()) {
     // Track the IMRaD section a claim sits in (headings are often too short to
     // be claims). A method section ends at any heading that does not name
     // method work: a firm report's "Methodology" or "Acknowledgements" up front
@@ -173,18 +177,20 @@ export function extractClaims(text, extraction, options = {}) {
     const opened = sectionOpenedBy(whole)
     if (opened) section = opened
     else if (section === 'method' && (sentence !== whole || isLabel(whole) || isTitleCaseHeading(whole)) && !METHOD_SUBHEADING.test(whole.slice(0, whole.length - sentence.length) || whole)) section = null
-    if (sentence.length < extraction.minClaimLength) continue
-    if (isSelfDescription(sentence, publisher)) continue
+    if (sentence.length < extraction.minClaimLength) { drop(sentence, 'short', k); continue }
+    if (isSelfDescription(sentence, publisher)) { drop(sentence, 'self-description', k); continue }
     // Non-claim filter — DROP hard exclusions, then DEMOTE via the likelihood.
-    if (isDropped(sentence)) continue
+    if (isDropped(sentence)) { if (onDrop) drop(sentence, classifyNonClaim(sentence, rubricId).rule, k); continue }
     const rule = nonClaimRule(sentence)
-    if (rule) { if (onDrop) onDrop(sentence, rule); continue }
-    if (rubricId !== 'journalism' && isLabel(sentence)) continue
-    const likelihood = claimLikelihood(sentence) - demotionPenalty(sentence, rubricId)
-    if (likelihood < extraction.sensitivity) continue
+    if (rule) { drop(sentence, rule, k); continue }
+    if (rubricId !== 'journalism' && isLabel(sentence)) { drop(sentence, 'label', k); continue }
+    const penalty = demotionPenalty(sentence, rubricId)
+    const likelihood = claimLikelihood(sentence) - penalty
+    if (likelihood < extraction.sensitivity) { if (onDrop) drop(sentence, penalty > 0 ? `low-likelihood:${classifyNonClaim(sentence, rubricId).rule}` : 'low-likelihood', k); continue }
     // `sentence` keeps the body sentence a claim came from (its text may have
-    // lost a fused heading), so attribution can find it in the body.
-    claims.push({ id: id++, text: sentence, sentence: whole, citations: detectCitations(sentence), section })
+    // lost a fused heading), so attribution can find it in the body. `k` is its
+    // index among the split sentences.
+    claims.push({ id: id++, k, text: sentence, sentence: whole, citations: detectCitations(sentence), section })
   }
   return claims
 }

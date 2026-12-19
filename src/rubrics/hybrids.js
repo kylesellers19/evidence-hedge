@@ -93,7 +93,7 @@ export const HYBRIDS = [
     noun: 'article',
     standard: 'journalism',
     why: 'It is reporting, so its claims are graded on the journalism ladder; how much of the sourcing comes from the firm it covers is audited on its own.',
-    audits: ['subject-source-dependence', 'platitude-density'],
+    audits: ['subject-source-dependence'],
     frameworks: ['healthnewsreview-criteria', 'schwitzer-2008', 'lewis-2008'],
     note: 'Its claims should trace to sources beyond the firm it covers.',
   },

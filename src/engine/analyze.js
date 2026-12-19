@@ -12,7 +12,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { extractClaims, splitSentences } from './extractClaims.js'
-import { attributeClaims, selfCitationCounter } from './attribution.js'
+import { attributeClaims, selfCitationCounter, locateSentences } from './attribution.js'
 import { linkEvidence } from './linkEvidence.js'
 import { parseReferences } from './references.js'
 import { buildClaimRecord } from './claimRecord.js'
@@ -30,6 +30,7 @@ import { runSignals } from './signals/index.js'
 import { isDisclosedAbsence } from './disclosure.js'
 import { scoreDocument, SCORE_WEIGHTS } from './scoreDocument.js'
 import { severityOf, levelCounts, bySeverity } from './severity.js'
+import { sortSentence, sortCounts } from './claims/sort.js'
 
 /** @typedef {import('./types.js').RubricConfig} RubricConfig */
 /** @typedef {import('./types.js').AnalysisResult} AnalysisResult */
@@ -100,10 +101,16 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
   // (linkEvidence).
   const { body, references: listed } = segmentDocument(document)
   const references = listed.map((text) => ({ text, via: 'reference-list' }))
+  // Every sentence extraction drops, with its rule: the claim sort's
+  // not_a_claim outcomes that never reach judgment (claims/sort.js).
+  const dropped = []
   const raw = extractClaims(body, rubric.extraction, {
     rubricId: rubric.base || rubric.id,
     publisher: profile.provenance.publisher || [],
-    onDrop: (text, rule) => { if (rule === 'reference-entry') references.push({ text, via: 'pattern' }) },
+    onDrop: (text, rule, k) => {
+      if (rule === 'reference-entry') references.push({ text, via: 'pattern' })
+      dropped.push({ k, rule, len: text.length })
+    },
   }).map((c0) => ({ ...c0, citations: markOwnSiteUrls(c0.citations, profile.provenance) }))
 
   // ── Attribution: whose finding each claim reports (rubric-invariant) ──────
@@ -113,7 +120,8 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
   const publisher = profile.provenance.publisher || []
   // Superscript markers cite only where the reference list is numbered.
   const superscriptMarkers = parseReferences(references.map((r) => r.text)).some((e) => e.number != null)
-  const attribution = attributeClaims(body, raw, splitSentences(body), { publisher, superscriptMarkers })
+  const sentences = splitSentences(body)
+  const attribution = attributeClaims(body, raw, sentences, { publisher, superscriptMarkers })
 
   // ── Stage 4: link each claim to the evidence it leans on ──────────────────
   const evidence = linkEvidence({
@@ -199,6 +207,15 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
     for (const c of claims) { c.flag = null; c.explanation = null; c.overreach = null }
   }
 
+  // ── The claim sort (claim-unit Part A): four outcomes per sentence ───────
+  // Read-only, after every judgment: no tier, rung, flag or count above moves.
+  // Dropped sentences are kept as where they sit and why, never their text.
+  for (const c of claims) { const s = sortSentence(c); c.sort = s.sort; c.sortRule = s.rule }
+  const at = locateSentences(body, sentences, attribution.layout)
+  const sorted = dropped.map((d) => ({ k: d.k, offset: at[d.k]?.offset ?? null, len: d.len, rule: d.rule }))
+  const sortTally = sortCounts(claims, sorted)
+  if (sortTally.unsupportable > 0) signals.push(unsupportableSignal(sortTally.unsupportable))
+
   // ── Severity: how much each overstatement matters (severity.js) ───────────
   // Read-only: nothing below that counts flags or scores reads it.
   for (const c of claims) c.severity = severityOf(c)
@@ -255,6 +272,7 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
     records,
     references,
     attribution: { sentences: attribution.sentences },
+    sorted,
     profile,
     patterns,
     signals,
@@ -268,7 +286,23 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
       flagCounts,
       severityCounts,
       distribution,
+      sortCounts: sortTally,
     },
+  }
+}
+
+// Unsupportable sentences, counted as one document signal under every rubric.
+// A note: it costs nothing. It replaces platitude density, whose phrases are
+// now one of the sort's rules. PROVISIONAL — not ratified (wording).
+export function unsupportableSignal(n) {
+  return {
+    id: 'unsupportable',
+    severity: 'note',
+    informational: true,
+    count: n,
+    summary: n === 1
+      ? 'One sentence says something no evidence could settle: an effect with no size, scope or test, or a possibility with nothing that would show it false.'
+      : `${n} sentences say something no evidence could settle: an effect with no size, scope or test, or a possibility with nothing that would show it false.`,
   }
 }
 

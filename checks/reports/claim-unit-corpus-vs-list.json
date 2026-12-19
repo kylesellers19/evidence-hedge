@@ -1,0 +1,491 @@
+{
+ "_comment": "The corpus (1,900 documents run at 90fa8b3: ledger-prop-base-90fa8b3 and ledger-run15w-90fa8b3) against the live List (1,809 rows, read Dec. 19, 2026), matched on the text hash. Every List row has a ledger row; no hash holds two rows. The 91 documents not on the List, by reason. Written before Gate 5, so Part G does not discover them.",
+ "corpus": 1900,
+ "onList": 1809,
+ "notOnList": 91,
+ "byReason": {
+  "no score (fewer than 10 claims)": 45,
+  "status empty": 21,
+  "benchmark document (not an AEC report)": 15,
+  "duplicate text (its twin is on the List)": 4,
+  "status not-english": 3,
+  "status missing": 3
+ },
+ "reasons": {
+  "no score (fewer than 10 claims)": "judged, but the 0-10 score needs 10 claims (scoreDocument MIN_CLAIMS), and the List column is not null. Part G decides whether the new measure lists them.",
+  "status empty": "no text extracted (image-only or empty PDF)",
+  "status not-english": "refused by the language gate",
+  "status missing": "file absent from this checkout (benchmark documents kept out of the repo)",
+  "benchmark document (not an AEC report)": "gold, fixture and academic documents: the benchmark set, never loaded to the List",
+  "duplicate text (its twin is on the List)": "same text hash as a listed document; the List keeps one row per hash"
+ },
+ "documents": {
+  "status empty": [
+   {
+    "id": "aec:construction/turner-and-townsend/us-market-intelligence-h1-2026",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:construction/turner-and-townsend/us-market-intelligence-q2-2025",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:construction/turner-and-townsend/us-market-intelligence-q3-2024",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/weitz-company/2026-senior-living-construction-costs-issue-1",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:architecture/hks/cadre/EVIDENCE-FOR-HANDRAILS_synthesis",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:architecture/hks/cadre/EVIDENCE-FOR-INBOARD_OUTBOARD_synthesis",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/terracon/nepa-101-understanding-the-federal-communication",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/terracon/nepa-101-consulting-with-the-state",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/terracon/vapor-review",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/nv5-global/geospatial-accuracy-part1-technically-speaking-nv5-geospatial",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/nv5-global/nv5-wood-flooring-paper-jcs-journal-fall-2022",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/ssoe/buildingscience-article",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/smithgroup/evolving-model-of-care-smithgroup",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/perkins-eastman/assembly-school-safety-article-2024",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/perkins-eastman/designing-the-resilient-community",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/arup/improving-whole-life-carbon-for-timber-buildings",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/arup/layers-of-the-city-poster",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/walter-p-moore/five-trends-in-healthcare-parking",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/walter-p-moore/meeting-parking-air-transportation-requirements-healthcare",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/walter-p-moore/parking-safety-two-case-studies",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:architecture/watg/2018-11-30-Trends-and-Topics-for-the-Year-Ahead_Muriel-Muirden-WATG",
+    "claims": null,
+    "score90fa8b3": null
+   }
+  ],
+  "no score (fewer than 10 claims)": [
+   {
+    "id": "aec:construction/sto-building-group/cost-benchmarking-bulletin-q3-2022",
+    "claims": 6,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:construction/turner-construction/cost-index-q2-2026",
+    "claims": 4,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:construction/turner-construction/cost-index-q2-2025",
+    "claims": 4,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/weitz-company/student-housing-construction-costs-brief-summer-2024",
+    "claims": 9,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/weitz-company/senior-living-construction-costs-brief-summer-2023-2",
+    "claims": 8,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/weitz-company/student-housing-construction-costs-brief-summer-2022",
+    "claims": 6,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:architecture/hks/HKS-RemoteWork-Findings-0506",
+    "claims": 7,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:architecture/hks/cadre/EVIDENCE-FOR-BOOM-VS-HEADWALL_synthesis",
+    "claims": 0,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:architecture/hks/cadre/WHDPaperCADRETechnicalReport-141111",
+    "claims": 0,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:architecture/hlw/Genenerations-in-Conversations-Polling-Summary",
+    "claims": 5,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:technology/sitetracker/telecom-pulse-report",
+    "claims": 2,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/turner-construction/cost-index-q1-2026",
+    "claims": 5,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/turner-construction/cost-index-q3-2025",
+    "claims": 2,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/turner-construction/cost-index-q3-2026",
+    "claims": 5,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/turner-construction/cost-index-q4-2025",
+    "claims": 2,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/sto-building-group/market-update-bulletin-apr-2022",
+    "claims": 0,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/sto-building-group/supply-chain-methods-of-approach-2020",
+    "claims": 9,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/dpr-construction/3-trends-shaping-life-sciences-builds",
+    "claims": 9,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/dpr-construction/can-your-project-benefit-from-a-self-performing-gc",
+    "claims": 2,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/dpr-construction/how-to-maximize-your-skilled-workforce",
+    "claims": 5,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/mortenson/medical-office-building-2017-study",
+    "claims": 4,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/mortenson/university-renovation-watch-outs",
+    "claims": 5,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/mortenson/wind-energy-post-ptc-study-nov2016",
+    "claims": 0,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/swinerton/total-construction-spending-q4-2022",
+    "claims": 0,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/swinerton/material-price-inflation-q4-2022",
+    "claims": 0,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/swinerton/total-construction-spending-q3-2022",
+    "claims": 0,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/swinerton/material-price-inflation-q3-2022",
+    "claims": 0,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/swinerton/total-construction-spending-q4-2023",
+    "claims": 2,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/swinerton/directors-of-preconstruction-by-region-q4-2023",
+    "claims": 1,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/barton-malow-holdings/construction-insights-report-2025-09",
+    "claims": 7,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/hok/nyc2100-reimagining-floodwalls",
+    "claims": 0,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/hok/2024-a-look-ahead",
+    "claims": 0,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/perkins-and-will/healthy-affordable-housing-toolkit",
+    "claims": 0,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/terracon/contractor-vs-consultant",
+    "claims": 1,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/kimley-horn/the-9cs-of-bicycle-and-pedestrian-facility-planning-and-design",
+    "claims": 6,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/aei/overcoming-hurdles-of-laboratory-electrification",
+    "claims": 6,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/langan/nyc-water-supply-system",
+    "claims": 0,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/ssoe/pr-hit-vertical-article-arate-college-planning-and-management-defeatin",
+    "claims": 0,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/smithgroup/20190701-multi-university-collaborations-for-regional-climate-progress",
+    "claims": 5,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/smithgroup/pathforward-healthcarematrix-final-ver-20200729",
+    "claims": 0,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/perkins-eastman/latrobe-bdc-appendixg",
+    "claims": 9,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/perkins-eastman/latrobe-grant-summary",
+    "claims": 7,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/perkins-eastman/latrobe-principles-of-21stcentury-learning-environments",
+    "claims": 8,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/arup/green-and-thriving-neighbourhoods-guidance",
+    "claims": 0,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/walter-p-moore/news-shared-horizons-applications-of-micro-simulation-modelling-i",
+    "claims": 0,
+    "score90fa8b3": null
+   }
+  ],
+  "duplicate text (its twin is on the List)": [
+   {
+    "id": "aec:top100/gray/gray-grayway-nov-dec-hyperlinks-final-small",
+    "claims": 79,
+    "score90fa8b3": 4.2
+   },
+   {
+    "id": "aec:top100/aecom/mi-rog-embedding-circular-economy-procurement-b",
+    "claims": 53,
+    "score90fa8b3": 1.9
+   },
+   {
+    "id": "aec:top100/arcadis-north-america/international-construction-costs-2024",
+    "claims": 388,
+    "score90fa8b3": 1.6
+   },
+   {
+    "id": "fixture:fixture-c-gensler-fandom-2026",
+    "claims": 416,
+    "score90fa8b3": 3.5
+   }
+  ],
+  "status not-english": [
+   {
+    "id": "aec:top100/wsp/gl-mk-ee-nature-guidebook-en-1",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/wsp/navigating-the-waters-of-change-uk-v020924",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "aec:top100/arup/arup-shaping-carbon-neutral-cities-whitepaper",
+    "claims": null,
+    "score90fa8b3": null
+   }
+  ],
+  "benchmark document (not an AEC report)": [
+   {
+    "id": "gold:allen-ehp-2016",
+    "claims": 229,
+    "score90fa8b3": 8.3
+   },
+   {
+    "id": "gold:hsph-press-2015",
+    "claims": 24,
+    "score90fa8b3": 3.3
+   },
+   {
+    "id": "gold:sciencedaily-2015",
+    "claims": 39,
+    "score90fa8b3": 3.1
+   },
+   {
+    "id": "gold:gba-news-2015",
+    "claims": 53,
+    "score90fa8b3": 2.6
+   },
+   {
+    "id": "gold:bdc-blog-allen",
+    "claims": 20,
+    "score90fa8b3": 3
+   },
+   {
+    "id": "gold:naava-allen",
+    "claims": 10,
+    "score90fa8b3": 4
+   },
+   {
+    "id": "gold:gensler-gws-2024",
+    "claims": 27,
+    "score90fa8b3": 2.2
+   },
+   {
+    "id": "gold:gensler-press-2024",
+    "claims": 33,
+    "score90fa8b3": 3.9
+   },
+   {
+    "id": "gold:bdc-gensler-news-2024",
+    "claims": 38,
+    "score90fa8b3": 3.2
+   },
+   {
+    "id": "gold:co2meter-plants",
+    "claims": 109,
+    "score90fa8b3": 1
+   },
+   {
+    "id": "gold:jcu-timber-pilot",
+    "claims": 297,
+    "score90fa8b3": 6.2
+   },
+   {
+    "id": "gold:fixture-a-cadre",
+    "claims": 318,
+    "score90fa8b3": 2.3
+   },
+   {
+    "id": "gold:fixture-b-pew-html",
+    "claims": 39,
+    "score90fa8b3": 8.7
+   },
+   {
+    "id": "gold:fixture-b-pew-report",
+    "claims": 259,
+    "score90fa8b3": 7.5
+   },
+   {
+    "id": "academic:satish-ehp-2012",
+    "claims": 292,
+    "score90fa8b3": 5.8
+   }
+  ],
+  "status missing": [
+   {
+    "id": "gold:hks-human-potential",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "gold:reading-jones-2025",
+    "claims": null,
+    "score90fa8b3": null
+   },
+   {
+    "id": "gold:sciencealert-plants",
+    "claims": null,
+    "score90fa8b3": null
+   }
+  ]
+ }
+}

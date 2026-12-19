@@ -77,3 +77,53 @@ export function mulberry32(a) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296
   }
 }
+
+/**
+ * Wilson score interval for a proportion (95% by default). `n` may be an
+ * effective sample size (Kish: (Σw)² / Σw²) when the counts are weighted.
+ */
+export function wilson(successes, n, z = 1.96) {
+  if (!(n > 0)) return { p: null, lo: null, hi: null, n: 0 }
+  const p = successes / n
+  const z2 = z * z
+  const centre = (p + z2 / (2 * n)) / (1 + z2 / n)
+  const half = (z / (1 + z2 / n)) * Math.sqrt((p * (1 - p)) / n + z2 / (4 * n * n))
+  return { p: r3(p), lo: r3(Math.max(0, centre - half)), hi: r3(Math.min(1, centre + half)), n: r3(n) }
+}
+
+/**
+ * A weighted proportion with its Wilson interval on the Kish effective n.
+ * @param {{w:number, hit:boolean}[]} items
+ */
+export function weightedWilson(items, z = 1.96) {
+  const sw = items.reduce((s, x) => s + x.w, 0)
+  const sw2 = items.reduce((s, x) => s + x.w * x.w, 0)
+  if (!sw) return { p: null, lo: null, hi: null, n: 0, labeled: 0 }
+  const p = items.reduce((s, x) => s + (x.hit ? x.w : 0), 0) / sw
+  const nEff = (sw * sw) / sw2
+  return { ...wilson(p * nEff, nEff, z), labeled: items.length }
+}
+
+/**
+ * Krippendorff's alpha for nominal labels. `units` is a list of the values
+ * each unit received (two or more codings: two coders, or one coder twice).
+ * Units with fewer than two values are not pairable and are skipped.
+ */
+export function krippendorffNominal(units) {
+  const pairable = units.filter((u) => u.length >= 2)
+  const o = new Map()                         // coincidence counts o[c|k]
+  const key = (a, b) => `${a}\u0000${b}`
+  for (const u of pairable) {
+    const m = u.length
+    for (let i = 0; i < m; i++) for (let j = 0; j < m; j++) if (i !== j) o.set(key(u[i], u[j]), (o.get(key(u[i], u[j])) || 0) + 1 / (m - 1))
+  }
+  const values = [...new Set(pairable.flat())]
+  const nc = Object.fromEntries(values.map((c) => [c, values.reduce((s, k) => s + (o.get(key(c, k)) || 0), 0)]))
+  const n = values.reduce((s, c) => s + nc[c], 0)
+  if (n <= 1) return { alpha: null, units: pairable.length }
+  let Do = 0, De = 0
+  for (const c of values) for (const k of values) if (c !== k) { Do += o.get(key(c, k)) || 0; De += nc[c] * nc[k] }
+  Do /= n; De /= n * (n - 1)
+  const agree = pairable.filter((u) => u.every((v) => v === u[0])).length
+  return { alpha: De ? r3(1 - Do / De) : 1, units: pairable.length, agreement: r3(agree / pairable.length) }
+}

@@ -1,0 +1,120 @@
+{
+ "engine": "60b46b7",
+ "seed": 20261219,
+ "labelTier": "gold",
+ "coder": "Kyle",
+ "strata": {
+  "absence:kept": {
+   "N": 25,
+   "n": 25,
+   "weight": 1
+  },
+  "absence:text": {
+   "N": 361,
+   "n": 40,
+   "weight": 9.025
+  },
+  "unsupportable:limit-word": {
+   "N": 4317,
+   "n": 30,
+   "weight": 143.9
+  },
+  "unsupportable:platitude": {
+   "N": 833,
+   "n": 20,
+   "weight": 41.65
+  },
+  "unsupportable:consequence": {
+   "N": 17785,
+   "n": 30,
+   "weight": 592.8333
+  },
+  "unsupportable:possibility": {
+   "N": 9407,
+   "n": 30,
+   "weight": 313.5667
+  },
+  "prescriptive": {
+   "N": 36909,
+   "n": 80,
+   "weight": 461.3625
+  },
+  "not_a_claim:quotation": {
+   "N": 2898,
+   "n": 30,
+   "weight": 96.6
+  },
+  "not_a_claim:definition": {
+   "N": 537,
+   "n": 20,
+   "weight": 26.85
+  },
+  "not_a_claim:scope": {
+   "N": 120,
+   "n": 20,
+   "weight": 6
+  },
+  "leftover:numeric": {
+   "N": 296,
+   "n": 30,
+   "weight": 9.8667
+  },
+  "leftover:reference-like": {
+   "N": 6418,
+   "n": 30,
+   "weight": 213.9333
+  },
+  "leftover:title-like": {
+   "N": 10695,
+   "n": 30,
+   "weight": 356.5
+  },
+  "leftover:long-doc": {
+   "N": 37316,
+   "n": 30,
+   "weight": 1243.8667
+  },
+  "claim": {
+   "N": 327889,
+   "n": 150,
+   "weight": 2185.9267
+  },
+  "dropped:short": {
+   "N": 220919,
+   "n": 15,
+   "weight": 14727.9333
+  },
+  "dropped:label": {
+   "N": 83459,
+   "n": 15,
+   "weight": 5563.9333
+  },
+  "dropped:low-likelihood": {
+   "N": 22659,
+   "n": 15,
+   "weight": 1510.6
+  },
+  "dropped:title-line": {
+   "N": 9013,
+   "n": 10,
+   "weight": 901.3
+  },
+  "dropped:data-row": {
+   "N": 7007,
+   "n": 10,
+   "weight": 700.7
+  },
+  "dropped:caption": {
+   "N": 5879,
+   "n": 10,
+   "weight": 587.9
+  },
+  "dropped:other": {
+   "N": 16120,
+   "n": 15,
+   "weight": 1074.6667
+  }
+ },
+ "status": "pending",
+ "reason": "no labeled file at checks/data/review/labeled/sort-sample.csv"
+}

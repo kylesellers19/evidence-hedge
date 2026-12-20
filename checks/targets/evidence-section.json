@@ -1,6 +1,6 @@
 {
   "recorded": "2026-12-20",
-  "engine_commit": "f249ff2-dirty",
+  "engine_commit": "eb5631a-dirty",
   "documents": {
     "allen-ehp-2016": {
       "counts": {
@@ -551,6 +551,13 @@
       },
       "rows": [
         [
+          "Its reference list",
+          1,
+          0,
+          0,
+          0
+        ],
+        [
           "Links and notes",
           9,
           1,
@@ -573,7 +580,7 @@
         ],
         [
           "Its own data or figures",
-          109,
+          108,
           20,
           0,
           1

@@ -28,7 +28,8 @@ Hard stop 1 is replaced. Sentence tiers, rungs and flags move on purpose now, on
 | Part 2: advice with no study, its own outcome | 7027129 | 0.630 [0.593, 0.668] | 0.931 [0.915, 0.947] | 0.923 [0.905, 0.940] |
 | Part 3a: "Abstract" opens a results section | 6836938 | 0.637 [0.601, 0.675] | 0.931 [0.915, 0.947] | 0.923 [0.905, 0.940] |
 | Part 3b: a hedge is not a disclosure | f249ff2 | 0.637 [0.601, 0.674] | 0.932 [0.917, 0.948] | 0.924 [0.907, 0.942] |
-| Part 3c-1: superscripts with nothing to read them against (gap 11) | this commit | 0.641 [0.605, 0.678] | 0.930 [0.914, 0.946] | 0.921 [0.904, 0.939] |
+| Part 3c-1: superscripts with nothing to read them against (gap 11) | eb5631a | 0.641 [0.605, 0.678] | 0.930 [0.914, 0.946] | 0.921 [0.904, 0.939] |
+| Part 3c-2: parenthesized numeric markers (gap 12) | this commit | 0.641 [0.605, 0.678] | 0.930 [0.914, 0.946] | 0.922 [0.904, 0.939] |
 
 ## Part 0: the shape of the claim structure
 
@@ -235,3 +236,19 @@ Each gap gets its own commit and reading, so each movement can be traced to one 
 What no one has checked is how many of these superscripts point at a source rather than an aside ("all figures in 2023 dollars"). An aside counted as a citation overstates the evidence. That needs a person reading a sample of the notes (see "What needs a reader").
 
 On the benchmarks, the Pew report gains six unresolved-marker links (its own footnotes), four sentences go up a rung, and its context line goes from 49 to 47 of 193 not holding. Re-recorded on purpose: the evidence map, the evidence section, the benchmark sentences and the salience arguments.
+
+### Part 3c-2: parenthesized numeric markers (gap 12)
+
+**The rule** (`linkEvidence.js`, `PAREN_MARKER`, provisional). "(12)", "(3, 4)" and "(5–7)" cite, in a document with a numbered reference list, when four conditions hold:
+- the marker follows a word or a closing mark;
+- it comes before a stop, a comma or a semicolon;
+- every number in it is within the list;
+- it does not come after "Figure", "Table", "Eq." and the like.
+
+The rule is strict on purpose: "(1) reduce costs, (2) test…" is an enumeration, and "Eq. (3)" an equation. It takes a marker or footnote route, the lesson of gap 11, decided before this run.
+
+**What it moved: very little.** 11 AEC sentences in 8 documents and 21 peer sentences in 9 papers go up a rung; 8 and 15 flags come off. Every paired change is 0.000. The JCU timber pilot, the calibration case, gains its parenthesized markers on the evidence map.
+
+The sample count of statements with a parenthesized number (166 in 50 peer papers) was mostly enumerations, years, equations and markers mid-sentence. The rule leaves mid-sentence markers out ("as shown (12) and later"). That is a recall gap kept on purpose, since letting them in would admit enumerations.
+
+Re-recorded on purpose: the evidence map, the evidence section and the benchmark sentences (the JCU pilot).

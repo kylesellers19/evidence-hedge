@@ -57,10 +57,20 @@ const TOKEN_BASIS = { numeric: 'marker', 'author-year': 'marker', url: 'hyperlin
 //                   note to read it against still cites, as an unresolved
 //                   marker, in a document where at least this many statements
 //                   carry one (one stray superscript is not a citation system)
+//   parenthesized   "(12)", "(3, 4)", "(5–7)" cite in a document with a
+//                   numbered reference list (gap 12): after a word or closing
+//                   mark, before a stop or a comma, every number within the
+//                   list, not after "Figure", "Table", "Eq." and the like
 export const CITATION_GAPS = {
-  version: 1,
+  version: 2,
   superscriptMin: 3,
 }
+const PAREN_MARKER = /(?<=\p{L}|[%)\]”"’])\s?\((\d{1,3}(?:\s*[–-]\s*\d{1,3}|(?:\s*,\s*\d{1,3})+)?)\)(?=\s*[.,;:]|\s*$)/gu
+const NOT_A_CITE = /\b(?:fig(?:ure)?s?|tables?|eqs?|equations?|formulas?|sections?|chapters?|steps?|hypothes[ie]s|models?|items?|questions?|pages?|pp?|no|n|phase|stage|level|scenario|option|appendix)\.?\s*$/i
+const parenNumbers = (inner) => inner.split(',').flatMap((p) => {
+  const r = p.match(/(\d+)\s*[–-]\s*(\d+)/)
+  return r ? [Number(r[1]), Number(r[2])] : [Number(p.trim())]
+})
 const NO_OWN_STUDY = new Set(['none-reported', 'narrative-review'])
 const ORG = new RegExp(NAMED_ORG)
 const NARRATIVE_CITE = /[A-Z][\p{L}'’-]+(?:\s+(?:et\s+al\.?|and|&)(?:\s+[A-Z][\p{L}'’-]+)?)?\s+\((?:19|20)\d{2}[a-z]?\)/gu
@@ -125,6 +135,7 @@ export function linkEvidence({ claims, attribution, where, layout, references, d
   const captions = captionsOf(layout, publisher, hasOwnStudy)
   const notes = notesOf(layout)
   const numbered = entries.some((e) => e.number != null)
+  const listMax = Math.max(0, ...entries.map((e) => e.number || 0))
   // Statements carrying a superscript marker (gap 11).
   const superscripted = claims.filter((c) => new RegExp(SUPERSCRIPT_MARKER.source, 'u').test(c.text)).length
 
@@ -172,6 +183,19 @@ export function linkEvidence({ claims, attribution, where, layout, references, d
     if (superscripts.length && numbered && routed.has('marker')) {
       for (const raw of superscripts) {
         const t = { type: 'numeric', raw: `[${fromSuperscript(raw)}]` }
+        markerLinks(t)
+        citations.push(t)
+      }
+    }
+
+    // Parenthesized numeric markers against a numbered list (gap 12). A
+    // sentence routes them on a marker or footnote route, as superscripts.
+    if (numbered && (routed.has('marker') || routed.has('footnote'))) {
+      for (const m of c.text.matchAll(PAREN_MARKER)) {
+        if (NOT_A_CITE.test(c.text.slice(Math.max(0, m.index - 16), m.index))) continue
+        const nums = parenNumbers(m[1])
+        if (!nums.every((n) => n >= 1 && n <= listMax)) continue
+        const t = { type: 'numeric', raw: `[${m[1].replace(/\s+/g, '')}]` }
         markerLinks(t)
         citations.push(t)
       }

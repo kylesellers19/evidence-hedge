@@ -1,6 +1,6 @@
 {
   "recorded": "2026-12-20",
-  "engine_commit": "f249ff2-dirty",
+  "engine_commit": "eb5631a-dirty",
   "rows": {
     "allen-ehp-2016": [
       {
@@ -708,6 +708,15 @@
     ],
     "jcu-timber-pilot": [
       {
+        "kind": "reference",
+        "grade": "linked",
+        "rung": "primary",
+        "claims": 1,
+        "reaches": "absolute",
+        "pastIt": 0,
+        "overreach": 0
+      },
+      {
         "kind": "link",
         "grade": "linked",
         "rung": "peer-reviewed",
@@ -720,7 +729,7 @@
         "kind": "own-implied",
         "grade": "loose",
         "rung": "primary",
-        "claims": 101,
+        "claims": 100,
         "reaches": "absolute",
         "pastIt": 0,
         "overreach": 12
@@ -756,7 +765,7 @@
         "kind": "unresolved",
         "grade": "loose",
         "rung": "primary",
-        "claims": 1,
+        "claims": 2,
         "reaches": "absolute",
         "pastIt": 0,
         "overreach": 0
@@ -801,7 +810,7 @@
         "kind": "none",
         "grade": "none",
         "rung": "unsourced",
-        "claims": 135,
+        "claims": 134,
         "reaches": "hedged",
         "pastIt": 71,
         "overreach": 6

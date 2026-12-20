@@ -32,6 +32,9 @@ A parallel session today built, on branch `gap-score` off cc9b745 (commits 337f4
 
 - **D5. Part C: one word for the unit.** "Statements" wherever the brief, the signals or the Method page count or name the sentence unit; "claim" now means only the unit the headline counts. The evidence section's title becomes "What each statement stands on", since its old title named the sentence unit "claim". Its first line is "N claims across M statements" (claimCounts.claims over the section's judged statements, as the prompt's form; the statements include advice left out and sentences sorted as not a claim, which the design brief says). Its design brief (`docs/evidence-section.md`) and Fixture A's recorded dek are changed to match; descriptions of how text is split into sentences keep "sentence", with "each one a statement". Label only: Fixture C's target moved in four labels and gained the title and relation fields; no number moved.
 
+- **D6. Part B: what "furniture first" cuts, and from what.** The filter's furniture drops (brief-headline Part D's set: navigation, calls to action, boilerplate, copyright, bylines, contents lines, captions, title lines, self-description, affiliations, contributors, correspondence, and the filter's low-likelihood demotions of these) are cut from the body, each span replaced by a paragraph break, and claim identity's member positions and salience's layout are read from what is left (`src/engine/claims/furniture.js`; SALIENCE version 4, no constant changed). Extraction, the filter, attribution, evidence linking and every judgment read the body as before: a "Source:" line is a caption to the filter but evidence to the linker, so cutting it before linking would remove evidence. A span holding a heading salience reads is never cut. The furniture spans are recorded on the result (`salience.furnitureRemoved`, sentence index and rule, no text).
+- **D7. Part B's re-measure is brief-headline Part D's measure, unchanged.** `scripts/chrome-leak.mjs` with CHROME_LEAK_MAX 0.02 from `checks/brief-headline-predictions.json`; test (b) still reads adjacency in the document's own sentence order, so a key claim that sat next to a title block before the cut still counts. Measuring adjacency in the cut text would read zero by construction and say nothing. The 1.9% narrow count stays in the report as a count defined after seeing the data, never as the measure.
+
 ## Runs
 
 ### Run dc-A (Part A), predictions written before it
@@ -70,6 +73,13 @@ Paper minus firm-report share with no support attached: **−18.6 points [−23.
 - Predictions: **A-P1 holds** (papers less often unsupported, beyond 5 points); **A-P2 holds** (0.3%); **A-P3 holds** (design overreach); **A-P4 holds** (82.4%).
 - Read after the run, deciding nothing: most unsupported key claims in both groups have function "other" (papers 528 of 677, firm reports 5,384 of 6,462): neither the document's own result nor a reading of it, so the in-document rung never reaches them.
 
+### Run dc-B (Part B re-measure), predictions written before it
+
+- **B-P1.** The leak rate stays above 2%: between 4% and 8%. Cutting the title block makes the first real paragraph the title block, and the lede sits next to where the title block was, so position-only selection keeps choosing statements beside furniture. That would be the floor the prompt names.
+- **B-P2.** Title-line neighbours stay the largest driver of test (b).
+- **B-P3.** Key claims change in a minority of documents: under 30% of documents with an argument get a different key set.
+- **B-P4.** Peer papers' rate moves less than firm reports' (their furniture is mostly author blocks ahead of a headed abstract, which salience reads by heading).
+
 ## Where I am
 
-- Setup, Part A (linker not the cause), Part C done. Part B next, then D, E, F, G, H.
+- Setup, Part A (linker not the cause), Part C done. Part B code in; run dc-B re-measures. Then D, E, F, G, H.

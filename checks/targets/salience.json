@@ -1,16 +1,16 @@
 {
- "config": "d671724a2a72",
+ "config": "cf228b7f7940",
  "argumentVersion": 3,
  "documents": {
   "gold:allen-ehp-2016": {
-   "key": 6,
-   "supported": 3,
+   "key": 8,
+   "supported": 4,
    "weakestSteps": 1,
    "weakest": "429c7d8093f9bdb2",
    "coverage": "heading",
    "background": [
-    33,
-    214
+    32,
+    212
    ]
   },
   "gold:hsph-press-2015": {
@@ -153,7 +153,7 @@
    "key": 3,
    "supported": 3,
    "weakestSteps": 0,
-   "weakest": "3334ae0fbb9dbd53",
+   "weakest": "e2f9c89957d55d2c",
    "coverage": "fallback",
    "background": [
     47,

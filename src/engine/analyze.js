@@ -25,6 +25,7 @@ import { profileDocument } from './profile/index.js'
 import { hostOf } from './profile/provenance.js'
 import { gradeEvidence } from './gradeEvidence.js'
 import { ownStudyContext, inDocumentSupport } from './inDocument.js'
+import { furnitureFree } from './claims/furniture.js'
 import { detectMismatch } from './detectMismatch.js'
 import { PATTERN_META, FLAG_ORDER } from './patterns.js'
 import { runSignals } from './signals/index.js'
@@ -237,14 +238,19 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
   // ── Claim identity (claim-unit Part B): restatements grouped into claims ──
   // Read-only, like the sort: reads text, sort, tier and position, never a rung
   // or a flag. Ids are stable only within IDENTITY_CONFIG, recorded with them.
-  const identity = identifyClaims(claims, at)
+  // Furniture before position (design-ceilings Part B): identity's member
+  // positions and salience's layout are read from the body with the filter's
+  // furniture spans cut (claims/furniture.js). The sort above keeps every
+  // drop where it sat in the body.
+  const positions = furnitureFree(body, sentences, at, dropped, attribution.layout)
+  const identity = identifyClaims(claims, positions.at)
   for (const c of claims) c.claimId = identity.idOf.get(c) ?? null
 
   // ── Salience and the argument (claim-unit Parts C, D and F) ───────────────
   // Read-only. Salience reads a projection of each statement (text, function,
   // sort, position) and nothing the evidence stage produced; the claim-level
   // evidence reads the statements' judgments and changes none of them.
-  const salience = rankClaims(identity.units, claims.map(salienceView), attribution.layout)
+  const salience = rankClaims(identity.units, claims.map(salienceView), positions.layout)
   // Advice in a document reporting no study is its own outcome (Part 2).
   const noStudy = !!profile.design.inherited || profile.design.design === 'none-reported'
   const claimEv = claimEvidence(identity.units, claims, { tolerance: rubric.tolerance, posture: judgePosture, gate: !!gate, noStudy })
@@ -317,7 +323,8 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
     sorted,
     units: identity.units,
     identity: { config: IDENTITY_CONFIG, version: IDENTITY.version, tiers: IDENTITY.tiers, counts: identity.counts },
-    salience: { config: salience.config, version: salience.version, ranked: salience.ranked, sections: salience.sections, counts: salience.counts },
+    salience: { config: salience.config, version: salience.version, ranked: salience.ranked, sections: salience.sections, counts: salience.counts,
+      furnitureRemoved: positions.removed.map(({ k, rule }) => ({ k, rule })) },
     argument,
     background,
     whole,

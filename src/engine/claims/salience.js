@@ -31,13 +31,15 @@ import { readSalienceSections, fallbackSections, sectionAt, SECTION_WORDS, SALIE
 import { sha256 } from './hash.js'
 
 export const SALIENCE = {
-  version: 3,
+  version: 4,
   // Every value PROVISIONAL — not ratified. Version 2 (the Part C repair, Dec.
   // 19, set before its first corpus run): a summary section the authors headed
   // makes a key claim on its own (4, the threshold); a headed close counts more
   // than before (3); the positional fallbacks count less than a heading (2), so
   // a claim found only by position needs a second signal.
   // Version 3 removed the function weights and the title term, nothing else.
+  // Version 4 (design-ceilings Part B) reads every position from the body with
+  // the filter's furniture spans cut (claims/furniture.js); no value changed.
   position: { summary: 4, conclusion: 3, titleBlock: 3, sectionLead: 1, opening: 1, summaryFallback: 2, conclusionFallback: 2 },
   threshold: 4,          // a key claim scores at least this
   floor: 3,              // fewer reach it: the next-ranked fill to three; a claim set under three has no argument

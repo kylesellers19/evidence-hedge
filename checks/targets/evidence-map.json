@@ -1,6 +1,6 @@
 {
-  "recorded": "2026-11-10",
-  "engine_commit": "92a6c99-dirty",
+  "recorded": "2026-12-20",
+  "engine_commit": "1ee8ad1-dirty",
   "rows": {
     "allen-ehp-2016": [
       {
@@ -54,6 +54,15 @@
         "rung": "primary",
         "claims": 27,
         "reaches": "absolute",
+        "pastIt": 0,
+        "overreach": 0
+      },
+      {
+        "kind": "own-implied",
+        "grade": "loose",
+        "rung": "secondary",
+        "claims": 4,
+        "reaches": "assertive",
         "pastIt": 0,
         "overreach": 0
       },
@@ -223,9 +232,9 @@
         "kind": "none",
         "grade": "none",
         "rung": "unsourced",
-        "claims": 141,
+        "claims": 137,
         "reaches": "hedged",
-        "pastIt": 36,
+        "pastIt": 33,
         "overreach": 0
       }
     ],
@@ -484,6 +493,15 @@
         "overreach": 0
       },
       {
+        "kind": "own-implied",
+        "grade": "loose",
+        "rung": "unsourced",
+        "claims": 1,
+        "reaches": "hedged",
+        "pastIt": 1,
+        "overreach": 0
+      },
+      {
         "kind": "speaker",
         "grade": "loose",
         "rung": "internal",
@@ -514,9 +532,9 @@
         "kind": "none",
         "grade": "none",
         "rung": "unsourced",
-        "claims": 23,
+        "claims": 22,
         "reaches": "hedged",
-        "pastIt": 21,
+        "pastIt": 20,
         "overreach": 0
       }
     ],
@@ -531,6 +549,15 @@
         "overreach": 1
       },
       {
+        "kind": "own-implied",
+        "grade": "loose",
+        "rung": "unsourced",
+        "claims": 1,
+        "reaches": "hedged",
+        "pastIt": 1,
+        "overreach": 0
+      },
+      {
         "kind": "speaker",
         "grade": "loose",
         "rung": "internal",
@@ -570,9 +597,9 @@
         "kind": "none",
         "grade": "none",
         "rung": "unsourced",
-        "claims": 22,
+        "claims": 21,
         "reaches": "hedged",
-        "pastIt": 18,
+        "pastIt": 17,
         "overreach": 0
       }
     ],
@@ -701,6 +728,15 @@
       {
         "kind": "own-implied",
         "grade": "loose",
+        "rung": "secondary",
+        "claims": 22,
+        "reaches": "assertive",
+        "pastIt": 0,
+        "overreach": 8
+      },
+      {
+        "kind": "own-implied",
+        "grade": "loose",
         "rung": "primary",
         "claims": 6,
         "reaches": "absolute",
@@ -765,10 +801,10 @@
         "kind": "none",
         "grade": "none",
         "rung": "unsourced",
-        "claims": 157,
+        "claims": 135,
         "reaches": "hedged",
-        "pastIt": 85,
-        "overreach": 12
+        "pastIt": 71,
+        "overreach": 6
       }
     ],
     "fixture-a-cadre": [
@@ -984,6 +1020,15 @@
         "overreach": 1
       },
       {
+        "kind": "own-implied",
+        "grade": "loose",
+        "rung": "secondary",
+        "claims": 16,
+        "reaches": "assertive",
+        "pastIt": 2,
+        "overreach": 0
+      },
+      {
         "kind": "speaker",
         "grade": "loose",
         "rung": "primary",
@@ -995,8 +1040,17 @@
       {
         "kind": "speaker",
         "grade": "loose",
+        "rung": "secondary",
+        "claims": 4,
+        "reaches": "assertive",
+        "pastIt": 0,
+        "overreach": 0
+      },
+      {
+        "kind": "speaker",
+        "grade": "loose",
         "rung": "anecdotal",
-        "claims": 7,
+        "claims": 3,
         "reaches": "measured",
         "pastIt": 0,
         "overreach": 0
@@ -1077,9 +1131,9 @@
         "kind": "none",
         "grade": "none",
         "rung": "unsourced",
-        "claims": 95,
+        "claims": 79,
         "reaches": "hedged",
-        "pastIt": 61,
+        "pastIt": 48,
         "overreach": 0
       }
     ]

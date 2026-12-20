@@ -1,13 +1,13 @@
 {
-  "recorded": "2026-11-30",
-  "engine_commit": "aabc47f-dirty",
+  "recorded": "2026-12-20",
+  "engine_commit": "1ee8ad1-dirty",
   "documents": {
     "allen-ehp-2016": {
       "counts": {
-        "backed": 68,
+        "backed": 72,
         "overstates": 0,
-        "fact": 40,
-        "cautious": 6,
+        "fact": 37,
+        "cautious": 5,
         "method": 115
       },
       "rows": [
@@ -48,7 +48,7 @@
         ],
         [
           "Its own data or figures",
-          37,
+          41,
           0,
           3,
           0
@@ -64,8 +64,8 @@
           "Nothing",
           0,
           0,
-          36,
-          6
+          33,
+          5
         ]
       ],
       "checkFirst": [
@@ -366,14 +366,14 @@
           "Its own data or figures",
           1,
           0,
-          0,
+          1,
           0
         ],
         [
           "Nothing",
           0,
           0,
-          21,
+          20,
           1
         ]
       ],
@@ -420,14 +420,14 @@
           "Its own data or figures",
           4,
           1,
-          0,
+          1,
           0
         ],
         [
           "Nothing",
           0,
           0,
-          18,
+          17,
           2
         ]
       ],
@@ -543,10 +543,10 @@
     },
     "jcu-timber-pilot": {
       "counts": {
-        "backed": 118,
-        "overstates": 25,
-        "fact": 87,
-        "cautious": 21,
+        "backed": 132,
+        "overstates": 27,
+        "fact": 73,
+        "cautious": 19,
         "method": 46
       },
       "rows": [
@@ -573,8 +573,8 @@
         ],
         [
           "Its own data or figures",
-          95,
-          12,
+          109,
+          20,
           0,
           1
         ],
@@ -588,18 +588,18 @@
         [
           "Nothing",
           0,
-          12,
-          85,
-          19
+          6,
+          71,
+          17
         ]
       ],
       "checkFirst": [
         263,
         239,
         286,
-        196,
+        237,
         255,
-        150
+        196
       ]
     },
     "fixture-a-cadre": {
@@ -714,10 +714,10 @@
     },
     "fixture-b-pew-report": {
       "counts": {
-        "backed": 152,
-        "overstates": 2,
-        "fact": 62,
-        "cautious": 10,
+        "backed": 166,
+        "overstates": 4,
+        "fact": 49,
+        "cautious": 7,
         "method": 33
       },
       "rows": [
@@ -758,8 +758,8 @@
         ],
         [
           "Its own data or figures",
-          106,
-          1,
+          120,
+          3,
           0,
           0
         ],
@@ -774,17 +774,17 @@
           "Nothing",
           0,
           0,
-          61,
-          10
+          48,
+          7
         ]
       ],
       "checkFirst": [
         220,
         228,
         242,
-        112,
+        227,
         222,
-        227
+        2
       ]
     }
   }

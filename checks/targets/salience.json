@@ -4,12 +4,12 @@
  "documents": {
   "gold:allen-ehp-2016": {
    "key": 10,
-   "supported": 3,
+   "supported": 4,
    "weakestSteps": 1,
    "weakest": "a33a70a9d439f521",
    "coverage": "heading",
    "background": [
-    31,
+    29,
     210
    ]
   },
@@ -119,7 +119,7 @@
    "weakest": "ec64b6fdf2041db9",
    "coverage": "heading",
    "background": [
-    87,
+    77,
     251
    ]
   },
@@ -152,7 +152,7 @@
    "weakest": "3334ae0fbb9dbd53",
    "coverage": "fallback",
    "background": [
-    59,
+    49,
     193
    ]
   },
@@ -169,12 +169,12 @@
   },
   "academic:satish-ehp-2012": {
    "key": 6,
-   "supported": 3,
+   "supported": 4,
    "weakestSteps": 1,
    "weakest": "de3a42221d20fd17",
    "coverage": "heading",
    "background": [
-    113,
+    106,
     273
    ]
   }

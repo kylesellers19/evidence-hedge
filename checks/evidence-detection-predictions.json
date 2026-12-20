@@ -29,7 +29,178 @@
    "population": "The instrument's population, at the Part 1 commit, against the baseline (claimunit-C2).",
    "variant": "Part 1 ships with an interpretation of the document's own results one rung below the own-result rung (the inferential step). Decided now, before either variant runs; the same-rung variant is run and reported beside it and does not decide P15.",
    "measure": "The argument AUC at the Part 1 commit, with its interval. The background AUC's paired change from the baseline, with its paired interval.",
-   "decision": "Supported if the argument AUC is above 0.80 and the background is unchanged: its AUC moves by less than 0.02, or its paired interval includes zero. Contradicted if the argument AUC is 0.80 or below, or the background changes (moves by 0.02 or more with a paired interval that excludes zero); the reading says which half."
+   "decision": "Supported if the argument AUC is above 0.80 and the background is unchanged: its AUC moves by less than 0.02, or its paired interval includes zero. Contradicted if the argument AUC is 0.80 or below, or the background changes (moves by 0.02 or more with a paired interval that excludes zero); the reading says which half.",
+   "reading": {
+    "result": "contradicted (first half); the background half holds",
+    "on": "2026-12-20",
+    "source": "checks/reports/evidence-detection/part1-in-document.json (scripts/detection-read.mjs), run ed-P1 at the Part 1 commit against ed-B0v (the baseline engine); the same-rung variant is ed-P1s0, part1-in-document-step0.json",
+    "measured": {
+     "argument": {
+      "auc": 0.6338,
+      "interval": [
+       0.5924,
+       0.676
+      ],
+      "peer": 150,
+      "aec": 1831,
+      "excluded": {
+       "peer": 0,
+       "aec": 0
+      }
+     },
+     "argumentChange": {
+      "change": 0.0496,
+      "interval": [
+       0.0337,
+       0.0675
+      ],
+      "paired": {
+       "peer": 150,
+       "aec": 1831
+      }
+     },
+     "background": {
+      "auc": 0.9334,
+      "interval": [
+       0.9181,
+       0.9491
+      ],
+      "peer": 150,
+      "aec": 1831,
+      "excluded": {
+       "peer": 0,
+       "aec": 0
+      }
+     },
+     "backgroundChange": {
+      "change": 0.0012,
+      "interval": [
+       -0.0005,
+       0.0033
+      ],
+      "paired": {
+       "peer": 150,
+       "aec": 1831
+      }
+     },
+     "legacy": {
+      "auc": 0.9226,
+      "interval": [
+       0.9051,
+       0.9402
+      ],
+      "peer": 149,
+      "aec": 1809,
+      "excluded": {
+       "peer": 1,
+       "aec": 22
+      }
+     },
+     "legacyChange": {
+      "change": 0.0026,
+      "interval": [
+       0.0001,
+       0.0057
+      ],
+      "paired": {
+       "peer": 150,
+       "aec": 1831
+      }
+     },
+     "sameRungVariant": {
+      "argument": {
+       "auc": 0.6315,
+       "interval": [
+        0.5899,
+        0.6738
+       ],
+       "peer": 150,
+       "aec": 1831,
+       "excluded": {
+        "peer": 0,
+        "aec": 0
+       }
+      },
+      "background": {
+       "auc": 0.9244,
+       "interval": [
+        0.9081,
+        0.9414
+       ],
+       "peer": 150,
+       "aec": 1831,
+       "excluded": {
+        "peer": 0,
+        "aec": 0
+       }
+      },
+      "backgroundChange": {
+       "change": -0.0078,
+       "interval": [
+        -0.0106,
+        -0.0048
+       ],
+       "paired": {
+        "peer": 150,
+        "aec": 1831
+       }
+      },
+      "legacy": {
+       "auc": 0.9137,
+       "interval": [
+        0.8956,
+        0.932
+       ],
+       "peer": 149,
+       "aec": 1809,
+       "excluded": {
+        "peer": 1,
+        "aec": 22
+       }
+      }
+     },
+     "sentenceMoves": {
+      "aec": {
+       "rungUp": 1457,
+       "flagRemoved": 1091,
+       "overreachChanged": 0
+      },
+      "peer": {
+       "rungUp": 1243,
+       "flagRemoved": 952,
+       "overreachChanged": 0
+      }
+     },
+     "peerByDesign": {
+      "narrative-review": {
+       "papers": 63,
+       "argumentAUC": 0.5188,
+       "shareMedian": 0.2,
+       "backgroundAUC": 0.902
+      },
+      "cross-sectional": {
+       "papers": 38,
+       "argumentAUC": 0.7717,
+       "shareMedian": 0.5,
+       "backgroundAUC": 0.9784
+      },
+      "case-qualitative": {
+       "papers": 23,
+       "argumentAUC": 0.5738,
+       "shareMedian": 0.25,
+       "backgroundAUC": 0.9344
+      },
+      "modeling": {
+       "papers": 6,
+       "argumentAUC": 0.8075,
+       "shareMedian": 0.4226,
+       "backgroundAUC": 0.9662
+      }
+     }
+    },
+    "why": "The argument AUC rises from 0.584 to 0.634 [0.592, 0.676], a paired change of +0.050 [0.034, 0.068], well short of 0.80. The background moves +0.001 [-0.001, 0.003]: unchanged, as predicted.",
+    "diagnosis": "The diagnostic counterfactual (0.83) credited every interpretation and unclassified key claim failing at the bottom rung in any document whose design was not none-reported, with no tie to the study. The build has the two guards, and each costs most of that. (1) A narrative review reports no study of its own, so nothing ties its conclusions to one: the 63 narrative reviews stay at 0.519 against AEC. Their 283 failing key claims are statements of the reviewed literature that the abstract or conclusion does not cite; the cited body statements they restate are not joined to them because identity misses paraphrase (P14, the I4 gap, settled as option c). (2) In the 83 papers reporting their own study, 290 key claims still fail on evidence at the bottom rung, and 270 of them are interpretations or unclassified statements with no tie: they neither name the study, nor state one of its figures, nor restate an own result in the same words. Where a design is strong the argument now separates: cross-sectional papers 0.772, controlled experiments, trials and cohorts 0.86 to 0.98 (few papers). The design ceiling is untouched: no sentence gained or lost an overreach flag. The same-rung variant gives the same argument AUC (0.632) and lowers the background to 0.924 (paired -0.008 [-0.011, -0.005]) and the old score to 0.914, because it lifts firm studies under the corporate standard; the variant decided in advance, one rung below, ships."
+   }
   },
   "P16": {
    "stated": "The detection bundle raises all three AUCs (Kyle, Dec. 20).",

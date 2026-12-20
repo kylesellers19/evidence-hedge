@@ -24,6 +24,7 @@ import { strengthRank } from './measure/recommendation.js'
 import { profileDocument } from './profile/index.js'
 import { hostOf } from './profile/provenance.js'
 import { gradeEvidence } from './gradeEvidence.js'
+import { ownStudyContext, inDocumentSupport } from './inDocument.js'
 import { detectMismatch } from './detectMismatch.js'
 import { PATTERN_META, FLAG_ORDER } from './patterns.js'
 import { runSignals } from './signals/index.js'
@@ -149,15 +150,21 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
   // the rule's language report the rule, and link to it. PROVISIONAL — not ratified.
   const regulatory = (body.match(RULE_CITE) || []).length >= REGULATORY_MIN
 
+  const measured = raw.map((c) => measureClaim(c, { design: profile.design.inherited ? 'none-reported' : profile.design.design, regulatory }))
+  // In-document evidence (evidence-detection Part 1, inDocument.js): what the
+  // document's own results state, so its readings of them can link to its study.
+  const own = ownStudyContext({ design: profile.design, statements: raw.map((c, i) => ({ text: c.text, function: measured[i].function })) })
+
   /** @type {Claim[]} */
   const claims = raw.map((c, i) => {
-    const m = measureClaim(c, { design: profile.design.inherited ? 'none-reported' : profile.design.design, regulatory })
+    const m = measured[i]
     const { citations: linkedCitations, ownStudy, ...ev } = evidence[i]
     const attr = attribution.claims[i]
     // ── Judgment (the rubric's) ─────────────────────────────────────────────
-    // Grading reads the claim's links: the tokens behind them, and an own-study
-    // link (caption or section scope) lifting it to the in-document rung as an
-    // own result is.
+    // Grading reads the claim's links: the tokens behind them, and the
+    // in-document rung its tie to the document's own study reaches: an own
+    // result, an own-study link (caption or section scope), or an interpretation
+    // tied to the study (inDocument.js, one rung below).
     const tier = measureAssertiveness(c, rubric, m.certainty.tier)
     // Reported speech is the speaker's claim, not the document's: it is graded
     // as attributed, as "according to …" is, so a quote stated no more firmly
@@ -167,7 +174,8 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
     const ruled = regulatory && m.function === 'background' && REQUIREMENT.test(c.text) ? [{ type: 'phrase', raw: 'the rule this document summarizes' }] : []
     const linked = { text: c.text, citations: [...linkedCitations, ...spoken, ...ruled] }
     const cited = gradeEvidence(linked, rubric.ladder)
-    const reached = gradeEvidence(linked, rubric.ladder, { inDocumentRung: m.function === 'own-result' || ownStudy ? rubric.ownResultRung : null })
+    const support = inDocumentSupport({ text: c.text, function: m.function, ownStudyLink: !!ownStudy }, own, rubric, { step: options.inDocumentStep })
+    const reached = gradeEvidence(linked, rubric.ladder, { inDocumentRung: support.rung })
     // Did the rung come from the document's own evidence rather than a citation?
     const inDocument = reached.key !== cited.key
     // A firm's or a press office's own evidence counts one rung lower: it is
@@ -195,7 +203,7 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
 
     const overreach = overreachOf(m, profile.design, posture, c.text)
     return {
-      ...c, tier, rung, citedRung: cited, inDocument, discounted: rung !== reached, flag, explanation, disclosed,
+      ...c, tier, rung, citedRung: cited, inDocument, inDocumentBasis: inDocument ? support.basis : null, discounted: rung !== reached, flag, explanation, disclosed,
       certainty: m.certainty, function: m.function, register: m.register, recommendation: m.recommendation,
       attribution: attr, evidence: ev,
       overreach: overreach ? { ...overreach, explanation: { ...overreach.explanation, attribution: attr, evidence: ev } } : null,

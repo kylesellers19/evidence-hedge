@@ -22,7 +22,9 @@ Hard stop 1 is replaced. Sentence tiers, rungs and flags move on purpose now, on
 | State | Commit | Argument | Background | Old score |
 |---|---|---|---|---|
 | Baseline (claim-unit run) | fde80ab | 0.584 [0.546, 0.624] | 0.932 [0.917, 0.948] | 0.920 [0.902, 0.938] |
-| Part 0 (measurement only) | this commit | 0.584 | 0.932 | 0.920 |
+| Part 0 (measurement only) | 1ee8ad1 | 0.584 | 0.932 | 0.920 |
+| Part 1: own study supports interpretations, one rung below | this commit | 0.634 [0.592, 0.676] | 0.933 [0.918, 0.949] | 0.923 [0.905, 0.940] |
+| Part 1, same-rung variant (not shipped) | run ed-P1s0 | 0.632 [0.590, 0.674] | 0.924 [0.908, 0.941] | 0.914 [0.896, 0.932] |
 
 ## Part 0: the shape of the claim structure
 
@@ -78,3 +80,57 @@ Measured first, as asked. It involves no evidence detection: position and connec
 **What it means for the nested argument model.** The ground is there. A tree built from position and connectives separates the corpora at 0.89 on shape alone, survives size matching, and is not the background in another form. Two cautions for that model:
 - Part of the signal is the journal template: numbered headings and IMRaD sections.
 - The connective lexicon is small. Connectives alone give 0.79, and a nested model would lean on them hardest.
+
+## Part 1: the document's own study supports its interpretations
+
+**The rule** (`src/engine/inDocument.js`). Before, only an own result, or a statement a caption or the results section linked to the study, reached the in-document rung. Now an interpretation, or a statement the classifier leaves unnamed, reaches it too when one of three ties links it to the document's own study:
+- **Reference:** it names the study or its results ("our survey", "these findings", "we found", "respondents").
+- **Figure:** it states a figure that one of the document's own results states.
+- **Restatement:** it shares most of its content words with an own result (60% of the shorter's, at least four).
+
+**The two guards.**
+- **No blanket pass.** A statement with none of the three ties gets nothing, in any document. The study must be the document's own: a narrative review, or a document reporting no study, has none.
+- **The design ceiling still applies.** An interpretation is still checked against what the design licenses, whatever rung it now reaches. Not one sentence in either corpus gained or lost an overreach flag.
+
+**The rung.** An interpretation of its own results sits one rung below the results, for the inferential step. Under the research standard that is the secondary rung, where a statement in measured terms passes and a confident one does not. This was decided before the run (P15's text). The same-rung variant was run beside it:
+
+| | Argument | Background | Old score |
+|---|---|---|---|
+| One rung below (ships) | 0.634 | 0.933 | 0.923 |
+| Same rung | 0.632 | 0.924 (paired −0.008 [−0.011, −0.005]) | 0.914 |
+
+The same rung buys nothing on the argument and costs the background. It lifts firm studies under the corporate standard: 4,931 AEC sentences rise against 1,457. The firm discount composes with the step below. Under the corporate standard an interpretation of a firm's own survey drops two rungs from the own-result rung, back to unsourced, so Part 1 changes nothing for it. Under the research standard, where firm research hybrids are judged, it lands one rung above unsourced.
+
+**What moved.**
+
+| | Documents changed | Sentences up a rung | Flags removed | Unsupported became overconfident | Overreach changed |
+|---|---|---|---|---|---|
+| AEC | 93 of 1,857 | 1,457 | 1,090 | 8 | 0 |
+| Peer | 76 of 150 | 1,243 | 951 | 12 | 0 |
+
+Across the claim set, 377 AEC documents and 76 papers have a statement tied by Part 1. AEC: 2,297 by figure, 1,204 by reference, 1,180 by restatement. Papers: 510 by restatement, 548 by reference, 127 by figure. Most AEC ties do not move a rung, because the firm discount takes the gain back.
+
+**P15 is contradicted on its first half.** The argument AUC rose 0.050 [0.034, 0.068], to 0.634, far short of 0.80. The background held (+0.001 [−0.001, 0.003]), as predicted.
+
+**Why the build falls so far short of the test version's 0.83.** The test version credited every failing interpretation and unclassified key claim in any document with a detected design. It required no tie and counted narrative reviews as studies. The two guards each cost most of that:
+
+- **Narrative reviews** (63 papers) stay at 0.519 against AEC. They report no study of their own, so nothing ties their conclusions to one. Their 283 failing key claims state what the reviewed literature found, uncited where the abstract or conclusion states them. The body statements that cite the literature are not joined to them, because identity misses paraphrase (P14; the I4 gap, settled as option c).
+- **Papers with their own study** (83). 290 key claims still fail on evidence at the bottom rung, and 270 of those are interpretations or unclassified statements with no tie. They neither name the study, nor state its figures, nor restate an own result in the same words.
+
+Where the design is strong, the argument now separates the two:
+
+| Design (papers) | Argument AUC against AEC |
+|---|---|
+| Narrative review (63) | 0.519 |
+| Cross-sectional (38) | 0.772 |
+| Case or qualitative (23) | 0.574 |
+| Modeling (6) | 0.808 |
+| Controlled experiment, trial, cohort, quasi-experiment (8) | 0.86 to 0.98 |
+
+Part 3's first change, Abstract in Tracker B's section words, links own-current abstract claims to the study by section scope. It reaches part of the 270, and it is measured there, not added here after seeing this number.
+
+**The brief.** Fixture C's evidence section now lists 30 more claims as resting on its own study ("Its own study", 100 → 130), because their figures and wording tie them to the survey. Their rung is unchanged: the firm discount takes the step back to unsourced. Re-recorded in this commit:
+- the Fixture C brief target;
+- the evidence map and evidence section targets (claims move from "none" to "own-implied" in five benchmark documents);
+- the salience check's arguments (Allen 3 → 4 of 10 key claims hold, Satish 3 → 4 of 6);
+- the benchmark sentence target. The sort check used to hold every benchmark sentence to 90fa8b3. That invariant is lifted, so it now holds them to `checks/targets/sentences-benchmark.json`, which a change re-records on purpose (`node checks/claim-sort.test.mjs --write`). Four benchmark documents moved: 61 sentences up a rung.

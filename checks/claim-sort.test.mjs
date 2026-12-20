@@ -3,9 +3,13 @@
 // prescriptive or unsupportable, and sorting moves nothing the engine judged.
 //
 //   1. The sort's rules on stated cases, the change set's own examples first.
-//   2. Acceptance standard 1 on the benchmark documents: the same sentences
-//      judged, each at the same tier and rung, as at 90fa8b3
-//      (checks/targets/sentences-90fa8b3.json, hashes only).
+//   2. The benchmark documents' sentences, each at the tier and rung recorded
+//      in checks/targets/sentences-benchmark.json (hashes only). Through the
+//      claim-unit change set this held every sentence to 90fa8b3 (acceptance
+//      standard 1, sentences-90fa8b3.json). The evidence-detection change set
+//      lifted that invariant (Kyle, Dec. 20): a change that moves a sentence
+//      on purpose re-records the target in the same commit,
+//        node checks/claim-sort.test.mjs --write
 //   3. Every sentence of the body has one outcome: the judged ones a sort, the
 //      dropped ones a rule, recorded as offset and length with no text.
 //   4. Disclosed absence holds the line: nothing that admits missing evidence
@@ -19,7 +23,7 @@
 // A document whose file is absent (gitignored fixtures in CI) is a SKIP.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT } from './lib/corpus.mjs'
 import { sha, sentenceRow, compareRows } from './lib/sentences.mjs'
@@ -32,6 +36,7 @@ import { splitSentences } from '../src/engine/extractClaims.js'
 import { segmentDocument } from '../src/engine/measure/segment.js'
 import { sortSentence, isAdmittedAbsence, SORTS } from '../src/engine/claims/sort.js'
 import { scoreDocument } from '../src/engine/scoreDocument.js'
+import { engineCommit } from './lib/engine-rows.mjs'
 
 let ok = true
 const check = (name, pass, detail = '') => {
@@ -64,7 +69,10 @@ for (const [text, extra, want] of CASES) {
 check('sort: an admitted absence is read as one', isAdmittedAbsence('We did not measure noise.') && !isAdmittedAbsence('Noise may matter.'))
 
 // ── the documents, read as the corpus audit reads them ───────────────────────
-const target = JSON.parse(readFileSync(join(ROOT, 'checks', 'targets', 'sentences-90fa8b3.json'), 'utf8'))
+const TARGET = join(ROOT, 'checks', 'targets', 'sentences-benchmark.json')
+const WRITE = process.argv.includes('--write')
+const target = JSON.parse(readFileSync(TARGET, 'utf8'))
+const recorded = {}
 
 const docs = benchmarkDocs()
 
@@ -77,7 +85,9 @@ for (const doc of docs) {
   if (!got) { console.log(`SKIP ${doc.id} — file absent`); continue }
   const want = target.docs[doc.id]
   const refused = gate(got.text, got.mode)
-  if (refused || !want || want.status !== 'ok') { check(`still refused as at 90fa8b3 [${doc.id}]`, !want || want.status === (refused || 'ok'), `${refused} vs ${want?.status}`); continue }
+  if (refused) recorded[doc.id] = { status: refused }
+  if (!WRITE && (refused || !want || want.status !== 'ok')) { check(`still refused as recorded at ${target.engine} [${doc.id}]`, !want || want.status === (refused || 'ok'), `${refused} vs ${want?.status}`); continue }
+  if (refused) continue
   ran++
   if (doc.id === 'gold:fixture-b-pew-html') pewText = got
   const route = routeDocument(got.text, { sourceUrl: got.sourceUrl })
@@ -87,8 +97,11 @@ for (const doc of docs) {
 
   // 2
   const now = { status: 'ok', textSha: sha(got.text).slice(0, 24), s: sentenceRow(result).map((x) => x.slice(0, 3)) }
-  const diff = compareRows({ ...want, s: want.s.map((x) => [...x, null, 0]) }, { ...now, s: now.s.map((x) => [...x, null, 0]) })
-  check(`every sentence's tier and rung as at 90fa8b3 [${doc.id}]`, !diff, diff && `${diff.kind}: ${diff.detail}`)
+  recorded[doc.id] = now
+  if (!WRITE) {
+    const diff = compareRows({ ...want, s: want.s.map((x) => [...x, null, 0]) }, { ...now, s: now.s.map((x) => [...x, null, 0]) })
+    check(`every sentence's tier and rung as recorded at ${target.engine} [${doc.id}]`, !diff, diff && `${diff.kind}: ${diff.detail}`)
+  }
   sentences += result.claims.length
 
   // 3
@@ -132,5 +145,12 @@ if (pewText) {
   check('the sort is the same under every rubric, sentence by sentence', route && ks.length > 0 && ks.every((k) => sorts.every((m) => m.get(k) === sorts[0].get(k))))
 }
 
+if (WRITE) {
+  writeFileSync(TARGET, JSON.stringify({
+    _comment: 'Every judged sentence of the benchmark documents: per sentence [sha256(text) first 16, tier, rung], in document order. Written by node checks/claim-sort.test.mjs --write. Hashes only: fixture text stays out of the public repo. A change that moves a sentence on purpose re-records it in the same commit (evidence-detection change set; the claim-unit baseline is sentences-90fa8b3.json).',
+    engine: engineCommit(), docs: { ...target.docs, ...recorded },
+  }) + '\n')
+  console.log(`WROTE checks/targets/sentences-benchmark.json at engine ${engineCommit()} (${Object.keys(recorded).length} documents recorded)`)
+}
 if (!ok) { console.error('\nclaim sort checks failed.'); process.exit(1) }
 console.log('\nclaim sort checks passed.')

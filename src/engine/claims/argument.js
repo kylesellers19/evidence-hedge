@@ -164,7 +164,8 @@ export function backgroundOf(salience, evidence) {
  * its stats row and its lead: a claim said several ways is one claim. A claim
  * whose every statement describes a method is not judged and not counted;
  * advice with no study is counted apart (adviceNoStudy). A claim that fails
- * takes the most serious level of any of its statements (severity.js), and
+ * takes the most serious level of any of its statements (severity.js; the
+ * roll-up is PROVISIONAL — not ratified, brief-headline Part B), and
  * one that fails both tests counts under both, as a sentence with two flags
  * does. unleveled counts failing claims with no flagged statement, which
  * should not happen (check:severity holds it at zero). Read-only; The List's

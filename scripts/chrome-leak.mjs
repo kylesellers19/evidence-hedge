@@ -142,10 +142,12 @@ function measure(doc, text) {
 
   // Every claim-set sentence's tests.
   const testsOf = new Map()
+  const nearOf = new Map() // the furniture rules beside a sentence, for reading which drive test (b)
   for (const c of r.claims) {
     if (!c.claimId) continue
     const t = patternRules(c.text, rubricId)
-    if (furniture(droppedAt.get(c.k - 1)) || furniture(droppedAt.get(c.k + 1))) t.push('sentence-neighbor')
+    const near = [droppedAt.get(c.k - 1), droppedAt.get(c.k + 1)].filter(furniture).map((x) => x.replace(/^low-likelihood:/, ''))
+    if (near.length) { t.push('sentence-neighbor'); nearOf.set(c.k, near) }
     if (reader) {
       const b = reader.beside(c.text)
       if (b == null) unlocated++
@@ -158,7 +160,11 @@ function measure(doc, text) {
   const ranked = r.salience?.ranked || []
   const key = ranked.filter((x) => x.key)
   const unitOf = new Map(r.units.map((u) => [u.id, u]))
-  const keyRows = key.map((x) => { const u = unitOf.get(x.id); return { rank: x.rank, k: u.canonical, tests: unitTests(u) } })
+  const keyRows = key.map((x) => {
+    const u = unitOf.get(x.id)
+    const near = [...new Set(u.members.flatMap((m) => nearOf.get(m.k) || []))]
+    return { rank: x.rank, k: u.canonical, tests: unitTests(u), ...(near.length ? { near } : {}) }
+  })
   const allLeak = r.units.filter((u) => unitTests(u).length).length
 
   // Part B: the candidates' inputs, and the rebuilt outcomes against the engine's counts.
@@ -242,6 +248,8 @@ function leakSummary(rows) {
     documentsWithALeak: el.filter((d) => d.keyLeak > 0).length, documentShare: r4(el.length ? el.filter((d) => d.keyLeak > 0).length / el.length : null),
     allClaims: units, allLeaking: allLeak, allRate: r4(units ? allLeak / units : null),
     keyClaimsByTest: byTest,
+    // Which removed furniture sits beside the key claims test (b) caught (rows from the detail pass on).
+    keyNeighborRules: el.reduce((m, d) => { for (const k of d.key) for (const r of k.near || []) m[r] = (m[r] || 0) + 1; return m }, {}),
     // Test (a) alone and test (b) alone, for reading which side drives the rate.
     patternOnly: el.reduce((m, d) => m + d.key.filter((k) => k.tests.some((t) => !t.endsWith('neighbor'))).length, 0),
     neighborOnly: el.reduce((m, d) => m + d.key.filter((k) => k.tests.some((t) => t.endsWith('neighbor'))).length, 0),

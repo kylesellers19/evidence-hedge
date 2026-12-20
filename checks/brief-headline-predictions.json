@@ -31,5 +31,22 @@
   "also_measured_in_the_same_run": {
     "part_b": "Per document, the three candidate top lines' inputs: the most serious level present, the count at it, the furthest steps, whether breadth drops its number, whether breadth's number equals the box's count of claims that hold (a coincidence, not a restatement), and whether the worst claim is a key claim or itself leaks.",
     "part_c": "Per document, advice with no study as a share of the claims the box could count, against EXCLUDED_SHARE_PROMINENCE 0.20."
+  },
+  "reading": {
+    "run": "bh-D (AEC and benchmark, 1,873 documents read, 1,850 with an argument) and bh-D-peer (150 papers), engine df16092; detail pass bh-D-detail / bh-D-peer-detail over the documents with a leak reproduced every test.",
+    "rate": {
+      "all": 0.058,
+      "keyClaims": 7569,
+      "leaking": 439,
+      "documentsWithALeak": 0.1811,
+      "everyClaim": 0.04,
+      "aec": 0.0571,
+      "benchmark": 0.2,
+      "peer": 0.0739
+    },
+    "decision": "Above CHROME_LEAK_MAX (0.058 > 0.02): the main-claim constants (SALIENCE in src/engine/claims/salience.js) are not offered for ratification.",
+    "drivers": "Among the 439 leaking key claims (a claim can count twice): beside a removed title line 151, beside an author block (correspondence, affiliation, contributors) 85, a kept heading or figure caption 68, beside a caption 61, beside a call to action 35, contents line 24, copyright 22.",
+    "after_the_run_not_deciding": "Counting only pattern matches, reader chrome neighbors and call-to-action, copyright, boilerplate, navigation, self-description or byline neighbors: 146 of 7,569 (0.0193); papers 11 of 1,002 (0.011). Defined after the run; it decides nothing.",
+    "report": "checks/reports/brief-headline/chrome-leak-bh-D.json; docs/claim-unit/brief-headline.md"
   }
 }

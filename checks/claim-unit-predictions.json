@@ -105,6 +105,22 @@
     "recordedBy": "Kyle, Dec. 19, 2026: provisional until Gate 3 (I4 precision unmeasured); threshold dependency recorded (holds at 3.75, 4.0, 4.25; reverses at 4.5, a small-base reversal, not a contradiction; the threshold is in the ratification table); opinion unresolved for that type (passes by 0.02).",
     "halfWrong": "The detector misses proportionally more of marketing's restatement, but marketing restates less in total (4.6% against 9.2%): the premise that marketing inflates its own denominator through repetition does not hold (Kyle)."
    }
+  },
+  "P7": {
+   "stated": "Documents with a detected reference list show a materially higher citation rate than documents without one (Kyle). If they do not, citation detection is not working and Part E moves ahead of Part C.",
+   "added": "2026-12-19, after the missed-merge reading (c81093c) and before any per-document citation or reference-list figure was computed (Kyle, the 4.4% escalation)",
+   "measure": "AEC corpus documents with a claim set (ids aec:…, one row per text), engine at the claim-unit branch (claim-set sentences: sort claim or prescriptive). A document's citation rate: its claim-set statements with at least one external citation link (linkEvidence: marker, footnote, hyperlink or source caption) divided by its claim-set statements. Detected reference list: segmentDocument cut a reference list (one or more entries passed to linkEvidence as the reference list). Compared: the mean citation rate of documents with a detected list (A) and without one (B).",
+   "decision": "Supported if A is at least twice B, A − B is at least 0.05, and the 95% interval of A − B (2,000 bootstrap resamples of documents within each group, seed 20261219) lies wholly above zero. Contradicted if A is less than twice B or A − B is less than 0.05 (point estimates). Otherwise not resolved.",
+   "alsoReported": "Per report type: external citations per statement, the share of statements with one, and documents with none. The same split against the structural disclosure markers (a numbered reference list, DOI density, IMRaD headings), each read before the reference-list cut (on the text the engine receives) and after it (on the body and the references it keeps). Marker links resolved against unresolved; citation tokens found but not routed (proximity); superscript markers in statements; documents with a reference list of 20 or more entries and no cited statement.",
+   "fixedBeforeTheRun": {
+    "materialRatio": 2,
+    "materialDifference": 0.05,
+    "bootstrap": {
+     "resamples": 2000,
+     "seed": 20261219
+    },
+    "population": "aec: documents with a claim set, one row per text"
+   }
   }
  },
  "stopRule": "Any contradiction stops the session and is reported. Measures above are this session's reading of the stated predictions; Kyle may correct a measure before the Part G run, never after."

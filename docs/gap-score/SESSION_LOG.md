@@ -10,8 +10,8 @@ Read this first after a compaction. It holds the baseline, every constant and ho
 - [x] Part B: the ceiling table
 - [x] Part C: what each citation points at
 - [x] Part D: the gap, the corpus run, predictions against outcomes (run gs-D)
-- [ ] Part E: the brief, the Method page, statements
-- [ ] Completion report
+- [x] Part E: the brief, the Method page, statements
+- [x] Completion report (`COMPLETION_REPORT.md`)
 
 ## Baseline
 
@@ -136,6 +136,24 @@ It is out of the brief's claim count (`claimCountsOf`) and out of the gap's clai
 **D23. A bug in the own-work test, fixed before run gs-D.** The test read `attribution.strength`, which a claim's attribution does not carry (it carries `confidence`), so a confident own-current attribution never counted as work of its own. The fix moves documents from no_own_study to design_undetermined. Part A's figures are re-read from run gs-D. Run gs-A's figures stand in this log as what the code read before the fix.
 
 **D24. A label, changed after run gs-D.** A claim held to the weakest of several studies was labeled `weakest` in place of a design. It now carries the weakest study's design and a `weakest` flag, so the brief can name the design. No gap changes, and the corpus rows still read `weakest` (`scripts/sentence-baseline.mjs`), so run gs-D's report stands as written.
+
+**D25. Another label, changed after run gs-D.** A model's claim about the world has a limit of none, the same as a claim with nothing behind it. On that tie the brief now names the model ("four steps past what its model can show") rather than "nothing behind it". No gap changes. In run gs-D's report those claims sit in the "nothing behind it" cells. P2's reading does not turn on them: the survey cell never ties with nothing, and 80 documents of models could not move 60,739 steps.
+
+**D26. The brief (Part E).** These are the choices where the prompt left the form open:
+- The headline is one sentence that states the worst gap in words and names what sets the limit ("Its furthest claim asserts a cause, two steps past what its one-time survey can show."). The claim is quoted under it rather than inside it. The earlier 15-word limit cannot hold a claim's kind, a distance and a design, so the headline runs to about 20 words.
+- `summary.verdict`, the count sentence, stays as a description in the stats row. The severity and verdict-binding checks still bind it.
+- The top box leads with the worst gap ("Two steps past"), with the median and the share of claims that hold beside it as a description. The furthest claim is not repeated in the box.
+- The verdict mark encodes 1 less the worst gap over its scale's maximum; ParticleMark is unchanged.
+- The brief shows the primary reading only. The Method page names the two readings the primary was chosen over and says which the brief shows.
+- "What the Method page states" is read both ways (rule 3): the brief's design line states this document's design and what it permits, and the Method page lists every design and what it permits.
+- The copy lives in `src/engine/gapCopy.js`, so `check:gap` can hold every string.
+
+**D27. Statements.** The evidence section counts sentences; its counts now say "statements". One line under its dek: "Each statement is one sentence: a claim said three times is one claim in the count above and three statements here." Label only, no number moves. Fixture A's recorded dek (`checks/targets/evidence-section-fixture-a.json`) is relabeled to match.
+
+**D28. The no-truth rule, held.**
+- The disclaimer: "This measures how far a claim goes past what its evidence could show. It does not say whether the claim is true." It is on the brief's gap section and the Method page.
+- `TRUTH_WORDS` lists the words that would put a claim's truth in question.
+- `check:gap` holds every gap string over the gold corpus and the fixtures, and the rendered section and Method page, against `TRUTH_WORDS` and the words kept from readers, with the disclaimer the one exception. It also holds the code comments in gap.js, gapCopy.js and GapSection.jsx.
 
 ## Part A: validation (computed; report `checks/reports/gap-score/partA-design.json`)
 

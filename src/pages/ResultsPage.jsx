@@ -11,6 +11,7 @@ import { ENGINE_VERSION } from '../engine/version.js'
 import RubricProvenance from '../components/results/RubricProvenance.jsx'
 import VerdictMark from '../components/results/VerdictMark.jsx'
 import AddToList from '../components/results/AddToList.jsx'
+import GapSection from '../components/results/GapSection.jsx'
 import EvidenceSection from '../components/results/EvidenceSection.jsx'
 import { briefTop, statsLabels, levelParts, notCountedParts, adviceClaims, METHOD, ANCHORS, standardAnchor } from '../components/results/briefTop.js'
 
@@ -56,7 +57,7 @@ export default function ResultsPage() {
 
       {/* ── Verdict mark — the top layer: the quality-encoding sphere ────── */}
       {top.verdictBox && (
-        <VerdictMark whole={result.argument?.eligible ? result.whole : null} box={top.verdictBox} rubricId={standard.id} />
+        <VerdictMark whole={'mark' in top.verdictBox ? (top.verdictBox.mark == null ? null : { value: top.verdictBox.mark }) : result.argument?.eligible ? result.whole : null} box={top.verdictBox} rubricId={standard.id} />
       )}
 
       {/* ── Kicker, then the title block: what it was read as and the standard
@@ -79,8 +80,15 @@ export default function ResultsPage() {
       <h1 className="font-serif text-3xl sm:text-4xl font-medium leading-tight tracking-tight text-gray-900 mt-5">
         {top.headline}
       </h1>
+      {top.headlineClaim && <blockquote className="eh-brief-claim">“{top.headlineClaim}”</blockquote>}
+      {top.design && (
+        <p className="eh-brief-dek">
+          {top.design} <Link to={toMethod(ANCHORS.designs)}>What each kind of study can show</Link>
+        </p>
+      )}
       {top.dek && <p className="eh-brief-dek">{top.dek}</p>}
       <div className="eh-stats">
+        {top.counts && <p className="eh-stats-note">{top.counts}</p>}
         <p className="eh-stats-row">
           <span><b>{st.claims}</b> <Link to={toMethod(L.claims[1])}>{L.claims[0]}</Link></span>
           <span><b>{st.strong}</b> <Link to={toMethod(L.strong[1])}>{L.strong[0]}</Link></span>
@@ -121,6 +129,14 @@ export default function ResultsPage() {
       </div>
 
       <hr className="brief-rule" />
+
+      {/* ── The gap — how far each key claim goes past its evidence (gap-score Part E) ── */}
+      {result.gap && (
+        <>
+          <GapSection result={result} />
+          <hr className="brief-rule" />
+        </>
+      )}
 
       {/* ── Evidence section — what each claim stands on (docs/evidence-section.md) ── */}
       {result.claims?.length > 0 && (

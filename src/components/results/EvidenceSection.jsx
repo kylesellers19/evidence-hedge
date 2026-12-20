@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { buildEvidenceSection, VERDICTS, LEVEL_LABELS } from '../../engine/evidenceSection.js'
+import { buildEvidenceSection, VERDICTS, LEVEL_LABELS, STATEMENTS_LINE } from '../../engine/evidenceSection.js'
 import '../../styles/evidence-section.css'
 
 // What each claim stands on: the brief's evidence section (docs/evidence-section.md).
@@ -107,6 +107,7 @@ export default function EvidenceSection({ result, rubric, pages }) {
     <section className="es" aria-labelledby="es-title">
       <h2 id="es-title" className="es-title">What each claim stands on</h2>
       <p className="es-dek">{s.dek}</p>
+      <p className="eh-stats-note">{STATEMENTS_LINE}</p>
 
       {/* 1. How much of this stands on anything? */}
       <div className="es-bar" role="img" aria-label={segs.map((g) => `${g.n} ${g.label}`).join(', ')}>
@@ -169,11 +170,11 @@ export default function EvidenceSection({ result, rubric, pages }) {
 
       {/* 3. Where are they? */}
       <h3 className="es-h">Where they are</h3>
-      <p className="es-key"><i aria-hidden="true" />a claim that needs checking</p>
+      <p className="es-key"><i aria-hidden="true" />a statement that needs checking</p>
       <div className="es-pages">
         {s.where.places.map((p) => (
           <button key={p.key} type="button" className="es-pg" aria-pressed={p.key === place} onClick={() => setPlace(p.key)}
-            aria-label={`${p.label}: ${p.claims.length ? `${p.needs} of ${plural(p.claims.length, 'claim', 'claims')} ${p.needs === 1 ? 'needs' : 'need'} checking` : 'no claims'}`}>
+            aria-label={`${p.label}: ${p.claims.length ? `${p.needs} of ${plural(p.claims.length, 'statement', 'statements')} ${p.needs === 1 ? 'needs' : 'need'} checking` : 'no statements'}`}>
             {p.claims.map((i) => {
               const c = s.claims[i]
               return <span key={i} className="es-ln" data-v={c.needs ? 'needs' : c.verdict} style={{ width: `${62 + ((i * 37) % 38)}%` }} />
@@ -185,9 +186,9 @@ export default function EvidenceSection({ result, rubric, pages }) {
       {P && (
         <div className="es-panel" aria-live="polite">
           <p className="es-count">
-            {P.claims.length === 0 ? `${P.label}: no claims.`
-              : P.needs === 0 ? `${P.label}: none of its ${plural(P.claims.length, 'claim', 'claims')} ${P.claims.length === 1 ? 'needs' : 'need'} checking.`
-                : `${P.label}: ${P.needs} of ${plural(P.claims.length, 'claim', 'claims')} ${P.needs === 1 ? 'needs' : 'need'} checking${seriousOf(P)}.`}
+            {P.claims.length === 0 ? `${P.label}: no statements.`
+              : P.needs === 0 ? `${P.label}: none of its ${plural(P.claims.length, 'statement', 'statements')} ${P.claims.length === 1 ? 'needs' : 'need'} checking.`
+                : `${P.label}: ${P.needs} of ${plural(P.claims.length, 'statement', 'statements')} ${P.needs === 1 ? 'needs' : 'need'} checking${seriousOf(P)}.`}
           </p>
           {P.example != null && <Example c={s.claims[P.example]} />}
         </div>
@@ -218,7 +219,7 @@ export default function EvidenceSection({ result, rubric, pages }) {
         <div className="es-panel" aria-live="polite">
           {R.examples.length
             ? R.examples.map((i) => <Example key={i} c={s.claims[i]} />)
-            : <p className="es-ex">{R.claims === 1 ? '1 claim leans on this.' : `${R.claims} claims lean on this.`}</p>}
+            : <p className="es-ex">{R.claims === 1 ? '1 statement leans on this.' : `${R.claims} statements lean on this.`}</p>}
         </div>
       )}
     </section>

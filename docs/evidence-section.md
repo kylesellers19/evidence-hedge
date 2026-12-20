@@ -87,3 +87,8 @@ Added 2026-11-30 (fix S, `checks/severity-predictions.json`):
 - **A page's panel counts its serious claims** after its needs-checking count: "Page 21: 4 of 12 claims need checking, 1 of them serious." With one claim that needs checking: ", and it is serious."
 - **The "Show all" list stays in document order**, each claim with its level; the order by level is the check-first list's job.
 - **The dek and the bar do not change.** The headline above the section says how many of the flagged are serious, and the line under the stats row splits them by level.
+
+Added 2026-12-20 (gap score, Part E; `docs/gap-score/SESSION_LOG.md` D27):
+
+- **The section counts statements.** It always counted sentences; its counts now say so: "142 of 231 statements are stated as fact with nothing cited", "Page 21: 4 of 12 statements need checking", "1 statement leans on this", "24 more statements describe its methods and aren’t judged". One line under the dek relates them to the headline's claims: "Each statement is one sentence: a claim said three times is one claim in the count above and three statements here." Label only: no number moves, and Fixture A's recorded dek is relabeled to match.
+- **The headline above the section is the gap** ("Its furthest claim asserts a cause, two steps past what its one-time survey can show"); the count sentence it replaced sits in the stats row. A gap section between the stats row and this section lists each key claim's distance.

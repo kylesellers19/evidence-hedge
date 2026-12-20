@@ -1097,6 +1097,32 @@
   max-width: 62ch;
 }
 
+/* The gap (gap-score Part E): the furthest claim quoted under the headline,
+   and each key claim's distance in the gap section. */
+.eh-brief-claim {
+  margin: 12px 0 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--eh-hairline);
+  font: 400 16px/1.5 var(--eh-serif);
+  color: var(--eh-ink);
+}
+.eh-gap-list {
+  list-style: decimal;
+  margin: 14px 0 6px;
+  padding-left: 22px;
+  font: 400 15px/1.5 var(--eh-serif);
+  color: var(--eh-ink);
+}
+.eh-gap-list li { margin: 0 0 10px; }
+.eh-gap-list li[data-furthest] q { font-weight: 600; }
+.eh-gap-line {
+  display: block;
+  font: 400 12px/1.5 var(--eh-sans);
+  color: var(--eh-ink-soft);
+}
+.eh-design-list { margin: 12px 0; padding-left: 20px; }
+.eh-design-list li { margin: 0 0 6px; }
+
 /* ── Method: what makes a 1 through a 10 ──────────────────────────────────
    One entry per whole number, 10 down to 1, each its own anchor
    (#score-N) that a score on a brief or The List links to. */

@@ -38,6 +38,10 @@ export const VERDICTS = [
 const NEEDS = new Set(VERDICTS.filter((v) => v.needs).map((v) => v.key))
 /** A claim's level, as the section names it beside the claim. */
 export const LEVEL_LABELS = { serious: 'Serious', moderate: 'Moderate', minor: 'Minor' }
+// This section counts sentences, called statements (gap-score Part E,
+// label only): a claim said three times is one claim in the headline's count
+// and three statements here.
+export const STATEMENTS_LINE = 'Each statement is one sentence: a claim said three times is one claim in the count above and three statements here.'
 export const GATED_SENTENCE = 'Written from experience, so no claim here owes a source.'
 export const CHECK_FIRST = 6   // PROVISIONAL — not ratified (3 shown, then 3 more)
 export const PARTS = 12        // twelfths of pasted text
@@ -430,15 +434,15 @@ function inTurn(list) {
 // The dek: the largest problem first, then the second.
 function dekOf(counts, total) {
   const said = {
-    fact: [(n) => `${n} of ${total} claims ${n === 1 ? 'is' : 'are'} stated as fact with nothing cited.`, (n) => `Another ${n} ${n === 1 ? 'is' : 'are'} stated as fact with nothing cited.`],
-    overstates: [(n) => `${n} of ${total} claims ${n === 1 ? 'says more than the source it cites' : 'say more than the source they cite'}.`, (n) => `Another ${n} ${n === 1 ? 'says more than the source it cites' : 'say more than the source they cite'}.`],
+    fact: [(n) => `${n} of ${total} statements ${n === 1 ? 'is' : 'are'} stated as fact with nothing cited.`, (n) => `Another ${n} ${n === 1 ? 'is' : 'are'} stated as fact with nothing cited.`],
+    overstates: [(n) => `${n} of ${total} statements ${n === 1 ? 'says more than the source it cites' : 'say more than the source they cite'}.`, (n) => `Another ${n} ${n === 1 ? 'says more than the source it cites' : 'say more than the source they cite'}.`],
   }
   const problems = ['fact', 'overstates'].filter((k) => counts[k] > 0).sort((a, b) => counts[b] - counts[a])
-  if (!problems.length) return total === 1 ? 'Its one claim doesn’t need checking.' : `None of its ${total} claims needs checking.`
+  if (!problems.length) return total === 1 ? 'Its one statement doesn’t need checking.' : `None of its ${total} statements needs checking.`
   return problems.map((k, i) => said[k][i === 0 ? 0 : 1](counts[k])).join(' ')
 }
 
 function methodsLine(n) {
   if (!n) return null
-  return n === 1 ? '1 more sentence describes its methods and isn’t judged.' : `${n} more sentences describe its methods and aren’t judged.`
+  return n === 1 ? '1 more statement describes its methods and isn’t judged.' : `${n} more statements describe its methods and aren’t judged.`
 }

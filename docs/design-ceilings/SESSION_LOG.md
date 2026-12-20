@@ -39,6 +39,9 @@ A parallel session today built, on branch `gap-score` off cc9b745 (commits 337f4
 
 - **D9. `documentLayout` memory fix (engine, same output).** Shard 5 of dc-B ran out of memory at 10 GB on aec:top100/aecom/ferry-technical-analysis (916,205 characters). `documentLayout` alone took 7,039 MB on it, on the baseline engine too: it built the collapsed text one character at a time and sliced each line from the growing string, so every line pinned its own full copy of the document so far. Part B's second layout (the furniture-free one) doubled that. The text is now built from pieces and joined once, with each line cut from the finished text: 19 MB on the same report. Output is identical (norm, paragraph starts, lines, headings, paragraphAt at four points) on all 2,033 corpus texts (2,018 together plus the 15 over 400,000 characters one per process), plus seven synthetic edge cases. No recorded number can move.
 
+- **D10. Part F: citation targets are gap-score's, with one reading added.** `src/engine/design/targets.js` from 337f48b. Each link is `design_stated` (the citing sentence names the design), `design_inferable` (the reference entry, note or source line names a journal or document type that fixes it) or `design_unknown`, beside `own-study`, `self` and `none`. UNKNOWN_TARGET_DISCOUNT = **0.5**, PROVISIONAL: a stated default, since nothing computable says how much a citation of unknown design is worth (separating papers from reports does not). An unknown design sits half a step below `associate`. Sensitivity at 0 and 1 is reported and chooses nothing. **The publisher's own earlier work gets no independence credit**: it is its own source class (`self`), never counted as independent support, and takes the unknown-design ceiling whatever design it states, since only the publisher says what that design was. A second reading gives it nothing (`self: 'none'`). **Not built, logged as a gap: whether a cited work says what it is cited for.** The engine cannot see the cited work. No output may imply that it can, and the copy says "the design its source states" or "a source whose design is not stated", never "the source shows".
+- **D11. Part G: the roll-up is gap-score's.** Per claim unit, its strongest statement's assertion (describe 0, associate 1, change 2, cause 3; advice weak 1, strong 2) against the most permissive support it has (own study by Part E's table, cited work by D10, nothing at −1 or 0). The gap is asserted less ceiling, never below 0, so the maximum is 4 on the claim scale and 2 on the advice scale. The verdict is the largest gap among the argument's key claims, with that claim named, beside the median and every key claim's gap. NOT INTERPRETABLE, with the reason, when the design is undetermined, the document speaks from experience, there are fewer than three claims, or a key claim rests on an own study whose design could not be read. Second readings are computed beside the primary and never pooled: the secondary design mapping, an unattributed statement resting on nothing, a hedge lowering the assertion one step, the literal maximum for uncited claims in a no-study document, "studies show" given nothing, discount 0 and 1, and self given nothing. The share that holds stays a description and is no longer a verdict. The 0–10 number is not this engine's verdict; it is still computed because The List keeps it until the claim-unit Part G re-run.
+
 ## Runs
 
 ### Run dc-A (Part A), predictions written before it
@@ -122,6 +125,16 @@ Predictions: **B-P1 holds** (5.8%, between 4% and 8%). **B-P2 holds** (title-lin
 - The sweep, for information only: agreement 0.865 at 0.50 and 0.55 (52 papers), 0.875 at 0.60 and 0.65 (48), 1.00 at 0.70 to 0.80 (7), 1.00 at 0.85 (4), none above.
 - Agreement between two passages of one paper is not accuracy: both can share an error, and the reader's cues were developed on these papers (in-sample).
 - Predictions: **D-P1 holds** (7 papers; 1.00). **D-P2 holds** (0.814). D-P3 and D-P4 are read from the Part G corpus run.
+
+### Part G corpus run (tags dc-G, dc-G-peer), predictions written before it
+
+The prompt's predictions, stated as given:
+- **G-P1.** Most AEC documents are at or near the maximum gap (near: worst ≥ max − 1 on the claim scale, = max on advice), among those whose gap can be read.
+- **G-P2.** cross_sectional_survey is the most common determinable design, and causal claims on it are the largest single source of gap.
+- **G-P3.** design_undetermined is above 40% of AEC documents.
+- **G-P4.** Papers separate from firm reports better on worst gap than the retired share did (AUC of worst gap above the share's, paired, with the interval of the difference above zero).
+
+What I expect, written down because gap-score's run (gs-D, at DESIGN_CONFIDENCE_MIN 0.50, with its method rule) is already known to me, so these are not blind: G-P1 contradicted again, 30% to 45% near the maximum; G-P2's first half holds and its second does not (a claim with nothing behind it, `none`, contributes the most steps); G-P3 holds, at 50% or more at 0.70; G-P4 contradicted (worst-gap AUC under 0.6, below the shares). A coverage note: at 0.70, papers whose design is stated once will be design_undetermined, so the paper side of G-P4 shrinks and its comparison is over the documents both measures can read.
 
 ## Where I am
 

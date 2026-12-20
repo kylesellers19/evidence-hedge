@@ -27,6 +27,7 @@ import { gradeEvidence } from './gradeEvidence.js'
 import { ownStudyContext, inDocumentSupport } from './inDocument.js'
 import { furnitureFree } from './claims/furniture.js'
 import { readDesign } from './design/read.js'
+import { buildGap } from './gap.js'
 import { detectMismatch } from './detectMismatch.js'
 import { PATTERN_META, FLAG_ORDER } from './patterns.js'
 import { runSignals } from './signals/index.js'
@@ -355,6 +356,12 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
       sortCounts: sortTally,
     },
   }
+  // ── The gap (design-ceilings Parts F and G): how far each key claim goes
+  // past what its evidence design permits, read last from the result and
+  // changing nothing in it. It never says whether a claim is true: the finding
+  // is the distance between what was asserted and what the study supports
+  // (gap.js, gapCopy.js; check:gap holds the copy).
+  result.gap = buildGap(result)
   return result
 }
 

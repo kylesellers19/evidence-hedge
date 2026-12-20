@@ -247,6 +247,7 @@ const GAP_VARIANTS = {
   unnamedNone: { unnamed: 'none' },
   discount0: { discount: 0 },
   discount1: { discount: 1 },
+  selfNone: { self: 'none' },
 }
 function gapRow(r) {
   const out = {}
@@ -269,6 +270,7 @@ function gapRow(r) {
       }
       out.tally = t
       out.scored = g.claims.length
+      out.supports = g.supports
     }
   }
   return out

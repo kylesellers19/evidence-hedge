@@ -40,7 +40,7 @@ import { sha } from '../checks/lib/sentences.mjs'
 
 const arg = (name, dflt = null) => { const i = process.argv.indexOf(`--${name}`); return i < 0 ? dflt : process.argv[i + 1] }
 const OUT = join(ROOT, 'checks', 'data', 'audit')
-const REPORTS = join(ROOT, 'checks', 'reports', 'brief-headline')
+const REPORTS = join(ROOT, 'checks', 'reports', arg('reports') || 'brief-headline')
 const PRED = JSON.parse(readFileSync(join(ROOT, 'checks', 'brief-headline-predictions.json'), 'utf8'))
 const CHROME_LEAK_MAX = PRED.CHROME_LEAK_MAX.value
 

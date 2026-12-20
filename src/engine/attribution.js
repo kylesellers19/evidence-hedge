@@ -277,23 +277,37 @@ function speakerOf(text) {
  */
 export function documentLayout(body) {
   const raw = body || ''
-  let norm = ''
+  // The collapsed text is built from pieces and joined once, and each line is
+  // cut from the finished text. Slicing a line from the growing string instead
+  // pinned a full copy of the document so far to every line: 7 GB on a
+  // 916,000-character report (design-ceilings D9, carried by D14). Same output.
+  const parts = []
+  let len = 0
   const paraStarts = [0]
-  const lines = [] // { start, text }
-  let lineStart = 0
+  const starts = [0]
+  const ends = []
   let i = 0
   while (i < raw.length) {
     if (/\s/.test(raw[i])) {
       let j = i
       let newlines = 0
       while (j < raw.length && /\s/.test(raw[j])) { if (raw[j] === '\n') newlines++; j++ }
-      if (newlines >= 1) { lines.push({ start: lineStart, text: norm.slice(lineStart).trim() }); lineStart = norm.length + 1 }
-      if (newlines >= 2) paraStarts.push(norm.length + 1)
-      norm += ' '
+      if (newlines >= 1) { ends.push(len); starts.push(len + 1) }
+      if (newlines >= 2) paraStarts.push(len + 1)
+      parts.push(' ')
+      len++
       i = j
-    } else { norm += raw[i]; i++ }
+    } else {
+      let j = i + 1
+      while (j < raw.length && !/\s/.test(raw[j])) j++
+      parts.push(raw.slice(i, j))
+      len += j - i
+      i = j
+    }
   }
-  lines.push({ start: lineStart, text: norm.slice(lineStart).trim() })
+  const norm = parts.join('')
+  ends.push(norm.length)
+  const lines = starts.map((start, n) => ({ start, text: norm.slice(start, ends[n]).trim() })) // { start, text }
   const headings = lines
     .filter((l) => l.text && l.text.length <= HEADING_MAX_CHARS)
     .map((l) => ({ start: l.start, text: l.text, kind: (SECTION_KINDS.find(([, re]) => re.test(l.text)) || [])[0] }))

@@ -13,6 +13,8 @@ Evidence Hedge (repo root):
 - `npm run check` (36 check scripts) · `npm run build`
 - `node scripts/weigh-folder.mjs <dir>`: weighs a folder of PDFs (manifest-*.json plus reports/) linked and uploaded, as the AEC corpus in the gitignored `checks/data/aec/`; it caches extracted text in `<dir>/text-cache`. When another session is editing the engine, run it from a `git archive` of the commit with `ENGINE_SHA=<sha>`.
 
+Worktrees (`.claude/worktrees/<name>`): after `git worktree add`, run `sh scripts/worktree-setup.sh` inside the new worktree. It links `node_modules` and `checks/data` and copies `fixtures/cache`; a linked cache fails `check:corpus`, which asks git whether the folder is ignored and gets no answer through a link.
+
 ## Ports
 
 Every Vite config sets `strictPort: true`, so a busy port fails instead of moving.

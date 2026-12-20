@@ -1,0 +1,631 @@
+{
+  "tag": "bh-D-detail",
+  "peerTag": "bh-D-peer-detail",
+  "engine": [
+    "df16092"
+  ],
+  "status": {
+    "ok": 335
+  },
+  "CHROME_LEAK_MAX": 0.02,
+  "decision": "above: the main-claim constants are not offered for ratification",
+  "partD": {
+    "overall": {
+      "documents": 335,
+      "keyClaims": 1600,
+      "leaking": 439,
+      "rate": 0.2744,
+      "documentsWithALeak": 335,
+      "documentShare": 1,
+      "allClaims": 92553,
+      "allLeaking": 5221,
+      "allRate": 0.0564,
+      "keyClaimsByTest": {
+        "demoted-kept": 68,
+        "sentence-neighbor": 374,
+        "cta-guarded": 1,
+        "reader-line-neighbor": 4,
+        "nav-near": 1
+      },
+      "keyNeighborRules": {
+        "title-line": 151,
+        "caption": 61,
+        "call-to-action": 35,
+        "copyright": 22,
+        "correspondence": 43,
+        "contributors": 17,
+        "affiliation": 26,
+        "contents-line": 24,
+        "nav-chrome": 2,
+        "byline-meta": 4,
+        "self-description": 5,
+        "boilerplate": 8
+      },
+      "patternOnly": 69,
+      "neighborOnly": 376
+    },
+    "byCorpus": {
+      "aec": {
+        "documents": 327,
+        "keyClaims": 1575,
+        "leaking": 428,
+        "rate": 0.2717,
+        "documentsWithALeak": 327,
+        "documentShare": 1,
+        "allClaims": 91869,
+        "allLeaking": 5142,
+        "allRate": 0.056,
+        "keyClaimsByTest": {
+          "demoted-kept": 68,
+          "sentence-neighbor": 365,
+          "cta-guarded": 1,
+          "nav-near": 1
+        },
+        "keyNeighborRules": {
+          "title-line": 146,
+          "caption": 58,
+          "call-to-action": 35,
+          "copyright": 22,
+          "correspondence": 43,
+          "contributors": 17,
+          "affiliation": 24,
+          "contents-line": 24,
+          "nav-chrome": 2,
+          "byline-meta": 4,
+          "self-description": 5,
+          "boilerplate": 7
+        },
+        "patternOnly": 69,
+        "neighborOnly": 365
+      },
+      "gold": {
+        "documents": 8,
+        "keyClaims": 25,
+        "leaking": 11,
+        "rate": 0.44,
+        "documentsWithALeak": 8,
+        "documentShare": 1,
+        "allClaims": 684,
+        "allLeaking": 79,
+        "allRate": 0.1155,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 9,
+          "reader-line-neighbor": 4
+        },
+        "keyNeighborRules": {
+          "title-line": 5,
+          "affiliation": 2,
+          "caption": 3,
+          "boilerplate": 1
+        },
+        "patternOnly": 0,
+        "neighborOnly": 11
+      }
+    },
+    "peer": {
+      "documents": 62,
+      "keyClaims": 424,
+      "leaking": 74,
+      "rate": 0.1745,
+      "documentsWithALeak": 62,
+      "documentShare": 1,
+      "allClaims": 17474,
+      "allLeaking": 771,
+      "allRate": 0.0441,
+      "keyClaimsByTest": {
+        "sentence-neighbor": 72,
+        "demoted-kept": 2
+      },
+      "keyNeighborRules": {
+        "correspondence": 21,
+        "affiliation": 21,
+        "contributors": 10,
+        "copyright": 3,
+        "byline-meta": 3,
+        "title-line": 10,
+        "caption": 4,
+        "call-to-action": 2,
+        "boilerplate": 1
+      },
+      "patternOnly": 2,
+      "neighborOnly": 72
+    },
+    "byType": {
+      "hybrid:firm-research": {
+        "documents": 103,
+        "keyClaims": 549,
+        "leaking": 139,
+        "rate": 0.2532,
+        "documentsWithALeak": 103,
+        "documentShare": 1,
+        "allClaims": 31431,
+        "allLeaking": 1657,
+        "allRate": 0.0527,
+        "keyClaimsByTest": {
+          "demoted-kept": 30,
+          "sentence-neighbor": 109,
+          "reader-line-neighbor": 1
+        },
+        "keyNeighborRules": {
+          "call-to-action": 7,
+          "title-line": 35,
+          "correspondence": 13,
+          "caption": 23,
+          "contributors": 1,
+          "affiliation": 7,
+          "boilerplate": 5,
+          "self-description": 2,
+          "contents-line": 12,
+          "copyright": 7,
+          "nav-chrome": 1,
+          "byline-meta": 1
+        },
+        "patternOnly": 30,
+        "neighborOnly": 110
+      },
+      "corporate": {
+        "documents": 82,
+        "keyClaims": 269,
+        "leaking": 99,
+        "rate": 0.368,
+        "documentsWithALeak": 82,
+        "documentShare": 1,
+        "allClaims": 12999,
+        "allLeaking": 695,
+        "allRate": 0.0535,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 89,
+          "demoted-kept": 11
+        },
+        "keyNeighborRules": {
+          "caption": 13,
+          "copyright": 5,
+          "title-line": 33,
+          "correspondence": 18,
+          "contributors": 7,
+          "call-to-action": 12,
+          "self-description": 2,
+          "affiliation": 2,
+          "boilerplate": 1,
+          "contents-line": 1
+        },
+        "patternOnly": 11,
+        "neighborOnly": 89
+      },
+      "research": {
+        "documents": 57,
+        "keyClaims": 336,
+        "leaking": 73,
+        "rate": 0.2173,
+        "documentsWithALeak": 57,
+        "documentShare": 1,
+        "allClaims": 25547,
+        "allLeaking": 1260,
+        "allRate": 0.0493,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 63,
+          "demoted-kept": 11
+        },
+        "keyNeighborRules": {
+          "caption": 15,
+          "contents-line": 3,
+          "title-line": 27,
+          "copyright": 6,
+          "affiliation": 7,
+          "contributors": 5,
+          "call-to-action": 1,
+          "correspondence": 1
+        },
+        "patternOnly": 11,
+        "neighborOnly": 63
+      },
+      "general": {
+        "documents": 36,
+        "keyClaims": 110,
+        "leaking": 44,
+        "rate": 0.4,
+        "documentsWithALeak": 36,
+        "documentShare": 1,
+        "allClaims": 2352,
+        "allLeaking": 125,
+        "allRate": 0.0531,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 35,
+          "demoted-kept": 10
+        },
+        "keyNeighborRules": {
+          "title-line": 19,
+          "call-to-action": 6,
+          "contents-line": 3,
+          "byline-meta": 1,
+          "contributors": 2,
+          "caption": 1,
+          "affiliation": 3,
+          "copyright": 1
+        },
+        "patternOnly": 10,
+        "neighborOnly": 35
+      },
+      "hybrid:firm-research+vendor-study": {
+        "documents": 19,
+        "keyClaims": 134,
+        "leaking": 22,
+        "rate": 0.1642,
+        "documentsWithALeak": 19,
+        "documentShare": 1,
+        "allClaims": 8440,
+        "allLeaking": 532,
+        "allRate": 0.063,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 21,
+          "cta-guarded": 1,
+          "demoted-kept": 1
+        },
+        "keyNeighborRules": {
+          "title-line": 6,
+          "correspondence": 9,
+          "byline-meta": 2,
+          "caption": 2,
+          "contents-line": 1,
+          "contributors": 2,
+          "affiliation": 1
+        },
+        "patternOnly": 2,
+        "neighborOnly": 21
+      },
+      "journalism": {
+        "documents": 10,
+        "keyClaims": 37,
+        "leaking": 14,
+        "rate": 0.3784,
+        "documentsWithALeak": 10,
+        "documentShare": 1,
+        "allClaims": 1591,
+        "allLeaking": 137,
+        "allRate": 0.0861,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 14
+        },
+        "keyNeighborRules": {
+          "affiliation": 2,
+          "copyright": 2,
+          "contents-line": 3,
+          "call-to-action": 1,
+          "caption": 1,
+          "title-line": 8,
+          "correspondence": 1
+        },
+        "patternOnly": 0,
+        "neighborOnly": 14
+      },
+      "hybrid:vendor-study": {
+        "documents": 7,
+        "keyClaims": 24,
+        "leaking": 8,
+        "rate": 0.3333,
+        "documentsWithALeak": 7,
+        "documentShare": 1,
+        "allClaims": 652,
+        "allLeaking": 51,
+        "allRate": 0.0782,
+        "keyClaimsByTest": {
+          "demoted-kept": 2,
+          "sentence-neighbor": 6
+        },
+        "keyNeighborRules": {
+          "self-description": 1,
+          "boilerplate": 1,
+          "call-to-action": 1,
+          "title-line": 3
+        },
+        "patternOnly": 2,
+        "neighborOnly": 6
+      },
+      "hybrid:mixed": {
+        "documents": 6,
+        "keyClaims": 55,
+        "leaking": 11,
+        "rate": 0.2,
+        "documentsWithALeak": 6,
+        "documentShare": 1,
+        "allClaims": 3460,
+        "allLeaking": 249,
+        "allRate": 0.072,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 11
+        },
+        "keyNeighborRules": {
+          "affiliation": 2,
+          "title-line": 5,
+          "call-to-action": 2,
+          "copyright": 1,
+          "correspondence": 1
+        },
+        "patternOnly": 0,
+        "neighborOnly": 11
+      },
+      "hybrid:science-news": {
+        "documents": 5,
+        "keyClaims": 29,
+        "leaking": 7,
+        "rate": 0.2414,
+        "documentsWithALeak": 5,
+        "documentShare": 1,
+        "allClaims": 2979,
+        "allLeaking": 216,
+        "allRate": 0.0725,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 7,
+          "reader-line-neighbor": 2,
+          "nav-near": 1,
+          "demoted-kept": 1
+        },
+        "keyNeighborRules": {
+          "caption": 4,
+          "title-line": 2,
+          "boilerplate": 1,
+          "contents-line": 1
+        },
+        "patternOnly": 1,
+        "neighborOnly": 7
+      },
+      "hybrid:press-release-study": {
+        "documents": 5,
+        "keyClaims": 42,
+        "leaking": 17,
+        "rate": 0.4048,
+        "documentsWithALeak": 5,
+        "documentShare": 1,
+        "allClaims": 2822,
+        "allLeaking": 274,
+        "allRate": 0.0971,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 17
+        },
+        "keyNeighborRules": {
+          "title-line": 12,
+          "affiliation": 2,
+          "caption": 2,
+          "call-to-action": 5
+        },
+        "patternOnly": 0,
+        "neighborOnly": 17
+      },
+      "hybrid:brand-journalism": {
+        "documents": 2,
+        "keyClaims": 6,
+        "leaking": 2,
+        "rate": 0.3333,
+        "documentsWithALeak": 2,
+        "documentShare": 1,
+        "allClaims": 143,
+        "allLeaking": 5,
+        "allRate": 0.035,
+        "keyClaimsByTest": {
+          "demoted-kept": 2
+        },
+        "keyNeighborRules": {},
+        "patternOnly": 2,
+        "neighborOnly": 0
+      },
+      "hybrid:firm-sourced-news": {
+        "documents": 1,
+        "keyClaims": 3,
+        "leaking": 1,
+        "rate": 0.3333,
+        "documentsWithALeak": 1,
+        "documentShare": 1,
+        "allClaims": 54,
+        "allLeaking": 3,
+        "allRate": 0.0556,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 1
+        },
+        "keyNeighborRules": {
+          "nav-chrome": 1
+        },
+        "patternOnly": 0,
+        "neighborOnly": 1
+      },
+      "hybrid:content-marketing": {
+        "documents": 1,
+        "keyClaims": 3,
+        "leaking": 1,
+        "rate": 0.3333,
+        "documentsWithALeak": 1,
+        "documentShare": 1,
+        "allClaims": 74,
+        "allLeaking": 11,
+        "allRate": 0.1486,
+        "keyClaimsByTest": {
+          "reader-line-neighbor": 1
+        },
+        "keyNeighborRules": {},
+        "patternOnly": 0,
+        "neighborOnly": 1
+      },
+      "hybrid:vendor-study+content-marketing": {
+        "documents": 1,
+        "keyClaims": 3,
+        "leaking": 1,
+        "rate": 0.3333,
+        "documentsWithALeak": 1,
+        "documentShare": 1,
+        "allClaims": 9,
+        "allLeaking": 6,
+        "allRate": 0.6667,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 1
+        },
+        "keyNeighborRules": {
+          "title-line": 1
+        },
+        "patternOnly": 0,
+        "neighborOnly": 1
+      }
+    },
+    "worstFive": [
+      {
+        "id": "aec:architecture/hks/HKS-LonelinessBuiltEnvironment-Peavey-2020",
+        "rubric": "research",
+        "keyClaims": 3,
+        "leaking": 3,
+        "share": 1,
+        "tests": [
+          "demoted-kept",
+          "sentence-neighbor"
+        ]
+      },
+      {
+        "id": "aec:top100/aecom/cdp-cities-report-2012",
+        "rubric": "journalism",
+        "keyClaims": 3,
+        "leaking": 3,
+        "share": 1,
+        "tests": [
+          "sentence-neighbor"
+        ]
+      },
+      {
+        "id": "aec:top100/arup/accelerating-australias-circular-water-economy",
+        "rubric": "research",
+        "keyClaims": 3,
+        "leaking": 3,
+        "share": 1,
+        "tests": [
+          "sentence-neighbor"
+        ]
+      },
+      {
+        "id": "aec:top100/arup/shaping-our-cities-how-digital-technology-is-disrupting-global-real-es",
+        "rubric": "hybrid:firm-research",
+        "keyClaims": 3,
+        "leaking": 3,
+        "share": 1,
+        "tests": [
+          "sentence-neighbor"
+        ]
+      },
+      {
+        "id": "aec:top100/mortenson/healthcare-industry-study-via-mortenson",
+        "rubric": "hybrid:firm-research",
+        "keyClaims": 10,
+        "leaking": 7,
+        "share": 0.7,
+        "tests": [
+          "sentence-neighbor"
+        ]
+      }
+    ],
+    "readerSentencesUnlocated": 3
+  },
+  "partC": {
+    "corpus": {
+      "documents": 335,
+      "withAdviceLeftOut": 196,
+      "percentiles": {
+        "p50": 0.0278,
+        "p75": 0.0857,
+        "p90": 0.1505,
+        "p95": 0.1806,
+        "p99": 0.2349
+      },
+      "max": 0.2857,
+      "above": {
+        "0.1": 67,
+        "0.15": 34,
+        "0.2": 10,
+        "0.25": 2,
+        "0.3": 0,
+        "0.4": 0
+      },
+      "histogram": {
+        "0": 139,
+        "0–5%": 63,
+        "5–10%": 66,
+        "10–15%": 33,
+        "15–20%": 23,
+        "20–25%": 9,
+        "25–30%": 2,
+        "30–40%": 0,
+        "40–50%": 0,
+        "50% and up": 0
+      },
+      "threshold": 0.2,
+      "boxSaysSo": 10
+    },
+    "peer": {
+      "documents": 62,
+      "withAdviceLeftOut": 4,
+      "percentiles": {
+        "p50": 0,
+        "p75": 0,
+        "p90": 0,
+        "p95": 0.028,
+        "p99": 0.0996
+      },
+      "max": 0.0996,
+      "above": {
+        "0.1": 0,
+        "0.15": 0,
+        "0.2": 0,
+        "0.25": 0,
+        "0.3": 0,
+        "0.4": 0
+      },
+      "histogram": {
+        "0": 58,
+        "0–5%": 1,
+        "5–10%": 3,
+        "10–15%": 0,
+        "15–20%": 0,
+        "20–25%": 0,
+        "25–30%": 0,
+        "30–40%": 0,
+        "40–50%": 0,
+        "50% and up": 0
+      },
+      "threshold": 0.2,
+      "boxSaysSo": 0
+    }
+  },
+  "partB": {
+    "corpus": {
+      "documents": 335,
+      "withCandidates": 335,
+      "rebuiltExactly": 335,
+      "topLevel": {
+        "serious": 158,
+        "moderate": 173,
+        "minor": 4
+      },
+      "furthestSteps": {
+        "1": 56,
+        "2": 80,
+        "3": 199
+      },
+      "breadthDropsItsNumber": 4,
+      "breadthNumberEqualsHeld": 17,
+      "worstIsKey": 43,
+      "worstLeaks": 27
+    },
+    "peer": {
+      "documents": 62,
+      "withCandidates": 62,
+      "rebuiltExactly": 62,
+      "topLevel": {
+        "serious": 54,
+        "moderate": 8
+      },
+      "furthestSteps": {
+        "1": 4,
+        "2": 27,
+        "3": 31
+      },
+      "breadthDropsItsNumber": 0,
+      "breadthNumberEqualsHeld": 0,
+      "worstIsKey": 16,
+      "worstLeaks": 2
+    }
+  }
+}

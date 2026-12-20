@@ -1,0 +1,586 @@
+{
+  "tag": "bh-D",
+  "peerTag": "bh-D-peer",
+  "engine": [
+    "df16092"
+  ],
+  "status": {
+    "ok": 1873,
+    "empty": 21,
+    "not-english": 3,
+    "missing": 3
+  },
+  "CHROME_LEAK_MAX": 0.02,
+  "decision": "above: the main-claim constants are not offered for ratification",
+  "partD": {
+    "overall": {
+      "documents": 1850,
+      "keyClaims": 7569,
+      "leaking": 439,
+      "rate": 0.058,
+      "documentsWithALeak": 335,
+      "documentShare": 0.1811,
+      "allClaims": 396194,
+      "allLeaking": 15837,
+      "allRate": 0.04,
+      "keyClaimsByTest": {
+        "sentence-neighbor": 374,
+        "demoted-kept": 68,
+        "reader-line-neighbor": 4,
+        "nav-near": 1,
+        "cta-guarded": 1
+      },
+      "keyNeighborRules": {},
+      "patternOnly": 69,
+      "neighborOnly": 376
+    },
+    "byCorpus": {
+      "aec": {
+        "documents": 1834,
+        "keyClaims": 7499,
+        "leaking": 428,
+        "rate": 0.0571,
+        "documentsWithALeak": 327,
+        "documentShare": 0.1783,
+        "allClaims": 394301,
+        "allLeaking": 15677,
+        "allRate": 0.0398,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 365,
+          "demoted-kept": 68,
+          "nav-near": 1,
+          "cta-guarded": 1
+        },
+        "keyNeighborRules": {},
+        "patternOnly": 69,
+        "neighborOnly": 365
+      },
+      "gold": {
+        "documents": 14,
+        "keyClaims": 55,
+        "leaking": 11,
+        "rate": 0.2,
+        "documentsWithALeak": 8,
+        "documentShare": 0.5714,
+        "allClaims": 1274,
+        "allLeaking": 135,
+        "allRate": 0.106,
+        "keyClaimsByTest": {
+          "reader-line-neighbor": 4,
+          "sentence-neighbor": 9
+        },
+        "keyNeighborRules": {},
+        "patternOnly": 0,
+        "neighborOnly": 11
+      }
+    },
+    "peer": {
+      "documents": 150,
+      "keyClaims": 1002,
+      "leaking": 74,
+      "rate": 0.0739,
+      "documentsWithALeak": 62,
+      "documentShare": 0.4133,
+      "allClaims": 40402,
+      "allLeaking": 1689,
+      "allRate": 0.0418,
+      "keyClaimsByTest": {
+        "sentence-neighbor": 72,
+        "demoted-kept": 2
+      },
+      "keyNeighborRules": {},
+      "patternOnly": 2,
+      "neighborOnly": 72
+    },
+    "byType": {
+      "hybrid:firm-research": {
+        "documents": 590,
+        "keyClaims": 2652,
+        "leaking": 139,
+        "rate": 0.0524,
+        "documentsWithALeak": 103,
+        "documentShare": 0.1746,
+        "allClaims": 154460,
+        "allLeaking": 5869,
+        "allRate": 0.038,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 109,
+          "demoted-kept": 30,
+          "reader-line-neighbor": 1
+        },
+        "keyNeighborRules": {},
+        "patternOnly": 30,
+        "neighborOnly": 110
+      },
+      "corporate": {
+        "documents": 563,
+        "keyClaims": 1860,
+        "leaking": 99,
+        "rate": 0.0532,
+        "documentsWithALeak": 82,
+        "documentShare": 0.1456,
+        "allClaims": 60327,
+        "allLeaking": 2350,
+        "allRate": 0.039,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 89,
+          "demoted-kept": 11
+        },
+        "keyNeighborRules": {},
+        "patternOnly": 11,
+        "neighborOnly": 89
+      },
+      "research": {
+        "documents": 231,
+        "keyClaims": 1167,
+        "leaking": 73,
+        "rate": 0.0626,
+        "documentsWithALeak": 57,
+        "documentShare": 0.2468,
+        "allClaims": 85324,
+        "allLeaking": 3548,
+        "allRate": 0.0416,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 63,
+          "demoted-kept": 11
+        },
+        "keyNeighborRules": {},
+        "patternOnly": 11,
+        "neighborOnly": 63
+      },
+      "general": {
+        "documents": 189,
+        "keyClaims": 610,
+        "leaking": 44,
+        "rate": 0.0721,
+        "documentsWithALeak": 36,
+        "documentShare": 0.1905,
+        "allClaims": 13414,
+        "allLeaking": 423,
+        "allRate": 0.0315,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 35,
+          "demoted-kept": 10
+        },
+        "keyNeighborRules": {},
+        "patternOnly": 10,
+        "neighborOnly": 35
+      },
+      "hybrid:firm-research+vendor-study": {
+        "documents": 75,
+        "keyClaims": 466,
+        "leaking": 22,
+        "rate": 0.0472,
+        "documentsWithALeak": 19,
+        "documentShare": 0.2533,
+        "allClaims": 37743,
+        "allLeaking": 1591,
+        "allRate": 0.0422,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 21,
+          "demoted-kept": 1,
+          "cta-guarded": 1
+        },
+        "keyNeighborRules": {},
+        "patternOnly": 2,
+        "neighborOnly": 21
+      },
+      "journalism": {
+        "documents": 75,
+        "keyClaims": 245,
+        "leaking": 14,
+        "rate": 0.0571,
+        "documentsWithALeak": 10,
+        "documentShare": 0.1333,
+        "allClaims": 8988,
+        "allLeaking": 333,
+        "allRate": 0.037,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 14
+        },
+        "keyNeighborRules": {},
+        "patternOnly": 0,
+        "neighborOnly": 14
+      },
+      "hybrid:vendor-study": {
+        "documents": 57,
+        "keyClaims": 194,
+        "leaking": 8,
+        "rate": 0.0412,
+        "documentsWithALeak": 7,
+        "documentShare": 0.1228,
+        "allClaims": 7589,
+        "allLeaking": 205,
+        "allRate": 0.027,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 6,
+          "demoted-kept": 2
+        },
+        "keyNeighborRules": {},
+        "patternOnly": 2,
+        "neighborOnly": 6
+      },
+      "hybrid:science-news": {
+        "documents": 25,
+        "keyClaims": 134,
+        "leaking": 7,
+        "rate": 0.0522,
+        "documentsWithALeak": 5,
+        "documentShare": 0.2,
+        "allClaims": 12074,
+        "allLeaking": 583,
+        "allRate": 0.0483,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 7,
+          "nav-near": 1,
+          "demoted-kept": 1,
+          "reader-line-neighbor": 2
+        },
+        "keyNeighborRules": {},
+        "patternOnly": 1,
+        "neighborOnly": 7
+      },
+      "hybrid:mixed": {
+        "documents": 18,
+        "keyClaims": 129,
+        "leaking": 11,
+        "rate": 0.0853,
+        "documentsWithALeak": 6,
+        "documentShare": 0.3333,
+        "allClaims": 9984,
+        "allLeaking": 526,
+        "allRate": 0.0527,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 11
+        },
+        "keyNeighborRules": {},
+        "patternOnly": 0,
+        "neighborOnly": 11
+      },
+      "hybrid:brand-journalism": {
+        "documents": 10,
+        "keyClaims": 30,
+        "leaking": 2,
+        "rate": 0.0667,
+        "documentsWithALeak": 2,
+        "documentShare": 0.2,
+        "allClaims": 929,
+        "allLeaking": 25,
+        "allRate": 0.0269,
+        "keyClaimsByTest": {
+          "demoted-kept": 2
+        },
+        "keyNeighborRules": {},
+        "patternOnly": 2,
+        "neighborOnly": 0
+      },
+      "hybrid:press-release-study": {
+        "documents": 7,
+        "keyClaims": 48,
+        "leaking": 17,
+        "rate": 0.3542,
+        "documentsWithALeak": 5,
+        "documentShare": 0.7143,
+        "allClaims": 3604,
+        "allLeaking": 296,
+        "allRate": 0.0821,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 17
+        },
+        "keyNeighborRules": {},
+        "patternOnly": 0,
+        "neighborOnly": 17
+      },
+      "hybrid:firm-sourced-news": {
+        "documents": 2,
+        "keyClaims": 6,
+        "leaking": 1,
+        "rate": 0.1667,
+        "documentsWithALeak": 1,
+        "documentShare": 0.5,
+        "allClaims": 144,
+        "allLeaking": 6,
+        "allRate": 0.0417,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 1
+        },
+        "keyNeighborRules": {},
+        "patternOnly": 0,
+        "neighborOnly": 1
+      },
+      "hybrid:sponsored-content": {
+        "documents": 2,
+        "keyClaims": 10,
+        "leaking": 0,
+        "rate": 0,
+        "documentsWithALeak": 0,
+        "documentShare": 0,
+        "allClaims": 1102,
+        "allLeaking": 21,
+        "allRate": 0.0191,
+        "keyClaimsByTest": {},
+        "keyNeighborRules": {},
+        "patternOnly": 0,
+        "neighborOnly": 0
+      },
+      "hybrid:brand-journalism+vendor-study+science-news": {
+        "documents": 1,
+        "keyClaims": 3,
+        "leaking": 0,
+        "rate": 0,
+        "documentsWithALeak": 0,
+        "documentShare": 0,
+        "allClaims": 223,
+        "allLeaking": 30,
+        "allRate": 0.1345,
+        "keyClaimsByTest": {},
+        "keyNeighborRules": {},
+        "patternOnly": 0,
+        "neighborOnly": 0
+      },
+      "hybrid:content-marketing": {
+        "documents": 1,
+        "keyClaims": 3,
+        "leaking": 1,
+        "rate": 0.3333,
+        "documentsWithALeak": 1,
+        "documentShare": 1,
+        "allClaims": 74,
+        "allLeaking": 11,
+        "allRate": 0.1486,
+        "keyClaimsByTest": {
+          "reader-line-neighbor": 1
+        },
+        "keyNeighborRules": {},
+        "patternOnly": 0,
+        "neighborOnly": 1
+      },
+      "hybrid:vendor-study+content-marketing": {
+        "documents": 1,
+        "keyClaims": 3,
+        "leaking": 1,
+        "rate": 0.3333,
+        "documentsWithALeak": 1,
+        "documentShare": 1,
+        "allClaims": 9,
+        "allLeaking": 6,
+        "allRate": 0.6667,
+        "keyClaimsByTest": {
+          "sentence-neighbor": 1
+        },
+        "keyNeighborRules": {},
+        "patternOnly": 0,
+        "neighborOnly": 1
+      },
+      "hybrid:brand-journalism+firm-research+science-news": {
+        "documents": 1,
+        "keyClaims": 3,
+        "leaking": 0,
+        "rate": 0,
+        "documentsWithALeak": 0,
+        "documentShare": 0,
+        "allClaims": 148,
+        "allLeaking": 8,
+        "allRate": 0.0541,
+        "keyClaimsByTest": {},
+        "keyNeighborRules": {},
+        "patternOnly": 0,
+        "neighborOnly": 0
+      },
+      "hybrid:press-release-study+firm-research": {
+        "documents": 1,
+        "keyClaims": 3,
+        "leaking": 0,
+        "rate": 0,
+        "documentsWithALeak": 0,
+        "documentShare": 0,
+        "allClaims": 27,
+        "allLeaking": 3,
+        "allRate": 0.1111,
+        "keyClaimsByTest": {},
+        "keyNeighborRules": {},
+        "patternOnly": 0,
+        "neighborOnly": 0
+      },
+      "hybrid:firm-sourced-news+science-news": {
+        "documents": 1,
+        "keyClaims": 3,
+        "leaking": 0,
+        "rate": 0,
+        "documentsWithALeak": 0,
+        "documentShare": 0,
+        "allClaims": 31,
+        "allLeaking": 3,
+        "allRate": 0.0968,
+        "keyClaimsByTest": {},
+        "keyNeighborRules": {},
+        "patternOnly": 0,
+        "neighborOnly": 0
+      }
+    },
+    "worstFive": [
+      {
+        "id": "aec:architecture/hks/HKS-LonelinessBuiltEnvironment-Peavey-2020",
+        "rubric": "research",
+        "keyClaims": 3,
+        "leaking": 3,
+        "share": 1,
+        "tests": [
+          "demoted-kept",
+          "sentence-neighbor"
+        ]
+      },
+      {
+        "id": "aec:top100/aecom/cdp-cities-report-2012",
+        "rubric": "journalism",
+        "keyClaims": 3,
+        "leaking": 3,
+        "share": 1,
+        "tests": [
+          "sentence-neighbor"
+        ]
+      },
+      {
+        "id": "aec:top100/arup/accelerating-australias-circular-water-economy",
+        "rubric": "research",
+        "keyClaims": 3,
+        "leaking": 3,
+        "share": 1,
+        "tests": [
+          "sentence-neighbor"
+        ]
+      },
+      {
+        "id": "aec:top100/arup/shaping-our-cities-how-digital-technology-is-disrupting-global-real-es",
+        "rubric": "hybrid:firm-research",
+        "keyClaims": 3,
+        "leaking": 3,
+        "share": 1,
+        "tests": [
+          "sentence-neighbor"
+        ]
+      },
+      {
+        "id": "aec:top100/mortenson/healthcare-industry-study-via-mortenson",
+        "rubric": "hybrid:firm-research",
+        "keyClaims": 10,
+        "leaking": 7,
+        "share": 0.7,
+        "tests": [
+          "sentence-neighbor"
+        ]
+      }
+    ],
+    "readerSentencesUnlocated": 4
+  },
+  "partC": {
+    "corpus": {
+      "documents": 1850,
+      "withAdviceLeftOut": 1163,
+      "percentiles": {
+        "p50": 0.0412,
+        "p75": 0.1,
+        "p90": 0.1714,
+        "p95": 0.2238,
+        "p99": 0.335
+      },
+      "max": 0.5968,
+      "above": {
+        "0.1": 462,
+        "0.15": 249,
+        "0.2": 118,
+        "0.25": 59,
+        "0.3": 25,
+        "0.4": 6
+      },
+      "histogram": {
+        "0": 687,
+        "0–5%": 318,
+        "5–10%": 372,
+        "10–15%": 223,
+        "15–20%": 119,
+        "20–25%": 69,
+        "25–30%": 36,
+        "30–40%": 20,
+        "40–50%": 4,
+        "50% and up": 2
+      },
+      "threshold": 0.2,
+      "boxSaysSo": 118
+    },
+    "peer": {
+      "documents": 150,
+      "withAdviceLeftOut": 8,
+      "percentiles": {
+        "p50": 0,
+        "p75": 0,
+        "p90": 0,
+        "p95": 0.028,
+        "p99": 0.1422
+      },
+      "max": 0.25,
+      "above": {
+        "0.1": 2,
+        "0.15": 1,
+        "0.2": 1,
+        "0.25": 0,
+        "0.3": 0,
+        "0.4": 0
+      },
+      "histogram": {
+        "0": 142,
+        "0–5%": 3,
+        "5–10%": 3,
+        "10–15%": 1,
+        "15–20%": 0,
+        "20–25%": 0,
+        "25–30%": 1,
+        "30–40%": 0,
+        "40–50%": 0,
+        "50% and up": 0
+      },
+      "threshold": 0.2,
+      "boxSaysSo": 1
+    }
+  },
+  "partB": {
+    "corpus": {
+      "documents": 1873,
+      "withCandidates": 1856,
+      "rebuiltExactly": 1873,
+      "topLevel": {
+        "serious": 821,
+        "moderate": 998,
+        "minor": 37
+      },
+      "furthestSteps": {
+        "1": 366,
+        "2": 449,
+        "3": 1041
+      },
+      "breadthDropsItsNumber": 38,
+      "breadthNumberEqualsHeld": 75,
+      "worstIsKey": 282,
+      "worstLeaks": 71
+    },
+    "peer": {
+      "documents": 150,
+      "withCandidates": 150,
+      "rebuiltExactly": 150,
+      "topLevel": {
+        "serious": 131,
+        "moderate": 18,
+        "minor": 1
+      },
+      "furthestSteps": {
+        "1": 7,
+        "2": 60,
+        "3": 83
+      },
+      "breadthDropsItsNumber": 1,
+      "breadthNumberEqualsHeld": 0,
+      "worstIsKey": 35,
+      "worstLeaks": 3
+    }
+  }
+}

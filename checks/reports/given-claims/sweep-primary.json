@@ -1,0 +1,963 @@
+{
+ "pop": "primary",
+ "grid": [
+  0.1,
+  0.12,
+  0.14,
+  0.16,
+  0.18,
+  0.2,
+  0.22,
+  0.24,
+  0.26,
+  0.28,
+  0.3,
+  0.32,
+  0.34,
+  0.36,
+  0.38,
+  0.4,
+  0.42,
+  0.44,
+  0.46,
+  0.48,
+  0.5
+ ],
+ "recallMin": 0.9,
+ "minClusterSize": 3,
+ "predicateAgreementMin": 0.6,
+ "rows": [
+  {
+   "t": 0.1,
+   "abstract-aec": {
+    "n": 48,
+    "hits": 1,
+    "recall": 0.0208,
+    "ci": [
+     0.0037,
+     0.109
+    ]
+   },
+   "press": {
+    "n": 88,
+    "hits": 42,
+    "recall": 0.4773,
+    "ci": [
+     0.3761,
+     0.5804
+    ]
+   },
+   "neardup": {
+    "n": 81769,
+    "hits": 81752,
+    "recall": 0.9998,
+    "ci": [
+     0.9997,
+     0.9999
+    ]
+   },
+   "combined": {
+    "n": 136,
+    "hits": 43,
+    "recall": 0.3162,
+    "ci": [
+     0.244,
+     0.3985
+    ]
+   },
+   "clusters": 330252,
+   "clustersAtMinSize": 2937,
+   "predicatePass": 2829,
+   "predicatePassRate": 0.9632,
+   "largestCluster": 26
+  },
+  {
+   "t": 0.12,
+   "abstract-aec": {
+    "n": 48,
+    "hits": 3,
+    "recall": 0.0625,
+    "ci": [
+     0.0215,
+     0.1684
+    ]
+   },
+   "press": {
+    "n": 88,
+    "hits": 45,
+    "recall": 0.5114,
+    "ci": [
+     0.4087,
+     0.6131
+    ]
+   },
+   "neardup": {
+    "n": 81769,
+    "hits": 81753,
+    "recall": 0.9998,
+    "ci": [
+     0.9997,
+     0.9999
+    ]
+   },
+   "combined": {
+    "n": 136,
+    "hits": 48,
+    "recall": 0.3529,
+    "ci": [
+     0.2777,
+     0.4363
+    ]
+   },
+   "clusters": 329435,
+   "clustersAtMinSize": 3002,
+   "predicatePass": 2874,
+   "predicatePassRate": 0.9574,
+   "largestCluster": 29
+  },
+  {
+   "t": 0.14,
+   "abstract-aec": {
+    "n": 48,
+    "hits": 4,
+    "recall": 0.0833,
+    "ci": [
+     0.0329,
+     0.1955
+    ]
+   },
+   "press": {
+    "n": 88,
+    "hits": 47,
+    "recall": 0.5341,
+    "ci": [
+     0.4306,
+     0.6347
+    ]
+   },
+   "neardup": {
+    "n": 81769,
+    "hits": 81753,
+    "recall": 0.9998,
+    "ci": [
+     0.9997,
+     0.9999
+    ]
+   },
+   "combined": {
+    "n": 136,
+    "hits": 51,
+    "recall": 0.375,
+    "ci": [
+     0.2981,
+     0.4587
+    ]
+   },
+   "clusters": 328467,
+   "clustersAtMinSize": 3087,
+   "predicatePass": 2909,
+   "predicatePassRate": 0.9423,
+   "largestCluster": 39
+  },
+  {
+   "t": 0.16,
+   "abstract-aec": {
+    "n": 48,
+    "hits": 7,
+    "recall": 0.1458,
+    "ci": [
+     0.0725,
+     0.2717
+    ]
+   },
+   "press": {
+    "n": 88,
+    "hits": 48,
+    "recall": 0.5455,
+    "ci": [
+     0.4417,
+     0.6454
+    ]
+   },
+   "neardup": {
+    "n": 81769,
+    "hits": 81753,
+    "recall": 0.9998,
+    "ci": [
+     0.9997,
+     0.9999
+    ]
+   },
+   "combined": {
+    "n": 136,
+    "hits": 55,
+    "recall": 0.4044,
+    "ci": [
+     0.3257,
+     0.4884
+    ]
+   },
+   "clusters": 327289,
+   "clustersAtMinSize": 3177,
+   "predicatePass": 2940,
+   "predicatePassRate": 0.9254,
+   "largestCluster": 44
+  },
+  {
+   "t": 0.18,
+   "abstract-aec": {
+    "n": 48,
+    "hits": 7,
+    "recall": 0.1458,
+    "ci": [
+     0.0725,
+     0.2717
+    ]
+   },
+   "press": {
+    "n": 88,
+    "hits": 52,
+    "recall": 0.5909,
+    "ci": [
+     0.4865,
+     0.6877
+    ]
+   },
+   "neardup": {
+    "n": 81769,
+    "hits": 81753,
+    "recall": 0.9998,
+    "ci": [
+     0.9997,
+     0.9999
+    ]
+   },
+   "combined": {
+    "n": 136,
+    "hits": 59,
+    "recall": 0.4338,
+    "ci": [
+     0.3535,
+     0.5178
+    ]
+   },
+   "clusters": 325786,
+   "clustersAtMinSize": 3269,
+   "predicatePass": 2952,
+   "predicatePassRate": 0.903,
+   "largestCluster": 47
+  },
+  {
+   "t": 0.2,
+   "abstract-aec": {
+    "n": 48,
+    "hits": 10,
+    "recall": 0.2083,
+    "ci": [
+     0.1173,
+     0.3426
+    ]
+   },
+   "press": {
+    "n": 88,
+    "hits": 55,
+    "recall": 0.625,
+    "ci": [
+     0.5206,
+     0.7189
+    ]
+   },
+   "neardup": {
+    "n": 81769,
+    "hits": 81753,
+    "recall": 0.9998,
+    "ci": [
+     0.9997,
+     0.9999
+    ]
+   },
+   "combined": {
+    "n": 136,
+    "hits": 65,
+    "recall": 0.4779,
+    "ci": [
+     0.3958,
+     0.5613
+    ]
+   },
+   "clusters": 323791,
+   "clustersAtMinSize": 3373,
+   "predicatePass": 2959,
+   "predicatePassRate": 0.8773,
+   "largestCluster": 54
+  },
+  {
+   "t": 0.22,
+   "abstract-aec": {
+    "n": 48,
+    "hits": 12,
+    "recall": 0.25,
+    "ci": [
+     0.1492,
+     0.3878
+    ]
+   },
+   "press": {
+    "n": 88,
+    "hits": 57,
+    "recall": 0.6477,
+    "ci": [
+     0.5437,
+     0.7394
+    ]
+   },
+   "neardup": {
+    "n": 81769,
+    "hits": 81753,
+    "recall": 0.9998,
+    "ci": [
+     0.9997,
+     0.9999
+    ]
+   },
+   "combined": {
+    "n": 136,
+    "hits": 69,
+    "recall": 0.5074,
+    "ci": [
+     0.4243,
+     0.59
+    ]
+   },
+   "clusters": 321277,
+   "clustersAtMinSize": 3512,
+   "predicatePass": 2955,
+   "predicatePassRate": 0.8414,
+   "largestCluster": 62
+  },
+  {
+   "t": 0.24,
+   "abstract-aec": {
+    "n": 48,
+    "hits": 16,
+    "recall": 0.3333,
+    "ci": [
+     0.2168,
+     0.4746
+    ]
+   },
+   "press": {
+    "n": 88,
+    "hits": 58,
+    "recall": 0.6591,
+    "ci": [
+     0.5553,
+     0.7496
+    ]
+   },
+   "neardup": {
+    "n": 81769,
+    "hits": 81753,
+    "recall": 0.9998,
+    "ci": [
+     0.9997,
+     0.9999
+    ]
+   },
+   "combined": {
+    "n": 136,
+    "hits": 74,
+    "recall": 0.5441,
+    "ci": [
+     0.4603,
+     0.6255
+    ]
+   },
+   "clusters": 317971,
+   "clustersAtMinSize": 3740,
+   "predicatePass": 2971,
+   "predicatePassRate": 0.7944,
+   "largestCluster": 72
+  },
+  {
+   "t": 0.26,
+   "abstract-aec": {
+    "n": 48,
+    "hits": 18,
+    "recall": 0.375,
+    "ci": [
+     0.2522,
+     0.5164
+    ]
+   },
+   "press": {
+    "n": 88,
+    "hits": 61,
+    "recall": 0.6932,
+    "ci": [
+     0.5904,
+     0.7798
+    ]
+   },
+   "neardup": {
+    "n": 81769,
+    "hits": 81753,
+    "recall": 0.9998,
+    "ci": [
+     0.9997,
+     0.9999
+    ]
+   },
+   "combined": {
+    "n": 136,
+    "hits": 79,
+    "recall": 0.5809,
+    "ci": [
+     0.4969,
+     0.6605
+    ]
+   },
+   "clusters": 313757,
+   "clustersAtMinSize": 3999,
+   "predicatePass": 2998,
+   "predicatePassRate": 0.7497,
+   "largestCluster": 82
+  },
+  {
+   "t": 0.28,
+   "abstract-aec": {
+    "n": 48,
+    "hits": 20,
+    "recall": 0.4167,
+    "ci": [
+     0.2885,
+     0.5572
+    ]
+   },
+   "press": {
+    "n": 88,
+    "hits": 65,
+    "recall": 0.7386,
+    "ci": [
+     0.6382,
+     0.8191
+    ]
+   },
+   "neardup": {
+    "n": 81769,
+    "hits": 81753,
+    "recall": 0.9998,
+    "ci": [
+     0.9997,
+     0.9999
+    ]
+   },
+   "combined": {
+    "n": 136,
+    "hits": 85,
+    "recall": 0.625,
+    "ci": [
+     0.5413,
+     0.7019
+    ]
+   },
+   "clusters": 308257,
+   "clustersAtMinSize": 4365,
+   "predicatePass": 2999,
+   "predicatePassRate": 0.6871,
+   "largestCluster": 83
+  },
+  {
+   "t": 0.3,
+   "abstract-aec": {
+    "n": 48,
+    "hits": 20,
+    "recall": 0.4167,
+    "ci": [
+     0.2885,
+     0.5572
+    ]
+   },
+   "press": {
+    "n": 88,
+    "hits": 69,
+    "recall": 0.7841,
+    "ci": [
+     0.6872,
+     0.8572
+    ]
+   },
+   "neardup": {
+    "n": 81769,
+    "hits": 81753,
+    "recall": 0.9998,
+    "ci": [
+     0.9997,
+     0.9999
+    ]
+   },
+   "combined": {
+    "n": 136,
+    "hits": 89,
+    "recall": 0.6544,
+    "ci": [
+     0.5712,
+     0.7291
+    ]
+   },
+   "clusters": 301552,
+   "clustersAtMinSize": 4851,
+   "predicatePass": 3011,
+   "predicatePassRate": 0.6207,
+   "largestCluster": 87
+  },
+  {
+   "t": 0.32,
+   "abstract-aec": {
+    "n": 48,
+    "hits": 20,
+    "recall": 0.4167,
+    "ci": [
+     0.2885,
+     0.5572
+    ]
+   },
+   "press": {
+    "n": 88,
+    "hits": 69,
+    "recall": 0.7841,
+    "ci": [
+     0.6872,
+     0.8572
+    ]
+   },
+   "neardup": {
+    "n": 81769,
+    "hits": 81753,
+    "recall": 0.9998,
+    "ci": [
+     0.9997,
+     0.9999
+    ]
+   },
+   "combined": {
+    "n": 136,
+    "hits": 89,
+    "recall": 0.6544,
+    "ci": [
+     0.5712,
+     0.7291
+    ]
+   },
+   "clusters": 293315,
+   "clustersAtMinSize": 5421,
+   "predicatePass": 2990,
+   "predicatePassRate": 0.5516,
+   "largestCluster": 94
+  },
+  {
+   "t": 0.34,
+   "abstract-aec": {
+    "n": 48,
+    "hits": 22,
+    "recall": 0.4583,
+    "ci": [
+     0.3258,
+     0.5971
+    ]
+   },
+   "press": {
+    "n": 88,
+    "hits": 71,
+    "recall": 0.8068,
+    "ci": [
+     0.7122,
+     0.8757
+    ]
+   },
+   "neardup": {
+    "n": 81769,
+    "hits": 81753,
+    "recall": 0.9998,
+    "ci": [
+     0.9997,
+     0.9999
+    ]
+   },
+   "combined": {
+    "n": 136,
+    "hits": 93,
+    "recall": 0.6838,
+    "ci": [
+     0.6015,
+     0.756
+    ]
+   },
+   "clusters": 283579,
+   "clustersAtMinSize": 6214,
+   "predicatePass": 2993,
+   "predicatePassRate": 0.4817,
+   "largestCluster": 94
+  },
+  {
+   "t": 0.36,
+   "abstract-aec": {
+    "n": 48,
+    "hits": 24,
+    "recall": 0.5,
+    "ci": [
+     0.3639,
+     0.6361
+    ]
+   },
+   "press": {
+    "n": 88,
+    "hits": 73,
+    "recall": 0.8295,
+    "ci": [
+     0.7376,
+     0.8939
+    ]
+   },
+   "neardup": {
+    "n": 81769,
+    "hits": 81753,
+    "recall": 0.9998,
+    "ci": [
+     0.9997,
+     0.9999
+    ]
+   },
+   "combined": {
+    "n": 136,
+    "hits": 97,
+    "recall": 0.7132,
+    "ci": [
+     0.6322,
+     0.7826
+    ]
+   },
+   "clusters": 272008,
+   "clustersAtMinSize": 7270,
+   "predicatePass": 2981,
+   "predicatePassRate": 0.41,
+   "largestCluster": 94
+  },
+  {
+   "t": 0.38,
+   "abstract-aec": {
+    "n": 48,
+    "hits": 24,
+    "recall": 0.5,
+    "ci": [
+     0.3639,
+     0.6361
+    ]
+   },
+   "press": {
+    "n": 88,
+    "hits": 74,
+    "recall": 0.8409,
+    "ci": [
+     0.7505,
+     0.9028
+    ]
+   },
+   "neardup": {
+    "n": 81769,
+    "hits": 81753,
+    "recall": 0.9998,
+    "ci": [
+     0.9997,
+     0.9999
+    ]
+   },
+   "combined": {
+    "n": 136,
+    "hits": 98,
+    "recall": 0.7206,
+    "ci": [
+     0.6399,
+     0.7891
+    ]
+   },
+   "clusters": 258721,
+   "clustersAtMinSize": 8582,
+   "predicatePass": 2964,
+   "predicatePassRate": 0.3454,
+   "largestCluster": 94
+  },
+  {
+   "t": 0.4,
+   "abstract-aec": {
+    "n": 48,
+    "hits": 26,
+    "recall": 0.5417,
+    "ci": [
+     0.4029,
+     0.6742
+    ]
+   },
+   "press": {
+    "n": 88,
+    "hits": 75,
+    "recall": 0.8523,
+    "ci": [
+     0.7635,
+     0.9116
+    ]
+   },
+   "neardup": {
+    "n": 81769,
+    "hits": 81753,
+    "recall": 0.9998,
+    "ci": [
+     0.9997,
+     0.9999
+    ]
+   },
+   "combined": {
+    "n": 136,
+    "hits": 101,
+    "recall": 0.7426,
+    "ci": [
+     0.6632,
+     0.8087
+    ]
+   },
+   "clusters": 243943,
+   "clustersAtMinSize": 10079,
+   "predicatePass": 2923,
+   "predicatePassRate": 0.29,
+   "largestCluster": 98
+  },
+  {
+   "t": 0.42,
+   "abstract-aec": {
+    "n": 48,
+    "hits": 28,
+    "recall": 0.5833,
+    "ci": [
+     0.4428,
+     0.7115
+    ]
+   },
+   "press": {
+    "n": 88,
+    "hits": 75,
+    "recall": 0.8523,
+    "ci": [
+     0.7635,
+     0.9116
+    ]
+   },
+   "neardup": {
+    "n": 81769,
+    "hits": 81753,
+    "recall": 0.9998,
+    "ci": [
+     0.9997,
+     0.9999
+    ]
+   },
+   "combined": {
+    "n": 136,
+    "hits": 103,
+    "recall": 0.7574,
+    "ci": [
+     0.6789,
+     0.8217
+    ]
+   },
+   "clusters": 227745,
+   "clustersAtMinSize": 11807,
+   "predicatePass": 2874,
+   "predicatePassRate": 0.2434,
+   "largestCluster": 106
+  },
+  {
+   "t": 0.44,
+   "abstract-aec": {
+    "n": 48,
+    "hits": 28,
+    "recall": 0.5833,
+    "ci": [
+     0.4428,
+     0.7115
+    ]
+   },
+   "press": {
+    "n": 88,
+    "hits": 75,
+    "recall": 0.8523,
+    "ci": [
+     0.7635,
+     0.9116
+    ]
+   },
+   "neardup": {
+    "n": 81769,
+    "hits": 81753,
+    "recall": 0.9998,
+    "ci": [
+     0.9997,
+     0.9999
+    ]
+   },
+   "combined": {
+    "n": 136,
+    "hits": 103,
+    "recall": 0.7574,
+    "ci": [
+     0.6789,
+     0.8217
+    ]
+   },
+   "clusters": 210137,
+   "clustersAtMinSize": 13674,
+   "predicatePass": 2797,
+   "predicatePassRate": 0.2045,
+   "largestCluster": 168
+  },
+  {
+   "t": 0.46,
+   "abstract-aec": {
+    "n": 48,
+    "hits": 28,
+    "recall": 0.5833,
+    "ci": [
+     0.4428,
+     0.7115
+    ]
+   },
+   "press": {
+    "n": 88,
+    "hits": 75,
+    "recall": 0.8523,
+    "ci": [
+     0.7635,
+     0.9116
+    ]
+   },
+   "neardup": {
+    "n": 81769,
+    "hits": 81753,
+    "recall": 0.9998,
+    "ci": [
+     0.9997,
+     0.9999
+    ]
+   },
+   "combined": {
+    "n": 136,
+    "hits": 103,
+    "recall": 0.7574,
+    "ci": [
+     0.6789,
+     0.8217
+    ]
+   },
+   "clusters": 191903,
+   "clustersAtMinSize": 15757,
+   "predicatePass": 2692,
+   "predicatePassRate": 0.1708,
+   "largestCluster": 185
+  },
+  {
+   "t": 0.48,
+   "abstract-aec": {
+    "n": 48,
+    "hits": 29,
+    "recall": 0.6042,
+    "ci": [
+     0.4631,
+     0.7298
+    ]
+   },
+   "press": {
+    "n": 88,
+    "hits": 75,
+    "recall": 0.8523,
+    "ci": [
+     0.7635,
+     0.9116
+    ]
+   },
+   "neardup": {
+    "n": 81769,
+    "hits": 81754,
+    "recall": 0.9998,
+    "ci": [
+     0.9997,
+     0.9999
+    ]
+   },
+   "combined": {
+    "n": 136,
+    "hits": 104,
+    "recall": 0.7647,
+    "ci": [
+     0.6868,
+     0.8281
+    ]
+   },
+   "clusters": 173225,
+   "clustersAtMinSize": 17954,
+   "predicatePass": 2566,
+   "predicatePassRate": 0.1429,
+   "largestCluster": 210
+  },
+  {
+   "t": 0.5,
+   "abstract-aec": {
+    "n": 48,
+    "hits": 29,
+    "recall": 0.6042,
+    "ci": [
+     0.4631,
+     0.7298
+    ]
+   },
+   "press": {
+    "n": 88,
+    "hits": 75,
+    "recall": 0.8523,
+    "ci": [
+     0.7635,
+     0.9116
+    ]
+   },
+   "neardup": {
+    "n": 81769,
+    "hits": 81754,
+    "recall": 0.9998,
+    "ci": [
+     0.9997,
+     0.9999
+    ]
+   },
+   "combined": {
+    "n": 136,
+    "hits": 104,
+    "recall": 0.7647,
+    "ci": [
+     0.6868,
+     0.8281
+    ]
+   },
+   "clusters": 154852,
+   "clustersAtMinSize": 20004,
+   "predicatePass": 2411,
+   "predicatePassRate": 0.1205,
+   "largestCluster": 283
+  }
+ ],
+ "chosen": {
+  "t": 0.48,
+  "case": 3,
+  "rule": "no t reached recall 0.90: the t at maximum combined recall (the smallest such t)",
+  "interpretable": false,
+  "achievedRecall": 0.7647,
+  "stamp": "RECALL BELOW THRESHOLD (0.76) — NOT INTERPRETABLE"
+ }
+}

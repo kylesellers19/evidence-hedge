@@ -96,7 +96,7 @@ def link(pop: str, seed: int = SEED, boot: int | None = None, dmax: float = D_MA
     X = np.ascontiguousarray(emb[rows], dtype=np.float32)
     nbr = np.load(DATA / f"knn-{pop}-idx.npy")
     sim = np.load(DATA / f"knn-{pop}-sim.npy")
-    rng = np.random.default_rng([seed, boot if boot is not None else -1])
+    rng = np.random.default_rng([seed, boot if boot is not None else 0])
     active = np.ones(n, dtype=bool)
     if boot is not None:
         # A bootstrap resample of the documents (with replacement; a document
@@ -111,7 +111,7 @@ def link(pop: str, seed: int = SEED, boot: int | None = None, dmax: float = D_MA
                 active[hix[c[3]]] = True
     tie = rng.permutation(n) if (seed != SEED or boot is not None) else np.arange(n)
     t0 = time.time()
-    merges = average_linkage(X, nbr, sim, active, tie, dmax)
+    merges = average_linkage(X, nbr, sim, active, tie, dmax, copy=False)
     m = np.array(merges, dtype=np.float64).reshape(-1, 4)
     name = tag or f"link-{pop}-s{seed}" + (f"-b{boot}" if boot is not None else "")
     np.save(DATA / f"{name}.npy", m)
@@ -123,11 +123,11 @@ def link(pop: str, seed: int = SEED, boot: int | None = None, dmax: float = D_MA
     print(json.dumps(meta, indent=1))
 
 
-def average_linkage(X, nbr, sim, active, tie, dmax, log=True):
+def average_linkage(X, nbr, sim, active, tie, dmax, log=True, copy=True):
     """Exact average linkage (cosine, unit vectors) over the candidate graph."""
     n = len(X)
     size, slot, nb = {}, {}, {}
-    S = np.array(X, dtype=np.float32, copy=True)
+    S = np.array(X, dtype=np.float32, copy=True) if copy else X   # rows become cluster sums
     for i in range(n):
         if active[i]:
             size[i] = 1

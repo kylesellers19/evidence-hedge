@@ -46,16 +46,13 @@ def chosen_t() -> float:
 def runs():
     t = chosen_t()
     here = Path(__file__).resolve().parent
-    procs = []
-    for s in SEEDS:
-        procs.append(subprocess.Popen([PY, str(here / "cluster.py"), "link", "--pop", "primary", "--seed", str(s), "--dmax", str(t), "--tag", f"stab-s{s}"],
-                                      stdout=open(DATA / f"stab-s{s}.log", "w"), stderr=subprocess.STDOUT))
-    for b in BOOTS:
-        procs.append(subprocess.Popen([PY, str(here / "cluster.py"), "link", "--pop", "primary", "--seed", str(SEED), "--boot", str(b), "--dmax", str(t), "--tag", f"stab-b{b}"],
-                                      stdout=open(DATA / f"stab-b{b}.log", "w"), stderr=subprocess.STDOUT))
-    for p in procs:
-        p.wait()
-    print("done", [p.returncode for p in procs])
+    jobs = [(["--seed", str(s)], f"stab-s{s}") for s in SEEDS] + [(["--seed", str(SEED), "--boot", str(b)], f"stab-b{b}") for b in BOOTS]
+    codes = []
+    for batch in (jobs[:5], jobs[5:]):          # five at a time: each run holds about 4 GB
+        procs = [subprocess.Popen([PY, str(here / "cluster.py"), "link", "--pop", "primary", *a, "--dmax", str(t), "--tag", tag],
+                                  stdout=open(DATA / f"{tag}.log", "w"), stderr=subprocess.STDOUT) for a, tag in batch]
+        codes += [p.wait() for p in procs]
+    print("done", codes)
 
 
 def reference():

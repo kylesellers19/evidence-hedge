@@ -25,7 +25,7 @@ Halt a part, never the session; sweep a constant where a signal exists, else the
 ## Where I am
 
 - [x] A0 evidence union for every claim: invariant held (below)
-- [ ] A clustering
+- [~] A clustering: sweep done, recall below 0.90 (case 3); stability running
 - [ ] B prevalence
 - [ ] C citation rate
 - [ ] D map
@@ -60,3 +60,39 @@ Halt a part, never the session; sweep a constant where a signal exists, else the
 - **Embeddings:** 372,332 distinct texts (ledger 334,267; press 204; peer 37,893), 8 shards, about 39 minutes. Model content SHA-256 `d8736530df8bb4e164b64705e7dd60749f764e60bbe9f58cb6b0dc1dae13bcec` (12 files of copenlu/spiced at c32c33a); embedding matrix SHA-256 `710cec37…`, in `data/givenclaims/emb-meta.json`.
 - **Predicate heads:** 372,332 parsed in 866 s; en_core_web_lg content SHA-256 `96d79f9c…`; heads SHA-256 `1bb3d3d8…` (`data/givenclaims/heads-meta.json`).
 - **Excerpt cap** for the extractive labels (EH-Conference-Pilot-0.2 as The Record applies it): 12 words a label, 25 words a source document in all; labels live only in gitignored `checks/data/given-claims/`.
+
+### A: the sweep (run Dec. 20)
+
+Candidate graph: 334,444 points, 5,437,263 edges within 0.50; 299,405 points have at least one candidate; 75,297 (22.5%) have all 40 neighbours within 0.50. Linkage: 179,592 merges to 0.50, no inversions, 431 s, merges SHA-256 `cef64dd8…`.
+
+| t | abstract-aec (48) | press (88) | combined (136) [95% CI] | near-dup (81,769) | clusters ≥3 docs | predicate pass rate | largest (texts) | pairwise ceiling, abstract-aec | saturation |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.10 | 0.021 | 0.477 | 0.316 [0.244, 0.399] | 0.9998 | 2,937 | 0.963 | 26 | 0.021 | 0.0000 |
+| 0.12 | 0.062 | 0.511 | 0.353 [0.278, 0.436] | 0.9998 | 3,002 | 0.957 | 29 | 0.062 | 0.0000 |
+| 0.14 | 0.083 | 0.534 | 0.375 [0.298, 0.459] | 0.9998 | 3,087 | 0.942 | 39 | 0.083 | 0.0001 |
+| 0.16 | 0.146 | 0.545 | 0.404 [0.326, 0.488] | 0.9998 | 3,177 | 0.925 | 44 | 0.146 | 0.0002 |
+| 0.18 | 0.146 | 0.591 | 0.434 [0.353, 0.518] | 0.9998 | 3,269 | 0.903 | 47 | 0.146 | 0.0003 |
+| 0.20 | 0.208 | 0.625 | 0.478 [0.396, 0.561] | 0.9998 | 3,373 | 0.877 | 54 | 0.208 | 0.0003 |
+| 0.22 | 0.250 | 0.648 | 0.507 [0.424, 0.590] | 0.9998 | 3,512 | 0.841 | 62 | 0.250 | 0.0004 |
+| 0.24 | 0.333 | 0.659 | 0.544 [0.460, 0.625] | 0.9998 | 3,740 | 0.794 | 72 | 0.354 | 0.0005 |
+| 0.26 | 0.375 | 0.693 | 0.581 [0.497, 0.660] | 0.9998 | 3,999 | 0.750 | 82 | 0.396 | 0.0006 |
+| 0.28 | 0.417 | 0.739 | 0.625 [0.541, 0.702] | 0.9998 | 4,365 | 0.687 | 83 | 0.417 | 0.0008 |
+| 0.30 | 0.417 | 0.784 | 0.654 [0.571, 0.729] | 0.9998 | 4,851 | 0.621 | 87 | 0.438 | 0.0014 |
+| 0.32 | 0.417 | 0.784 | 0.654 [0.571, 0.729] | 0.9998 | 5,421 | 0.552 | 94 | 0.479 | 0.0024 |
+| 0.34 | 0.458 | 0.807 | 0.684 [0.602, 0.756] | 0.9998 | 6,214 | 0.482 | 94 | 0.521 | 0.0041 |
+| 0.36 | 0.500 | 0.830 | 0.713 [0.632, 0.783] | 0.9998 | 7,270 | 0.410 | 94 | 0.583 | 0.0071 |
+| 0.38 | 0.500 | 0.841 | 0.721 [0.640, 0.789] | 0.9998 | 8,582 | 0.345 | 94 | 0.646 | 0.0124 |
+| 0.40 | 0.542 | 0.852 | 0.743 [0.663, 0.809] | 0.9998 | 10,079 | 0.290 | 98 | 0.708 | 0.0219 |
+| 0.42 | 0.583 | 0.852 | 0.757 [0.679, 0.822] | 0.9998 | 11,807 | 0.243 | 106 | 0.771 | 0.0377 |
+| 0.44 | 0.583 | 0.852 | 0.757 [0.679, 0.822] | 0.9998 | 13,674 | 0.204 | 168 | 0.792 | 0.0622 |
+| 0.46 | 0.583 | 0.852 | 0.757 [0.679, 0.822] | 0.9998 | 15,757 | 0.171 | 185 | 0.792 | 0.0992 |
+| 0.48 | 0.604 | 0.852 | 0.765 [0.687, 0.828] | 0.9998 | 17,954 | 0.143 | 210 | 0.833 | 0.1535 |
+| 0.50 | 0.604 | 0.852 | 0.765 [0.687, 0.828] | 0.9998 | 20,004 | 0.120 | 283 | 0.833 | 0.2251 |
+
+- **No threshold reaches 0.90 combined recall.** Maximum 0.765 [0.686, 0.828] at 0.48 and 0.50; the rule takes the smallest, **CLUSTER_DISTANCE = 0.48**, and every Part B–F output carries `RECALL BELOW THRESHOLD (0.76) — NOT INTERPRETABLE`. Outputs are produced anyway, as the brief asks.
+- **Predicate pass rate at 0.48: 0.143** (2,566 of 17,954 clusters reaching 3 documents). It falls below 0.60 at 0.32, where recall is 0.654.
+- **The near-duplicate pipeline check passes** (0.9998 from 0.10 up): 81,740 of its 81,769 pairs share a canonical text, so it tests the pipeline, not the threshold (labelled so).
+- **Verbatim copies in the press set** (diagnostic, rule 3): 27 of the 88 press pairs share a canonical text (the announcement repeats the report's sentence). Without them, press recall at 0.48 is 0.787 (61 pairs) and combined 0.706 [0.615, 0.784], also peaking at 0.48. Primary: the brief's combined figure; secondary: without verbatim pairs. Neither reaches 0.90, and the chosen threshold is the same under both.
+- **Where the shortfall comes from** (diagnostic): pair by pair, SPICED puts 8 of the 48 abstract-aec pairs (17%) beyond 0.50 (median distance 0.338); at 0.48 the pairwise ceiling is 0.833 and clustering reaches 0.604, so average linkage loses about 23 points by absorbing the two statements into different clusters. Peer papers' pairs, pairwise only: median 0.314, 0.796 within 0.48 (SPICED's training domain does not help much).
+- **The peer population was not clustered** (a second 30-minute search and linkage). Its pairs are reported pairwise only, as a separate labelled set. Alternative: cluster ledger plus peer and read recall there.
+- **Press, second reading:** all 7 announcements have at least half their pairs joined at 0.48 (7 of 7, Wilson [0.646, 1.0]).

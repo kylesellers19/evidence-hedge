@@ -64,7 +64,11 @@ function gate(text, mode) {
 // --corpus peer reads the peer-reviewed partition (scripts/peer-fetch.mjs) instead of the audit corpus.
 const corpusDocs = () => (arg('corpus') === 'peer' ? listPeerDocuments() : listDocuments())
 // --sort-off: every judged sentence in the claim set as a claim (the sort's consequence test).
-const engineOptions = process.argv.includes('--sort-off') ? { sortOff: true } : {}
+const engineOptions = {
+  ...(process.argv.includes('--sort-off') ? { sortOff: true } : {}),
+  // --in-document-step N: the rungs an interpretation sits below the own-result rung (evidence-detection Part 1's second variant).
+  ...(arg('in-document-step') != null ? { inDocumentStep: Number(arg('in-document-step')) } : {}),
+}
 
 async function engineAt(root) {
   const at = (p) => import(pathToFileURL(join(root, p)).href)
@@ -179,7 +183,10 @@ async function structureAt(root) {
   ])
   return (r, text) => {
     const { body } = segmentDocument(text)
-    return documentStructure({ claims: r.claims, units: r.units, salience: r.salience, layout: documentLayout(body) })
+    const input = { claims: r.claims, units: r.units, salience: r.salience, layout: documentLayout(body) }
+    const brief = (x) => ({ depth: x.depth, meanDepth: x.meanDepth, branchingShare: x.branchingShare, leafRatio: x.leafRatio })
+    // Diagnostics (added after Part 0's first reading): numbering ignored, and connectives alone.
+    return { ...documentStructure(input), variants: { flatHeadings: brief(documentStructure(input, { numbered: false })), connectivesOnly: brief(documentStructure(input, { headings: false })) } }
   }
 }
 
@@ -206,6 +213,8 @@ function argumentRow(doc, out, r, text, ladder) {
       return [c.rank, c.score, c.supported ? 1 : 0, c.tierWeight, c.rungRank, c.ceiling, c.overreach, c.exempt ? 1 : 0, c.filled ? 1 : 0, c.statements, u.parts.function, u.parts.positions.join('+'), c.evidenceClear ? 1 : 0, c.designClear ? 1 : 0, c.sort, u.parts.titleTerm ? 1 : 0]
     }) : [],
     background: r.background,
+    // From evidence-detection Part 1: the claim set's statements by the tie that gave them an in-document rung.
+    ...(r.claims.some((c) => 'inDocumentBasis' in c) ? { inDocument: r.claims.filter((c) => c.claimId && c.inDocumentBasis).reduce((m, c) => ({ ...m, [c.inDocumentBasis]: (m[c.inDocumentBasis] || 0) + 1 }), {}) } : {}),
     consistency: { singletons: a.consistency.singletons, disagree: a.consistency.disagree },
     ...(narrow ? { disclosed: { items: narrow.items, shown: narrow.shown, lift: narrow.lift, narrow: { ...compact(narrow.argument), lifted: narrow.lifted }, wide: alt('wide') } } : {}),
     // Each key claim's canonical sentence index, so two runs' key claims can be compared (the sort-off test).

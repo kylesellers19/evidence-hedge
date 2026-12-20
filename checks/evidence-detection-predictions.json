@@ -3,7 +3,11 @@
  "baseline": {
   "engine": "fde80ab (branch claim-unit's head; its engine is a288401's, unchanged since)",
   "runs": "claimunit-C2 (AEC, 1,900 documents) and claimunit-C2-peer (150 papers), salience config 05ec563a67e1",
-  "auc": { "argument": 0.5842, "background": 0.9322, "legacy": 0.9201 },
+  "auc": {
+   "argument": 0.5842,
+   "background": 0.9322,
+   "legacy": 0.9201
+  },
   "note": "The claim-unit run is the baseline, not 90fa8b3. The claim-unit invariant is lifted: this change set moves sentence tiers, rungs and flags on purpose."
  },
  "instrument": {
@@ -46,14 +50,102 @@
    "set": "2026-12-20, before Part 0 was run; the structure measure is src/engine/claims/structure.js as committed with this file",
    "population": "The instrument's population at the baseline engine (fde80ab), documents whose claim set has at least one statement placed in the tree.",
    "measure": "Per document: depth (the most levels between the top level, the key claims, and the deepest statement beneath it), branching (statements directly under the top level, as a share of the statements outside it; narrowness is one minus that share), and the leaf ratio (the share of statements with a citation token, a figure or table reference, or a reference to the document's own data at or beneath them). The composite is the mean of the three measures' percentile ranks in the pooled population, directions fixed now: deeper, narrower and more grounded reads as a paper. AUC of the composite, paper above, with a bootstrap interval that re-ranks within each resample. Each measure's own AUC is reported. The leaf ratio's markers are read from text by pattern, sharing the citation token patterns extraction uses but nothing from linkEvidence, grading or flags; a shape-only composite (depth and narrowness) is reported beside it and does not decide P18.",
-   "decision": "Supported if the three-measure composite's AUC is above 0.70 and its interval's lower end is above 0.65. Contradicted if the AUC is 0.70 or below. Otherwise not resolved."
+   "decision": "Supported if the three-measure composite's AUC is above 0.70 and its interval's lower end is above 0.65. Contradicted if the AUC is 0.70 or below. Otherwise not resolved.",
+   "reading": {
+    "result": "supported",
+    "on": "2026-12-20",
+    "source": "checks/reports/evidence-detection/part0-structure.json (scripts/detection-read.mjs --structure), run ed-B0v at engine ef54d27 with the structure diagnostics (its sentences equal claimunit-C2 on all 455,806 AEC and 46,038 peer sentences)",
+    "measured": {
+     "documents": {
+      "peer": 150,
+      "aec": 1831
+     },
+     "threeMeasures": {
+      "parts": [
+       "depth",
+       "narrowness",
+       "leafRatio"
+      ],
+      "auc": 0.9571,
+      "interval": [
+       0.941,
+       0.9705
+      ]
+     },
+     "shapeOnly": {
+      "parts": [
+       "depth",
+       "narrowness"
+      ],
+      "auc": 0.8904,
+      "interval": [
+       0.8624,
+       0.9165
+      ]
+     },
+     "depth": 0.8428,
+     "meanDepth": 0.9066,
+     "narrowness": 0.8457,
+     "branchingCount": 0.5403,
+     "leafRatio": 0.9681,
+     "markerRate": 0.9773,
+     "backgroundAUC": 0.9322
+    },
+    "why": "The three-measure composite separates papers from AEC documents at AUC 0.957 [0.941, 0.971], above 0.70 with the lower end above 0.65. Shape alone (depth and narrowness, no markers) gives 0.890 [0.862, 0.917].",
+    "diagnosis": "Added after the first reading, not deciding: papers are longer (median 288.5 judged sentences against 115) and size alone gives 0.744; within the range both corpora share (164 to 518 judged sentences: 135 papers, 432 AEC documents) size gives 0.538 and the shape-only composite still gives 0.882. Numbered headings alone give 0.818; reading every heading at the first level the shape composite gives 0.822; with no headings at all, connectives alone, 0.789 (connectives per 100 statements alone 0.759). The leaf ratio is the strongest single measure (0.968), and the share of statements carrying a marker at all is stronger still (0.977): papers cite, show figures and refer to their own data far more often. The branching count separates nothing (0.540); the share directly under the top level does (narrowness 0.846). Within the peer set the composite runs slightly the wrong way against the background (Spearman +0.12): shape separates the genres, it does not rank papers among themselves."
+   }
   },
   "P19": {
    "stated": "Structure is not merely a restatement of the background rate: correlation below 0.7 between them (Kyle, Dec. 20).",
    "set": "2026-12-20, before Part 0 was run",
    "population": "P18's population, the documents with a background rate, pooled across the two corpora.",
    "measure": "The absolute Spearman correlation between P18's three-measure composite and the background rate (share not holding), pooled, with a bootstrap interval (2,000 resamples of documents, seed 20261219). Within-corpus correlations, each measure's correlation and the AUC of an unfitted rank average of the composite and the background are reported and do not decide P19.",
-   "decision": "Supported if the absolute correlation is below 0.7 and the interval's far end (from zero) is below 0.7. Contradicted if the absolute correlation is 0.7 or above. Otherwise not resolved."
+   "decision": "Supported if the absolute correlation is below 0.7 and the interval's far end (from zero) is below 0.7. Contradicted if the absolute correlation is 0.7 or above. Otherwise not resolved.",
+   "reading": {
+    "result": "supported",
+    "on": "2026-12-20",
+    "source": "checks/reports/evidence-detection/part0-structure.json (scripts/detection-read.mjs --structure), run ed-B0v at engine ef54d27 with the structure diagnostics (its sentences equal claimunit-C2 on all 455,806 AEC and 46,038 peer sentences)",
+    "measured": {
+     "composite": {
+      "pooled": -0.4054,
+      "interval": [
+       -0.4424,
+       -0.365
+      ],
+      "peer": 0.1187,
+      "aec": -0.2938
+     },
+     "leafRatio": {
+      "pooled": -0.5252,
+      "peer": -0.5921,
+      "aec": -0.4248
+     },
+     "depth": {
+      "pooled": -0.2618,
+      "peer": 0.2247,
+      "aec": -0.1533
+     },
+     "narrowness": {
+      "pooled": -0.1857,
+      "peer": 0.215,
+      "aec": -0.0797
+     },
+     "markerRate": {
+      "pooled": -0.5327,
+      "peer": -0.503,
+      "aec": -0.4331
+     },
+     "backgroundPlusStructure": {
+      "auc": 0.9807,
+      "interval": [
+       0.9725,
+       0.9878
+      ]
+     }
+    },
+    "why": "The composite correlates with the background rate at Spearman -0.405 [-0.442, -0.365] pooled: absolute value below 0.7, the interval’s far end at 0.442. Within each corpus it is weaker (peer +0.119, AEC -0.294).",
+    "diagnosis": "Structure and the background are not one measure. An unfitted rank average of the two separates the corpora at 0.981 [0.973, 0.988], against 0.932 for the background alone. The leaf ratio, the measure closest to evidence detection, is the most correlated with the background (-0.525 pooled), and depth the least (-0.262)."
+   }
   }
  },
  "settled": [

@@ -204,12 +204,12 @@ const STRUCT = {
   leafRatio: (d) => d.structure.leafRatio,
   markerRate: (d) => d.structure.markerRate,
 }
+// Aligned with rows by position (a bootstrap resample repeats documents).
 function composite(rows, parts) {
-  const out = new Map(rows.map((d) => [d.id, 0]))
+  const out = new Array(rows.length).fill(0)
   for (const p of parts) {
-    const xs = rows.map((d) => STRUCT[p](d) ?? 0)
-    const r = ranks(xs)
-    rows.forEach((d, i) => out.set(d.id, out.get(d.id) + r[i] / rows.length / parts.length))
+    const r = ranks(rows.map((d) => STRUCT[p](d) ?? 0))
+    for (let i = 0; i < rows.length; i++) out[i] += r[i] / rows.length / parts.length
   }
   return out
 }
@@ -219,7 +219,7 @@ function structureRead(cur) {
   const aucBy = (f) => ({ auc: r4(auc(valuesOf(P, f), valuesOf(A, f))), interval: boot((p, a) => auc(valuesOf(p, f), valuesOf(a, f)), P, A) })
   const measures = Object.fromEntries(Object.entries(STRUCT).map(([k, f]) => [k, { ...aucBy(f), peer: shape(valuesOf(P, f)), aec: shape(valuesOf(A, f)) }]))
   // The composites are ranked within each resample's pooled rows, so the interval re-ranks.
-  const compAuc = (parts) => (p, a) => { const all = [...p, ...a]; const c = composite(all, parts); return auc(p.map((d) => c.get(d.id)), a.map((d) => c.get(d.id))) }
+  const compAuc = (parts) => (p, a) => { const c = composite([...p, ...a], parts); return auc(c.slice(0, p.length), c.slice(p.length)) }
   const three = ['depth', 'narrowness', 'leafRatio'], shapeOnly = ['depth', 'narrowness']
   const composites = {
     threeMeasures: { parts: three, auc: r4(compAuc(three)(P, A)), interval: boot(compAuc(three), P, A) },
@@ -228,24 +228,38 @@ function structureRead(cur) {
   // Against the background rate (not holding): pooled and within each corpus.
   const bg = (d) => d.background.rate
   const withBg = rows.filter((d) => bg(d) != null)
+  // The composite is ranked once in the pooled population and carried on each row, so resampling keeps it fixed.
   const c3 = composite(withBg, three)
+  const withC = withBg.map((d, i) => ({ ...d, __c: c3[i] }))
   const corr = (xs, f) => r4(spearman(xs.map(f), xs.map(bg)))
   const corrBoot = (f, xs) => { const rand = rng(SEED), out = []; for (let b = 0; b < B; b++) { const o = []; for (let i = 0; i < xs.length; i++) o.push(xs[Math.floor(rand() * xs.length)]); const v = spearman(o.map(f), o.map(bg)); if (Number.isFinite(v)) out.push(v) } out.sort((a, b) => a - b); return [r4(out[Math.floor(0.025 * out.length)]), r4(out[Math.min(out.length - 1, Math.floor(0.975 * out.length))])] }
-  const compF = (d) => c3.get(d.id)
+  const compF = (d) => d.__c
   const background = {
-    composite: { pooled: corr(withBg, compF), interval: corrBoot(compF, withBg), peer: corr(withBg.filter((d) => d.__g === 'peer'), compF), aec: corr(withBg.filter((d) => d.__g === 'aec'), compF) },
+    composite: { pooled: corr(withC, compF), interval: corrBoot(compF, withC), peer: corr(withC.filter((d) => d.__g === 'peer'), compF), aec: corr(withC.filter((d) => d.__g === 'aec'), compF) },
     ...Object.fromEntries(Object.entries(STRUCT).map(([k, f]) => { const xs = withBg.filter((d) => f(d) != null); return [k, { pooled: corr(xs, f), peer: corr(xs.filter((d) => d.__g === 'peer'), f), aec: corr(xs.filter((d) => d.__g === 'aec'), f) }] })),
   }
   // Does structure add to the background? An unfitted rank average of the two.
-  const bgComb = (p, a) => { const all = [...p, ...a].filter((d) => bg(d) != null); const c = composite(all, three); const rb = ranks(all.map((d) => 1 - bg(d))); const m = new Map(all.map((d, i) => [d.id, (c.get(d.id) + rb[i] / all.length) / 2])); return auc(p.filter((d) => m.has(d.id)).map((d) => m.get(d.id)), a.filter((d) => m.has(d.id)).map((d) => m.get(d.id))) }
+  const bgComb = (p0, a0) => { const p = p0.filter((d) => bg(d) != null), a = a0.filter((d) => bg(d) != null); const all = [...p, ...a]; const c = composite(all, three); const rb = ranks(all.map((d) => 1 - bg(d))); const m = all.map((d, i) => (c[i] + rb[i] / all.length) / 2); return auc(m.slice(0, p.length), m.slice(p.length)) }
   const sizeF = (d) => Math.log(d.judged)
-  const size = { judged: { peer: shape(P.map((d) => d.judged)), aec: shape(A.map((d) => d.judged)) }, depthVsLnJudged: r4(spearman(rows.map(STRUCT.depth), rows.map(sizeF))), compositeVsLnJudged: (() => { const c = composite(rows, three); return r4(spearman(rows.map((d) => c.get(d.id)), rows.map(sizeF))) })() }
+  const size = { judged: { peer: shape(P.map((d) => d.judged)), aec: shape(A.map((d) => d.judged)) }, depthVsLnJudged: r4(spearman(rows.map(STRUCT.depth), rows.map(sizeF))), compositeVsLnJudged: (() => { const c = composite(rows, three); return r4(spearman(c, rows.map(sizeF))) })() }
   // Within size: documents in the judged-sentence range both corpora share, by quintile of the pooled range.
   const lo = Math.max(quantile(P.map((d) => d.judged).sort((a, b) => a - b), 0.05), quantile(A.map((d) => d.judged).sort((a, b) => a - b), 0.05))
   const hi = Math.min(quantile(P.map((d) => d.judged).sort((a, b) => a - b), 0.95), quantile(A.map((d) => d.judged).sort((a, b) => a - b), 0.95))
   const mid = rows.filter((d) => d.judged >= lo && d.judged <= hi)
   const cm = composite(mid, three)
-  size.overlapRange = { judged: [lo, hi], peer: count(mid, (d) => d.__g === 'peer'), aec: count(mid, (d) => d.__g === 'aec'), compositeAUC: r4(auc(mid.filter((d) => d.__g === 'peer').map((d) => cm.get(d.id)), mid.filter((d) => d.__g === 'aec').map((d) => cm.get(d.id)))), depthAUC: r4(auc(valuesOf(mid.filter((d) => d.__g === 'peer'), STRUCT.depth), valuesOf(mid.filter((d) => d.__g === 'aec'), STRUCT.depth))) }
+  size.overlapRange = { judged: [lo, hi], peer: count(mid, (d) => d.__g === 'peer'), aec: count(mid, (d) => d.__g === 'aec'), compositeAUC: r4(auc(cm.filter((_, i) => mid[i].__g === 'peer'), cm.filter((_, i) => mid[i].__g === 'aec'))), depthAUC: r4(auc(valuesOf(mid.filter((d) => d.__g === 'peer'), STRUCT.depth), valuesOf(mid.filter((d) => d.__g === 'aec'), STRUCT.depth))) }
+  // Diagnostics added after Part 0's first reading (they do not decide P18): size alone, connective
+  // density alone, shape with heading numbers ignored, shape from connectives alone, shape within the size overlap.
+  const per100 = (d) => (100 * (d.structure.counts.premiseStart + d.structure.counts.conclusionStart + d.structure.counts.internal)) / d.structure.statements
+  const variantAuc = (v) => { if (!rows.every((d) => d.structure.variants?.[v])) return null; const vr = (d) => ({ ...d, structure: { ...d.structure, ...d.structure.variants[v] } }); const p = P.map(vr), a = A.map(vr); return { shapeOnly: r4(compAuc(shapeOnly)(p, a)), depth: r4(auc(p.map((d) => d.structure.depth), a.map((d) => d.structure.depth))), meanDepth: r4(auc(p.map((d) => d.structure.meanDepth), a.map((d) => d.structure.meanDepth))), narrowness: r4(auc(valuesOf(p, STRUCT.narrowness), valuesOf(a, STRUCT.narrowness))), threeMeasures: r4(compAuc(three)(p, a)) } }
+  const midP = rows.filter((d) => d.__g === 'peer' && d.judged >= lo && d.judged <= hi), midA = rows.filter((d) => d.__g === 'aec' && d.judged >= lo && d.judged <= hi)
+  const afterwards = {
+    sizeAUC: { judged: r4(auc(P.map((d) => d.judged), A.map((d) => d.judged))), withinOverlap: r4(auc(midP.map((d) => d.judged), midA.map((d) => d.judged))) },
+    connectivesPer100: { auc: r4(auc(P.map(per100), A.map(per100))), peer: shape(P.map(per100)), aec: shape(A.map(per100)) },
+    numberedHeadingsAUC: r4(auc(P.map((d) => d.structure.counts.numbered), A.map((d) => d.structure.counts.numbered))),
+    shapeOnlyWithinOverlap: r4(compAuc(shapeOnly)(midP, midA)),
+    variants: { flatHeadings: variantAuc('flatHeadings'), connectivesOnly: variantAuc('connectivesOnly') },
+  }
   const diag = (xs) => ({ headings: shape(xs.map((d) => d.structure.counts.headings)), numbered: shape(xs.map((d) => d.structure.counts.numbered)), premiseStart: shape(xs.map((d) => d.structure.counts.premiseStart)), conclusionStart: shape(xs.map((d) => d.structure.counts.conclusionStart)), internal: shape(xs.map((d) => d.structure.counts.internal)), noHeading: r4(count(xs, (d) => d.structure.counts.headings === 0) / xs.length), depthOne: r4(count(xs, (d) => d.structure.depth <= 1) / xs.length) })
   return {
     documents: { peer: P.length, aec: A.length },
@@ -253,7 +267,7 @@ function structureRead(cur) {
     backgroundAUC: aucOf('background', P, A),
     backgroundPlusStructure: { auc: r4(bgComb(P, A)), interval: boot(bgComb, P, A) },
     correlationWithBackground: background,
-    size, diagnostics: { peer: diag(P), aec: diag(A) },
+    size, diagnostics: { peer: diag(P), aec: diag(A) }, addedAfterFirstReading: afterwards,
   }
 }
 

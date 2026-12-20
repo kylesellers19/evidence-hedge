@@ -105,8 +105,11 @@ export function headingsOf(layout) {
  * @param {{ claims: object[], units: object[], salience: { ranked: object[] }, layout: object }} input
  *   claims: judged statements (k, text, claimId); units: identity units (id, members [{k, offset}]);
  *   salience: rankClaims' result (ranked [{id, key}]); layout: attribution's documentLayout of the body
+ * @param {{ numbered?: boolean, headings?: boolean }} [variant]  diagnostics only, added after Part 0's
+ *   first reading: numbered false reads every heading at the first level; headings false reads none
+ *   (connectives alone). The defaults are the measure P18 decides on.
  */
-export function documentStructure({ claims, units, salience, layout }) {
+export function documentStructure({ claims, units, salience, layout }, { numbered = true, headings: useHeadings = true } = {}) {
   const keyIds = new Set(salience.ranked.filter((r) => r.key).map((r) => r.id))
   const offsetOf = new Map()
   const unitOf = new Map()
@@ -115,7 +118,7 @@ export function documentStructure({ claims, units, salience, layout }) {
     .filter((c) => c.claimId && offsetOf.get(c.k) != null)
     .map((c) => ({ k: c.k, offset: offsetOf.get(c.k), top: keyIds.has(unitOf.get(c.k)), text: c.text, parent: null, clause: false, marker: markerOf(c.text) }))
     .sort((a, b) => a.offset - b.offset)
-  const headings = headingsOf(layout).filter((h) => !nodes.some((n) => n.offset >= h.start && n.offset < h.end))
+  const headings = useHeadings ? headingsOf(layout).filter((h) => !nodes.some((n) => n.offset >= h.start && n.offset < h.end)).map((h) => (numbered ? h : { ...h, level: 1 })) : []
   const counts = { headings: headings.length, numbered: headings.filter((h) => h.numbered).length, premiseStart: 0, conclusionStart: 0, internal: 0 }
 
   // Walk in document order; the section stack holds { level, lead }.

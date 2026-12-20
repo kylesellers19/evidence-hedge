@@ -23,6 +23,16 @@
 //     claim stays named, as a pointer, not a verdict.
 //   · the background: the share of the other claims that do not clear,
 //     labeled as context
+//
+// Advice with no study (evidence-detection Part 2, Kyle, Dec. 20): a claim
+// that recommends action (sorted prescriptive), in a document that reports no
+// study (design none reported, or inherited from a source it cites), and cites
+// no external evidence for it, is a third outcome: neither holds nor fails. It
+// is not an overreach against a design that does not exist, and it is not
+// supported. It is counted and named on its own, in the argument and in the
+// background; the share that holds is over the claims that can hold or fail.
+// Sentence flags are not touched: this is the claim's outcome, not a
+// reclassification of any sentence.
 // No single number. The legacy 0–10 score (scoreDocument.js) is still computed
 // for The List's write path until Part G restamps it; nothing on the brief
 // shows it.
@@ -31,17 +41,28 @@
 import { detectMismatch } from '../detectMismatch.js'
 
 export const ARGUMENT = {
-  version: 2,
+  version: 3,
 }
+export const OUTCOMES = ['holds', 'fails', 'advice-no-study']
+
+// External evidence a claim's statement cites: a marker, footnote or hyperlink,
+// a "Source:" caption naming someone else, or a citation token in the sentence
+// its attribution did not route (a proximity link). PROVISIONAL — not ratified.
+const EXTERNAL_TOKENS = new Set(['numeric', 'author-year', 'doi', 'url', 'phrase'])
+export const citesExternal = (c) => (c.evidence?.links || []).some((l) =>
+  ['marker', 'hyperlink', 'footnote'].includes(l.basis) ||
+  (l.basis === 'caption' && l.target?.kind === 'source') ||
+  (l.basis === 'proximity' && EXTERNAL_TOKENS.has(l.target?.type)))
 
 /**
  * Part D: each claim's evidence, from its statements.
  * @param {object[]} units  identity units
  * @param {object[]} claims judged statements (k, tier, rung, flag, overreach, disclosed, function)
- * @param {{ tolerance:object, posture:string, gate?:boolean }} ctx
+ * @param {{ tolerance:object, posture:string, gate?:boolean, noStudy?:boolean }} ctx
+ *   noStudy: the document reports no study of its own (Part 2's advice outcome)
  * @returns {Map<string, object>}
  */
-export function claimEvidence(units, claims, { tolerance, posture, gate = false }) {
+export function claimEvidence(units, claims, { tolerance, posture, gate = false, noStudy = false }) {
   const byK = new Map(claims.map((c) => [c.k, c]))
   const table = tolerance.ceilings[posture] ?? tolerance.ceilings.default
   const out = new Map()
@@ -65,13 +86,16 @@ export function claimEvidence(units, claims, { tolerance, posture, gate = false 
     const overreach = reach.length ? Math.max(...reach) : null
     const designClear = gate || overreach == null
     const shortfall = Math.max(evidenceClear ? 0 : steps, designClear ? 0 : overreach, 0)
+    // Advice with no study and no source: its own outcome (Part 2).
+    const adviceNoStudy = !gate && exempt && noStudy && !members.some(citesExternal)
+    const outcome = adviceNoStudy ? 'advice-no-study' : evidenceClear && designClear ? 'holds' : 'fails'
     out.set(u.id, {
       id: u.id, sort: u.sort, statements: u.statements, canonical: u.canonical,
       tier: tier.key, tierWeight: tier.weight, tierSpread: u.tierSpread,
       rung: rung.key, rungRank: rung.rank, ceiling, steps,
       mismatch: evidenceClear ? null : mismatch.flag,
       exempt, disclosed, overreach, evidenceClear, designClear,
-      supported: evidenceClear && designClear, shortfall,
+      outcome, supported: outcome === 'holds', shortfall,
       // How much room a claim that clears has (its ceiling less its tier); 0 at the edge.
       margin: evidenceClear && !exempt ? ceiling - tier.weight : null,
     })
@@ -110,13 +134,15 @@ export function argumentOf(salience, evidence) {
     ...evidence.get(r.id), rank: r.rank, score: r.score, filled: r.filled, reason: r.reason,
   }))
   const n = keyClaims.length
-  const supported = keyClaims.filter((c) => c.supported).length
-  const weakest = [...keyClaims].sort(weaker)[0]
+  const supported = keyClaims.filter((c) => c.outcome === 'holds').length
+  const advice = keyClaims.filter((c) => c.outcome === 'advice-no-study').length
+  const judged = n - advice
+  // The weakest key claim among those that can hold or fail: a pointer, not a verdict.
+  const weakest = [...keyClaims].filter((c) => c.outcome !== 'advice-no-study').sort(weaker)[0] || null
   return {
     version: ARGUMENT.version, eligible: true,
-    share: { supported, of: n, value: supported / n },
-    // The weakest key claim, named: a pointer, not a verdict.
-    weakest: { id: weakest.id, k: weakest.canonical, rank: weakest.rank, steps: weakest.shortfall },
+    share: { supported, of: judged, value: judged ? supported / judged : null, keyClaims: n, adviceNoStudy: advice },
+    weakest: weakest ? { id: weakest.id, k: weakest.canonical, rank: weakest.rank, steps: weakest.shortfall } : null,
     keyClaims,
   }
 }
@@ -124,6 +150,8 @@ export function argumentOf(salience, evidence) {
 /** The background: how the claims outside the argument fare. Context, not a verdict. */
 export function backgroundOf(salience, evidence) {
   const rest = salience.ranked.filter((r) => !r.key).map((r) => evidence.get(r.id))
-  const notClear = rest.filter((c) => !c.supported).length
-  return { label: 'context', claims: rest.length, notClear, rate: rest.length ? notClear / rest.length : null }
+  const advice = rest.filter((c) => c.outcome === 'advice-no-study').length
+  const judged = rest.length - advice
+  const notClear = rest.filter((c) => c.outcome === 'fails').length
+  return { label: 'context', claims: judged, notClear, adviceNoStudy: advice, rate: judged ? notClear / judged : null }
 }

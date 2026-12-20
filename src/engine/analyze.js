@@ -245,7 +245,9 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
   // sort, position) and nothing the evidence stage produced; the claim-level
   // evidence reads the statements' judgments and changes none of them.
   const salience = rankClaims(identity.units, claims.map(salienceView), attribution.layout)
-  const claimEv = claimEvidence(identity.units, claims, { tolerance: rubric.tolerance, posture: judgePosture, gate: !!gate })
+  // Advice in a document reporting no study is its own outcome (Part 2).
+  const noStudy = !!profile.design.inherited || profile.design.design === 'none-reported'
+  const claimEv = claimEvidence(identity.units, claims, { tolerance: rubric.tolerance, posture: judgePosture, gate: !!gate, noStudy })
   const argument = { ...argumentOf(salience, claimEv), ceilings: rubric.tolerance.ceilings[judgePosture] ?? rubric.tolerance.ceilings.default, consistency: consistencyOf(identity.units, claims, claimEv) }
   const background = backgroundOf(salience, claimEv)
 

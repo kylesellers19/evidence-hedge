@@ -68,7 +68,7 @@ for (const d of benchmarkDocs()) {
   if (cov.summary === 'heading' && r.salience.sections.some((x) => x.kind === 'opening-fallback')) fail(`${d.id}: an opening fallback beside a summary heading`)
   const text = (k) => sentenceHash(r.claims.find((c) => c.k === k).text)
   got.documents[d.id] = a.eligible
-    ? { key: a.keyClaims.length, supported: a.share.supported, weakestSteps: a.weakest.steps, weakest: text(a.weakest.k), coverage: r.salience.counts.coverage.document, background: [r.background.notClear, r.background.claims] }
+    ? { key: a.keyClaims.length, supported: a.share.supported, ...(a.share.adviceNoStudy ? { adviceNoStudy: a.share.adviceNoStudy } : {}), weakestSteps: a.weakest?.steps ?? null, weakest: a.weakest ? text(a.weakest.k) : null, coverage: r.salience.counts.coverage.document, background: [r.background.notClear, r.background.claims, ...(r.background.adviceNoStudy ? [r.background.adviceNoStudy] : [])] }
     : { eligible: false }
 }
 if (docs && !stubMoved) fail('the evidence stub moved no rung on any benchmark document, so the invariance proves nothing')

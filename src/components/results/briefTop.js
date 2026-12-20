@@ -149,17 +149,30 @@ export function scoreText(result) {
  * key claim named. Replaces the 0–10 score on the brief. PROVISIONAL — not
  * ratified (templates).
  */
+// Advice with no study and no source, counted on its own (evidence-detection
+// Part 2). PROVISIONAL — not ratified (template).
+export const adviceText = (n, more = true) => `${n}${more ? ' more' : ''} ${n === 1 ? 'recommends' : 'recommend'} action, citing nothing, in a document that reports no study of its own.`
+
 export function argumentBox(result) {
   const a = result.argument
   if (!a) return null
   if (!a.eligible) return { score: 'No argument', summary: 'The document makes fewer than three claims, too few to read an argument from.', weakest: null, href: `${METHOD}#${ANCHORS.argument}` }
-  const { supported: s, of: n } = a.share
-  const weakest = s < n ? result.claims.find((c) => c.k === a.weakest.k) : null
+  const { supported: s, of: n, adviceNoStudy: adv = 0 } = a.share
+  if (n === 0) {
+    return {
+      score: `${adv} of ${adv} key claims are advice`,
+      summary: 'Each recommends action, citing nothing, and the document reports no study of its own.',
+      weakest: null,
+      href: `${METHOD}#${ANCHORS.argument}`,
+    }
+  }
+  const weakest = s < n && a.weakest ? result.claims.find((c) => c.k === a.weakest.k) : null
+  const summary = s === n ? `${adv ? (n === 1 ? 'It is' : 'Each is') : 'Each key claim is'} stated no more strongly than its evidence supports.`
+    : s === 0 ? 'No key claim is stated within what its evidence supports.'
+      : `${s} of the ${n} key claims ${s === 1 ? 'is' : 'are'} stated within what ${s === 1 ? 'its' : 'their'} evidence supports.`
   return {
     score: `${s} of ${n} key claims hold`,
-    summary: s === n ? 'Each key claim is stated no more strongly than its evidence supports.'
-      : s === 0 ? 'No key claim is stated within what its evidence supports.'
-        : `${s} of the ${n} key claims ${s === 1 ? 'is' : 'are'} stated within what ${s === 1 ? 'its' : 'their'} evidence supports.`,
+    summary: adv ? `${summary} ${adviceText(adv)}` : summary,
     weakest: weakest ? weakest.text : null,
     href: `${METHOD}#${ANCHORS.argument}`,
   }
@@ -168,13 +181,16 @@ export function argumentBox(result) {
 /** The background: the claims outside the argument, as context. PROVISIONAL — not ratified (template). */
 export function backgroundParts(result) {
   const b = result.background
-  if (!b || !result.argument?.eligible || !b.claims) return null
-  return { notClear: b.notClear, claims: b.claims, pct: Math.round((100 * b.notClear) / b.claims) }
+  const advice = b?.adviceNoStudy || 0
+  if (!b || !result.argument?.eligible || !(b.claims + advice)) return null
+  return { notClear: b.notClear, claims: b.claims, pct: b.claims ? Math.round((100 * b.notClear) / b.claims) : null, advice }
 }
 export function backgroundText(result) {
   const p = backgroundParts(result)
   if (!p) return null
-  return `Context, not part of the argument: ${p.notClear} of the ${p.claims} other ${plural(p.claims, 'claim', 'claims')} (${p.pct}%) ${plural(p.notClear, 'does', 'do')} not hold.`
+  const held = p.claims ? `${p.notClear} of the ${p.claims} other ${plural(p.claims, 'claim', 'claims')} (${p.pct}%) ${plural(p.notClear, 'does', 'do')} not hold.` : null
+  const advice = p.advice ? (held ? ` ${adviceText(p.advice)}` : `the other ${p.advice === 1 ? 'claim' : `${p.advice} claims`} ${adviceText(p.advice, false).replace(/^\d+ /, '')}`) : ''
+  return `Context, not part of the argument: ${held || ''}${advice}`
 }
 
 /** Every string at the top of the brief, as the page shows it. */

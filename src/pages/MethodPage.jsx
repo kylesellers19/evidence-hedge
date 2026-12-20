@@ -633,9 +633,16 @@ export default function MethodPage() {
             names the weakest of them, the one stated furthest beyond its evidence, so a reader knows where to
             look first.
           </p>
+          <p>
+            Advice in a document that reports no study of its own, and cites no source for it, neither holds nor
+            fails. There is no study for it to go beyond, and nothing behind it either. The brief counts it on its
+            own (“2 more recommend action, citing nothing, in a document that reports no study of its own”), and the count of key claims
+            that hold is out of the ones that can hold or fail.
+          </p>
           <p id={ANCHORS.background}>
             The <strong>background</strong> is every other claim. The brief gives the share of them that do not
-            hold, as context: it shows how a document writes, not how strong its case is.
+            hold, as context: it shows how a document writes, not how strong its case is. Advice with no study and
+            no source is counted on its own here too.
           </p>
           <p className="eh-note">
             The brief shows no single score. The 0–10 score below is how the reports already on The List were

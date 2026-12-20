@@ -195,7 +195,7 @@ function argumentRow(doc, out, r, text, ladder) {
   const a = r.argument
   const ranked = new Map(r.salience.ranked.map((u) => [u.id, u]))
   const compact = (arg) => (arg.eligible
-    ? { s: arg.share.supported, n: arg.share.of, ...(arg.weakest ? { steps: arg.weakest.steps, weakest: arg.weakest.rank } : { grade: arg.grade.level, steps: arg.grade.weakestSteps, weakest: arg.grade.weakest.rank }) }
+    ? { s: arg.share.supported, n: arg.share.keyClaims ?? arg.share.of, ...(arg.share.adviceNoStudy != null ? { a: arg.share.adviceNoStudy } : {}), ...(arg.weakest ? { steps: arg.weakest.steps, weakest: arg.weakest.rank } : arg.grade ? { grade: arg.grade.level, steps: arg.grade.weakestSteps, weakest: arg.grade.weakest.rank } : {}) }
     : { eligible: false })
   const alt = (reach) => { const d = ladder.disclosedArgument(text, r, { reach }); return { ...compact(d.argument), lifted: d.lifted } }
   const narrow = ladder ? ladder.disclosedArgument(text, r, { reach: 'narrow' }) : null
@@ -210,7 +210,7 @@ function argumentRow(doc, out, r, text, ladder) {
     argument: compact(a),
     key: a.eligible ? a.keyClaims.map((c) => {
       const u = ranked.get(c.id)
-      return [c.rank, c.score, c.supported ? 1 : 0, c.tierWeight, c.rungRank, c.ceiling, c.overreach, c.exempt ? 1 : 0, c.filled ? 1 : 0, c.statements, u.parts.function, u.parts.positions.join('+'), c.evidenceClear ? 1 : 0, c.designClear ? 1 : 0, c.sort, u.parts.titleTerm ? 1 : 0]
+      return [c.rank, c.score, c.supported ? 1 : 0, c.tierWeight, c.rungRank, c.ceiling, c.overreach, c.exempt ? 1 : 0, c.filled ? 1 : 0, c.statements, u.parts.function, u.parts.positions.join('+'), c.evidenceClear ? 1 : 0, c.designClear ? 1 : 0, c.sort, u.parts.titleTerm ? 1 : 0, ...(c.outcome ? [c.outcome] : [])]
     }) : [],
     background: r.background,
     // From evidence-detection Part 1: the claim set's statements by the tie that gave them an in-document rung.
@@ -221,7 +221,7 @@ function argumentRow(doc, out, r, text, ladder) {
     keyK: a.eligible ? a.keyClaims.map((c) => c.canonical) : [],
   }
 }
-const KEY_FIELDS = ['rank', 'score', 'supported', 'tierWeight', 'rungRank', 'ceiling', 'overreach', 'exempt', 'filled', 'statements', 'function', 'positions', 'evidenceClear', 'designClear', 'sort', 'titleTerm']
+const KEY_FIELDS = ['rank', 'score', 'supported', 'tierWeight', 'rungRank', 'ceiling', 'overreach', 'exempt', 'filled', 'statements', 'function', 'positions', 'evidenceClear', 'designClear', 'sort', 'titleTerm', 'outcome']
 export { KEY_FIELDS }
 
 function merge(tag) {

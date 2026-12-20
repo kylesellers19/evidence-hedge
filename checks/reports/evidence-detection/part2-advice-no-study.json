@@ -1,0 +1,614 @@
+{
+ "_comment": "Evidence-detection change set, part2-advice-no-study: peer-reviewed against AEC (scripts/detection-read.mjs). No text.",
+ "part": "part2-advice-no-study",
+ "tag": "ed-P2",
+ "before": "ed-P1",
+ "engine": "4b5c70c+part2",
+ "population": {
+  "aecWithArgument": 1831,
+  "peerWithArgument": 150,
+  "rows": {
+   "aec": 1854,
+   "peer": 150
+  }
+ },
+ "auc": {
+  "argument": {
+   "auc": 0.6299,
+   "interval": [
+    0.593,
+    0.6681
+   ],
+   "peer": 150,
+   "aec": 1696,
+   "excluded": {
+    "peer": 0,
+    "aec": 135
+   }
+  },
+  "background": {
+   "auc": 0.9308,
+   "interval": [
+    0.915,
+    0.9466
+   ],
+   "peer": 150,
+   "aec": 1831,
+   "excluded": {
+    "peer": 0,
+    "aec": 0
+   }
+  },
+  "legacy": {
+   "auc": 0.9226,
+   "interval": [
+    0.9051,
+    0.9402
+   ],
+   "peer": 149,
+   "aec": 1809,
+   "excluded": {
+    "peer": 1,
+    "aec": 22
+   }
+  }
+ },
+ "distribution": {
+  "peer": {
+   "documents": 150,
+   "share": {
+    "n": 150,
+    "p10": 0,
+    "p25": 0.1667,
+    "median": 0.3333,
+    "p75": 0.5,
+    "p90": 0.6667,
+    "mean": 0.3473,
+    "bins": {
+     "exactly 0": 18,
+     "(0, 0.25)": 31,
+     "[0.25, 0.5)": 57,
+     "[0.5, 0.75)": 33,
+     "[0.75, 1)": 9,
+     "exactly 1": 2
+    },
+    "zeroOfN": 0.12,
+    "noShare": 0
+   },
+   "background": {
+    "n": 150,
+    "p10": 0.232,
+    "p25": 0.348,
+    "median": 0.5009,
+    "p75": 0.5882,
+    "p90": 0.6706,
+    "mean": 0.4689
+   },
+   "legacy": {
+    "n": 149,
+    "p10": 3.08,
+    "p25": 3.7,
+    "median": 4.7,
+    "p75": 6.4,
+    "p90": 7.5,
+    "mean": 5.1047
+   },
+   "flagRate": {
+    "n": 150,
+    "p10": 0.2534,
+    "p25": 0.3621,
+    "median": 0.5224,
+    "p75": 0.6125,
+    "p90": 0.677,
+    "mean": 0.485
+   },
+   "keyClaims": {
+    "total": 1414,
+    "perDocument": {
+     "n": 150,
+     "p10": 4.9,
+     "p25": 7,
+     "median": 10.5,
+     "p75": 12,
+     "p90": 12,
+     "mean": 9.4267
+    },
+    "held": 0.3564,
+    "adviceNoStudy": {
+     "claims": 11,
+     "documents": 7,
+     "allAdvice": 0
+    },
+    "heldByFunction": {
+     "recommendation": {
+      "claims": 206,
+      "held": 0.2282
+     },
+     "other": {
+      "claims": 574,
+      "held": 0.2561
+     },
+     "own-result": {
+      "claims": 202,
+      "held": 0.7871
+     },
+     "interpretation": {
+      "claims": 396,
+      "held": 0.3384
+     },
+     "background": {
+      "claims": 34,
+      "held": 0.4412
+     },
+     "method": {
+      "claims": 2,
+      "held": 1
+     }
+    }
+   }
+  },
+  "aec": {
+   "documents": 1831,
+   "share": {
+    "n": 1696,
+    "p10": 0,
+    "p25": 0,
+    "median": 0.1667,
+    "p75": 0.4,
+    "p90": 0.6667,
+    "mean": 0.2536,
+    "bins": {
+     "exactly 0": 753,
+     "(0, 0.25)": 143,
+     "[0.25, 0.5)": 398,
+     "[0.5, 0.75)": 289,
+     "[0.75, 1)": 16,
+     "exactly 1": 97
+    },
+    "zeroOfN": 0.444,
+    "noShare": 135
+   },
+   "background": {
+    "n": 1831,
+    "p10": 0.6034,
+    "p25": 0.6981,
+    "median": 0.7759,
+    "p75": 0.8488,
+    "p90": 0.8961,
+    "mean": 0.762
+   },
+   "legacy": {
+    "n": 1809,
+    "p10": 1,
+    "p25": 1.3,
+    "median": 2,
+    "p75": 3,
+    "p90": 3.8,
+    "mean": 2.2877
+   },
+   "flagRate": {
+    "n": 1831,
+    "p10": 0.5926,
+    "p25": 0.6722,
+    "median": 0.7655,
+    "p75": 0.8286,
+    "p90": 0.8807,
+    "mean": 0.7467
+   },
+   "keyClaims": {
+    "total": 8617,
+    "perDocument": {
+     "n": 1831,
+     "p10": 3,
+     "p25": 3,
+     "median": 3,
+     "p75": 5,
+     "p90": 12,
+     "mean": 4.7062
+    },
+    "held": 0.2008,
+    "adviceNoStudy": {
+     "claims": 1982,
+     "documents": 832,
+     "allAdvice": 135
+    },
+    "heldByFunction": {
+     "own-result": {
+      "claims": 915,
+      "held": 0.7322
+     },
+     "recommendation": {
+      "claims": 2873,
+      "held": 0.0463
+     },
+     "other": {
+      "claims": 3830,
+      "held": 0.1796
+     },
+     "interpretation": {
+      "claims": 775,
+      "held": 0.1755
+     },
+     "background": {
+      "claims": 221,
+      "held": 0.4525
+     },
+     "method": {
+      "claims": 3,
+      "held": 1
+     }
+    }
+   }
+  }
+ },
+ "peerByDesign": {
+  "narrative-review": {
+   "papers": 63,
+   "argumentAUC": 0.531,
+   "shareMedian": 0.2,
+   "backgroundAUC": 0.8972
+  },
+  "cross-sectional": {
+   "papers": 38,
+   "argumentAUC": 0.7525,
+   "shareMedian": 0.5,
+   "backgroundAUC": 0.978
+  },
+  "case-qualitative": {
+   "papers": 23,
+   "argumentAUC": 0.5714,
+   "shareMedian": 0.25,
+   "backgroundAUC": 0.9303
+  },
+  "modeling": {
+   "papers": 6,
+   "argumentAUC": 0.7623,
+   "shareMedian": 0.4226,
+   "backgroundAUC": 0.9642
+  },
+  "none-reported": {
+   "papers": 4,
+   "argumentAUC": 0.603,
+   "shareMedian": 0.375,
+   "backgroundAUC": 0.7632
+  },
+  "systematic-review": {
+   "papers": 4,
+   "argumentAUC": 0.5253,
+   "shareMedian": 0.25,
+   "backgroundAUC": 0.9499
+  },
+  "pre-post-uncontrolled": {
+   "papers": 4,
+   "argumentAUC": 0.7917,
+   "shareMedian": 0.5833,
+   "backgroundAUC": 0.9904
+  },
+  "controlled-experiment": {
+   "papers": 3,
+   "argumentAUC": 0.8782,
+   "shareMedian": 0.75,
+   "backgroundAUC": 0.9843
+  },
+  "rct": {
+   "papers": 2,
+   "argumentAUC": 0.9175,
+   "shareMedian": 0.7917,
+   "backgroundAUC": 0.997
+  },
+  "cohort-longitudinal": {
+   "papers": 2,
+   "argumentAUC": 0.8184,
+   "shareMedian": 0.5152,
+   "backgroundAUC": 0.9926
+  },
+  "quasi-experimental": {
+   "papers": 1,
+   "argumentAUC": 0.941,
+   "shareMedian": 0.875,
+   "backgroundAUC": 0.9995
+  }
+ },
+ "backgroundMinusArgument": {
+  "documents": {
+   "peer": 150,
+   "aec": 1696
+  },
+  "difference": 0.298,
+  "interval": [
+   0.2626,
+   0.3347
+  ]
+ },
+ "beforeEngine": "1ee8ad1+part1",
+ "aucBefore": {
+  "argument": {
+   "auc": 0.6338,
+   "interval": [
+    0.5924,
+    0.676
+   ],
+   "peer": 150,
+   "aec": 1831,
+   "excluded": {
+    "peer": 0,
+    "aec": 0
+   }
+  },
+  "background": {
+   "auc": 0.9334,
+   "interval": [
+    0.9181,
+    0.9491
+   ],
+   "peer": 150,
+   "aec": 1831,
+   "excluded": {
+    "peer": 0,
+    "aec": 0
+   }
+  },
+  "legacy": {
+   "auc": 0.9226,
+   "interval": [
+    0.9051,
+    0.9402
+   ],
+   "peer": 149,
+   "aec": 1809,
+   "excluded": {
+    "peer": 1,
+    "aec": 22
+   }
+  }
+ },
+ "change": {
+  "argument": {
+   "change": -0.0038,
+   "interval": [
+    -0.0147,
+    0.0073
+   ],
+   "paired": {
+    "peer": 150,
+    "aec": 1831
+   }
+  },
+  "background": {
+   "change": -0.0027,
+   "interval": [
+    -0.0043,
+    -0.0009
+   ],
+   "paired": {
+    "peer": 150,
+    "aec": 1831
+   }
+  },
+  "legacy": {
+   "change": 0,
+   "interval": [
+    0,
+    0
+   ],
+   "paired": {
+    "peer": 150,
+    "aec": 1831
+   }
+  }
+ },
+ "distributionBefore": {
+  "peer": {
+   "documents": 150,
+   "share": {
+    "n": 150,
+    "p10": 0,
+    "p25": 0.1667,
+    "median": 0.3333,
+    "p75": 0.5,
+    "p90": 0.6667,
+    "mean": 0.349,
+    "bins": {
+     "exactly 0": 18,
+     "(0, 0.25)": 32,
+     "[0.25, 0.5)": 56,
+     "[0.5, 0.75)": 33,
+     "[0.75, 1)": 9,
+     "exactly 1": 2
+    },
+    "zeroOfN": 0.12,
+    "noShare": 0
+   },
+   "background": {
+    "n": 150,
+    "p10": 0.232,
+    "p25": 0.348,
+    "median": 0.5009,
+    "p75": 0.5882,
+    "p90": 0.6782,
+    "mean": 0.4694
+   },
+   "legacy": {
+    "n": 149,
+    "p10": 3.08,
+    "p25": 3.7,
+    "median": 4.7,
+    "p75": 6.4,
+    "p90": 7.5,
+    "mean": 5.1047
+   },
+   "flagRate": {
+    "n": 150,
+    "p10": 0.2534,
+    "p25": 0.3621,
+    "median": 0.5224,
+    "p75": 0.6125,
+    "p90": 0.677,
+    "mean": 0.485
+   },
+   "keyClaims": {
+    "total": 1414,
+    "perDocument": {
+     "n": 150,
+     "p10": 4.9,
+     "p25": 7,
+     "median": 10.5,
+     "p75": 12,
+     "p90": 12,
+     "mean": 9.4267
+    },
+    "held": 0.3607,
+    "heldByFunction": {
+     "recommendation": {
+      "claims": 206,
+      "held": 0.2573
+     },
+     "other": {
+      "claims": 574,
+      "held": 0.2561
+     },
+     "own-result": {
+      "claims": 202,
+      "held": 0.7871
+     },
+     "interpretation": {
+      "claims": 396,
+      "held": 0.3384
+     },
+     "background": {
+      "claims": 34,
+      "held": 0.4412
+     },
+     "method": {
+      "claims": 2,
+      "held": 1
+     }
+    }
+   }
+  },
+  "aec": {
+   "documents": 1831,
+   "share": {
+    "n": 1831,
+    "p10": 0,
+    "p25": 0,
+    "median": 0.25,
+    "p75": 0.3333,
+    "p90": 0.6667,
+    "mean": 0.2418,
+    "bins": {
+     "exactly 0": 710,
+     "(0, 0.25)": 190,
+     "[0.25, 0.5)": 616,
+     "[0.5, 0.75)": 258,
+     "[0.75, 1)": 20,
+     "exactly 1": 37
+    },
+    "zeroOfN": 0.3878,
+    "noShare": 0
+   },
+   "background": {
+    "n": 1831,
+    "p10": 0.6111,
+    "p25": 0.7029,
+    "median": 0.7798,
+    "p75": 0.8475,
+    "p90": 0.8942,
+    "mean": 0.7648
+   },
+   "legacy": {
+    "n": 1809,
+    "p10": 1,
+    "p25": 1.3,
+    "median": 2,
+    "p75": 3,
+    "p90": 3.8,
+    "mean": 2.2877
+   },
+   "flagRate": {
+    "n": 1831,
+    "p10": 0.5926,
+    "p25": 0.6722,
+    "median": 0.7655,
+    "p75": 0.8286,
+    "p90": 0.8807,
+    "mean": 0.7467
+   },
+   "keyClaims": {
+    "total": 8617,
+    "perDocument": {
+     "n": 1831,
+     "p10": 3,
+     "p25": 3,
+     "median": 3,
+     "p75": 5,
+     "p90": 12,
+     "mean": 4.7062
+    },
+    "held": 0.2402,
+    "heldByFunction": {
+     "own-result": {
+      "claims": 915,
+      "held": 0.7322
+     },
+     "recommendation": {
+      "claims": 2873,
+      "held": 0.1646
+     },
+     "other": {
+      "claims": 3830,
+      "held": 0.1796
+     },
+     "interpretation": {
+      "claims": 775,
+      "held": 0.1755
+     },
+     "background": {
+      "claims": 221,
+      "held": 0.4525
+     },
+     "method": {
+      "claims": 3,
+      "held": 1
+     }
+    }
+   }
+  }
+ },
+ "sentenceMoves": {
+  "aec": {
+   "documents": 1857,
+   "documentsChanged": 0,
+   "sentences": 453603,
+   "mismatched": 0,
+   "rungUp": 0,
+   "rungDown": 0,
+   "tierChanged": 0,
+   "flagAdded": 0,
+   "flagRemoved": 0,
+   "flagChanged": 0,
+   "overreachAdded": 0,
+   "overreachRemoved": 0,
+   "flagsBefore": 323039,
+   "flagsAfter": 323039,
+   "byFlag": {}
+  },
+  "peer": {
+   "documents": 150,
+   "documentsChanged": 0,
+   "sentences": 46038,
+   "mismatched": 0,
+   "rungUp": 0,
+   "rungDown": 0,
+   "tierChanged": 0,
+   "flagAdded": 0,
+   "flagRemoved": 0,
+   "flagChanged": 0,
+   "overreachAdded": 0,
+   "overreachRemoved": 0,
+   "flagsBefore": 21301,
+   "flagsAfter": 21301,
+   "byFlag": {}
+  }
+ }
+}

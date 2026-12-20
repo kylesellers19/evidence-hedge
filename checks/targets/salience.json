@@ -1,6 +1,6 @@
 {
  "config": "05ec563a67e1",
- "argumentVersion": 2,
+ "argumentVersion": 3,
  "documents": {
   "gold:allen-ehp-2016": {
    "key": 10,
@@ -32,18 +32,21 @@
    "coverage": "fallback",
    "background": [
     24,
-    32
+    31,
+    1
    ]
   },
   "gold:gba-news-2015": {
    "key": 3,
-   "supported": 3,
+   "supported": 1,
+   "adviceNoStudy": 2,
    "weakestSteps": 0,
    "weakest": "520253bd76dc5018",
    "coverage": "fallback",
    "background": [
     30,
-    41
+    39,
+    2
    ]
   },
   "gold:bdc-blog-allen": {
@@ -92,7 +95,8 @@
   },
   "gold:bdc-gensler-news-2024": {
    "key": 3,
-   "supported": 1,
+   "supported": 0,
+   "adviceNoStudy": 1,
    "weakestSteps": 1,
    "weakest": "014f2170599fabb4",
    "coverage": "fallback",
@@ -108,8 +112,9 @@
    "weakest": "a91eafe638a9f191",
    "coverage": "fallback",
    "background": [
-    65,
-    70
+    64,
+    69,
+    1
    ]
   },
   "gold:jcu-timber-pilot": {

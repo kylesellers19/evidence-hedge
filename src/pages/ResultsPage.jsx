@@ -12,7 +12,7 @@ import RubricProvenance from '../components/results/RubricProvenance.jsx'
 import VerdictMark from '../components/results/VerdictMark.jsx'
 import AddToList from '../components/results/AddToList.jsx'
 import EvidenceSection from '../components/results/EvidenceSection.jsx'
-import { briefTop, statsLabels, levelParts, backgroundParts, METHOD, ANCHORS, standardAnchor } from '../components/results/briefTop.js'
+import { briefTop, statsLabels, levelParts, backgroundParts, adviceText, METHOD, ANCHORS, standardAnchor } from '../components/results/briefTop.js'
 
 // The one-page evidence brief — a standalone editorial report, three layers
 // top to bottom, serving three readers at once (with how it was judged — the
@@ -115,8 +115,10 @@ export default function ResultsPage() {
         )}
         {bg && (
           <p className="eh-stats-note">
-            <Link to={toMethod(ANCHORS.background)}>Context</Link>, not part of the argument: {bg.notClear} of the {bg.claims} other{' '}
-            {bg.claims === 1 ? 'claim' : 'claims'} ({bg.pct}%) {bg.notClear === 1 ? 'does' : 'do'} not hold.
+            <Link to={toMethod(ANCHORS.background)}>Context</Link>, not part of the argument:{' '}
+            {bg.claims > 0 && <>{bg.notClear} of the {bg.claims} other{' '}
+              {bg.claims === 1 ? 'claim' : 'claims'} ({bg.pct}%) {bg.notClear === 1 ? 'does' : 'do'} not hold.</>}
+            {bg.advice > 0 && (bg.claims > 0 ? <> {adviceText(bg.advice)}</> : <>the other {bg.advice === 1 ? 'claim' : `${bg.advice} claims`} {adviceText(bg.advice, false).replace(/^\d+ /, '')}</>)}
           </p>
         )}
       </div>

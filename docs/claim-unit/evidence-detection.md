@@ -23,8 +23,9 @@ Hard stop 1 is replaced. Sentence tiers, rungs and flags move on purpose now, on
 |---|---|---|---|---|
 | Baseline (claim-unit run) | fde80ab | 0.584 [0.546, 0.624] | 0.932 [0.917, 0.948] | 0.920 [0.902, 0.938] |
 | Part 0 (measurement only) | 1ee8ad1 | 0.584 | 0.932 | 0.920 |
-| Part 1: own study supports interpretations, one rung below | this commit | 0.634 [0.592, 0.676] | 0.933 [0.918, 0.949] | 0.923 [0.905, 0.940] |
+| Part 1: own study supports interpretations, one rung below | 4b5c70c | 0.634 [0.592, 0.676] | 0.933 [0.918, 0.949] | 0.923 [0.905, 0.940] |
 | Part 1, same-rung variant (not shipped) | run ed-P1s0 | 0.632 [0.590, 0.674] | 0.924 [0.908, 0.941] | 0.914 [0.896, 0.932] |
+| Part 2: advice with no study, its own outcome | this commit | 0.630 [0.593, 0.668] | 0.931 [0.915, 0.947] | 0.923 [0.905, 0.940] |
 
 ## Part 0: the shape of the claim structure
 
@@ -134,3 +135,36 @@ Part 3's first change, Abstract in Tracker B's section words, links own-current 
 - the evidence map and evidence section targets (claims move from "none" to "own-implied" in five benchmark documents);
 - the salience check's arguments (Allen 3 → 4 of 10 key claims hold, Satish 3 → 4 of 6);
 - the benchmark sentence target. The sort check used to hold every benchmark sentence to 90fa8b3. That invariant is lifted, so it now holds them to `checks/targets/sentences-benchmark.json`, which a change re-records on purpose (`node checks/claim-sort.test.mjs --write`). Four benchmark documents moved: 61 sentences up a rung.
+
+## Part 2: advice with no study, its own outcome
+
+**The rule** (`src/engine/claims/argument.js`). A claim is a third outcome, neither holding nor failing, when all three are true:
+- it recommends action (the sort calls it prescriptive);
+- the document reports no study (no design detected, or only one inherited from a study it cites);
+- none of its statements cites external evidence: a marker, a footnote, a hyperlink, a caption naming a source, or a citation token in the sentence.
+
+It applies whatever the old design check said. That check compared the advice with a design that does not exist, and that comparison means nothing whichever way it came out. So 340 AEC key claims that held before move to the new outcome, as well as the 1,642 that failed. A narrative review is a design, so advice in one is still judged against what a review licenses.
+
+The share that holds is now out of the key claims that can hold or fail. The background counts the outcome apart too. No sentence moved: flags, the headline, the stats rows and the old score are as they were. This is the claim's outcome, not a reclassification of any sentence.
+
+**On the brief.** The argument box adds the count ("1 of 1 key claims hold. It is stated no more strongly than its evidence supports. 2 more recommend action, citing nothing, in a document that reports no study of its own."), and so does the context line. A document whose key claims are all such advice reads "3 of 3 key claims are advice" and shows the unscored mark. The Method page's section on the argument says so. Checked in the browser on gba-news-2015.
+
+**What it moved.**
+
+| | Key claims in the new outcome | Documents | Every key claim such advice | Background claims in it |
+|---|---|---|---|---|
+| AEC | 1,982 (340 held before, 1,642 failed on design) | 832 | 135 | 16,390 in 1,077 documents |
+| Peer | 11 (6 held, 5 failed) | 7 | 0 | 121 in 7 documents |
+
+| AEC documents | Before Part 2 | After |
+|---|---|---|
+| With a share | 1,831 | 1,696 (135 have only advice) |
+| No key claim holds, of those with a share | 38.8% | 44.4% |
+| Median share | 0.25 | 0.167 |
+| Mean share | 0.242 | 0.254 |
+
+The share of documents with no key claim holding goes up, not down. The advice that held was often a document's only holding key claim, and it no longer counts as holding. Counting the advice as holding would have given 18%, the claim-unit run's figure. That was a silent reclassification, and Kyle ruled it out.
+
+**The AUCs barely move.** The argument changes −0.004 [−0.015, 0.007], within noise; the 135 advice-only documents leave its population. The background changes −0.003 [−0.004, −0.001], small but outside noise: some of its separation came from counting brochures' unsourced advice as not holding. The old score is unchanged, since no sentence moved.
+
+Re-recorded: the salience check's arguments, where four news benchmarks carry the new count (gba-news-2015 goes from 3 of 3 to 1 of 1 plus 2 advice), and its argument version, now 3.

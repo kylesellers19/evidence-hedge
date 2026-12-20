@@ -280,35 +280,505 @@
    "set": "2026-12-19, before the Part C repair or any validation was built or run (Kyle, Part C repair brief)",
    "population": "The AEC texts with an argument (one row per text), on the first corpus run of the repaired build. A later revision of any constant does not re-read P10.",
    "measure": "Pooled over their key claims, the share that score at or above the salience threshold and carry at least one position signal (a heading-found section, a positional fallback, the title block, a section lead or the opening). Reported split by heading-found against fallback.",
-   "decision": "Supported if the share is above 0.5 and its Wilson interval lies above 0.5. Contradicted if it is at or below 0.5. Otherwise not resolved."
+   "decision": "Supported if the share is above 0.5 and its Wilson interval lies above 0.5. Contradicted if it is at or below 0.5. Otherwise not resolved.",
+   "reading": {
+    "result": "supported",
+    "on": "2026-12-19",
+    "source": "checks/reports/claim-unit-repair.json (scripts/repair-read.mjs), runs claimunit-C2 (AEC), claimunit-C2-peer and claimunit-C2-sortoff at engine a288401, salience config 05ec563a67e1; validation rows validate-claimunit-C2 and validate-claimunit-C2-peer",
+    "measured": {
+     "keyClaims": 8617,
+     "byPositionAtThreshold": 6667,
+     "share": 0.7737,
+     "wilson": [
+      0.7647,
+      0.7824
+     ],
+     "documentBootstrap": [
+      0.7585,
+      0.7882
+     ]
+    },
+    "why": "6,667 of 8,617 key claims (77.4%, Wilson [76.5, 78.2]; document bootstrap [75.9, 78.8]) score at the threshold with a position signal. By source: a heading-found section 4,081, a positional fallback 2,418, another position only 168, no position 98, filled to the floor 1,852 (21.5%, was 60.0%).",
+    "diagnosis": "The widening and the fallbacks did what they were for. A heading is now found in 766 of 1,854 documents (41.3%, was 35.5%); the fallback reads 1,071; 17 have neither. The floor binds in 52.0% of documents (was 83.3%): rarer, but not rare. 2,418 key claims (28%) rest on a positional fallback, a guess about where a summary would be, so P10 counts a position the document did not mark. Counting only positions the document marks itself (a heading, the title block, a section lead, the opening), the share is 49.3% (4,249 of 8,617), just under half."
+   }
   },
   "P11": {
    "stated": "Key-claim count separates report types more cleanly than supported share does (Kyle, Dec. 19).",
    "set": "2026-12-19, before the Part C repair or any validation was built or run (Kyle, Part C repair brief)",
    "population": "The AEC texts with an argument whose List report type has at least 19 documents (the types read in the Parts C, D and F report), on the repaired build.",
    "measure": "Epsilon-squared of the Kruskal-Wallis test across report types (H / (n - 1)), for key claims per document and for the share of key claims that hold; the difference, with a 95% bootstrap interval (2,000 resamples of documents within type, seed 20261219). Marketing material against research report AUC reported for both, not decided.",
-   "decision": "Supported if epsilon-squared for the count exceeds that for the share and the interval of the difference lies above 0. Contradicted if it is at or below the share's. Otherwise not resolved."
+   "decision": "Supported if epsilon-squared for the count exceeds that for the share and the interval of the difference lies above 0. Contradicted if it is at or below the share's. Otherwise not resolved.",
+   "reading": {
+    "result": "not resolved",
+    "on": "2026-12-19",
+    "source": "checks/reports/claim-unit-repair.json (scripts/repair-read.mjs), runs claimunit-C2 (AEC), claimunit-C2-peer and claimunit-C2-sortoff at engine a288401, salience config 05ec563a67e1; validation rows validate-claimunit-C2 and validate-claimunit-C2-peer",
+    "measured": {
+     "types": [
+      "Survey report",
+      "Research report",
+      "White paper",
+      "Industry or market report",
+      "Marketing material",
+      "Opinion or commentary",
+      "Other",
+      "News article"
+     ],
+     "documents": 1798,
+     "epsilon2Count": 0.0976,
+     "epsilon2Share": 0.0886,
+     "difference": 0.009,
+     "interval": [
+      -0.0288,
+      0.0458
+     ],
+     "marketingVsResearchAUC": {
+      "count": 0.373,
+      "share": 0.4691
+     }
+    },
+    "why": "Kruskal-Wallis epsilon-squared 0.0976 for key-claim count against 0.0886 for the share that holds; the difference 0.009 has an interval of [-0.029, 0.046], which includes zero.",
+    "diagnosis": "The two separate report types about equally and weakly. Key-claim count tracks length (r = 0.50 with ln(sentences judged)), so most of what it separates is document size; the share does not (r = -0.03 [-0.07, 0.02]). Marketing against research by AUC: count 0.373 (research has more key claims), share 0.469. Neither is a measure of argument quality on its own."
+   }
   },
   "P12": {
    "stated": "Peer-reviewed documents score above firm grey literature with little overlap (Kyle, Dec. 19).",
    "set": "2026-12-19, before the Part C repair or any validation was built or run (Kyle, Part C repair brief)",
    "population": "The peer-reviewed partition (open-access papers fetched by DOI, read as PDF uploads, never on The List) with an argument, against the AEC texts with an argument, on the repaired build.",
    "measure": "Share of key claims that hold per document. AUC: the probability that a random peer-reviewed document's share exceeds a random AEC document's (ties count half), with a 95% bootstrap interval (2,000 resamples within each group, seed 20261219); the medians of both groups.",
-   "decision": "Supported if the peer-reviewed median is above the AEC median and the AUC is at least 0.80. Contradicted if the peer-reviewed median is not above the AEC median, or the AUC is below 0.70. Otherwise not resolved (they overlap substantially but are ordered)."
+   "decision": "Supported if the peer-reviewed median is above the AEC median and the AUC is at least 0.80. Contradicted if the peer-reviewed median is not above the AEC median, or the AUC is below 0.70. Otherwise not resolved (they overlap substantially but are ordered).",
+   "reading": {
+    "result": "contradicted",
+    "on": "2026-12-19",
+    "source": "checks/reports/claim-unit-repair.json (scripts/repair-read.mjs), runs claimunit-C2 (AEC), claimunit-C2-peer and claimunit-C2-sortoff at engine a288401, salience config 05ec563a67e1; validation rows validate-claimunit-C2 and validate-claimunit-C2-peer",
+    "measured": {
+     "peer": {
+      "documents": 150,
+      "of": 150,
+      "median": 0.25,
+      "mean": 0.2892,
+      "zeroOfN": 0.1267
+     },
+     "aec": {
+      "documents": 1831,
+      "median": 0.25,
+      "mean": 0.2411
+     },
+     "auc": 0.5842,
+     "interval": [
+      0.5459,
+      0.6244
+     ],
+     "peerKeyClaims": {
+      "keyClaims": 1414,
+      "supported": 0.2893,
+      "evidenceOnly": 722,
+      "designOnly": 217,
+      "both": 66,
+      "byFunction": {
+       "recommendation": 206,
+       "other": 574,
+       "own-result": 202,
+       "interpretation": 396,
+       "background": 34,
+       "method": 2
+      }
+     },
+     "background": {
+      "peer": 0.5051,
+      "aec": 0.7806
+     },
+     "backgroundAUC": 0.9322,
+     "legacyScore": {
+      "peer": 4.7,
+      "aec": 2
+     },
+     "legacyAUC": 0.9201,
+     "flagRateAUC": 0.908
+    },
+    "why": "Peer-reviewed median share 0.25 equals the AEC median 0.25 (means 0.289 and 0.241); AUC 0.584 [0.546, 0.624]. The rule contradicts when the peer median is not above the AEC median. The headline finding of the run: on the argument, 150 open-access papers in the field's journals score like firm grey literature.",
+    "diagnosis": "The other measures separate the two cleanly on the same documents: the background (share of other claims not holding) peer median 0.505 against AEC 0.781, AUC 0.932; the legacy score 4.7 against 2.0, AUC 0.920; the flag rate AUC 0.908. So the engine tells the partitions apart; the argument does not. The key claims salience picks in a paper are its abstract and conclusion sentences (144 of 150 papers have a heading), and those fail: 1,414 key claims, 28.9% hold. 77% of all key claims and 94% of the failing ones sit at the bottom rung, unsourced; 786 failures are on evidence at that rung against a ceiling of 1, 751 of them statements in measured terms (tier 2). A paper's abstract states its findings without citing itself, and the rubric gives in-document evidence only to sentences classed as own results (own results hold 78.7%; interpretations 17.7%, \"other\" 19.2%). Aligned abstract-to-body pairs in the papers: both fail 205, both hold 108, abstract fails and body holds 61, the reverse 49. A diagnostic counterfactual, not shipped and not a reading: crediting key claims that are interpretation or \"other\", fail on evidence at rung 0 and pass on design, in documents that report a study, moves the AUC to 0.832 (peer median 0.818 against AEC 0.333; 94.7% of papers report a study, 29% of AEC documents). The binding constraint is the claim-function classifier together with the rule that in-document evidence reaches only own results: both are sentence-level rules, out of bounds under hard stop 1, so the fix needs its own change set and baseline. 63 of the 150 papers are narrative reviews, whose design is weak under the hierarchy; the partition is not a sample of strong studies."
+   }
   },
   "P13": {
    "stated": "Salience's key claims appear in the held-out abstract or executive summary more often than claims drawn at random from the same document, by a wide margin (Kyle, Dec. 19). The one that matters: if salience cannot beat random selection, Part C does not work.",
    "set": "2026-12-19, before the Part C repair or any validation was built or run (Kyle, Part C repair brief)",
    "population": "Every document (AEC and peer-reviewed) in which the section reader finds an abstract or an executive summary by its heading (not a positional fallback), on the repaired build. A document with both is read once for each source.",
    "measure": "The held-out summary's sentences are taken out of the claim set and out of salience entirely (no member, no section, no restatement count from it); key claims are chosen from the rest. A body claim appears in the summary when any of its statements links directly, by I1 or I3, to a held-out sentence. Lift = key claims' hit rate over the hit rate expected from drawing the same number of claims at random from the same document's remaining claim set (pooled: sum of key hits over sum of k times each document's claim-set hit rate). 95% bootstrap interval over documents (2,000 resamples, seed 20261219). Reported per source (abstract, executive summary, press release) and per report type; content-word containment reported as a second matching rule, not decided.",
-   "decision": "Supported if the lift is at least 2.0 and the interval's lower bound is above 1.5. Contradicted if the lift is below 1.25 or the interval includes 1.0. Otherwise not resolved."
+   "decision": "Supported if the lift is at least 2.0 and the interval's lower bound is above 1.5. Contradicted if the lift is below 1.25 or the interval includes 1.0. Otherwise not resolved.",
+   "reading": {
+    "result": "supported",
+    "on": "2026-12-19",
+    "source": "checks/reports/claim-unit-repair.json (scripts/repair-read.mjs), runs claimunit-C2 (AEC), claimunit-C2-peer and claimunit-C2-sortoff at engine a288401, salience config 05ec563a67e1; validation rows validate-claimunit-C2 and validate-claimunit-C2-peer",
+    "measured": {
+     "all": {
+      "units": 328,
+      "documents": 328,
+      "keyClaims": 1697,
+      "keyHits": 78,
+      "expected": 13.543,
+      "lift": 5.7594,
+      "interval": [
+       4.4978,
+       7.0621
+      ],
+      "keyHitRate": 0.046,
+      "claimSetHitRate": 0.0059,
+      "documentsWithAnyHit": 206
+     },
+     "sizeMatched": {
+      "units": 328,
+      "documents": 328,
+      "keyClaims": 1697,
+      "keyHits": 78,
+      "expected": 23.3296,
+      "lift": 3.3434,
+      "interval": [
+       2.5748,
+       4.2165
+      ],
+      "keyHitRate": 0.046,
+      "claimSetHitRate": 0.0059,
+      "documentsWithAnyHit": 206
+     },
+     "bySource": {
+      "abstract": {
+       "units": 155,
+       "documents": 155,
+       "keyClaims": 907,
+       "keyHits": 42,
+       "expected": 7.617,
+       "lift": 5.514,
+       "interval": [
+        3.9582,
+        7.1419
+       ],
+       "keyHitRate": 0.0463,
+       "claimSetHitRate": 0.0071,
+       "documentsWithAnyHit": 96
+      },
+      "executive-summary": {
+       "units": 173,
+       "documents": 173,
+       "keyClaims": 790,
+       "keyHits": 36,
+       "expected": 5.926,
+       "lift": 6.0749,
+       "interval": [
+        4.1629,
+        8.3511
+       ],
+       "keyHitRate": 0.0456,
+       "claimSetHitRate": 0.0052,
+       "documentsWithAnyHit": 110
+      }
+     },
+     "byCorpus": {
+      "aec": {
+       "units": 204,
+       "documents": 204,
+       "keyClaims": 937,
+       "keyHits": 39,
+       "expected": 6.9394,
+       "lift": 5.6201,
+       "interval": [
+        3.8866,
+        7.6193
+       ],
+       "keyHitRate": 0.0416,
+       "claimSetHitRate": 0.0052,
+       "documentsWithAnyHit": 123
+      },
+      "peer": {
+       "units": 122,
+       "documents": 122,
+       "keyClaims": 752,
+       "keyHits": 39,
+       "expected": 6.5567,
+       "lift": 5.9481,
+       "interval": [
+        4.1698,
+        7.6834
+       ],
+       "keyHitRate": 0.0519,
+       "claimSetHitRate": 0.0077,
+       "documentsWithAnyHit": 82
+      },
+      "gold": {
+       "units": 2,
+       "documents": 2,
+       "keyClaims": 8,
+       "keyHits": 0,
+       "expected": 0.0469,
+       "lift": 0,
+       "interval": [
+        0,
+        0
+       ],
+       "keyHitRate": 0,
+       "claimSetHitRate": 0.0041,
+       "documentsWithAnyHit": 1
+      }
+     },
+     "byType": {
+      "Research report": {
+       "units": 153,
+       "documents": 153,
+       "keyClaims": 722,
+       "keyHits": 30,
+       "expected": 5.5421,
+       "lift": 5.4131,
+       "interval": [
+        3.4996,
+        7.8168
+       ],
+       "keyHitRate": 0.0416,
+       "claimSetHitRate": 0.005,
+       "documentsWithAnyHit": 95
+      },
+      "White paper": {
+       "units": 12,
+       "documents": 12,
+       "keyClaims": 41,
+       "keyHits": 2,
+       "expected": 0.1745,
+       "lift": 11.4613,
+       "interval": [
+        0,
+        14.5666
+       ],
+       "keyHitRate": 0.0488,
+       "claimSetHitRate": 0.0045,
+       "documentsWithAnyHit": 4
+      },
+      "Opinion or commentary": {
+       "units": 19,
+       "documents": 19,
+       "keyClaims": 84,
+       "keyHits": 2,
+       "expected": 0.4857,
+       "lift": 4.1178,
+       "interval": [
+        0,
+        14.6972
+       ],
+       "keyHitRate": 0.0238,
+       "claimSetHitRate": 0.0056,
+       "documentsWithAnyHit": 13
+      },
+      "peer-reviewed": {
+       "units": 122,
+       "documents": 122,
+       "keyClaims": 752,
+       "keyHits": 39,
+       "expected": 6.5567,
+       "lift": 5.9481,
+       "interval": [
+        4.1698,
+        7.6834
+       ],
+       "keyHitRate": 0.0519,
+       "claimSetHitRate": 0.0077,
+       "documentsWithAnyHit": 82
+      }
+     },
+     "baselines": {
+      "identity": {
+       "keyHit": 5.7594,
+       "firstK": 2.5105,
+       "restatedK": 6.2763,
+       "positionK": 5.7594,
+       "functionK": 5.0949,
+       "filledHitRate": 0.0634,
+       "sizeMatched": {
+        "keyHit": 3.3434,
+        "firstK": 2.0004,
+        "restatedK": 1.1285,
+        "positionK": 3.4382,
+        "functionK": 2.8496
+       }
+      },
+      "containment": {
+       "keyHit": 3.2242,
+       "firstK": 1.7617,
+       "restatedK": 3.4402,
+       "positionK": 3.3904,
+       "functionK": 3.0081,
+       "filledHitRate": 0.0732,
+       "sizeMatched": {
+        "keyHit": 2.6775,
+        "firstK": 1.6553,
+        "restatedK": 1.1817,
+        "positionK": 2.7541,
+        "functionK": 2.3523
+       }
+      }
+     },
+     "containment": {
+      "all": {
+       "units": 328,
+       "documents": 328,
+       "keyClaims": 1697,
+       "keyHits": 194,
+       "expected": 60.1702,
+       "lift": 3.2242,
+       "interval": [
+        2.7723,
+        3.7467
+       ],
+       "keyHitRate": 0.1143,
+       "claimSetHitRate": 0.027,
+       "documentsWithAnyHit": 293
+      },
+      "sizeMatched": {
+       "units": 328,
+       "documents": 328,
+       "keyClaims": 1697,
+       "keyHits": 194,
+       "expected": 72.4558,
+       "lift": 2.6775,
+       "interval": [
+        2.2819,
+        3.1163
+       ],
+       "keyHitRate": 0.1143,
+       "claimSetHitRate": 0.027,
+       "documentsWithAnyHit": 293
+      },
+      "bySource": {
+       "abstract": {
+        "units": 155,
+        "documents": 155,
+        "keyClaims": 907,
+        "keyHits": 130,
+        "expected": 40.5484,
+        "lift": 3.206,
+        "interval": [
+         2.6156,
+         3.8591
+        ],
+        "keyHitRate": 0.1433,
+        "claimSetHitRate": 0.0366,
+        "documentsWithAnyHit": 142
+       },
+       "executive-summary": {
+        "units": 173,
+        "documents": 173,
+        "keyClaims": 790,
+        "keyHits": 64,
+        "expected": 19.6218,
+        "lift": 3.2617,
+        "interval": [
+         2.4239,
+         4.1507
+        ],
+        "keyHitRate": 0.081,
+        "claimSetHitRate": 0.0219,
+        "documentsWithAnyHit": 151
+       }
+      }
+     },
+     "population": {
+      "validateRows": 387,
+      "read": 328,
+      "notRead": {
+       "summary holds fewer than two claim-set statements": 59,
+       "the cut document has no argument": 1
+      },
+      "cutLeftASummaryHeading": 0,
+      "statuses": {
+       "no-summary": 1611,
+       "body-not-prefix": 25,
+       "ok": 387,
+       "empty": 21,
+       "not-english": 3,
+       "missing": 3
+      }
+     }
+    },
+    "why": "Lift 5.76 [4.50, 7.06] over random claims from the same cut document, on 328 documents (155 abstracts, 173 executive summaries; 204 AEC, 122 peer, 2 benchmarks). Matched on statement count, 3.34 [2.57, 4.22]. Second matching rule (content-word containment): 3.22 [2.77, 3.75]; matched, 2.68. Per source: abstracts 5.51, executive summaries 6.07; AEC 5.62, peer 5.95. Every reading clears the committed bar.",
+    "diagnosis": "Salience beats random selection by a wide margin, so Part C works in the sense P13 asked. Three limits on what that means. First, the lift is position: the top k by position alone hit exactly as often as the key claims (identical lists in 310 of 328 documents); function and title term add nothing measurable here. Salience also beats the first k claims in document order (2.5, matched 2.0) and the k most restated, which matched on statement count fall to 1.13: restatement predicts summary inclusion only through having more sentences to match. Second, the absolute rate is low: 4.6% of key claims appear in the summary by the identity rule (11.4% by containment), and only 60 of 328 documents have any key claim that does; in 122 nothing in the body matches the summary at all. Third, it measures agreement with the authors' own summary, which is the authors' view of their argument, not a reader's; whether the key claims are what a reader would call the argument stays unmeasured. Press releases, the third source, are read separately (checks/reports/claim-unit-press.json; 7 announcements, lift 2.67 plain and 2.83 matched, 6 key hits against 2.2 expected): consistent, too few to decide anything."
+   }
   },
   "P14": {
    "stated": "I4 adds materially to abstract-to-body pair recovery over I1+I3 (Kyle, Dec. 19).",
    "set": "2026-12-19, before the Part C repair or any validation was built or run (Kyle, Part C repair brief)",
    "population": "Abstract-to-body pairs from every document with a heading-found abstract: each abstract sentence paired with its body sentence by an aligner none of I1, I3 or I4 uses (character 3-gram TF-IDF cosine, mutual best match, cosine at least 0.35, a margin of 0.05 over the next best).",
    "measure": "Pair recall: the share of pairs I1 or I3 link directly, and the share I1, I3 or I4 (SPICED IMS at least 4.0) link; the difference in points with a 95% bootstrap interval over documents (2,000 resamples, seed 20261219). Reported by aligner-cosine band, since a lexical aligner favors the lexical tiers.",
-   "decision": "Supported if I4 adds at least 10 points and the interval's lower bound is above 5. Contradicted if it adds under 5 points. Otherwise not resolved."
+   "decision": "Supported if I4 adds at least 10 points and the interval's lower bound is above 5. Contradicted if it adds under 5 points. Otherwise not resolved.",
+   "reading": {
+    "result": "supported",
+    "on": "2026-12-19",
+    "source": "checks/reports/claim-unit-repair.json (scripts/repair-read.mjs), runs claimunit-C2 (AEC), claimunit-C2-peer and claimunit-C2-sortoff at engine a288401, salience config 05ec563a67e1; validation rows validate-claimunit-C2 and validate-claimunit-C2-peer; SPICED IMS from the research repo (claimunit/pairs.py, data/claimunit/abstract-pairs-ims-*.jsonl)",
+    "measured": {
+     "documents": 137,
+     "pairs": 523,
+     "scoredByI4": 523,
+     "abstractStatements": 1233,
+     "recallI1I3": 0.4359,
+     "recallI1I3I4": 0.6195,
+     "recallI4Alone": 0.5258,
+     "addedPoints": 18.3556,
+     "interval": [
+      14.7826,
+      22.2441
+     ],
+     "sameSortRule": {
+      "recallI1I3": 0.4187,
+      "crossSortPairs": 39
+     },
+     "byTier": {
+      "I1": 29,
+      "I3": 218
+     },
+     "byCosine": {
+      "0.35–0.5": {
+       "pairs": 183,
+       "recallI1I3": 0.082,
+       "recallI1I3I4": 0.2787
+      },
+      "0.5–0.7": {
+       "pairs": 194,
+       "recallI1I3": 0.3918,
+       "recallI1I3I4": 0.6753
+      },
+      "0.7–1": {
+       "pairs": 146,
+       "recallI1I3": 0.9384,
+       "recallI1I3I4": 0.9726
+      }
+     },
+     "byCorpus": {
+      "aec": {
+       "pairs": 98,
+       "recallI1I3": 0.4082,
+       "recallI1I3I4": 0.5918
+      },
+      "gold": {
+       "pairs": 2,
+       "recallI1I3": 1,
+       "recallI1I3I4": 1
+      },
+      "peer": {
+       "pairs": 423,
+       "recallI1I3": 0.4397,
+       "recallI1I3I4": 0.6241
+      }
+     },
+     "imsShape": {
+      "n": 523,
+      "min": 1,
+      "p10": 3.0149,
+      "p25": 3.5259,
+      "median": 4.0638,
+      "p75": 4.521,
+      "p90": 4.8555,
+      "max": 5,
+      "mean": 3.9725
+     }
+    },
+    "why": "On 523 aligned abstract-to-body pairs in 137 documents, I1 or I3 link 43.6%; with I4 (IMS 4.0) 61.9%, adding 18.4 points [14.8, 22.2]. The rule asked at least 10 with a lower bound above 5.",
+    "diagnosis": "I4's addition is paraphrase: at aligner cosine 0.7 to 1, I1 and I3 already find 93.8% (97.3% with I4); at 0.5 to 0.7, 39.2% against 67.5%; at 0.35 to 0.5, 8.2% against 27.9%. It holds in both partitions (AEC 40.8 to 59.2, peer 44.0 to 62.4). Two caveats. The pairs come from an aligner, not from labels, so some are not one claim, which caps recall below 1 for every tier; half the pairs score under IMS 4.0. And recall says nothing about I4's precision on pairs that are not restatements, which no signal in the documents measures. 39 of the 523 pairs cross the sort (the engine links within a sort): I1 and I3 under the same-sort rule recover 41.9%."
+   }
   }
  },
  "stopRule": "Any contradiction stops the session and is reported. Measures above are this session's reading of the stated predictions; Kyle may correct a measure before the Part G run, never after.",

@@ -213,6 +213,8 @@ function validate(doc, text) {
         filledHit: hitsOf(r2.salience.ranked.filter((u) => u.key && u.filled).map((u) => unitIx.get(u.id))),
         filled: r2.salience.ranked.filter((u) => u.key && u.filled).length,
         firstK: hitsOf(docOrder), restatedK: hitsOf(restated), positionK: hitsOf(topBy(posScore)), functionK: hitsOf(topBy(fnScore)),
+        // Each list's expected hits drawn at random with the same statement counts (restated claims have more chances to match).
+        sizeMatched: Object.fromEntries([['key', keyUnits], ['firstK', docOrder], ['restatedK', restated], ['positionK', topBy(posScore)], ['functionK', topBy(fnScore)]].map(([name, list]) => [name, +list.reduce((s, ui) => s + bySize[sizeOf(ui) - 1], 0).toFixed(4)])),
       }
     }
     out.sources[kind] = row

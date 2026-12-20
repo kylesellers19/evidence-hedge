@@ -1,0 +1,218 @@
+{
+ "note": "Firm announcements of reports in the AEC corpus, found by web search and fetched once (Dec. 19, 2026). Report key claims matched against the announcement; no text or titles here.",
+ "searched": {
+  "reportsTried": 15,
+  "searches": 14,
+  "announcementsFound": 9,
+  "notFound": 6,
+  "rule": "research reports with no summary heading, from firms that announce their publications; one web search each; an announcement counts when the firm or a wire service names the report"
+ },
+ "rows": [
+  {
+   "report": "aec:top100/aecom/theme-index-2019",
+   "host": "aecom.com",
+   "http": "200",
+   "words": 1716,
+   "status": "ok",
+   "claims": 484,
+   "key": 3,
+   "announcementStatements": 55,
+   "coverage": "fallback",
+   "identity": {
+    "claimsHit": 21,
+    "keyHit": 1,
+    "expectedRandom": 0.1302,
+    "expectedSizeMatched": 0.0893
+   },
+   "containment": {
+    "claimsHit": 36,
+    "keyHit": 1,
+    "expectedRandom": 0.2231,
+    "expectedSizeMatched": 0.1563
+   }
+  },
+  {
+   "report": "aec:technology/procore/how-we-build-now-namer",
+   "host": "businesswire.com",
+   "http": "403",
+   "words": 0,
+   "status": "not reachable"
+  },
+  {
+   "report": "aec:technology/procore/how-we-build-now-can-2023",
+   "host": "businesswire.com",
+   "http": "403",
+   "words": 0,
+   "status": "not reachable"
+  },
+  {
+   "report": "aec:engineering/sweco/regenerative-design-european-cities",
+   "host": "swecogroup.com",
+   "http": "200",
+   "words": 754,
+   "status": "ok",
+   "claims": 276,
+   "key": 4,
+   "announcementStatements": 32,
+   "coverage": "fallback",
+   "identity": {
+    "claimsHit": 8,
+    "keyHit": 0,
+    "expectedRandom": 0.1159,
+    "expectedSizeMatched": 0.0916
+   },
+   "containment": {
+    "claimsHit": 16,
+    "keyHit": 0,
+    "expectedRandom": 0.2319,
+    "expectedSizeMatched": 0.1832
+   }
+  },
+  {
+   "report": "aec:top100/mortenson/mortenson-electric-vehicle-study",
+   "host": "mortenson.com",
+   "http": "200",
+   "words": 172,
+   "status": "ok",
+   "claims": 94,
+   "key": 3,
+   "announcementStatements": 5,
+   "coverage": "fallback",
+   "identity": {
+    "claimsHit": 4,
+    "keyHit": 1,
+    "expectedRandom": 0.1277,
+    "expectedSizeMatched": 0.129
+   },
+   "containment": {
+    "claimsHit": 6,
+    "keyHit": 1,
+    "expectedRandom": 0.1915,
+    "expectedSizeMatched": 0.1935
+   }
+  },
+  {
+   "report": "aec:top100/mortenson/mortenson-higher-education-study-2019",
+   "host": "mortenson.com",
+   "http": "200",
+   "words": 191,
+   "status": "ok",
+   "claims": 87,
+   "key": 3,
+   "announcementStatements": 4,
+   "coverage": "fallback",
+   "identity": {
+    "claimsHit": 4,
+    "keyHit": 2,
+    "expectedRandom": 0.1379,
+    "expectedSizeMatched": 0.093
+   },
+   "containment": {
+    "claimsHit": 5,
+    "keyHit": 2,
+    "expectedRandom": 0.1724,
+    "expectedSizeMatched": 0.1163
+   }
+  },
+  {
+   "report": "aec:top100/jacobs/project-acorn-summary-report-2024",
+   "host": "jacobs.com",
+   "http": "200",
+   "words": 257,
+   "status": "ok",
+   "claims": 67,
+   "key": 3,
+   "announcementStatements": 7,
+   "coverage": "fallback",
+   "identity": {
+    "claimsHit": 4,
+    "keyHit": 0,
+    "expectedRandom": 0.1791,
+    "expectedSizeMatched": 0.1791
+   },
+   "containment": {
+    "claimsHit": 8,
+    "keyHit": 1,
+    "expectedRandom": 0.3582,
+    "expectedSizeMatched": 0.3582
+   }
+  },
+  {
+   "report": "aec:architecture/nbbj/nbbj-creativity-and-space-design-recommendations-2021",
+   "host": "nbbj.com",
+   "http": "200",
+   "words": 1710,
+   "status": "ok",
+   "claims": 75,
+   "key": 5,
+   "announcementStatements": 74,
+   "coverage": "fallback",
+   "identity": {
+    "claimsHit": 19,
+    "keyHit": 2,
+    "expectedRandom": 1.2667,
+    "expectedSizeMatched": 1.2667
+   },
+   "containment": {
+    "claimsHit": 27,
+    "keyHit": 2,
+    "expectedRandom": 1.8,
+    "expectedSizeMatched": 1.8
+   }
+  },
+  {
+   "report": "aec:construction/currie-and-brown/global-cost-report-2024",
+   "host": "zawya.com",
+   "http": "200",
+   "words": 1321,
+   "status": "ok",
+   "claims": 180,
+   "key": 4,
+   "announcementStatements": 44,
+   "coverage": "fallback",
+   "identity": {
+    "claimsHit": 13,
+    "keyHit": 0,
+    "expectedRandom": 0.2889,
+    "expectedSizeMatched": 0.2727
+   },
+   "containment": {
+    "claimsHit": 21,
+    "keyHit": 2,
+    "expectedRandom": 0.4667,
+    "expectedSizeMatched": 0.4545
+   }
+  }
+ ],
+ "pooled": {
+  "pairs": 7,
+  "identity": {
+   "plain": {
+    "keyHits": 6,
+    "expected": 2.246,
+    "lift": 2.671
+   },
+   "sizeMatched": {
+    "keyHits": 6,
+    "expected": 2.121,
+    "lift": 2.828
+   }
+  },
+  "containment": {
+   "plain": {
+    "keyHits": 9,
+    "expected": 3.444,
+    "lift": 2.613
+   },
+   "sizeMatched": {
+    "keyHits": 9,
+    "expected": 3.262,
+    "lift": 2.759
+   }
+  },
+  "reportsWithAKeyHit": {
+   "identity": 4,
+   "containment": 6
+  }
+ }
+}

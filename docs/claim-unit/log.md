@@ -207,41 +207,85 @@ Logged, not fixed here.
 23. **Disclosure items are document-level patterns.** "Limits" fires in 6.9% of documents; the engine has no reliable limitations reader, so the disclosed ladder under-credits disclosed limits.
 24. **The title block is the first paragraph of 300 characters or fewer**, often a PDF's cover line. 207 key claims sit there, and 15% of them hold.
 
-## Ratification table: the claim unit's constants measured by its gold sets
+## Part C repair: decision log (autonomous run, Dec. 19, 2026)
 
-Every constant here is PROVISIONAL — not ratified. Part G's table takes them over.
+One line each: the decision, why, and what would reverse it. Numbers: `docs/claim-unit/parts-cdf.md`, second run.
+
+19. **The section vocabulary comes from the corpus's own headings.** Forms in three or more documents, kept when their position fits their group (early for the summary group, late for the conclusion group); `claim-unit-headings.json` records each kept form's frequency and position. The brief asked for the list to be built from what is there. Reverse: a reading finds a kept form that heads something else.
+20. **Positional fallbacks of 1,500 characters**: the opening after the title block, the closing before the first end-matter heading at or past halfway, never overlapping. The window is the old opening window's length, so a headless document is read where the first run already looked. Reverse: announcements or another held-out source show fallback key claims match no better than random.
+21. **Position weights**: a heading-found summary 4 (was 3), a heading-found conclusion 3 (was 2), each fallback 2; title block 3, section lead 1, opening 1 as before. A marked summary alone is enough to be key; a guess about position needs a central function too. Reverse: held-out evidence that headed conclusions or fallbacks deserve more or less.
+22. **Threshold 4, floor 3 and cap 12 unchanged, and not loosened after the run although the floor binds in 52%.** The documents where it binds are mostly those that mark nothing (69% of fallback documents) and short ones (84% under 20 claims), exactly where no held-out summary exists to test a looser rule. Lowering the threshold or crediting a fallback like a heading would make "key" mean less where nothing can check it. Reverse: more held-out sources in headless documents, or Kyle choosing a floor that scales with the claim set.
+23. **End matter stops the closing fallback**: references, notes, sources, the "about" family, contacts, credits, appendices and similar. Reverse: a reading finds the list cutting off real conclusions.
+24. **GRADE dropped (Kyle).** The argument is the share of key claims that hold; the weakest key claim stays as a pointer, named on the brief only when not every key claim holds.
+25. **The peer-reviewed partition**: OpenAlex title-and-abstract search over 17 themes, filtered to open-access articles with a DOI, in English, 2008 to 2025, in 28 journals of the field; most cited first; the first 9 per theme with a PDF reachable from the open-access locations or Europe PMC, at most 150. Read as uploads like the AEC PDFs, never on The List; DOIs committed, PDFs gitignored. Most cited first is a deliberate lean toward work the field relies on, not a random sample. Reverse: a draw stratified by publisher and design changes P12.
+26. **P13 matching**: identity's own I1 and I3 decide (sort ignored); content-word containment (60% of the shorter's content words, at least 4) is reported beside it. Every summary-group section found by heading is cut, not only the abstract or executive summary, so no restatement leaks back. Reverse: none; the rule was committed with P13.
+27. **Size-matched baselines** were added after the first read of P13, to see whether restated claims win only by having more sentences to match. A characterization; P13 is decided on its committed measure.
+28. **Announcements**: research reports with no summary heading from firms that announce their publications, one web search each; an announcement counts when the firm or a wire names the report; fetched once, text gitignored; refused pages skipped, not retried. Reverse: none; it is coverage, reported as found.
+29. **The P14 aligner**: character 3-gram TF-IDF cosine, mutual best match, 0.35 and a 0.05 margin, fixed with P14. SPICED scored the pairs in the research repo at the I4 run's settings.
+30. **Identity on repeated text**: documents paired on five or more shared claim-set sentences, each stated once in each. Reverse: none; a population rule.
+31. **The I4 call: option (c).** I1 and I3 everywhere, the recall gap published at Part G, comparison within report type. Reverse: a person measuring I4's precision at 0.8 or better, salience making restatement primary, or citation linking raising the cited share until identity's joins move flags materially.
+32. **`analyze(..., { sortOff: true })`** for the sort's consequence. The app never passes it.
+33. **P12's counterfactual is a diagnostic.** It is not a reading of P12 and nothing ships from it; the fix it points to is sentence-level.
+
+## Part C repair: gaps found, sized
+
+Logged, not fixed here. Gaps 15, 17 and 18 above are updated in `parts-cdf.md` (15 partly closed, 18 closed with GRADE).
+
+25. **The argument cannot tell peer-reviewed work from grey literature** (P12: AUC 0.58, medians equal). The cause is the claim-function classifier plus the rule that a document's own evidence reaches only own results; a counterfactual that credits interpretations and unclassified statements in documents reporting a study gives 0.83. Sentence-level: its own change set and baseline after Gate 5.
+26. **The floor binds in 52.0% of documents**: 28.1% with a heading, 69.2% with a fallback, 84% of claim sets under 20 claims. Not loosened (decision 22).
+27. **Salience's lift is all position.** The top claims by position alone match the summary exactly as often (the same list in 310 of 328 documents); function and title term add nothing measurable.
+28. **Fallback positions are guesses.** 2,418 key claims (28.1%) rest on one. The only held-out check in documents that mark nothing is seven announcements.
+29. **Average linkage is not consistent across documents.** In templated series, 48 joins disagree in 23 document pairs (74 sentences; consistency 96.7%), because a join depends on the rest of the claim.
+30. **Paraphrase across editions is untested.** The Gensler Design Forecast editions share 13 sentences; WSP's two editions share 338, all grouped alike.
+31. **I1 and I3 find about 70% of the restatements I4 adds to** (43.6% against 61.9% on abstract pairs), less in marketing and opinion (P6). Published as a known limit at Part G (decision 31).
+32. **The sort splits a restatement** in 39 of 523 abstract-to-body pairs (7.5%), since identity links only within a sort.
+33. **The sort's correctness is unmeasured.** Its consequence is measured: it changes 27.8% of documents' shares and moves 20.9% by a tenth of the ranking.
+34. **The peer partition leans** on MDPI (77 of 150), narrative reviews (63) and the most cited. P12 should be re-read on a draw stratified by publisher and design before it is cited outside the project.
+35. **25 documents were skipped from P13** because the engine's body is not a prefix of the text, so the cut cannot be placed.
+36. **One document needs 7 GB of heap** (a 916,000-character ferry technical analysis); the first run's engine fails on it too. Corpus runs give shard 5 11 GB.
+37. **The fetched sets are not reproducible.** The peer PDFs and announcements are as fetched on Dec. 19 and 20; the web changes. The manifests record what was read.
+
+## Ratification table: the claim unit's constants
+
+Every constant here is PROVISIONAL — not ratified. Part G's table takes them over. Gold sets 1 to 4 are cancelled (Kyle, Dec. 19): where a row said a gold set would measure it, it now names the signal that measures it, or says a person reading would have to.
 
 | Constant | Value | Where | Measured by |
 |---|---|---|---|
-| Join rule: link density | 0.5 (average linkage) | `claims/identity.js`, `IDENTITY.linkDensity` | Gold set 2 over-merging, against single linkage (Gate 3) |
-| I1: shared words | Jaccard 0.15; 0.25 with an unread referent | `IDENTITY.i1` | Gold set 2, I1 link precision and recall |
-| I3: lexical | 5-gram Jaccard 0.5; containment 0.8 (5 words, Jaccard 0.3) | `IDENTITY.i3` | Gold set 2, I3 link precision and recall |
-| I3: candidates | words in at most 5% of sentences; 2 shared | `IDENTITY.i3` | Gold set 2 recall |
-| I4: link threshold | IMS 4.0 (cosine 0.75) | research repo `claimunit/i4.py`, P6 | Gold set 2, I4 link precision; P6 reverses at 4.5 |
+| Join rule: link density | 0.5 (average linkage) | `claims/identity.js`, `IDENTITY.linkDensity` | Consistency on repeated text (96.7% in templated series); over-merging needs a person reading |
+| I1: shared words | Jaccard 0.15; 0.25 with an unread referent | `IDENTITY.i1` | Abstract-pair recall (P14); precision needs a person reading |
+| I3: lexical | 5-gram Jaccard 0.5; containment 0.8 (5 words, Jaccard 0.3) | `IDENTITY.i3` | Abstract-pair recall (P14); precision needs a person reading |
+| I3: candidates | words in at most 5% of sentences; 2 shared | `IDENTITY.i3` | Abstract-pair recall (P14) |
+| I4: link threshold | IMS 4.0 (cosine 0.75) | research repo `claimunit/i4.py`, P6 | Abstract-pair recall (P14: +18.4 points); precision needs a person reading; not shipped (decision 31) |
 | Gold set 2: firms | at most 1 per type, 2 overall | `scripts/identity-gold.mjs`, `MAX_PER_FIRM` | Approved (Kyle, Dec. 19); a sampling rule, not a threshold |
 | Gold set 2: claim-set size | 10 to 300 sentences | `MIN_SET`, `MAX_SET` | A sampling rule |
-| Sort: lexicons | consequence 52, possibility 9, admitted absence 7 | `lexicons/unsupportable.js` | Gold set 1 (Gate 2) |
-| Salience: restatement | tiebreaker, not primary | Part C | Gold set 3: accuracy with restatement as primary and as tiebreaker |
-| Sort: anchors | five patterns (quantity, population, time, method, comparison) | `claims/sort.js`, `ANCHORS` | Gold set 1 (Gate 2) |
-| Sort: not a claim | quotation, definition and scope patterns | `claims/sort.js`, `DEFINITION`, `SCOPE` | Gold set 1 |
-| Identity: word lists | stopwords, figure qualifiers and their intervals | `lexicons/identity.js` | Gold set 2 |
-| Sections: headings | Kyle's seven, plus Key Findings, Takeaway(s), Conclusion; as a line, a line's start, or run in | `claims/sections.js`, `SALIENCE_SECTIONS` | Gold set 3 (section labels) |
-| Sections: length | abstract 2,500 characters; executive summary 6,000; the rest 4,000 | `SECTIONS.maxChars` | Gold set 3 |
-| Sections: ends | end matter; IMRaD headings outside an abstract; a bare line of 8 words or fewer | `ENDS_ANY`, `ENDS_BODY`, `SECTIONS.headingMaxWords` | Gold set 3 |
-| Salience: position | summary 3, title block 3, conclusion 2, section lead 1, opening 1 | `claims/salience.js`, `SALIENCE.position` | Gold set 3 |
-| Salience: title term | +2 for 2 uncommon words (in 5% of statements or fewer) or a figure shared with the title block | `SALIENCE.titleTerm`, `titleTermMinShared`, `titleTermMaxShare` | Gold set 3 |
-| Salience: function | own result, interpretation, advice +2; background, other 0; method -3 | `SALIENCE.function` | Gold set 3 |
-| Salience: threshold | 4 | `SALIENCE.threshold` | Gold set 3 |
-| Salience: floor | 3, filled from the ranking | `SALIENCE.floor` | Gold set 3; the Part G gate item |
-| Salience: cap | 12 | `SALIENCE.cap` | Gold set 3 (binds in 3.9%) |
-| Salience: title block and opening | first paragraph of 300 characters or fewer; opening to 1,500 | `SALIENCE.titleBlockChars`, `openingChars` | Gold set 3 |
+| Sort: lexicons | consequence 52, possibility 9, admitted absence 7 | `lexicons/unsupportable.js` | Consequence only (the sort-off run); correctness needs a person reading |
+| Salience: restatement | tiebreaker, not primary | Part C | Held-out summaries: matched on statement count, restatement carries no signal (1.13) |
+| Sort: anchors | five patterns (quantity, population, time, method, comparison) | `claims/sort.js`, `ANCHORS` | Consequence only; correctness needs a person reading |
+| Sort: not a claim | quotation, definition and scope patterns | `claims/sort.js`, `DEFINITION`, `SCOPE` | Consequence only; correctness needs a person reading |
+| Identity: word lists | stopwords, figure qualifiers and their intervals | `lexicons/identity.js` | Abstract-pair recall; consistency on repeated text |
+| Sections: headings | ten kinds from the corpus's own headings (version 2; decision 19); as a line, a line's start, or run in | `claims/sections.js`, `KINDS`, `SECTIONS.version` | Coverage (heading 41.3%); whether a found section is one needs a person reading |
+| Sections: end matter | references, notes, sources, the "about" family, contacts, credits, appendices and similar | `claims/sections.js`, `END_MATTER` | A person reading |
+| Sections: positional fallback | opening 1,500 characters after the title block; closing 1,500 before end matter at or past half the text | `SECTIONS.fallback` | Held-out summaries (P13) and announcements; whether the window holds a summary needs a person reading |
+| Sections: length | abstract 2,500 characters; executive summary 6,000; the rest 4,000 | `SECTIONS.maxChars` | A person reading |
+| Sections: ends | end matter; IMRaD headings outside an abstract; a bare line of 8 words or fewer | `ENDS_ANY`, `ENDS_BODY`, `SECTIONS.headingMaxWords` | A person reading |
+| Salience: position | summary 4, conclusion 3, title block 3, section lead 1, opening 1, summary fallback 2, conclusion fallback 2 (version 2) | `claims/salience.js`, `SALIENCE.position` | Held-out summaries (P13: position carries the whole lift) |
+| Salience: title term | +2 for 2 uncommon words (in 5% of statements or fewer) or a figure shared with the title block | `SALIENCE.titleTerm`, `titleTermMinShared`, `titleTermMaxShare` | Held-out summaries (adds nothing measurable) |
+| Salience: function | own result, interpretation, advice +2; background, other 0; method -3 | `SALIENCE.function` | Held-out summaries (function alone 5.09 against position 5.76) |
+| Salience: threshold | 4 | `SALIENCE.threshold` | Held-out summaries; binding rate (259 documents have none at it) |
+| Salience: floor | 3, filled from the ranking | `SALIENCE.floor` | Binds in 52.0% (decision 22); the Part G gate item |
+| Salience: cap | 12 | `SALIENCE.cap` | Binds in 10.4% |
+| Salience: title block and opening | first paragraph of 300 characters or fewer; opening to 1,500 | `SALIENCE.titleBlockChars`, `openingChars` | A person reading |
 | Claim evidence | strongest asserted tier, best rung, largest overreach; disclosed absence passes only on every strongest member | `claims/argument.js`, `claimEvidence` | Gate 1 decisions; gap 2 |
-| Argument: GRADE levels | holds, one step short, two or more | `ARGUMENT.levels` | Kyle |
-| Argument: weakest key claim | furthest short, then least room, then most salient | `claims/argument.js` | Kyle |
-| Brief: templates | the argument box, the background line, the key-claim reasons | `briefTop.js`, `salience.js` | Kyle (copy) |
+| Argument: GRADE levels | dropped (Kyle, Dec. 19); the argument is the share of key claims that hold | `ARGUMENT.version` 2 | |
+| Argument: weakest key claim | a pointer, named only when not every key claim holds: furthest short, then least room, then most salient | `claims/argument.js` | Kyle |
+| Brief: templates | the argument box ("{s} of the {n} key claims are stated within what their evidence supports" and its all and none forms), the background line, the key-claim reasons | `briefTop.js`, `salience.js` | Kyle (copy) |
 | Brief: the mark | size, color and coherence linear in the share that holds | `VerdictMark.jsx` | Kyle (visual) |
 | Disclosed ladder (harness) | six items; 2 lift to rank 2, 4 to rank 3; narrow and wide reaches | `checks/lib/disclosed-ladder.mjs` | Measurement only; ratified only if ever shipped |
 | The List, version 4 | 3 to 12 key claims; version string config/version | `docs/the-list.sql` | Part G |
+| Peer-reviewed partition (harness) | 17 themes, 28 journals, open access, DOI, English, 2008–2025, most cited first, 40 candidates and 9 kept per theme, at most 150 | `scripts/peer-fetch.mjs`, `checks/peer-set.json` | A sampling rule (decision 25) |
+| Held-out matching (harness) | identity's I1 or I3, sort ignored; containment 60% of the shorter's content words, at least 4 | `scripts/salience-validate.mjs`, `press-validate.mjs`, `CONTAIN` | Fixed with P13 |
+| Pair aligner (harness) | character 3-grams, TF-IDF cosine, mutual best, 0.35, margin 0.05 | `scripts/salience-validate.mjs`, `ALIGN` | Fixed with P14 |
+| Repeated text (harness) | 5 shared claim-set sentences, each stated once in each document | `scripts/identity-series.mjs`, `MIN_SHARED` | A population rule |
 
 ## For Part G: logged, not decided
 

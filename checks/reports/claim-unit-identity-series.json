@@ -1,0 +1,249 @@
+{
+ "_comment": "Claim identity on the corpus's repeated text: shared claim-set sentences (each stated once in each document) grouped the same way in both documents? consistency = of the pairs of shared sentences joined into one claim in either document, the share joined in both. sentenceAgreement = the share of shared sentences whose claim, restricted to the shared sentences, is the same in both. No text.",
+ "tag": "claimunit-C2",
+ "minShared": 5,
+ "documents": 1857,
+ "pairedDocuments": 2198,
+ "groups": {
+  "same firm (templated)": {
+   "pairs": 1732,
+   "sharedSentences": 106544,
+   "pairsOfSharedSentencesJoinedInEither": 1462,
+   "joinedInBoth": 1414,
+   "disagreements": 48,
+   "sentencesWhoseClaimDiffers": 74,
+   "pairsWithAnyDisagreement": 23,
+   "consistency": 0.9672,
+   "sentenceAgreement": 0.9993
+  },
+  "two firms": {
+   "pairs": 31,
+   "sharedSentences": 509,
+   "pairsOfSharedSentencesJoinedInEither": 4,
+   "joinedInBoth": 4,
+   "disagreements": 0,
+   "sentencesWhoseClaimDiffers": 0,
+   "pairsWithAnyDisagreement": 0,
+   "consistency": 1,
+   "sentenceAgreement": 1
+  },
+  "Mortenson templates": {
+   "pairs": 430,
+   "sharedSentences": 10138,
+   "pairsOfSharedSentencesJoinedInEither": 275,
+   "joinedInBoth": 275,
+   "disagreements": 0,
+   "sentencesWhoseClaimDiffers": 0,
+   "pairsWithAnyDisagreement": 0,
+   "consistency": 1,
+   "sentenceAgreement": 1
+  },
+  "identical texts": {
+   "pairs": 3,
+   "sharedSentences": 474,
+   "pairsOfSharedSentencesJoinedInEither": 7,
+   "joinedInBoth": 7,
+   "disagreements": 0,
+   "sentencesWhoseClaimDiffers": 0,
+   "pairsWithAnyDisagreement": 0,
+   "consistency": 1,
+   "sentenceAgreement": 1
+  },
+  "series: wsp-new-mobility-now": {
+   "pairs": 1,
+   "sharedSentences": 338,
+   "pairsOfSharedSentencesJoinedInEither": 2,
+   "joinedInBoth": 2,
+   "disagreements": 0,
+   "sentencesWhoseClaimDiffers": 0,
+   "pairsWithAnyDisagreement": 0,
+   "consistency": 1,
+   "sentenceAgreement": 1
+  },
+  "series: gensler-design-forecast": {
+   "pairs": 1,
+   "sharedSentences": 13,
+   "pairsOfSharedSentencesJoinedInEither": 0,
+   "joinedInBoth": 0,
+   "disagreements": 0,
+   "sentencesWhoseClaimDiffers": 0,
+   "pairsWithAnyDisagreement": 0,
+   "consistency": null,
+   "sentenceAgreement": 1
+  }
+ },
+ "largestPairs": {
+  "same firm (templated)": [
+   {
+    "shared": 541,
+    "jaccard": 0.9854,
+    "either": 5,
+    "both": 5,
+    "disagree": 0,
+    "moved": 0
+   },
+   {
+    "shared": 526,
+    "jaccard": 0.9925,
+    "either": 263,
+    "both": 263,
+    "disagree": 0,
+    "moved": 0
+   },
+   {
+    "shared": 508,
+    "jaccard": 0.8975,
+    "either": 63,
+    "both": 63,
+    "disagree": 0,
+    "moved": 0
+   },
+   {
+    "shared": 455,
+    "jaccard": 0.7858,
+    "either": 65,
+    "both": 63,
+    "disagree": 2,
+    "moved": 3
+   },
+   {
+    "shared": 454,
+    "jaccard": 0.7828,
+    "either": 65,
+    "both": 63,
+    "disagree": 2,
+    "moved": 3
+   }
+  ],
+  "two firms": [
+   {
+    "shared": 284,
+    "jaccard": 0.966,
+    "either": 4,
+    "both": 4,
+    "disagree": 0,
+    "moved": 0
+   },
+   {
+    "shared": 18,
+    "jaccard": 0.0224,
+    "either": 0,
+    "both": 0,
+    "disagree": 0,
+    "moved": 0
+   },
+   {
+    "shared": 13,
+    "jaccard": 0.0172,
+    "either": 0,
+    "both": 0,
+    "disagree": 0,
+    "moved": 0
+   },
+   {
+    "shared": 12,
+    "jaccard": 0.0288,
+    "either": 0,
+    "both": 0,
+    "disagree": 0,
+    "moved": 0
+   },
+   {
+    "shared": 9,
+    "jaccard": 0.0188,
+    "either": 0,
+    "both": 0,
+    "disagree": 0,
+    "moved": 0
+   }
+  ],
+  "Mortenson templates": [
+   {
+    "shared": 38,
+    "jaccard": 0.9048,
+    "either": 4,
+    "both": 4,
+    "disagree": 0,
+    "moved": 0
+   },
+   {
+    "shared": 38,
+    "jaccard": 0.9048,
+    "either": 3,
+    "both": 3,
+    "disagree": 0,
+    "moved": 0
+   },
+   {
+    "shared": 38,
+    "jaccard": 0.9048,
+    "either": 3,
+    "both": 3,
+    "disagree": 0,
+    "moved": 0
+   },
+   {
+    "shared": 38,
+    "jaccard": 0.9048,
+    "either": 3,
+    "both": 3,
+    "disagree": 0,
+    "moved": 0
+   },
+   {
+    "shared": 38,
+    "jaccard": 0.9048,
+    "either": 3,
+    "both": 3,
+    "disagree": 0,
+    "moved": 0
+   }
+  ],
+  "identical texts": [
+   {
+    "shared": 371,
+    "jaccard": 1,
+    "either": 5,
+    "both": 5,
+    "disagree": 0,
+    "moved": 0
+   },
+   {
+    "shared": 56,
+    "jaccard": 1,
+    "either": 2,
+    "both": 2,
+    "disagree": 0,
+    "moved": 0
+   },
+   {
+    "shared": 47,
+    "jaccard": 1,
+    "either": 0,
+    "both": 0,
+    "disagree": 0,
+    "moved": 0
+   }
+  ],
+  "series: wsp-new-mobility-now": [
+   {
+    "shared": 338,
+    "jaccard": 0.6747,
+    "either": 2,
+    "both": 2,
+    "disagree": 0,
+    "moved": 0
+   }
+  ],
+  "series: gensler-design-forecast": [
+   {
+    "shared": 13,
+    "jaccard": 0.0119,
+    "either": 0,
+    "both": 0,
+    "disagree": 0,
+    "moved": 0
+   }
+  ]
+ }
+}

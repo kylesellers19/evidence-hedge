@@ -1,0 +1,1334 @@
+{
+ "_comment": "The Part C repair, read (scripts/repair-read.mjs). No text. P10 to P14 by the measures committed in 5645ba6.",
+ "runs": {
+  "tag": "claimunit-C2",
+  "old": "claimunit-CDF",
+  "engine": "a288401"
+ },
+ "population": {
+  "aecWithArgument": 1831,
+  "aecRows": 1854,
+  "peerRows": 150,
+  "peerWithArgument": 150
+ },
+ "coverage": {
+  "documents": 1854,
+  "document": {
+   "heading": 766,
+   "fallback": 1071,
+   "neither": 17
+  },
+  "summary": {
+   "heading": 427,
+   "fallback": 1410,
+   "none": 17
+  },
+  "conclusion": {
+   "heading": 535,
+   "fallback": 1261,
+   "none": 58
+  },
+  "headedByKind": {
+   "key-takeaways": 103,
+   "conclusions": 419,
+   "abstract": 59,
+   "executive-summary": 228,
+   "implications": 27,
+   "looking-ahead": 91,
+   "summary": 124,
+   "highlights": 10,
+   "final-thoughts": 25
+  },
+  "oldHeadingShare": 0.3554,
+  "peer": {
+   "document": {
+    "heading": 144,
+    "fallback": 6
+   },
+   "summary": {
+    "heading": 126,
+    "fallback": 24
+   },
+   "conclusion": {
+    "heading": 129,
+    "fallback": 21
+   },
+   "headedByKind": {
+    "abstract": 124,
+    "conclusions": 129,
+    "looking-ahead": 1,
+    "summary": 3,
+    "highlights": 5,
+    "implications": 1,
+    "key-takeaways": 1
+   }
+  }
+ },
+ "keyClaims": {
+  "perDocument": {
+   "n": 1831,
+   "min": 3,
+   "p10": 3,
+   "p25": 3,
+   "median": 3,
+   "p75": 5,
+   "p90": 12,
+   "max": 12,
+   "mean": 4.7062,
+   "counts": {
+    "3": 1189,
+    "4": 161,
+    "5": 81,
+    "6": 58,
+    "7": 42,
+    "8": 25,
+    "9": 23,
+    "10": 28,
+    "11": 16,
+    "12": 208
+   }
+  },
+  "floorBinds": {
+   "documents": 952,
+   "share": 0.5199
+  },
+  "capBinds": {
+   "documents": 190,
+   "share": 0.1038
+  },
+  "noneAboveThreshold": 259,
+  "filled": {
+   "keyClaims": 1852,
+   "of": 8617,
+   "share": 0.2149
+  },
+  "chosenBy": {
+   "heading-found section": 4081,
+   "positional fallback (no heading)": 2418,
+   "other position only (title block, section lead, opening)": 168,
+   "no position (function and title term)": 98,
+   "filled to the floor": 1852
+  },
+  "functionInKeyClaims": {
+   "own-result": 915,
+   "recommendation": 2873,
+   "other": 3830,
+   "interpretation": 775,
+   "background": 221,
+   "method": 3
+  },
+  "old": {
+   "floorBinds": 0.8329,
+   "filledShare": 0.5998,
+   "threeKeyClaims": 0.8651
+  }
+ },
+ "distribution": {
+  "now": {
+   "documents": 1831,
+   "share": {
+    "n": 1831,
+    "min": 0,
+    "p10": 0,
+    "p25": 0,
+    "median": 0.25,
+    "p75": 0.3333,
+    "p90": 0.6667,
+    "max": 1,
+    "mean": 0.2411
+   },
+   "bins": {
+    "exactly 0": 712,
+    "(0, 0.25)": 191,
+    "[0.25, 0.5)": 615,
+    "[0.5, 0.75)": 256,
+    "[0.75, 1)": 20,
+    "exactly 1": 37
+   },
+   "zeroOfN": {
+    "documents": 712,
+    "share": 0.3889,
+    "wilson": [
+     0.3668,
+     0.4114
+    ]
+   },
+   "allOfN": 0.0202,
+   "keyClaims": {
+    "n": 1831,
+    "min": 3,
+    "p10": 3,
+    "p25": 3,
+    "median": 3,
+    "p75": 5,
+    "p90": 12,
+    "max": 12,
+    "mean": 4.7062
+   }
+  },
+  "old": {
+   "documents": 1831,
+   "share": {
+    "n": 1831,
+    "min": 0,
+    "p10": 0,
+    "p25": 0,
+    "median": 0.3333,
+    "p75": 0.3333,
+    "p90": 0.6667,
+    "max": 1,
+    "mean": 0.2654
+   },
+   "bins": {
+    "exactly 0": 741,
+    "(0, 0.25)": 86,
+    "[0.25, 0.5)": 633,
+    "[0.5, 0.75)": 304,
+    "[0.75, 1)": 12,
+    "exactly 1": 55
+   },
+   "zeroOfN": {
+    "documents": 741,
+    "share": 0.4047,
+    "wilson": [
+     0.3824,
+     0.4274
+    ]
+   },
+   "allOfN": 0.03,
+   "keyClaims": {
+    "n": 1831,
+    "min": 3,
+    "p10": 3,
+    "p25": 3,
+    "median": 3,
+    "p75": 3,
+    "p90": 5,
+    "max": 12,
+    "mean": 3.7067
+   }
+  }
+ },
+ "byType": {
+  "Research report": {
+   "documents": 707,
+   "share": {
+    "mean": 0.2281,
+    "median": 0.2
+   },
+   "zeroOfN": 0.3522,
+   "keyClaims": {
+    "mean": 5.8557,
+    "median": 3
+   },
+   "background": 0.7698,
+   "old": {
+    "share": 0.2492,
+    "zeroOfN": 0.3861
+   }
+  },
+  "Industry or market report": {
+   "documents": 382,
+   "share": {
+    "mean": 0.378,
+    "median": 0.3333
+   },
+   "zeroOfN": 0.2277,
+   "keyClaims": {
+    "mean": 3.5079,
+    "median": 3
+   },
+   "background": 0.7353,
+   "old": {
+    "share": 0.3847,
+    "zeroOfN": 0.2696
+   }
+  },
+  "White paper": {
+   "documents": 263,
+   "share": {
+    "mean": 0.1663,
+    "median": 0
+   },
+   "zeroOfN": 0.5551,
+   "keyClaims": {
+    "mean": 3.8859,
+    "median": 3
+   },
+   "background": 0.8136,
+   "old": {
+    "share": 0.2207,
+    "zeroOfN": 0.5057
+   }
+  },
+  "Opinion or commentary": {
+   "documents": 160,
+   "share": {
+    "mean": 0.1661,
+    "median": 0.0871
+   },
+   "zeroOfN": 0.45,
+   "keyClaims": {
+    "mean": 5.1563,
+    "median": 3
+   },
+   "background": 0.84,
+   "old": {
+    "share": 0.1886,
+    "zeroOfN": 0.5063
+   }
+  },
+  "Other": {
+   "documents": 113,
+   "share": {
+    "mean": 0.1746,
+    "median": 0
+   },
+   "zeroOfN": 0.5575,
+   "keyClaims": {
+    "mean": 3.9823,
+    "median": 3
+   },
+   "background": 0.8269,
+   "old": {
+    "share": 0.1994,
+    "zeroOfN": 0.5398
+   }
+  },
+  "Marketing material": {
+   "documents": 96,
+   "share": {
+    "mean": 0.202,
+    "median": 0.1909
+   },
+   "zeroOfN": 0.4583,
+   "keyClaims": {
+    "mean": 4.0729,
+    "median": 3
+   },
+   "background": 0.8329,
+   "old": {
+    "share": 0.2129,
+    "zeroOfN": 0.4688
+   }
+  },
+  "News article": {
+   "documents": 58,
+   "share": {
+    "mean": 0.2288,
+    "median": 0.0455
+   },
+   "zeroOfN": 0.5,
+   "keyClaims": {
+    "mean": 3.8103,
+    "median": 3
+   },
+   "background": 0.7652,
+   "old": {
+    "share": 0.2996,
+    "zeroOfN": 0.3793
+   }
+  },
+  "not on The List": {
+   "documents": 22,
+   "share": {
+    "mean": 0.2121,
+    "median": 0
+   },
+   "zeroOfN": 0.5455,
+   "keyClaims": {
+    "mean": 3,
+    "median": 3
+   },
+   "background": 1,
+   "old": {
+    "share": 0.2121,
+    "zeroOfN": 0.5455
+   }
+  },
+  "Survey report": {
+   "documents": 19,
+   "share": {
+    "mean": 0.3763,
+    "median": 0.3333
+   },
+   "zeroOfN": 0.2105,
+   "keyClaims": {
+    "mean": 5.3684,
+    "median": 4
+   },
+   "background": 0.7841,
+   "old": {
+    "share": 0.443,
+    "zeroOfN": 0.1579
+   }
+  },
+  "Press release": {
+   "documents": 10,
+   "share": {
+    "mean": 0.0917,
+    "median": 0
+   },
+   "zeroOfN": 0.6,
+   "keyClaims": {
+    "mean": 5.7,
+    "median": 3
+   },
+   "background": 0.8272,
+   "old": {
+    "share": 0.1167,
+    "zeroOfN": 0.7
+   }
+  },
+  "Annual or impact report": {
+   "documents": 1,
+   "share": {
+    "mean": 0.3333,
+    "median": 0.3333
+   },
+   "zeroOfN": 0,
+   "keyClaims": {
+    "mean": 3,
+    "median": 3
+   },
+   "background": 0.9054,
+   "old": {
+    "share": 0,
+    "zeroOfN": 1
+   }
+  }
+ },
+ "size": {
+  "shareVsLnJudged": -0.0268,
+  "keyClaimsVsLnJudged": 0.5026,
+  "interval": [
+   -0.0725,
+   0.0173
+  ]
+ },
+ "benchmarks": {
+  "gold:fixture-a-cadre": {
+   "s": 0,
+   "n": 4,
+   "coverage": "heading",
+   "sections": [
+    "abstract:line",
+    "closing-summary:line",
+    "abstract:line",
+    "summary:line"
+   ],
+   "background": 0.6397,
+   "filled": 0
+  },
+  "gold:allen-ehp-2016": {
+   "s": 3,
+   "n": 10,
+   "coverage": "heading",
+   "sections": [
+    "abstract:run-in",
+    "conclusions:run-in"
+   ],
+   "background": 0.1476,
+   "filled": 0
+  },
+  "gold:fixture-b-pew-html": {
+   "s": 12,
+   "n": 12,
+   "coverage": "heading",
+   "sections": [
+    "key-takeaways:line",
+    "closing-fallback:fallback"
+   ],
+   "background": 0.2381,
+   "filled": 0
+  },
+  "gold:fixture-b-pew-report": {
+   "s": 10,
+   "n": 10,
+   "coverage": "fallback",
+   "sections": [
+    "opening-fallback:fallback",
+    "closing-fallback:fallback"
+   ],
+   "background": 0.3057,
+   "filled": 0
+  },
+  "fixture:fixture-c-gensler-fandom-2026": {
+   "s": 2,
+   "n": 12,
+   "coverage": "heading",
+   "sections": [
+    "key-takeaways:line",
+    "key-takeaways:run-in",
+    "key-takeaways:line",
+    "key-takeaways:line",
+    "key-takeaways:line",
+    "key-takeaways:line",
+    "closing-fallback:fallback"
+   ],
+   "background": 0.5823,
+   "filled": 0
+  },
+  "academic:satish-ehp-2012": {
+   "s": 3,
+   "n": 6,
+   "coverage": "heading",
+   "sections": [
+    "opening-fallback:fallback",
+    "conclusions:line"
+   ],
+   "background": 0.4139,
+   "filled": 0
+  },
+  "gold:jcu-timber-pilot": {
+   "s": 2,
+   "n": 8,
+   "coverage": "heading",
+   "sections": [
+    "opening-fallback:fallback",
+    "conclusions:run-in"
+   ],
+   "background": 0.3466,
+   "filled": 0
+  }
+ },
+ "peer": {
+  "distribution": {
+   "documents": 150,
+   "share": {
+    "n": 150,
+    "min": 0,
+    "p10": 0,
+    "p25": 0.1429,
+    "median": 0.25,
+    "p75": 0.4167,
+    "p90": 0.5833,
+    "max": 1,
+    "mean": 0.2892
+   },
+   "bins": {
+    "exactly 0": 19,
+    "(0, 0.25)": 44,
+    "[0.25, 0.5)": 60,
+    "[0.5, 0.75)": 21,
+    "[0.75, 1)": 4,
+    "exactly 1": 2
+   },
+   "zeroOfN": {
+    "documents": 19,
+    "share": 0.1267,
+    "wilson": [
+     0.0826,
+     0.1894
+    ]
+   },
+   "allOfN": 0.0133,
+   "keyClaims": {
+    "n": 150,
+    "min": 3,
+    "p10": 4.9,
+    "p25": 7,
+    "median": 10.5,
+    "p75": 12,
+    "p90": 12,
+    "max": 12,
+    "mean": 9.4267
+   }
+  },
+  "byTheme": {
+   "n/a": 150
+  },
+  "background": {
+   "peer": 0.5051,
+   "aec": 0.7806
+  },
+  "backgroundAUC": 0.9322,
+  "legacyScore": {
+   "peer": 4.7,
+   "aec": 2
+  },
+  "legacyAUC": 0.9201,
+  "flagRateAUC": 0.908,
+  "overlap": {
+   "peerAboveAecMedian": 0.4667,
+   "aecAbovePeerMedian": 0.4599
+  },
+  "rubric": {
+   "research": 142,
+   "general": 1,
+   "hybrid:mixed": 2,
+   "hybrid:firm-research+vendor-study": 3,
+   "hybrid:vendor-study": 1,
+   "hybrid:science-news": 1
+  },
+  "coverage": {
+   "heading": 144,
+   "fallback": 6
+  },
+  "keyFailures": {
+   "keyClaims": 1414,
+   "supported": 0.2893,
+   "evidenceOnly": 722,
+   "designOnly": 217,
+   "both": 66,
+   "byFunction": {
+    "recommendation": 206,
+    "other": 574,
+    "own-result": 202,
+    "interpretation": 396,
+    "background": 34,
+    "method": 2
+   }
+  }
+ },
+ "adviceNoStudy": {
+  "aec": {
+   "failures": {
+    "design ceiling, study exists": 966,
+    "advice, no study": 1693,
+    "everything else": 3898
+   },
+   "documentsWithNoStudy": 1300,
+   "shipped": {
+    "n": 1831,
+    "min": 0,
+    "p10": 0,
+    "p25": 0,
+    "median": 0.25,
+    "p75": 0.3333,
+    "p90": 0.6667,
+    "max": 1,
+    "mean": 0.2411,
+    "zeroOfN": 0.3889,
+    "bins": {
+     "exactly 0": 712,
+     "(0, 0.25)": 191,
+     "[0.25, 0.5)": 615,
+     "[0.5, 0.75)": 256,
+     "[0.75, 1)": 20,
+     "exactly 1": 37
+    }
+   },
+   "withoutAdviceNoStudy": {
+    "documents": 1752,
+    "noKeyClaimLeft": 79,
+    "n": 1752,
+    "min": 0,
+    "p10": 0,
+    "p25": 0,
+    "median": 0.3333,
+    "p75": 0.5,
+    "p90": 0.75,
+    "max": 1,
+    "mean": 0.3173,
+    "zeroOfN": 0.3613,
+    "bins": {
+     "exactly 0": 633,
+     "(0, 0.25)": 135,
+     "[0.25, 0.5)": 441,
+     "[0.5, 0.75)": 359,
+     "[0.75, 1)": 19,
+     "exactly 1": 165
+    }
+   },
+   "adviceNoStudyCountedHolding": {
+    "n": 1831,
+    "min": 0,
+    "p10": 0,
+    "p25": 0.25,
+    "median": 0.3333,
+    "p75": 0.6667,
+    "p90": 1,
+    "max": 1,
+    "mean": 0.4535,
+    "zeroOfN": 0.1797,
+    "bins": {
+     "exactly 0": 329,
+     "(0, 0.25)": 116,
+     "[0.25, 0.5)": 574,
+     "[0.5, 0.75)": 467,
+     "[0.75, 1)": 101,
+     "exactly 1": 244
+    }
+   }
+  },
+  "peer": {
+   "failures": {
+    "design ceiling, study exists": 275,
+    "advice, no study": 7,
+    "everything else": 723
+   },
+   "documentsWithNoStudy": 8,
+   "shipped": {
+    "n": 150,
+    "min": 0,
+    "p10": 0,
+    "p25": 0.1429,
+    "median": 0.25,
+    "p75": 0.4167,
+    "p90": 0.5833,
+    "max": 1,
+    "mean": 0.2892,
+    "zeroOfN": 0.1267,
+    "bins": {
+     "exactly 0": 19,
+     "(0, 0.25)": 44,
+     "[0.25, 0.5)": 60,
+     "[0.5, 0.75)": 21,
+     "[0.75, 1)": 4,
+     "exactly 1": 2
+    }
+   },
+   "withoutAdviceNoStudy": {
+    "documents": 150,
+    "noKeyClaimLeft": 0,
+    "n": 150,
+    "min": 0,
+    "p10": 0,
+    "p25": 0.1429,
+    "median": 0.25,
+    "p75": 0.4167,
+    "p90": 0.5833,
+    "max": 1,
+    "mean": 0.2911,
+    "zeroOfN": 0.1267,
+    "bins": {
+     "exactly 0": 19,
+     "(0, 0.25)": 43,
+     "[0.25, 0.5)": 59,
+     "[0.5, 0.75)": 23,
+     "[0.75, 1)": 4,
+     "exactly 1": 2
+    }
+   },
+   "adviceNoStudyCountedHolding": {
+    "n": 150,
+    "min": 0,
+    "p10": 0,
+    "p25": 0.1488,
+    "median": 0.25,
+    "p75": 0.4167,
+    "p90": 0.6,
+    "max": 1,
+    "mean": 0.2976,
+    "zeroOfN": 0.12,
+    "bins": {
+     "exactly 0": 18,
+     "(0, 0.25)": 43,
+     "[0.25, 0.5)": 59,
+     "[0.5, 0.75)": 24,
+     "[0.75, 1)": 4,
+     "exactly 1": 2
+    }
+   }
+  },
+  "design": {
+   "cross-sectional": 86,
+   "no study": 1300,
+   "repeated-cross-sectional": 151,
+   "modeling": 61,
+   "case-qualitative": 163,
+   "cohort-longitudinal": 3,
+   "narrative-review": 62,
+   "pre-post-uncontrolled": 4,
+   "systematic-review": 1
+  }
+ },
+ "sortOff": {
+  "documents": 1854,
+  "bothWithArgument": 1831,
+  "eligibility": {
+   "onlyOn": 0,
+   "onlyOff": 0
+  },
+  "shareOn": {
+   "documents": 1831,
+   "share": {
+    "n": 1831,
+    "min": 0,
+    "p10": 0,
+    "p25": 0,
+    "median": 0.25,
+    "p75": 0.3333,
+    "p90": 0.6667,
+    "max": 1,
+    "mean": 0.2411
+   },
+   "bins": {
+    "exactly 0": 712,
+    "(0, 0.25)": 191,
+    "[0.25, 0.5)": 615,
+    "[0.5, 0.75)": 256,
+    "[0.75, 1)": 20,
+    "exactly 1": 37
+   },
+   "zeroOfN": {
+    "documents": 712,
+    "share": 0.3889,
+    "wilson": [
+     0.3668,
+     0.4114
+    ]
+   },
+   "allOfN": 0.0202,
+   "keyClaims": {
+    "n": 1831,
+    "min": 3,
+    "p10": 3,
+    "p25": 3,
+    "median": 3,
+    "p75": 5,
+    "p90": 12,
+    "max": 12,
+    "mean": 4.7062
+   }
+  },
+  "shareOff": {
+   "documents": 1831,
+   "share": {
+    "n": 1831,
+    "min": 0,
+    "p10": 0,
+    "p25": 0,
+    "median": 0.1667,
+    "p75": 0.3333,
+    "p90": 0.6667,
+    "max": 1,
+    "mean": 0.208
+   },
+   "bins": {
+    "exactly 0": 839,
+    "(0, 0.25)": 180,
+    "[0.25, 0.5)": 562,
+    "[0.5, 0.75)": 199,
+    "[0.75, 1)": 20,
+    "exactly 1": 31
+   },
+   "zeroOfN": {
+    "documents": 839,
+    "share": 0.4582,
+    "wilson": [
+     0.4355,
+     0.4811
+    ]
+   },
+   "allOfN": 0.0169,
+   "keyClaims": {
+    "n": 1831,
+    "min": 3,
+    "p10": 3,
+    "p25": 3,
+    "median": 3,
+    "p75": 5,
+    "p90": 12,
+    "max": 12,
+    "mean": 4.7804
+   }
+  },
+  "shareSpearman": 0.775,
+  "shareChanged": {
+   "documents": 509,
+   "share": 0.278,
+   "meanAbsChange": 0.0673,
+   "movedQuarterOrMore": 268
+  },
+  "keySetJaccard": {
+   "n": 1831,
+   "min": 0,
+   "p10": 0.5,
+   "p25": 0.8,
+   "median": 1,
+   "p75": 1,
+   "p90": 1,
+   "max": 1,
+   "mean": 0.8733
+  },
+  "keySetIdentical": 0.6663,
+  "keyClaims": {
+   "on": 4.7062,
+   "off": 4.7804
+  },
+  "background": {
+   "spearman": 0.9407,
+   "medianOn": 0.7806,
+   "medianOff": 0.7647
+  },
+  "claimSet": {
+   "on": 215.0912,
+   "off": 233.3173
+  },
+  "rankShift": {
+   "movedATenthOfTheRanking": 383,
+   "share": 0.2092
+  },
+  "byType": {
+   "Survey report": {
+    "documents": 19,
+    "on": 0.3763,
+    "off": 0.3305
+   },
+   "Research report": {
+    "documents": 707,
+    "on": 0.2281,
+    "off": 0.1934
+   },
+   "White paper": {
+    "documents": 263,
+    "on": 0.1663,
+    "off": 0.1205
+   },
+   "Industry or market report": {
+    "documents": 382,
+    "on": 0.378,
+    "off": 0.3821
+   },
+   "Marketing material": {
+    "documents": 96,
+    "on": 0.202,
+    "off": 0.1276
+   },
+   "Opinion or commentary": {
+    "documents": 160,
+    "on": 0.1661,
+    "off": 0.0993
+   },
+   "Other": {
+    "documents": 113,
+    "on": 0.1746,
+    "off": 0.1236
+   },
+   "News article": {
+    "documents": 58,
+    "on": 0.2288,
+    "off": 0.2089
+   }
+  },
+  "typeOrderSpearman": 1
+ },
+ "predictions": {
+  "P10": {
+   "measured": {
+    "keyClaims": 8617,
+    "byPositionAtThreshold": 6667,
+    "share": 0.7737,
+    "wilson": [
+     0.7647,
+     0.7824
+    ],
+    "documentBootstrap": [
+     0.7585,
+     0.7882
+    ]
+   },
+   "result": "supported"
+  },
+  "P11": {
+   "measured": {
+    "types": [
+     "Survey report",
+     "Research report",
+     "White paper",
+     "Industry or market report",
+     "Marketing material",
+     "Opinion or commentary",
+     "Other",
+     "News article"
+    ],
+    "documents": 1798,
+    "epsilon2Count": 0.0976,
+    "epsilon2Share": 0.0886,
+    "difference": 0.009,
+    "interval": [
+     -0.0288,
+     0.0458
+    ],
+    "marketingVsResearchAUC": {
+     "count": 0.373,
+     "share": 0.4691
+    }
+   },
+   "result": "not resolved"
+  },
+  "P12": {
+   "measured": {
+    "peer": {
+     "documents": 150,
+     "of": 150,
+     "median": 0.25,
+     "mean": 0.2892,
+     "zeroOfN": 0.1267
+    },
+    "aec": {
+     "documents": 1831,
+     "median": 0.25,
+     "mean": 0.2411
+    },
+    "auc": 0.5842,
+    "interval": [
+     0.5459,
+     0.6244
+    ]
+   },
+   "result": "contradicted"
+  },
+  "P13": {
+   "measured": {
+    "all": {
+     "units": 328,
+     "documents": 328,
+     "keyClaims": 1697,
+     "keyHits": 78,
+     "expected": 13.543,
+     "lift": 5.7594,
+     "interval": [
+      4.4978,
+      7.0621
+     ],
+     "keyHitRate": 0.046,
+     "claimSetHitRate": 0.0059,
+     "documentsWithAnyHit": 206
+    },
+    "sizeMatched": {
+     "units": 328,
+     "documents": 328,
+     "keyClaims": 1697,
+     "keyHits": 78,
+     "expected": 23.3296,
+     "lift": 3.3434,
+     "interval": [
+      2.5748,
+      4.2165
+     ],
+     "keyHitRate": 0.046,
+     "claimSetHitRate": 0.0059,
+     "documentsWithAnyHit": 206
+    },
+    "bySource": {
+     "abstract": {
+      "units": 155,
+      "documents": 155,
+      "keyClaims": 907,
+      "keyHits": 42,
+      "expected": 7.617,
+      "lift": 5.514,
+      "interval": [
+       3.9582,
+       7.1419
+      ],
+      "keyHitRate": 0.0463,
+      "claimSetHitRate": 0.0071,
+      "documentsWithAnyHit": 96
+     },
+     "executive-summary": {
+      "units": 173,
+      "documents": 173,
+      "keyClaims": 790,
+      "keyHits": 36,
+      "expected": 5.926,
+      "lift": 6.0749,
+      "interval": [
+       4.1629,
+       8.3511
+      ],
+      "keyHitRate": 0.0456,
+      "claimSetHitRate": 0.0052,
+      "documentsWithAnyHit": 110
+     }
+    },
+    "byCorpus": {
+     "aec": {
+      "units": 204,
+      "documents": 204,
+      "keyClaims": 937,
+      "keyHits": 39,
+      "expected": 6.9394,
+      "lift": 5.6201,
+      "interval": [
+       3.8866,
+       7.6193
+      ],
+      "keyHitRate": 0.0416,
+      "claimSetHitRate": 0.0052,
+      "documentsWithAnyHit": 123
+     },
+     "peer": {
+      "units": 122,
+      "documents": 122,
+      "keyClaims": 752,
+      "keyHits": 39,
+      "expected": 6.5567,
+      "lift": 5.9481,
+      "interval": [
+       4.1698,
+       7.6834
+      ],
+      "keyHitRate": 0.0519,
+      "claimSetHitRate": 0.0077,
+      "documentsWithAnyHit": 82
+     },
+     "gold": {
+      "units": 2,
+      "documents": 2,
+      "keyClaims": 8,
+      "keyHits": 0,
+      "expected": 0.0469,
+      "lift": 0,
+      "interval": [
+       0,
+       0
+      ],
+      "keyHitRate": 0,
+      "claimSetHitRate": 0.0041,
+      "documentsWithAnyHit": 1
+     }
+    },
+    "byType": {
+     "Research report": {
+      "units": 153,
+      "documents": 153,
+      "keyClaims": 722,
+      "keyHits": 30,
+      "expected": 5.5421,
+      "lift": 5.4131,
+      "interval": [
+       3.4996,
+       7.8168
+      ],
+      "keyHitRate": 0.0416,
+      "claimSetHitRate": 0.005,
+      "documentsWithAnyHit": 95
+     },
+     "White paper": {
+      "units": 12,
+      "documents": 12,
+      "keyClaims": 41,
+      "keyHits": 2,
+      "expected": 0.1745,
+      "lift": 11.4613,
+      "interval": [
+       0,
+       14.5666
+      ],
+      "keyHitRate": 0.0488,
+      "claimSetHitRate": 0.0045,
+      "documentsWithAnyHit": 4
+     },
+     "Opinion or commentary": {
+      "units": 19,
+      "documents": 19,
+      "keyClaims": 84,
+      "keyHits": 2,
+      "expected": 0.4857,
+      "lift": 4.1178,
+      "interval": [
+       0,
+       14.6972
+      ],
+      "keyHitRate": 0.0238,
+      "claimSetHitRate": 0.0056,
+      "documentsWithAnyHit": 13
+     },
+     "peer-reviewed": {
+      "units": 122,
+      "documents": 122,
+      "keyClaims": 752,
+      "keyHits": 39,
+      "expected": 6.5567,
+      "lift": 5.9481,
+      "interval": [
+       4.1698,
+       7.6834
+      ],
+      "keyHitRate": 0.0519,
+      "claimSetHitRate": 0.0077,
+      "documentsWithAnyHit": 82
+     }
+    },
+    "containment": {
+     "all": {
+      "units": 328,
+      "documents": 328,
+      "keyClaims": 1697,
+      "keyHits": 194,
+      "expected": 60.1702,
+      "lift": 3.2242,
+      "interval": [
+       2.7723,
+       3.7467
+      ],
+      "keyHitRate": 0.1143,
+      "claimSetHitRate": 0.027,
+      "documentsWithAnyHit": 293
+     },
+     "sizeMatched": {
+      "units": 328,
+      "documents": 328,
+      "keyClaims": 1697,
+      "keyHits": 194,
+      "expected": 72.4558,
+      "lift": 2.6775,
+      "interval": [
+       2.2819,
+       3.1163
+      ],
+      "keyHitRate": 0.1143,
+      "claimSetHitRate": 0.027,
+      "documentsWithAnyHit": 293
+     },
+     "bySource": {
+      "abstract": {
+       "units": 155,
+       "documents": 155,
+       "keyClaims": 907,
+       "keyHits": 130,
+       "expected": 40.5484,
+       "lift": 3.206,
+       "interval": [
+        2.6156,
+        3.8591
+       ],
+       "keyHitRate": 0.1433,
+       "claimSetHitRate": 0.0366,
+       "documentsWithAnyHit": 142
+      },
+      "executive-summary": {
+       "units": 173,
+       "documents": 173,
+       "keyClaims": 790,
+       "keyHits": 64,
+       "expected": 19.6218,
+       "lift": 3.2617,
+       "interval": [
+        2.4239,
+        4.1507
+       ],
+       "keyHitRate": 0.081,
+       "claimSetHitRate": 0.0219,
+       "documentsWithAnyHit": 151
+      }
+     }
+    },
+    "baselines": {
+     "identity": {
+      "keyHit": 5.7594,
+      "firstK": 2.5105,
+      "restatedK": 6.2763,
+      "positionK": 5.7594,
+      "functionK": 5.0949,
+      "filledHitRate": 0.0634,
+      "sizeMatched": {
+       "keyHit": 3.3434,
+       "firstK": 2.0004,
+       "restatedK": 1.1285,
+       "positionK": 3.4382,
+       "functionK": 2.8496
+      }
+     },
+     "containment": {
+      "keyHit": 3.2242,
+      "firstK": 1.7617,
+      "restatedK": 3.4402,
+      "positionK": 3.3904,
+      "functionK": 3.0081,
+      "filledHitRate": 0.0732,
+      "sizeMatched": {
+       "keyHit": 2.6775,
+       "firstK": 1.6553,
+       "restatedK": 1.1817,
+       "positionK": 2.7541,
+       "functionK": 2.3523
+      }
+     }
+    },
+    "population": {
+     "validateRows": 387,
+     "read": 328,
+     "notRead": {
+      "summary holds fewer than two claim-set statements": 59,
+      "the cut document has no argument": 1
+     },
+     "cutLeftASummaryHeading": 0,
+     "statuses": {
+      "no-summary": 1611,
+      "body-not-prefix": 25,
+      "ok": 387,
+      "empty": 21,
+      "not-english": 3,
+      "missing": 3
+     }
+    }
+   },
+   "result": "supported"
+  },
+  "P14": {
+   "measured": {
+    "documents": 137,
+    "pairs": 523,
+    "scoredByI4": 523,
+    "abstractStatements": 1233,
+    "recallI1I3": 0.4359,
+    "recallI1I3I4": 0.6195,
+    "recallI4Alone": 0.5258,
+    "addedPoints": 18.3556,
+    "interval": [
+     14.7826,
+     22.2441
+    ],
+    "sameSortRule": {
+     "recallI1I3": 0.4187,
+     "crossSortPairs": 39
+    },
+    "byTier": {
+     "I1": 29,
+     "I3": 218
+    },
+    "byCosine": {
+     "0.35–0.5": {
+      "pairs": 183,
+      "recallI1I3": 0.082,
+      "recallI1I3I4": 0.2787
+     },
+     "0.5–0.7": {
+      "pairs": 194,
+      "recallI1I3": 0.3918,
+      "recallI1I3I4": 0.6753
+     },
+     "0.7–1": {
+      "pairs": 146,
+      "recallI1I3": 0.9384,
+      "recallI1I3I4": 0.9726
+     }
+    },
+    "byCorpus": {
+     "aec": {
+      "pairs": 98,
+      "recallI1I3": 0.4082,
+      "recallI1I3I4": 0.5918
+     },
+     "gold": {
+      "pairs": 2,
+      "recallI1I3": 1,
+      "recallI1I3I4": 1
+     },
+     "peer": {
+      "pairs": 423,
+      "recallI1I3": 0.4397,
+      "recallI1I3I4": 0.6241
+     }
+    },
+    "imsShape": {
+     "n": 523,
+     "min": 1,
+     "p10": 3.0149,
+     "p25": 3.5259,
+     "median": 4.0638,
+     "p75": 4.521,
+     "p90": 4.8555,
+     "max": 5,
+     "mean": 3.9725
+    }
+   },
+   "result": "supported"
+  }
+ }
+}

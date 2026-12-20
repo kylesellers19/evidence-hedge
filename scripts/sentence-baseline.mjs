@@ -3,7 +3,7 @@
 // build: the baseline the claim-unit change set holds itself to (acceptance
 // standard 1: no sentence's tier or rung moves; only aggregation changes).
 //
-//   node scripts/sentence-baseline.mjs --engine <root> --tag <tag> [--shard 1/4] [--only <id>,<id>] [--claimset <dir>] [--evidence <dir>]
+//   node scripts/sentence-baseline.mjs --engine <root> --tag <tag> [--shard 1/4] [--only <id>,<id>] [--claimset <dir>] [--evidence <dir>] [--argument]
 //   node scripts/sentence-baseline.mjs --tag <tag> --merge
 //   node scripts/sentence-baseline.mjs --compare <tagA>,<tagB>
 //
@@ -19,6 +19,13 @@
 // hash, and per judged sentence [sha256(text) first 16, tier, rung, flag,
 // overreach distance], in document order; from the claim-unit build on, each
 // judged sentence's sort and the dropped sentences counted by rule.
+//
+// --argument (Parts C, D and F) also writes argument-<tag>.shard-k.jsonl beside
+// the sentence rows: per document its words, the legacy score and flag rate,
+// salience's counts, the argument under both rules, the background, the
+// single-statement consistency count, and the disclosed-method ladder
+// (checks/lib/disclosed-ladder.mjs, read from the engine root) at both reaches.
+// No text: claims are named by rank and sentence index.
 //
 // --compare reads two tags and lists every document whose sentence list, tier
 // or rung differs. Flags are reported but are not the invariant.
@@ -54,7 +61,10 @@ async function engineAt(root) {
     const route = routeDocument(text, { sourceUrl })
     const { rubric } = judgmentFor(route.profile.genre.roles, route.judgment.genres)
     const cls = classifyPosture(text, rubric)
-    return analyze(text, rubric, cls.posture, { sourceUrl })
+    const result = analyze(text, rubric, cls.posture, { sourceUrl })
+    // The standard it was held to, for the harness's rows (not the engine's result).
+    Object.defineProperty(result, 'rubricId', { value: rubric.id, enumerable: false })
+    return result
   }
 }
 
@@ -73,7 +83,10 @@ async function run(tag) {
   if (claimset) mkdirSync(claimset, { recursive: true })
   const evidenceDir = arg('evidence') ? resolve(arg('evidence')) : null
   if (evidenceDir) mkdirSync(evidenceDir, { recursive: true })
+  const wantArgument = process.argv.includes('--argument')
+  const ladder = wantArgument ? await import(pathToFileURL(join(root, 'checks/lib/disclosed-ladder.mjs')).href) : null
   let lastResult = null
+  let lastText = null
   let i = 0
   for (const doc of mine) {
     i++
@@ -88,6 +101,7 @@ async function run(tag) {
         else {
           const result = siteRun(got.text, doc.mode === 'link' ? doc.url : '')
           lastResult = result
+          lastText = got.text
           out = {
             id: doc.id, engine, status: 'ok', textSha: sha(got.text).slice(0, 24), claims: result.claims.length,
             s: sentenceRow(result),
@@ -129,11 +143,43 @@ async function run(tag) {
         e: lastResult.claims.filter((c) => c.claimId).map((c) => [c.k, external(c) ? 1 : 0, c.evidence?.status === 'unlinked' ? 0 : 1, c.flag || null]),
       }) + '\n')
     }
+    if (wantArgument && out.status === 'ok' && lastResult?.argument) {
+      appendFileSync(join(OUT, `argument-${tag}.shard-${k}.jsonl`), JSON.stringify(argumentRow(doc, out, lastResult, lastText, ladder)) + '\n')
+    }
     lastResult = null
+    lastText = null
     if (i % 100 === 0 || out.status === 'error') console.log(`[${k}/${n}] ${i}/${mine.length} ${doc.id} ${out.status}`)
   }
   console.log(`[${k}/${n}] done: ${mine.length}`)
 }
+
+// One document's argument, compactly, with no text (see --argument above).
+function argumentRow(doc, out, r, text, ladder) {
+  const a = r.argument
+  const ranked = new Map(r.salience.ranked.map((u) => [u.id, u]))
+  const compact = (arg) => (arg.eligible
+    ? { s: arg.share.supported, n: arg.share.of, grade: arg.grade.level, steps: arg.grade.weakestSteps, weakest: arg.grade.weakest.rank }
+    : { eligible: false })
+  const alt = (reach) => { const d = ladder.disclosedArgument(text, r, { reach }); return { ...compact(d.argument), lifted: d.lifted } }
+  const narrow = ladder.disclosedArgument(text, r, { reach: 'narrow' })
+  return {
+    id: doc.id, textSha: out.textSha, engine: out.engine, rubric: r.rubricId ?? null, posture: typeof r.posture === 'string' ? r.posture : r.posture?.posture ?? null,
+    provenance: r.profile?.provenance?.kind ?? null, gated: (r.signals || []).some((x) => x.gate),
+    words: (text.match(/\S+/g) || []).length, judged: r.claims.length, units: r.units.length,
+    legacy: { score: r.documentScore?.score ?? null, flagged: r.summary.flaggedClaims, flagRate: r.claims.length ? r.summary.flaggedClaims / r.claims.length : null },
+    salience: { config: r.salience.config, ...r.salience.counts, sections: r.salience.sections.map((x) => `${x.kind}:${x.how}`) },
+    argument: compact(a),
+    key: a.eligible ? a.keyClaims.map((c) => {
+      const u = ranked.get(c.id)
+      return [c.rank, c.score, c.supported ? 1 : 0, c.tierWeight, c.rungRank, c.ceiling, c.overreach, c.exempt ? 1 : 0, c.filled ? 1 : 0, c.statements, u.parts.function, u.parts.positions.join('+'), c.evidenceClear ? 1 : 0, c.designClear ? 1 : 0]
+    }) : [],
+    background: r.background,
+    consistency: { singletons: a.consistency.singletons, disagree: a.consistency.disagree },
+    disclosed: { items: narrow.items, shown: narrow.shown, lift: narrow.lift, narrow: { ...compact(narrow.argument), lifted: narrow.lifted }, wide: alt('wide') },
+  }
+}
+const KEY_FIELDS = ['rank', 'score', 'supported', 'tierWeight', 'rungRank', 'ceiling', 'overreach', 'exempt', 'filled', 'statements', 'function', 'positions', 'evidenceClear', 'designClear']
+export { KEY_FIELDS }
 
 function merge(tag) {
   const rows = readdirSync(OUT).filter((f) => f.startsWith(`sentences-${tag}.shard-`))

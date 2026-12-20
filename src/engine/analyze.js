@@ -32,6 +32,8 @@ import { scoreDocument, SCORE_WEIGHTS } from './scoreDocument.js'
 import { severityOf, levelCounts, bySeverity } from './severity.js'
 import { sortSentence, sortCounts } from './claims/sort.js'
 import { identifyClaims, IDENTITY, IDENTITY_CONFIG } from './claims/identity.js'
+import { rankClaims, salienceView } from './claims/salience.js'
+import { claimEvidence, consistencyOf, argumentOf, backgroundOf } from './claims/argument.js'
 
 /** @typedef {import('./types.js').RubricConfig} RubricConfig */
 /** @typedef {import('./types.js').AnalysisResult} AnalysisResult */
@@ -125,10 +127,14 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
   const attribution = attributeClaims(body, raw, sentences, { publisher, superscriptMarkers })
 
   // ── Stage 4: link each claim to the evidence it leans on ──────────────────
-  const evidence = linkEvidence({
-    claims: raw, attribution: attribution.claims, where: attribution.where, layout: attribution.layout,
-    references: references.map((r) => r.text), design: profile.design, publisher,
-  })
+  // options.stubEvidence (claim-unit Part C's invariance check, never the app):
+  // every claim links to nothing, so the check can show salience ignores evidence.
+  const evidence = options.stubEvidence
+    ? raw.map(() => ({ status: 'unlinked', links: [], tried: [], reason: 'stubbed', citations: [], ownStudy: null }))
+    : linkEvidence({
+      claims: raw, attribution: attribution.claims, where: attribution.where, layout: attribution.layout,
+      references: references.map((r) => r.text), design: profile.design, publisher,
+    })
 
   // One reading for the whole brief: every claim is judged at the standard's
   // strictest setting, the one the score uses, so the flags a reader sees are
@@ -223,6 +229,15 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
   const identity = identifyClaims(claims, at)
   for (const c of claims) c.claimId = identity.idOf.get(c) ?? null
 
+  // ── Salience and the argument (claim-unit Parts C, D and F) ───────────────
+  // Read-only. Salience reads a projection of each statement (text, function,
+  // sort, position) and nothing the evidence stage produced; the claim-level
+  // evidence reads the statements' judgments and changes none of them.
+  const salience = rankClaims(identity.units, claims.map(salienceView), attribution.layout)
+  const claimEv = claimEvidence(identity.units, claims, { tolerance: rubric.tolerance, posture: judgePosture, gate: !!gate })
+  const argument = { ...argumentOf(salience, claimEv), ceilings: rubric.tolerance.ceilings[judgePosture] ?? rubric.tolerance.ceilings.default, consistency: consistencyOf(identity.units, claims, claimEv) }
+  const background = backgroundOf(salience, claimEv)
+
   // ── Severity: how much each overstatement matters (severity.js) ───────────
   // Read-only: nothing below that counts flags or scores reads it.
   for (const c of claims) c.severity = severityOf(c)
@@ -282,6 +297,9 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
     sorted,
     units: identity.units,
     identity: { config: IDENTITY_CONFIG, version: IDENTITY.version, tiers: IDENTITY.tiers, counts: identity.counts },
+    salience: { config: salience.config, version: salience.version, ranked: salience.ranked, sections: salience.sections, counts: salience.counts },
+    argument,
+    background,
     profile,
     patterns,
     signals,

@@ -13,6 +13,18 @@ Read this first after a compaction. It holds the baseline, every constant and ho
 - [x] Part E: the brief, the Method page, statements
 - [x] Completion report (`COMPLETION_REPORT.md`)
 
+Second change set, "Selection, confound and consolidation" (2026-12-20, section C below):
+
+- [x] Step 0: inventory; tag `consolidation-baseline` on `cbe96ee`
+- [x] Part A: cherry-pick brief-headline's Parts C and D; retire the branch
+- [ ] Part B: who is missing from the comparison
+- [ ] Part C: bounds on every rate
+- [ ] Part D: is it length
+- [ ] Part E: the median beside the worst gap
+- [ ] Part F: the method-disclosure figure
+- [ ] Part G: why the retired share stays retired
+- [ ] Completion report (`CONSOLIDATION_REPORT.md`; `COMPLETION_REPORT.md` marked where a figure is withheld)
+
 ## Baseline
 
 - Tag `gap-score-baseline` (annotated, local, not pushed) on `cc9b745`, the head of `evidence-detection`.
@@ -382,3 +394,134 @@ Peer papers held to the research standard: 142, 120 scored, median 2, near maxim
 | Engineering | 41 | 27 | 2 | 40.7% |
 | AEC technology | 29 | 21 | 2 | 23.8% |
 | Construction data | 10 | 5 | 2 | 20.0% |
+
+
+# C. Selection, confound and consolidation
+
+The second change set, pasted 2026-12-20 after `cbe96ee`. Kyle is away. Step 0 asked to report and wait. Kyle's next message: "don't stop at step 0 go through all steps -- i'm not going to be at my computer". So every part runs.
+
+Where a stop gate trips, the gate is recorded here and in the report under **GATE TRIPPED**, nothing is adjusted to clear it, and the descriptive parts go on. That is decision C1. Every part is description on recorded rows; nothing re-runs the corpus (held, per the change set). No constant from the first change set moves.
+
+## Step 0: inventory
+
+**Branches.**
+- `gap-score` is at `cbe96ee` (Part E) on `337f48b` (Parts A to D) on `cc9b745`.
+- `brief-headline` is at `54925ca`, five commits on `cc9b745`, in worktree `.claude/worktrees/brief-headline`.
+- The two share the merge base `cc9b745`; neither has been merged or rebased.
+- A third branch, `design-ceilings`, points at the same commit as `brief-headline` (`54925ca`). Its worktree was created at 16:26 by another session, and it has no commits or changes of its own.
+- A Vite server from another session, on port 5196, is serving the `brief-headline` worktree. It is not this session's, and it is not stopped.
+
+**brief-headline's parts against gap-score.**
+
+| Part | Commit | On gap-score |
+|---|---|---|
+| A: the Method page says the evidence section's totals run higher | `213882e` | Satisfied otherwise. gap-score relabeled the evidence section's counts as "statements", with a line on how they relate to claims (D27). The branch had proposed "sentences" and left the section alone. The Method page sentence is not carried. |
+| B: three candidate top lines (`topLineCandidates.js`, `check:topline`) | `c92dc5a` | Superseded. gap-score's headline states the worst gap (D26). The branch's "distance" candidate is the same idea, read on the old scale. |
+| C: above EXCLUDED_SHARE_PROMINENCE (0.20) the box says what its count leaves out | `303f15f` | Not on gap-score. Cherry-picked in Part A. |
+| D: page furniture among the main claims (`chrome-leak.mjs`, CHROME_LEAK_MAX, run bh-D) | `df16092`, `54925ca` | Not on gap-score. Cherry-picked in Part A. |
+
+A dry run of the cherry-picks (`git merge-tree`):
+- `303f15f` conflicts in four files: `checks/brief-top.test.mjs`, `checks/lib/brief.mjs`, Fixture C's brief target and `src/pages/MethodPage.jsx`. `briefTop.js` and `VerdictMark.jsx` merge cleanly.
+- `df16092` then `54925ca` apply cleanly. `54925ca` alone conflicts, since it modifies files `df16092` creates.
+- None of the conflicting files computes a score. **Gate 4 is not tripped.**
+
+**What makes a document unscoreable** (run gs-D, AEC deduplicated by text, 1,854 documents; peer 150). The gap's own conditions, in `gap.js`'s order:
+
+| Condition | AEC | Peer |
+|---|---|---|
+| speaks from experience (gated) | 0 | 0 |
+| fewer than three claims, so no argument | 23 | 0 |
+| design_undetermined: reports work of its own, design not read | 765 | 23 |
+| ↳ no design-bearing sentence at all | 731 | 17 |
+| ↳ a design sentence below DESIGN_CONFIDENCE_MIN | 34 | 6 |
+| no key claim could be scored | 0 | 0 |
+| a key claim rests on its own study, design not read | 765 (the same documents as design_undetermined) | 23 |
+| **unscoreable, any condition** | **788 (42.5%)** | **23 (15.3%)** |
+
+- No document fails both "fewer than three claims" and "design_undetermined".
+- Every design_undetermined document also fails the key-claim condition, and no other document does: the two are one cause seen twice.
+- The 23 short documents are 22 no_own_study and 1 cross-sectional survey.
+- Upstream of the gap, 24 AEC documents never reach a row: 21 extract no text and 3 are not English. 3 more duplicate another document's text. So the 1,881 AEC documents in the manifest give 1,854 rows.
+- The change set's "41.3% cannot be scored" is the design_undetermined share. Unscoreable for any reason is 42.5%, and the scored share is 57.5%, not 59%.
+
+**The pre-run fix (D23) and the figures in COMPLETION_REPORT.md.** The fix moved 249 AEC documents and 4 peer papers from no_own_study to design_undetermined. Each had no design-bearing sentence. Each did report work of its own, which the broken test had never seen. Nothing else moved: run gs-A against gs-D, no other status changed.
+
+Two readings (rule 3):
+- **Carried** (secondary): does any figure in the report still hold the bug? No.
+  - Every gap figure, class count and share is from gs-D, after the fix.
+  - The confidence sweep, per-class precision and abstract–methods agreement read passages with the own-work test off (`design-validate.mjs`, ownWork default true), so the bug never reached them.
+  - No other code reads the missing field (`grep attribution.strength`: nothing).
+  - The report quotes the pre-fix value only once, labeled ("Before D23's fix the code read 27.8%").
+- **Moved** (primary, rule 4: the reading that trips the gate claims less about the results): did the fix change figures other than the undetermined share? Yes. It moved 249 documents out of the scored set, so it moved:
+  - the no_own_study count (710 → 461) and gap coverage (AEC 1,315 → 1,066, peer 131 → 127);
+  - every figure computed on the scored set: P1's near-maximum share, AEC and peer; the median worst gap and median key-claim gap; the worst-gap distribution; the by-type and by-publisher tables; the second-readings table; P4's AUCs, including the shares read on the same documents (0.901, 0.687) and their paired differences;
+  - P2b's step shares. The moved documents' own claims went from steps against nothing to unread, counted as zero steps (see the note in Part C below).
+- **Not moved:** the 57.3% with no design sentence and the peer 12%; per-class precision, the confusion matrix, the sweep and the 86.5%; the counts of the determined classes; method statements and claim totals; the shipped-run AUCs on all documents (0.910, 0.669); P2a.
+
+Under the moved reading, **gate 3 is tripped**. Per C1 the parts go on, and the fix is not undone. Part C reports each moved figure's value before the fix, reconstructed exactly from the gs-D rows. Under no_own_study, `gap.js` gives an own claim the limit "nothing" (`ownCeiling` returns NONE_CEILING). So each moved document's gap before the fix is each key claim's asserted level less the best limit it had apart from its own study, which the rows record. The reconstruction is from rows, not a replay.
+
+**The fields Part B can read.**
+- Every gs-D row carries the same engine build, `cc9b745-partD`, so the build splits nothing.
+- `public/the-list.json` is empty (The List is the live table), so no per-entry build is held in the repo.
+- Publication year is in the manifest for 1,418 of the 1,881 AEC documents; 463 have none.
+
+## Part A: brief-headline retired
+
+- **Part C carried** as `46257e4`, from `303f15f`. The four conflicts were in imports, the brief-top check and Fixture C's target; none was in a file that computes a score.
+  - On gap-score the top box leads with the worst gap and keeps the share of claims that hold as a description, so the rule applies to that box too (decision C10).
+  - Above EXCLUDED_SHARE_PROMINENCE (0.20, PROVISIONAL, unchanged) the gap box says what the share leaves out, under the description where the count is, so the line is not read as something the gap leaves out.
+  - `check:brieftop` gains the gap box case. Fixture C is re-recorded for `header.leftOut` (null).
+- **Part D carried** as `f3d7570` and `6a2e401`, from `df16092` and `54925ca`, which applied cleanly.
+  - `scripts/chrome-leak.mjs` imported Part B's `topLineCandidates.js`, which is not carried. Its Part B block went in `ffbee70`.
+  - On five corpus documents (`--shard 1/400`) the script on gap-score's engine gives every key claim and every leak test exactly as run bh-D did. The smoke rows were removed.
+  - CHROME_LEAK_MAX stays exceeded (5.8% against 0.02), and the main-claim constants stay unoffered, as brief-headline reported.
+- **Supersession, recorded so no later session rebuilds it.**
+  - gap-score's headline (D26: the worst gap in words, the claim quoted, the design named) supersedes brief-headline's Part B, the three candidate top lines on severity (`c92dc5a`). They are not carried, and `check:topline` does not exist here.
+  - brief-headline's Part A (`213882e`) is satisfied by the "statements" relabel (D27).
+- **Retired.**
+  - Local annotated tag `brief-headline-retired` on `54925ca` keeps every commit.
+  - The worktree was removed with `git worktree remove --force`. Its `checks/data` was a link to the main checkout's, so no run rows went with it.
+  - Its two untracked check reports (`links-303f15f.json`, `records-303f15f.json`) were copied to the scratchpad first.
+  - The branch was deleted.
+  - The Vite server another session had on port 5196 for that worktree was not stopped; it now serves a folder that is gone.
+- **Another session, branch `design-ceilings`.** It is built on brief-headline's head and runs its own "Design ceilings" change set, reusing gap-score's design modules (its D1), with commits from 16:28 on. Deleting `brief-headline` does not touch it, since its branch holds those commits. Nothing here reads or changes it.
+
+## Constants and readings, set before the numbers (C2–C9)
+
+- **C2. BOUND_WIDTH_UNREPORTABLE = 0.20** (PROVISIONAL): a fifth of the figure's scale. Shares and AUCs are read on 0 to 1, and a gap in steps over the claim scale's span of 4.
+  - Above it, the figure is withheld and its bounds printed in its place. At a fifth of the scale, a share can sit on either side of the landmarks a reader uses (a quarter, a third, half), so it says nothing about size.
+  - No validation signal exists for a reportability width, so nothing is swept. The count withheld at 0.10 and 0.30 is printed beside it, for information only.
+  - Second reading: a figure is withheld when its bounds take in the landmark its question turns on: 0.5 for "most" and for an AUC's chance, 0.40 for P3.
+- **C3. NULL_MARGIN = 0.05 AUC** (PROVISIONAL): about the half-width of the bootstrap interval already on the worst-gap AUC ([0.413, 0.504], ±0.046). A smaller difference cannot be told from resampling in this corpus.
+  - Second reading: the paired bootstrap interval of the candidate's AUC less length's takes in 0.
+- **C4. The worst a document could read** (primary): what the data supports. The asserted level of every key claim is recorded even when its gap is not. The worst puts each unread key claim at its asserted level less the best limit it has apart from its own study, which is the no_own_study reading. The best puts it at 0.
+  - Secondary: the scale's maximum, whatever the document asserts.
+  - The 23 short documents have no key claims, so both readings put them at the scale's maximum (worst) and 0 (best).
+- **C5. Bounds on an AUC** (primary): the sharp bounds. Unscoreable firm reports at their worst and unscoreable papers at their best give the upper bound; the reverse gives the lower.
+  - Secondary, literally as written: every unscoreable document at its worst, then every one at its best. This is not a bound for an AUC, since the AUC does not move one way when both groups move together.
+- **C6. The shares "the same way"** (primary): the gap's unscoreable documents are blanked for the shares too, and bounded at share 0 and share 1, so every candidate is read on the same documents.
+  - Secondary: each share on every document where it exists, which needs no bound.
+- **C7. Length.** Statements are the judged sentences; claims are the claim count. Statements are primary, since they do not depend on the claim grouping.
+  - Length is read in whichever direction separates better (primary, the reading that makes length stronger) and also as oriented.
+- **C8. Length matching.** Papers are taken in an order shuffled with seed 20261220. Each is matched without replacement to the firm report nearest in log length, within a caliper of 0.10 (about 10%).
+  - The primary set is documents where all four candidates exist; the second set gives each candidate its own documents.
+  - Intervals come from 2,000 resamples of matched pairs.
+- **C9. "A particular kind of document"** (Part B's call; the rule is set here and decides the call): the unscoreable set is a particular kind if either holds:
+  - any category of document type, publisher class, year or format with 30 or more documents has an unscoreable share more than 15 points from the corpus's 42.5%;
+  - the unscoreable and scoreable medians of either length differ by more than a quarter.
+
+  Otherwise it is read as like the corpus. Description only: no model, no weights, no imputation.
+
+## Predictions, stated before any of these figures were computed
+
+- **B.** A particular kind: shorter documents, more corporate and general web pages, fewer firm research reports.
+- **C.**
+  - Every AEC-wide headline figure on the scored set is withheld at 0.20, since a share's bound width is close to the unscoreable share (0.425).
+  - Peer-only figures stay inside it (15.3% unscoreable).
+  - More than half the headline figures are withheld, so with B, **gate 1 trips**.
+  - Under the sharp bounds the retired share's lead over the worst gap does not survive: the two intervals overlap.
+- **D.**
+  - Length alone separates at an AUC between 0.55 and 0.75, best direction.
+  - The retired share correlates with length more than the gap measures do.
+  - Length comes within NULL_MARGIN of the worst gap and the median (both near or below chance), not of the retired share. **Gate 2 does not trip.**
+- **F.** The 57.3% moves by under 2 points under Part C's bounds, since only the 24 documents with no readable text lack it.

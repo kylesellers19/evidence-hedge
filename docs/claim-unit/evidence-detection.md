@@ -25,7 +25,8 @@ Hard stop 1 is replaced. Sentence tiers, rungs and flags move on purpose now, on
 | Part 0 (measurement only) | 1ee8ad1 | 0.584 | 0.932 | 0.920 |
 | Part 1: own study supports interpretations, one rung below | 4b5c70c | 0.634 [0.592, 0.676] | 0.933 [0.918, 0.949] | 0.923 [0.905, 0.940] |
 | Part 1, same-rung variant (not shipped) | run ed-P1s0 | 0.632 [0.590, 0.674] | 0.924 [0.908, 0.941] | 0.914 [0.896, 0.932] |
-| Part 2: advice with no study, its own outcome | this commit | 0.630 [0.593, 0.668] | 0.931 [0.915, 0.947] | 0.923 [0.905, 0.940] |
+| Part 2: advice with no study, its own outcome | 7027129 | 0.630 [0.593, 0.668] | 0.931 [0.915, 0.947] | 0.923 [0.905, 0.940] |
+| Part 3a: "Abstract" opens a results section | this commit | 0.637 [0.601, 0.675] | 0.931 [0.915, 0.947] | 0.923 [0.905, 0.940] |
 
 ## Part 0: the shape of the claim structure
 
@@ -168,3 +169,15 @@ The share of documents with no key claim holding goes up, not down. The advice t
 **The AUCs barely move.** The argument changes −0.004 [−0.015, 0.007], within noise; the 135 advice-only documents leave its population. The background changes −0.003 [−0.004, −0.001], small but outside noise: some of its separation came from counting brochures' unsourced advice as not holding. The old score is unchanged, since no sentence moved.
 
 Re-recorded: the salience check's arguments, where four news benchmarks carry the new count (gba-news-2015 goes from 3 of 3 to 1 of 1 plus 2 advice), and its argument version, now 3.
+
+## Part 3a: "Abstract" opens a results section
+
+**The change.** Tracker B (`src/engine/lexicons/attribution.js`, `SECTION_KINDS`) did not recognize an "Abstract" heading. A paper's abstract states its own findings, but it fell outside any results section, so its sentences never got the own-study section link. "Abstract" now opens a results section, as "Executive summary" and "Highlights" already did. This is the claim-unit doc's gap 1.
+
+**What it moved.** 22 AEC documents and 18 peer papers. 90 AEC and 49 peer sentences go up a rung; no rung goes down and no tier changes. Flags removed: 57 AEC (all from unsupported to none) and 27 peer. No overreach changes.
+
+| Paired change | Argument | Background | Old score |
+|---|---|---|---|
+| Part 2 → 3a | +0.007 [0.000, 0.017] | 0.000 [−0.000, 0.000] | +0.000 [0.000, 0.001] |
+
+The peer papers' key claims that hold go from 35.6% to 36.4%, all among "other" and background claims. The argument's rise is barely outside noise. The fix is right but small: most papers have no "Abstract" heading the segmenter can see. Their abstract runs into the title block or the first section.

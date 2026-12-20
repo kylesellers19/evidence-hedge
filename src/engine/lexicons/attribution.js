@@ -78,10 +78,11 @@ export const SECTION_KINDS = [
   ['references', /^(?:\d+(?:\.\d+)*\.?\s+)?(?:References|Bibliography|Works\s+Cited|Endnotes|Notes|Sources)\s*$/i],
   ['literature-review', /^(?:\d+(?:\.\d+)*\.?\s+)?(?:Background|Literature\s+Review|Review\s+of\s+(?:the\s+)?Literature|Related\s+Work|Prior\s+Research|Previous\s+Research|What\s+(?:We|the\s+Research)\s+Knows?|State\s+of\s+(?:the\s+)?(?:Research|Evidence|Science))\b/i],
   ['methods', /^(?:\d+(?:\.\d+)*\.?\s+)?(?:Materials\s+and\s+Methods|Methods?|Methodology|Study\s+Design|Data\s+and\s+Methods|Survey\s+Methodology|How\s+we\s+did\s+this|About\s+(?:this|the)\s+(?:survey|report|data|study|research))\b/i],
-  // An executive summary or highlights section reports the document's key
-  // findings; so does a short heading naming its own survey or analysis
-  // ("POST-WORLD CUP SURVEY", "IN-MATCH SOCIAL MEDIA ANALYSIS").
-  ['results', /^(?:\d+(?:\.\d+)*\.?\s+)?(?:Results?|Findings|Key\s+Findings|Key\s+Takeaways|What\s+We\s+Found|Executive\s+Summary|Highlights|At\s+a\s+Glance|Summary\s+of\s+Findings)\b/i],
+  // An abstract, an executive summary or a highlights section reports the
+  // document's key findings; so does a short heading naming its own survey or
+  // analysis ("POST-WORLD CUP SURVEY", "IN-MATCH SOCIAL MEDIA ANALYSIS").
+  // "Abstract" added Dec. 20, 2026 (evidence-detection Part 3, claim-unit gap 1).
+  ['results', /^(?:\d+(?:\.\d+)*\.?\s+)?(?:Abstract|Results?|Findings|Key\s+Findings|Key\s+Takeaways|What\s+We\s+Found|Executive\s+Summary|Highlights|At\s+a\s+Glance|Summary\s+of\s+Findings)\b/i],
   ['results', /^(?:[A-Z0-9][\w'’&-]*\s+){0,4}(?:SURVEY|ANALYSIS|FINDINGS|RESULTS|Survey|Analysis|Findings|Results)\s*$/],
   ['discussion', /^(?:\d+(?:\.\d+)*\.?\s+)?(?:Discussion|Conclusions?|Implications|Limitations|Strengths\s+and\s+Limitations|Recommendations)\b/i],
   ['introduction', /^(?:\d+(?:\.\d+)*\.?\s+)?(?:Introduction|Overview)\b/i],

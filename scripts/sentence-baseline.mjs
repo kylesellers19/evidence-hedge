@@ -70,6 +70,8 @@ const engineOptions = {
   ...(arg('in-document-step') != null ? { inDocumentStep: Number(arg('in-document-step')) } : {}),
 }
 
+let buildGap = null
+
 async function engineAt(root) {
   const at = (p) => import(pathToFileURL(join(root, p)).href)
   const [{ routeDocument }, { judgmentFor }, { classifyPosture }, { analyze }] = await Promise.all([
@@ -91,6 +93,8 @@ async function run(tag) {
   let engine = process.env.ENGINE_SHA || 'unknown'
   if (!process.env.ENGINE_SHA) try { engine = execSync('git rev-parse --short=7 HEAD', { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() } catch {}
   const siteRun = await engineAt(root)
+  // The gap layer, where the engine has one (gap-score Part D).
+  if (existsSync(join(root, 'src/engine/gap.js'))) buildGap = (await import(pathToFileURL(join(root, 'src/engine/gap.js')).href)).buildGap
   const [k, n] = arg('shard', '1/1').split('/').map(Number)
   const only = arg('only') ? new Set(arg('only').split(',')) : null
   const mine = corpusDocs().filter((d) => !only || only.has(d.id)).filter((_, i) => i % n === k - 1)
@@ -213,6 +217,16 @@ function argumentRow(doc, out, r, text, ladder) {
       return [c.rank, c.score, c.supported ? 1 : 0, c.tierWeight, c.rungRank, c.ceiling, c.overreach, c.exempt ? 1 : 0, c.filled ? 1 : 0, c.statements, u.parts.function, u.parts.positions.join('+'), c.evidenceClear ? 1 : 0, c.designClear ? 1 : 0, c.sort, u.parts.titleTerm ? 1 : 0, ...(c.outcome ? [c.outcome] : [])]
     }) : [],
     background: r.background,
+    // The design reader (gap-score Part A): status, class, studies, no text.
+    ...(r.designRead ? { designRead: {
+      status: r.designRead.status, class: r.designRead.class, confidence: r.designRead.confidence, bearing: r.designRead.designBearing,
+      studies: r.designRead.studies.map((s) => [s.class, s.confidence, s.sentences, s.identifyingAssumption?.kind ?? null, s.controls ? 1 : 0, s.strongestReviewed ?? null]),
+      candidates: r.designRead.candidates.length, secondary: r.designRead.secondary.class, methodsSection: r.designRead.methodsSection, ownWork: r.designRead.ownWork, inherited: r.designRead.inherited,
+      methodStatements: r.designRead.methodStatements ?? null,
+    } } : {}),
+    // The gap (gap-score Part D): the primary reading and each second reading
+    // on its own (session log D15 to D21), no text.
+    ...(r.designRead && buildGap ? { gap: gapRow(r) } : {}),
     // The brief's claim counts (headline, stats row and lead), from Dec. 20.
     ...(r.summary.claimCounts ? { counts: r.summary.claimCounts } : {}),
     // From evidence-detection Part 1: the claim set's statements by the tie that gave them an in-document rung.
@@ -223,6 +237,43 @@ function argumentRow(doc, out, r, text, ladder) {
     keyK: a.eligible ? a.keyClaims.map((c) => c.canonical) : [],
   }
 }
+const ASSERT_CODE = { describe: 'D', associate: 'A', change: 'G', cause: 'C', weak: 'w', strong: 's' }
+const GAP_VARIANTS = {
+  primary: {},
+  secondaryDesign: { reading: 'secondary' },
+  unattributedNone: { unattributed: 'none' },
+  hedgeLowered: { hedgeLowered: true },
+  literalMax: { literalMax: true },
+  unnamedNone: { unnamed: 'none' },
+  discount0: { discount: 0 },
+  discount1: { discount: 1 },
+}
+function gapRow(r) {
+  const out = {}
+  for (const [name, opts] of Object.entries(GAP_VARIANTS)) {
+    const g = buildGap(r, opts)
+    const w = g.worst
+    out[name] = {
+      st: g.status === 'scored' ? 1 : 0, why: g.why, design: g.design.class,
+      ...(w ? { worst: w.gap, axis: w.axis === 'advice' ? 'a' : 'c', max: w.max, as: ASSERT_CODE[w.asserted], ceil: w.ceiling, src: w.source, sd: w.weakest ? 'weakest' : w.sourceDesign, med: g.median } : {}),
+      // Every key claim: [gap, axis, asserted, ceiling, source, source design].
+      keys: g.keyGaps.map((k) => [k.gap, k.axis === 'advice' ? 'a' : 'c', ASSERT_CODE[k.asserted], k.ceiling, k.source, k.weakest ? 'weakest' : k.sourceDesign]),
+    }
+    if (name === 'primary') {
+      // Every scored claim, tallied by what it asserts and what sets its ceiling.
+      const t = {}
+      for (const c of g.claims) {
+        const key = `${ASSERT_CODE[c.asserted]}|${c.source}:${c.weakest ? 'weakest' : c.sourceDesign ?? '-'}`
+        const e = (t[key] ||= [0, 0, 0])
+        e[0]++; if (c.gap != null) { e[1] += c.gap; if (c.gap > 0) e[2]++ }
+      }
+      out.tally = t
+      out.scored = g.claims.length
+    }
+  }
+  return out
+}
+
 const KEY_FIELDS = ['rank', 'score', 'supported', 'tierWeight', 'rungRank', 'ceiling', 'overreach', 'exempt', 'filled', 'statements', 'function', 'positions', 'evidenceClear', 'designClear', 'sort', 'titleTerm', 'outcome']
 export { KEY_FIELDS }
 

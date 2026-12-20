@@ -62,7 +62,7 @@ const BASIS_LABELS = {
   proximity: 'Found nearby',
   speaker: 'Quoted speaker',
 }
-const NAMED_STUDY_CUES = new Set(['named-source', 'study-by', 'published-in', 'according-to', 'definite-study'])
+export const NAMED_STUDY_CUES = new Set(['named-source', 'study-by', 'published-in', 'according-to', 'definite-study'])
 export const DESIGN_LABELS = {
   rct: 'randomized trial',
   'controlled-experiment': 'controlled experiment',

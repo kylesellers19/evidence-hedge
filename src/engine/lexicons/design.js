@@ -36,3 +36,63 @@ export const SELF_DISCLAIMER = [
   '\\bcorrelation\\s+(?:is\\s+not|does\\s+not\\s+(?:imply|equal|mean))\\s+caus',
   '\\bshould\\s+be\\s+interpreted\\s+as\\s+(?:associative|correlational|exploratory)',
 ]
+
+// ── Design reader (src/engine/design/read.js; gap-score Part A) ─────────────
+// Each list is read only in a sentence that counts for the document's own
+// study (its frame, or its own abstract or methods section) and cites no
+// other work. PROVISIONAL — not ratified.
+
+// Randomization stated: a controlled experiment that randomizes is an RCT.
+export const RANDOMIZATION = '\\brandom(?:ly|i[sz]ed|i[sz]ation)\\b'
+
+// What makes a quasi-experimental comparison valid, by kind.
+export const IDENTIFYING_ASSUMPTION = {
+  'parallel-trends': '\\b(?:parallel|common)[- ]trends?\\b|\\bpre-?(?:treatment|intervention|period)\\s+trends?\\b|\\bevent[- ]study\\b',
+  discontinuity: '\\bdiscontinuity\\b|\\brunning\\s+variable\\b|\\bassignment\\s+variable\\b|\\bbandwidth\\b',
+  'matched-comparison': '\\bpropensity[- ]score\\b|\\bmatched\\s+(?:on|for|by|using)\\b|\\bcovariate\\s+balance\\b|\\bbalanced\\s+(?:on|across)\\b|\\bstandardi[sz]ed\\s+mean\\s+differences?\\b|\\bsynthetic\\s+control\\b',
+  'instrumental-variable': '\\binstrument(?:al)?\\s+variables?\\b|\\bexclusion\\s+restriction\\b',
+}
+
+// A cohort or panel study says what it controlled for.
+export const CONTROLS_STATED = '\\b(?:adjust(?:ed|ing)\\s+for|controll?(?:ed|ing)\\s+for|covariates?\\b|confounders?\\b|confounding\\s+(?:factors|variables)\\b|multivariable\\b|multivariate\\s+(?:regression|models?|analys[ie]s)\\b)'
+
+// A review names the designs it reviewed (plural: the studies it took in).
+export const REVIEWED_DESIGNS = {
+  rct: '\\brandomi[sz]ed\\s+(?:controlled\\s+)?trials\\b|\\bRCTs\\b',
+  quasi_experimental: '\\bquasi[- ]experimental\\s+studies\\b|\\bcontrolled\\s+(?:before[- ]and[- ]after\\s+)?studies\\b',
+  cohort_longitudinal: '\\b(?:cohort|longitudinal|prospective)\\s+studies\\b',
+  cross_sectional_survey: '\\bcross[- ]sectional\\s+studies\\b',
+}
+// The vocabulary of a review's own search and selection: a design cue in such
+// a sentence names designs the review took in, not one it ran.
+export const REVIEW_CONTEXT = '\\b(?:included|including|eligible|eligibility|search(?:ed|es)?|retrieved|identified|screened|selected|reviewed|pooled|meta-?analy[sz]ed)\\b'
+
+// The words that tie an own-study claim to one study when a document reports
+// more than one (gap-score Part A).
+export const STUDY_TIES = {
+  rct: '\\b(?:trial|randomi[sz]ed|intervention\\s+group|control\\s+group|treatment\\s+group|arm)\\b',
+  quasi_experimental: '\\b(?:comparison\\s+group|matched|control\\s+(?:group|condition|site)|exposure\\s+condition|before\\s+and\\s+after)\\b',
+  cohort_longitudinal: '\\b(?:cohort|over\\s+time|follow[- ]up|year[- ]over[- ]year|since\\s+(?:19|20)\\d{2}|panel|index|waves?)\\b',
+  cross_sectional_survey: '\\b(?:survey(?:ed)?|respondents?|poll(?:ed)?|questionnaire|percent\\s+of|%\\s+of)\\b',
+  case_single_site: '\\b(?:case|interview(?:s|ed|ees)?|focus\\s+groups?|participants\\s+(?:said|described|reported)|site\\s+visits?|this\\s+(?:project|building|office|campus))\\b',
+  simulation_model: '\\b(?:model(?:l?ed|s|ing)?|simulat(?:ed|ion|ions)|scenarios?|projected|projections?)\\b',
+  review_synthesis: '\\b(?:studies|literature|evidence\\s+(?:base|suggests|shows)|review(?:ed)?|meta-?analys[ie]s)\\b',
+}
+
+// Design vocabulary the reader adds to the profile's cues (gap-score Part A).
+// Developed on the 150 peer papers, the development set the run names: the
+// ordinary words of a methods section, by the profile design each states. The
+// profile's own cues are unchanged. PROVISIONAL — not ratified.
+export const READER_CUES = {
+  rct: ['\\brandomi[sz]ed\\s+(?:crossover|cross-over|parallel|cluster|field)\\b', '\\brandom(?:ly)?\\s+(?:allocation|assignment|allocated|assigned)\\b'],
+  'controlled-experiment': [
+    '\\bwere\\s+exposed\\s+(?:\\w+\\s+){0,6}to\\s+(?:each\\s+of\\s+)?(?:\\w+\\s+){0,3}(?:conditions|scenarios|settings|levels|treatments)\\b',
+    '\\b(?:climate|test|environmental|exposure)\\s+chambers?\\b', '\\bwithin[- ]subjects?\\b', '\\bbetween[- ]subjects?\\b', '\\brepeated[- ]measures\\s+design\\b',
+    '\\bcounterbalanced\\b', '\\bexperimental\\s+(?:conditions?|design|study|sessions?|set-?up|procedure|protocol)\\b', '\\b(?:an|the|this|our)\\s+experiment\\s+(?:was|were)\\s+(?:conducted|carried\\s+out|performed)\\b',
+    '\\b(?:intervention|control)\\s+(?:group|condition|office|floor)s?\\b'],
+  'cohort-longitudinal': ['\\blongitudinal(?:ly)?\\b', '\\bover\\s+(?:a|an|the)\\s+(?:\\d+|one|two|three|four|five|six|twelve)[- ](?:year|month|week)\\s+(?:period|span)\\b', '\\bfollow[- ]up\\s+(?:survey|measurements?|period|assessment)\\b', '\\bmonitor(?:ed|ing)\\s+(?:\\w+\\s+){0,4}(?:for|over|during)\\s+(?:a\\s+|an\\s+|the\\s+)?(?:\\d+|one|two|three|several)?\\s*(?:days|weeks|months|years|period|season)\\b', '\\bmonitoring\\s+(?:campaign|period|data|results)\\b'],
+  'cross-sectional': ['\\bquestionnaires?\\b', '\\b(?:online|web-based|occupant|field|post-occupancy|employee|staff|national)\\s+surveys?\\b', '\\b(?:survey|questionnaire)\\s+(?:was|were)\\s+(?:administered|distributed|conducted|completed|sent)\\b', '\\b\\d[\\d,]*\\s+(?:\\w+\\s+){0,2}(?:participants|respondents|occupants|employees|workers|students|nurses|patients)\\s+(?:completed|responded|participated|took\\s+part)\\b', '\\bsurvey\\s+(?:data(?:base)?|responses|results)\\b', '\\bfield\\s+(?:measurements|study|studies|campaign)\\b', '\\bpost-occupancy\\s+evaluation\\b'],
+  'case-qualitative': ['\\binterview(?:s|ed)\\b', '\\b(?:a|one|single)\\s+(?:\\w+\\s+){0,2}(?:building|office|site|hospital|school|project)\\s+(?:in|located)\\b'],
+  modeling: ['\\bsimulation\\s+(?:study|software|tools?|results|was|were|program|engine)\\b', '\\b(?:Radiance|EnergyPlus|DesignBuilder|TRNSYS|DIALux|Daysim|OpenStudio|ANSYS|Fluent|ClimateStudio|Ladybug|Honeybee)\\b', '\\bsimulated\\s+(?:using|with|in)\\b', '\\bparametric\\s+(?:study|analysis|simulation)\\b', '\\bnumerical\\s+(?:model|simulation|study|analysis)\\b', '\\bcomputational\\s+fluid\\s+dynamics\\b', '\\blife[- ]cycle\\s+assessment\\b|\\bLCA\\b', '\\b(?:building|energy)\\s+performance\\s+simulation\\b'],
+  'narrative-review': ['\\b(?:this|the\\s+present)\\s+(?:study|paper|article|work|chapter)\\s+(?:presents|provides|offers|conducts|undertakes)\\s+(?:a\\s+|an\\s+)?(?:comprehensive\\s+|critical\\s+|scoping\\s+|narrative\\s+|systematic\\s+)?(?:literature\\s+)?review\\b', '\\bwe\\s+review(?:ed)?\\b', '\\bthis\\s+(?:review|paper|article)\\s+(?:examines|discusses|explores|presents|provides|offers|outlines|highlights|summari[sz]es)\\b', '\\bbibliometric\\b', '\\b(?:review|overview)\\s+of\\s+(?:the\\s+)?(?:recent\\s+|current\\s+|existing\\s+|published\\s+)?(?:studies|research|literature|evidence)\\b', '\\bstate[- ]of[- ]the[- ]art\\s+review\\b'],
+}

@@ -173,9 +173,12 @@ export function backgroundOf(salience, evidence) {
 export function claimCountsOf(units, evidence, claims, { strongWeight }) {
   const byK = new Map(claims.map((c) => [c.k, c]))
   const n = { claims: 0, strong: 0, flagged: 0, unsupported: 0, overconfident: 0, overreach: 0, twoFlags: 0, serious: 0, moderate: 0, minor: 0, unleveled: 0, adviceNoStudy: 0, methods: 0 }
+  // A method statement: function 'method', or a design-bearing statement that
+  // asserts nothing past the method (gap-score Part A, analyze.js).
+  const isMethod = (c) => !c || c.function === 'method' || c.designMethod
   for (const u of units) {
     const e = evidence.get(u.id)
-    if (!e.judged) { n.methods++; continue }
+    if (!e.judged || u.members.every((m) => isMethod(byK.get(m.k)))) { n.methods++; continue }
     if (e.outcome === 'advice-no-study') { n.adviceNoStudy++; continue }
     n.claims++
     if (e.tierWeight >= strongWeight) n.strong++

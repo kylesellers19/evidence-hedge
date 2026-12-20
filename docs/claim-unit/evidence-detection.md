@@ -2,6 +2,16 @@
 
 Dec. 20, 2026. Branch `evidence-detection`, off `claim-unit` at fde80ab. Nothing pushed. This is the sibling of `parts-cdf.md`; the predictions are P15 to P19 in `checks/evidence-detection-predictions.json`, committed (ef54d27) before any part was built or run.
 
+## What the run found
+
+- **Structure separates the two groups best, and judges nothing** (Part 0). Whether claims sit on citations, figures and the document's own data, and how deep the reasoning nests, tells papers from reports at 0.957 (P18 supported). It correlates only −0.41 with the background (P19 supported).
+- **The document's own study now supports its interpretations** (Part 1, one rung below its results). The argument rises from 0.584 to 0.634, short of the 0.80 P15 predicted. Most failing interpretations have no tie to the study the rule can see.
+- **Advice with no study and no source is its own outcome** (Part 2): 1,982 AEC key claims and 11 peer key claims. It is shown on the brief, the only brief change in the run.
+- **The detection fixes barely move the measures** (Part 3, five commits). Across the bundle, the argument +0.011, the background −0.001, the old score −0.001, all within noise. P16 is not resolved. The largest fix, unread superscripts, gives the reports citations they had and narrows the old score's gap.
+- **Salience by position alone** (Part 4) raises the argument to 0.669 once method sentences are kept out of it, and finds the authors' summary at least as well as before.
+- **The background still beats the argument**, by 0.29 after Part 3 (P17 supported); at the end, 0.926 against 0.669.
+- **Recommendation** (Part 5): lead with a whole-document rate of claims that hold, the argument underneath as the explanation, structure described and not scored. Before the argument ranks anyone, someone has to read whether the sort is right: it moves 27.8% of shares.
+
 ## The instrument
 
 The claim-unit run is the baseline (claimunit-C2, engine a288401, unchanged at fde80ab). Every part is read the same way (`scripts/detection-read.mjs`, one report per part in `checks/reports/evidence-detection/`):

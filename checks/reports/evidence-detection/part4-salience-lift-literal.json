@@ -15,6 +15,19 @@
    ],
    "keyHitRate": 0.0598
   },
+  "sizeMatched": {
+   "units": 328,
+   "documents": 328,
+   "keyClaims": 1003,
+   "keyHits": 60,
+   "expected": 18.0407,
+   "lift": 3.3258,
+   "interval": [
+    2.5948,
+    4.2201
+   ],
+   "keyHitRate": 0.0598
+  },
   "containment": {
    "units": 328,
    "documents": 328,
@@ -104,6 +117,19 @@
    "interval": [
     4.4978,
     7.0621
+   ],
+   "keyHitRate": 0.046
+  },
+  "sizeMatched": {
+   "units": 328,
+   "documents": 328,
+   "keyClaims": 1697,
+   "keyHits": 78,
+   "expected": 23.3296,
+   "lift": 3.3434,
+   "interval": [
+    2.5748,
+    4.2165
    ],
    "keyHitRate": 0.046
   },

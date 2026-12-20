@@ -32,7 +32,9 @@ Hard stop 1 is replaced. Sentence tiers, rungs and flags move on purpose now, on
 | Part 3c-2: parenthesized numeric markers (gap 12) | 53575d1 | 0.641 [0.605, 0.678] | 0.930 [0.914, 0.946] | 0.922 [0.904, 0.939] |
 | Part 3c-3: a resolved marker carries its entry's DOI (gap 14) | 3c496db | 0.641 [0.605, 0.678] | 0.930 [0.915, 0.946] | 0.922 [0.904, 0.939] |
 | Part 4, literal: salience by position only (not shipped) | run ed-P4 | 0.716 [0.677, 0.756] | 0.926 [0.910, 0.942] | 0.922 [0.904, 0.939] |
-| Part 4: salience by position only, method claims never key | this commit | 0.669 [0.627, 0.712] | 0.926 [0.910, 0.942] | 0.922 [0.904, 0.939] |
+| Part 4: salience by position only, method claims never key | cfcf867 | 0.669 [0.627, 0.712] | 0.926 [0.910, 0.942] | 0.922 [0.904, 0.939] |
+| Part 5: the final state, measured again (no engine change) | run ed-P5 at cfcf867 | 0.669 [0.627, 0.712] | 0.926 [0.910, 0.942] | 0.922 [0.904, 0.939] |
+| Paired change, baseline → final | ed-B0v → ed-P5 | +0.085 [0.049, 0.120] | −0.006 [−0.010, −0.002] | +0.002 [−0.002, 0.005] |
 
 ## Part 0: the shape of the claim structure
 
@@ -319,14 +321,120 @@ The background falls slightly in both readings: the claims that leave the argume
 
 **P13, the held-out summary lift.** Reader `scripts/salience-lift.mjs`; reports `part4-salience-lift.json` and `-literal.json`. It reproduces the recorded 5.759 at claimunit-C2 and at ed-P3: Parts 1 to 3 never touched salience.
 
-| | Lift, identity | AEC | Peer | Containment rule | Top k by position (baseline) | Top k by function (baseline) |
-|---|---|---|---|---|---|---|
-| Before (version 2) | 5.76 [4.50, 7.06] | 5.62 | 5.95 | 3.22 | 5.76 | 5.09 |
-| Literal | 7.88 [5.97, 10.00] | 6.71 | 9.39 | 4.35 | 7.88 | 6.57 |
-| Shipped | 8.14 [6.24, 10.28] | 6.47 | 10.27 | 4.35 | 7.88 | 6.57 |
+| | Lift, identity | Matched on statement count | AEC | Peer | Containment rule | Top k by position (baseline) | Top k by function (baseline) |
+|---|---|---|---|---|---|---|---|
+| Before (version 2) | 5.76 [4.50, 7.06] | 3.34 [2.57, 4.22] | 5.62 | 5.95 | 3.22 | 5.76 | 5.09 |
+| Literal | 7.88 [5.97, 10.00] | 3.33 [2.59, 4.22] | 6.71 | 9.39 | 4.35 | 7.88 | 6.57 |
+| Shipped | 8.14 [6.24, 10.28] | 3.59 [2.80, 4.54] | 6.47 | 10.27 | 4.35 | 7.88 | 6.57 |
 
-Position alone picks claims the authors put in their own summary more often than position plus function did. One caveat, not separated here: the lift is per key claim, and the argument shrank. Fewer key claims means only the best-placed are chosen, and a top-of-ranking pick finds the summary more often whatever the signals. Even so, the function weights were not helping. Before the change, the version 2 baseline "top k by position alone" already matched the full score's 5.76, while function alone reached 5.09.
+The raw lift rises a lot, but matched on statement count it barely moves (3.34 to 3.59, within noise). Most of the rise is in which claims are picked: fewer key claims, more of them stated more than once, and a claim stated twice is likelier to touch the summary whatever ranked it.
+
+The fair reading is that position alone finds the authors' summary at least as well as position plus function did. The function weights were not helping. Before the change, the version 2 baseline "top k by position alone" already equaled the full score's 5.76, while function alone reached 5.09.
 
 **The title term** had no reading of its own. Its effect is folded into the change, since the two were removed together, as the change set asked.
 
 Re-recorded on purpose: the salience check's targets (config d671724a2a72; the Pew report goes from 10 key claims to 3, the JCU pilot from 8 to 3). The brief's argument box reads the new key claims; no other brief text changed.
+
+## Part 5: which measure leads
+
+Run ed-P5, the engine at cfcf867 (after Parts 1 to 4) with structure measured again, read against the baseline run (ed-B0v, the claim-unit engine). Report: `part5-which-leads.json`. Structure is read again because it starts from the key claims, and Part 4 changed them.
+
+| Measure | Judges claims against evidence? | AUC, paper above [95%] | At the baseline |
+|---|---|---|---|
+| Statements carrying a marker at all | no | 0.977 [0.970, 0.984] | 0.977 |
+| Leaf ratio | no | 0.968 [0.959, 0.976] | 0.968 |
+| Structure composite (depth, narrowness, leaf ratio) | no | 0.953 [0.936, 0.967] | 0.957 |
+| Structure, shape only (depth, narrowness) | no | 0.884 [0.856, 0.909] | 0.890 |
+| All claims that hold, key and context (diagnostic, added here) | yes | 0.929 [0.913, 0.945] | not read |
+| The background (context claims that hold) | yes | 0.926 [0.910, 0.942] | 0.932 |
+| The old score | yes, sentence by sentence | 0.922 [0.904, 0.939] | 0.920 |
+| The argument (key claims that hold) | yes | 0.669 [0.627, 0.712] | 0.584 |
+| Background and structure together (unfitted) | partly | 0.980 [0.971, 0.987] | 0.981 |
+
+Structure correlates with the background at −0.41 [−0.45, −0.37] pooled, as at Part 0. By design, the argument still separates nothing among the 63 narrative reviews (0.53), but does among the papers reporting a study: cross-sectional 0.83 (38 papers), case and qualitative 0.63 (23), the 12 papers with a controlled, cohort, quasi-experimental, pre-post or trial design 0.88 to 0.98.
+
+**The caveat on all of it.** The AUC measures whether a measure tells peer-reviewed papers from firms' grey literature. That is a separation between genres, not a check that any judgment is right. 63 of the 150 papers are narrative reviews and 77 are MDPI papers, journals whose review is often light. A clean, careful pole would sit further from the reports, so 0.93 is more notable than it looks, and 0.58 (now 0.67) no better.
+
+### The recommendation
+
+**Lead with a whole-document rate: the share of claims that hold. Put the argument underneath it, as the explanation. Describe structure; do not score it.**
+
+1. **Not structure, though it separates best.** It judges nothing: it counts whether claims sit on citations, figures and the document's own data, and how deep the reasoning nests. A firm could raise it by adding footnotes without changing a single claim. It is the clearest sign that a document is built the way research is built, and the brief can say that in words (for example, "4 in 10 of its claims rest on a citation, a figure or its own data"). But a score built on it would grade format.
+
+2. **Not the argument, though it is the measure closest to what the brief promises.** It moves when salience changes, with no claim judged differently: Part 4 moved it by 0.03 to 0.075 that way. It sits on the floor of three for 82% of AEC documents, so for most of them it can take only four values. It separates nothing among narrative reviews. And it rests on two choices no one has checked: which claims are key, and the sort, which moves 28% of documents' shares (next section).
+
+   It is the right explanation: which claims carry the document, which of them hold, and the weakest. Underneath the headline it tells a reader where to look. As a headline it would rank documents on its own noise.
+
+3. **The background or all claims: the same measure for this purpose.** Both separate at 0.93, within noise of each other and of the old score. The background held between 0.920 and 0.933 through every part of this run, while the argument moved from 0.58 to 0.72 and back to 0.67.
+
+   I would lead with all claims rather than the background. As a headline, "the other claims" says the measure leaves out the claims the document leads with, and the split between them depends on salience. The all-claims rate needs no split. It was read only at Part 5 and decided nothing, so the choice between the two is Kyle's. This is the order P17's own text anticipated ("the product leads with the background rate and the argument verdict becomes the explanation underneath it"), with all claims in place of the background.
+
+4. **The old score** separates as well, but counts sentences, not claims. A claim stated five times is charged five times, and advice is charged as a cause. It can stay on The List until Part G is taken up (held; The List is not restamped in this run). When it is, The List should lead with the same rate as the brief, so a firm sees one number in both places.
+
+Nothing in the brief changed for this recommendation. Part 2's advice line is the only brief change in the run, and Part 4 changed which claims the argument box names.
+
+## What needs a person reading, and when
+
+Every reading in this run is either a separation between genres or a consequence: what moves when a rule changes. None says whether a judgment is right. These questions cannot be answered from the corpus by any automated reading tried here.
+
+| Question | What is known | When it has to be answered |
+|---|---|---|
+| **Is the sort right?** Each statement is sorted as a claim, as advice (prescriptive), or as unsupportable, and advice and unsupportable statements are judged differently. | Turning the sort off changes the share in 509 of 1,831 AEC documents (27.8%), 268 of them by a quarter or more, and the key set in 33% of documents (Parts C–F, section 6). So the sort's correctness is unmeasured, and it is material: it decides a quarter of the argument readings. Part 2's advice outcome rests on it too. | Before the argument's share, or the advice count, is used to rank or compare anyone: The List's restamp (Part G) and any Compare firms figure built on the argument. The brief can show both before then, because they explain a document. They do not rank it. |
+| **Are the key claims the document's key claims?** | Salience finds the authors' own summary about 3.6 times as often as random claims of the same size (P13 after Part 4). Agreeing with an author's summary is not the same as being right, and 95% of key claims are not in the summary. | Before the argument leads anything (see the recommendation). |
+| **Is a flag right?** Uncited, overreach, a hedge, an own-study tie. | Only the shape of the counts, and how they move. | Before any of these numbers is shown to a firm as a finding about its own report, which The List's restamp and Compare firms would do. |
+| **Do the unread superscripts point at sources?** (Part 3c-1) | 4,130 AEC sentences rose on them, and some notes will be asides, not sources. | Before the footnoted reports' citation counts are compared across firms. |
+| **Are Part 1's ties readings of the study?** A reference phrase, an own figure, a restatement. | 1,457 AEC and 1,243 peer sentences rose in Part 1, and most AEC ties are discounted again for provenance. | With the sort question; same occasion. |
+| **Is the peer set a fair "careful" pole?** | 63 reviews, 77 MDPI papers. | Before any threshold is set on these AUCs, such as a score at which a report "reads like research". |
+
+None of this blocks the brief. It describes a document, and every reading in it is shown with its reason. It does block ranking: The List restamp, Compare firms figures built on the new measures, and any headline that puts one firm's report above another's on the argument.
+
+## Decision log
+
+Decisions taken in this run, in order. Each is provisional.
+
+1. **Instrument.** Same population as the claim-unit run: 150 peer papers against AEC texts deduplicated by text, with an argument. Ties count half; bootstrap of 2,000 resamples within groups, seed 20261219. The paired change uses the same documents in both runs, each run from a frozen copy of the engine.
+2. **Part 0.** The top of the structure is the key claims. Depth comes from headings (numbered levels, capped at 4) and connectives; branching is the claims directly under a top-level claim; the leaf ratio counts citations, figure or table references and own-data references. P18 is decided on a three-measure composite set before the run; shape-only and the variants are reported, not deciding.
+3. **Part 1.** The document's own study supports interpretations and unclassified claims tied to it (a reference phrase, an own figure, or a restatement of 60% and at least four stems) one rung below the own-result rung. The same rung was measured and not shipped. The design ceiling still applies, and no overreach moved. The tie was not widened after the P15 reading. The rule lives in its own module (`inDocument.js`) so it can be replaced.
+4. **Part 1.** The sentence check re-based from 90fa8b3 to `sentences-benchmark.json`, re-recorded on purpose.
+5. **Part 2.** Advice with no study and no external source is a third outcome, whatever the old design check said. The share is over the claims that can hold or fail, and the weakest is chosen among them. The background counts the outcome apart. No sentence flag moves.
+6. **Part 3a.** "Abstract" opens a results section.
+7. **Part 3b.** Only an explicit statement of absence is a disclosure; a hedge is not.
+8. **Part 3c.** One commit per gap, finer than the change set's three. Gap 10 is not changed: its tokens are already graded. Gap 13 is not changed: a cut moves the sentence set, so no paired reading is possible.
+9. **Gap 11.** At least three superscripted statements make a citation system. After the first reading, the route widened from marker to marker or footnote; that fixed a rule that was not doing what it said, and no constant moved. Both readings are reported.
+10. **Gap 12.** A strict pattern, with the marker-or-footnote route decided before the run.
+11. **Gap 14.** An unambiguous resolution to an entry with a DOI cites the DOI.
+12. **Part 4.** Function weights and the title term are removed. Method-only claims are barred from the argument by eligibility, decided after the literal reading; both readings are reported.
+13. **Part 5.** The all-claims rate was added as a diagnostic at Part 5. It decides nothing, and the recommendation stands with either whole-document rate.
+
+## Gaps this run leaves
+
+1. A sentence of advice with no study can still be flagged as overreach at sentence level (Part 2 left sentence flags alone). The argument and the pattern section may describe the same sentence differently.
+2. For a document with no reference list, an unresolved marker reads "which isn't in its references". That was already true of brackets; Part 3c-1 adds superscripts.
+3. Parenthesized markers in mid-sentence are not read (gap 12's rule).
+4. Marker resolution fails on more than half the markers where a list is cut, and the cut misses 31 documents' lists (gaps 13 and 14, partly open). Resolution now moves a rung, so closing it would matter.
+5. A token the attribution does not route is graded but shown as "nearby, not tied" (gap 10's display).
+6. After Part 1, 290 key claims still failed on evidence in papers reporting their own study, and 270 of them were interpretations or unclassified claims with no tie the rule can see (the P15 diagnosis).
+7. 82% of AEC arguments are exactly three key claims after Part 4.
+8. Narrative reviews have no in-document route. Their evidence is the sources they cite, and their interpretations rarely cite in the sentence. The argument separates nothing among them.
+9. Structure is a measurement script, not part of `analyze`, and it depends on salience.
+10. The title term was removed with function weights in one commit, so it has no reading of its own.
+
+## Ratification table
+
+Every constant this run added or changed. All are PROVISIONAL, none ratified.
+
+| Constant | Value | Where | Status |
+|---|---|---|---|
+| `STRUCTURE` | headingMaxWords 8, headingMaxChars 80, runningHeaderMin 3, numberedLevelCap 4 | `src/engine/claims/structure.js` | PROVISIONAL, measurement only |
+| `IN_DOCUMENT` | step 1 (one rung below), functions interpretation and other, restateShare 0.6, restateMin 4 | `src/engine/inDocument.js` | PROVISIONAL |
+| `ARGUMENT.version` 3, `OUTCOMES` | holds, fails, advice-no-study | `src/engine/claims/argument.js` | PROVISIONAL |
+| External evidence for advice | marker, footnote, hyperlink, source caption, proximity token (numeric, author-year, DOI, URL, phrase) | `argument.js`, `citesExternal` | PROVISIONAL |
+| Advice line on the brief | "N more recommend action, citing nothing, in a document that reports no study of its own." | `src/components/results/briefTop.js`, `adviceText` | PROVISIONAL (template) |
+| Disclosure | explicit statement of absence only | `src/engine/disclosure.js` | PROVISIONAL |
+| Results section heading | "Abstract" added | `src/engine/lexicons/attribution.js` | PROVISIONAL |
+| `CITATION_GAPS` | version 3, superscriptMin 3 | `src/engine/linkEvidence.js` | PROVISIONAL |
+| `PAREN_MARKER`, `NOT_A_CITE` | after a word or closing mark, before a stop or comma, within the list | `linkEvidence.js` | PROVISIONAL |
+| Resolved DOI | an unambiguous resolution to an entry with a DOI cites the DOI | `linkEvidence.js` | PROVISIONAL |
+| `SALIENCE` | version 3: position weights as version 2, threshold 4, floor 3, cap 12, methodKey false | `src/engine/claims/salience.js` | PROVISIONAL |
+| `FUNCTION_LABEL` | version 2's weights, as a label order only | `salience.js` | PROVISIONAL, never scored |
+| `DIAGNOSTICS.claims` | key and context claims that hold, advice left out | `scripts/detection-read.mjs` | reading only |

@@ -42,9 +42,9 @@ function unitsOf(tag) {
   const val = [...read(`validate-${tag}`), ...read(`validate-${tag}-peer`)].filter((r) => r.status === 'ok')
   return val.flatMap((r) => Object.entries(r.sources).filter(([, s]) => s.read).map(([kind, s]) => ({ id: r.id, corpus: r.id.split(':')[0], kind, K: r.key2, s })))
 }
-function lift(us, rule) {
+function lift(us, rule, field = 'expectedRandom') {
   const num = (xs) => sum(xs.map((u) => u.s[rule].keyHit))
-  const den = (xs) => sum(xs.map((u) => u.s[rule].expectedRandom))
+  const den = (xs) => sum(xs.map((u) => u.s[rule][field]))
   const byDoc = new Map()
   for (const u of us) { if (!byDoc.has(u.id)) byDoc.set(u.id, []); byDoc.get(u.id).push(u) }
   const groups = [...byDoc.values()]
@@ -59,6 +59,8 @@ function readTag(tag) {
   return {
     tag,
     identity: lift(us, 'identity'),
+    // Against random draws matched on statement count (repair-read's second figure).
+    sizeMatched: lift(us, 'identity', 'expectedSizeMatched'),
     containment: lift(us, 'containment'),
     byCorpus: Object.fromEntries(['aec', 'peer'].map((c) => [c, lift(us.filter((u) => u.corpus === c), 'identity')])),
     bySource: Object.fromEntries(['abstract', 'executive-summary'].map((k) => [k, lift(us.filter((u) => u.kind === k), 'identity')])),
@@ -72,4 +74,4 @@ const report = { generated: new Date().toISOString().slice(0, 10), after: readTa
 mkdirSync(join(ROOT, 'checks', 'reports', 'evidence-detection'), { recursive: true })
 const file = join(ROOT, 'checks', 'reports', 'evidence-detection', `${arg('out', `salience-lift-${tag}`)}.json`)
 writeFileSync(file, JSON.stringify(report, null, 1) + '\n')
-for (const [k, v] of Object.entries(report).filter(([k]) => k !== 'generated')) console.log(k, v.tag, 'lift', v.identity.lift, v.identity.interval, 'units', v.identity.units, 'aec', v.byCorpus.aec.lift, 'peer', v.byCorpus.peer.lift, 'containment', v.containment.lift, 'baselines', JSON.stringify(v.baselines))
+for (const [k, v] of Object.entries(report).filter(([k]) => k !== 'generated')) console.log(k, v.tag, 'lift', v.identity.lift, v.identity.interval, 'sizeMatched', v.sizeMatched.lift, v.sizeMatched.interval, 'units', v.identity.units, 'aec', v.byCorpus.aec.lift, 'peer', v.byCorpus.peer.lift, 'containment', v.containment.lift, 'baselines', JSON.stringify(v.baselines))

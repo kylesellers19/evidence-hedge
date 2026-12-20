@@ -1,0 +1,1054 @@
+{
+ "_comment": "Evidence-detection change set, part5-which-leads: peer-reviewed against AEC (scripts/detection-read.mjs). No text.",
+ "part": "part5-which-leads",
+ "tag": "ed-P5",
+ "before": "ed-B0v",
+ "engine": "cfcf867",
+ "population": {
+  "aecWithArgument": 1831,
+  "peerWithArgument": 150,
+  "rows": {
+   "aec": 1854,
+   "peer": 150
+  }
+ },
+ "auc": {
+  "argument": {
+   "auc": 0.6693,
+   "interval": [
+    0.6272,
+    0.7116
+   ],
+   "peer": 150,
+   "aec": 1826,
+   "excluded": {
+    "peer": 0,
+    "aec": 5
+   }
+  },
+  "background": {
+   "auc": 0.926,
+   "interval": [
+    0.9097,
+    0.9424
+   ],
+   "peer": 150,
+   "aec": 1831,
+   "excluded": {
+    "peer": 0,
+    "aec": 0
+   }
+  },
+  "legacy": {
+   "auc": 0.9216,
+   "interval": [
+    0.9043,
+    0.9393
+   ],
+   "peer": 149,
+   "aec": 1809,
+   "excluded": {
+    "peer": 1,
+    "aec": 22
+   }
+  }
+ },
+ "distribution": {
+  "peer": {
+   "documents": 150,
+   "share": {
+    "n": 150,
+    "p10": 0,
+    "p25": 0.1429,
+    "median": 0.3333,
+    "p75": 0.5,
+    "p90": 0.67,
+    "mean": 0.3549,
+    "bins": {
+     "exactly 0": 26,
+     "(0, 0.25)": 29,
+     "[0.25, 0.5)": 40,
+     "[0.5, 0.75)": 42,
+     "[0.75, 1)": 10,
+     "exactly 1": 3
+    },
+    "zeroOfN": 0.1733,
+    "noShare": 0
+   },
+   "background": {
+    "n": 150,
+    "p10": 0.2372,
+    "p25": 0.3622,
+    "median": 0.5034,
+    "p75": 0.5951,
+    "p90": 0.6619,
+    "mean": 0.4729
+   },
+   "legacy": {
+    "n": 149,
+    "p10": 3.1,
+    "p25": 3.7,
+    "median": 4.8,
+    "p75": 6.3,
+    "p90": 7.5,
+    "mean": 5.0846
+   },
+   "flagRate": {
+    "n": 150,
+    "p10": 0.253,
+    "p25": 0.3641,
+    "median": 0.5201,
+    "p75": 0.6154,
+    "p90": 0.6781,
+    "mean": 0.4871
+   },
+   "keyClaims": {
+    "total": 1002,
+    "perDocument": {
+     "n": 150,
+     "p10": 3,
+     "p25": 4,
+     "median": 6.5,
+     "p75": 8,
+     "p90": 11.1,
+     "mean": 6.68
+    },
+    "held": 0.3623,
+    "adviceNoStudy": {
+     "claims": 3,
+     "documents": 3,
+     "allAdvice": 0
+    },
+    "heldByFunction": {
+     "recommendation": {
+      "claims": 71,
+      "held": 0.3239
+     },
+     "other": {
+      "claims": 680,
+      "held": 0.2765
+     },
+     "own-result": {
+      "claims": 123,
+      "held": 0.7886
+     },
+     "interpretation": {
+      "claims": 84,
+      "held": 0.381
+     },
+     "background": {
+      "claims": 44,
+      "held": 0.5227
+     }
+    }
+   }
+  },
+  "aec": {
+   "documents": 1831,
+   "share": {
+    "n": 1826,
+    "p10": 0,
+    "p25": 0,
+    "median": 0.1111,
+    "p75": 0.3333,
+    "p90": 0.6,
+    "mean": 0.2061,
+    "bins": {
+     "exactly 0": 892,
+     "(0, 0.25)": 108,
+     "[0.25, 0.5)": 569,
+     "[0.5, 0.75)": 217,
+     "[0.75, 1)": 9,
+     "exactly 1": 31
+    },
+    "zeroOfN": 0.4885,
+    "noShare": 5
+   },
+   "background": {
+    "n": 1831,
+    "p10": 0.6,
+    "p25": 0.6892,
+    "median": 0.7736,
+    "p75": 0.8462,
+    "p90": 0.8939,
+    "mean": 0.7581
+   },
+   "legacy": {
+    "n": 1809,
+    "p10": 1,
+    "p25": 1.3,
+    "median": 2,
+    "p75": 3,
+    "p90": 3.8,
+    "mean": 2.2838
+   },
+   "flagRate": {
+    "n": 1831,
+    "p10": 0.5992,
+    "p25": 0.669,
+    "median": 0.7636,
+    "p75": 0.8286,
+    "p90": 0.881,
+    "mean": 0.7473
+   },
+   "keyClaims": {
+    "total": 7490,
+    "perDocument": {
+     "n": 1831,
+     "p10": 3,
+     "p25": 3,
+     "median": 3,
+     "p75": 3,
+     "p90": 9,
+     "mean": 4.0907
+    },
+    "held": 0.2103,
+    "adviceNoStudy": {
+     "claims": 401,
+     "documents": 303,
+     "allAdvice": 5
+    },
+    "heldByFunction": {
+     "own-result": {
+      "claims": 311,
+      "held": 0.7235
+     },
+     "other": {
+      "claims": 5879,
+      "held": 0.1857
+     },
+     "recommendation": {
+      "claims": 635,
+      "held": 0.0567
+     },
+     "background": {
+      "claims": 365,
+      "held": 0.4575
+     },
+     "interpretation": {
+      "claims": 300,
+      "held": 0.1833
+     }
+    }
+   }
+  }
+ },
+ "peerByDesign": {
+  "narrative-review": {
+   "papers": 63,
+   "argumentAUC": 0.533,
+   "shareMedian": 0.1667,
+   "backgroundAUC": 0.89
+  },
+  "cross-sectional": {
+   "papers": 38,
+   "argumentAUC": 0.829,
+   "shareMedian": 0.5357,
+   "backgroundAUC": 0.9746
+  },
+  "case-qualitative": {
+   "papers": 23,
+   "argumentAUC": 0.6289,
+   "shareMedian": 0.3,
+   "backgroundAUC": 0.9237
+  },
+  "modeling": {
+   "papers": 6,
+   "argumentAUC": 0.8131,
+   "shareMedian": 0.5,
+   "backgroundAUC": 0.9582
+  },
+  "none-reported": {
+   "papers": 4,
+   "argumentAUC": 0.5646,
+   "shareMedian": 0.25,
+   "backgroundAUC": 0.786
+  },
+  "systematic-review": {
+   "papers": 4,
+   "argumentAUC": 0.6529,
+   "shareMedian": 0.2778,
+   "backgroundAUC": 0.9451
+  },
+  "pre-post-uncontrolled": {
+   "papers": 4,
+   "argumentAUC": 0.8838,
+   "shareMedian": 0.619,
+   "backgroundAUC": 0.988
+  },
+  "controlled-experiment": {
+   "papers": 3,
+   "argumentAUC": 0.9357,
+   "shareMedian": 0.6667,
+   "backgroundAUC": 0.9836
+  },
+  "rct": {
+   "papers": 2,
+   "argumentAUC": 0.9596,
+   "shareMedian": 0.7083,
+   "backgroundAUC": 0.9956
+  },
+  "cohort-longitudinal": {
+   "papers": 2,
+   "argumentAUC": 0.9288,
+   "shareMedian": 0.6389,
+   "backgroundAUC": 0.991
+  },
+  "quasi-experimental": {
+   "papers": 1,
+   "argumentAUC": 0.9819,
+   "shareMedian": 0.875,
+   "backgroundAUC": 0.9984
+  }
+ },
+ "backgroundMinusArgument": {
+  "documents": {
+   "peer": 150,
+   "aec": 1826
+  },
+  "difference": 0.2566,
+  "interval": [
+   0.2171,
+   0.2984
+  ]
+ },
+ "beforeEngine": "ef54d27+variants",
+ "aucBefore": {
+  "argument": {
+   "auc": 0.5842,
+   "interval": [
+    0.5459,
+    0.6244
+   ],
+   "peer": 150,
+   "aec": 1831,
+   "excluded": {
+    "peer": 0,
+    "aec": 0
+   }
+  },
+  "background": {
+   "auc": 0.9322,
+   "interval": [
+    0.9167,
+    0.9477
+   ],
+   "peer": 150,
+   "aec": 1831,
+   "excluded": {
+    "peer": 0,
+    "aec": 0
+   }
+  },
+  "legacy": {
+   "auc": 0.9201,
+   "interval": [
+    0.9022,
+    0.9378
+   ],
+   "peer": 149,
+   "aec": 1809,
+   "excluded": {
+    "peer": 1,
+    "aec": 22
+   }
+  }
+ },
+ "change": {
+  "argument": {
+   "change": 0.0851,
+   "interval": [
+    0.0492,
+    0.12
+   ],
+   "paired": {
+    "peer": 150,
+    "aec": 1831
+   }
+  },
+  "background": {
+   "change": -0.0062,
+   "interval": [
+    -0.0098,
+    -0.0023
+   ],
+   "paired": {
+    "peer": 150,
+    "aec": 1831
+   }
+  },
+  "legacy": {
+   "change": 0.0016,
+   "interval": [
+    -0.0017,
+    0.0052
+   ],
+   "paired": {
+    "peer": 150,
+    "aec": 1831
+   }
+  }
+ },
+ "distributionBefore": {
+  "peer": {
+   "documents": 150,
+   "share": {
+    "n": 150,
+    "p10": 0,
+    "p25": 0.1429,
+    "median": 0.25,
+    "p75": 0.4167,
+    "p90": 0.5833,
+    "mean": 0.2892,
+    "bins": {
+     "exactly 0": 19,
+     "(0, 0.25)": 44,
+     "[0.25, 0.5)": 60,
+     "[0.5, 0.75)": 21,
+     "[0.75, 1)": 4,
+     "exactly 1": 2
+    },
+    "zeroOfN": 0.1267,
+    "noShare": 0
+   },
+   "background": {
+    "n": 150,
+    "p10": 0.2667,
+    "p25": 0.3949,
+    "median": 0.5051,
+    "p75": 0.6095,
+    "p90": 0.6792,
+    "mean": 0.4853
+   },
+   "legacy": {
+    "n": 149,
+    "p10": 3.08,
+    "p25": 3.7,
+    "median": 4.7,
+    "p75": 6,
+    "p90": 7.12,
+    "mean": 4.9161
+   },
+   "flagRate": {
+    "n": 150,
+    "p10": 0.2856,
+    "p25": 0.3985,
+    "median": 0.5301,
+    "p75": 0.6125,
+    "p90": 0.677,
+    "mean": 0.5038
+   },
+   "keyClaims": {
+    "total": 1414,
+    "perDocument": {
+     "n": 150,
+     "p10": 4.9,
+     "p25": 7,
+     "median": 10.5,
+     "p75": 12,
+     "p90": 12,
+     "mean": 9.4267
+    },
+    "held": 0.2893,
+    "heldByFunction": {
+     "recommendation": {
+      "claims": 206,
+      "held": 0.2573
+     },
+     "other": {
+      "claims": 574,
+      "held": 0.1916
+     },
+     "own-result": {
+      "claims": 202,
+      "held": 0.7871
+     },
+     "interpretation": {
+      "claims": 396,
+      "held": 0.1768
+     },
+     "background": {
+      "claims": 34,
+      "held": 0.4412
+     },
+     "method": {
+      "claims": 2,
+      "held": 1
+     }
+    }
+   }
+  },
+  "aec": {
+   "documents": 1831,
+   "share": {
+    "n": 1831,
+    "p10": 0,
+    "p25": 0,
+    "median": 0.25,
+    "p75": 0.3333,
+    "p90": 0.6667,
+    "mean": 0.2411,
+    "bins": {
+     "exactly 0": 712,
+     "(0, 0.25)": 191,
+     "[0.25, 0.5)": 615,
+     "[0.5, 0.75)": 256,
+     "[0.75, 1)": 20,
+     "exactly 1": 37
+    },
+    "zeroOfN": 0.3889,
+    "noShare": 0
+   },
+   "background": {
+    "n": 1831,
+    "p10": 0.6154,
+    "p25": 0.7064,
+    "median": 0.7806,
+    "p75": 0.8475,
+    "p90": 0.8942,
+    "mean": 0.7663
+   },
+   "legacy": {
+    "n": 1809,
+    "p10": 1,
+    "p25": 1.3,
+    "median": 2,
+    "p75": 2.9,
+    "p90": 3.8,
+    "mean": 2.2728
+   },
+   "flagRate": {
+    "n": 1831,
+    "p10": 0.6,
+    "p25": 0.6738,
+    "median": 0.7661,
+    "p75": 0.8298,
+    "p90": 0.8816,
+    "mean": 0.7482
+   },
+   "keyClaims": {
+    "total": 8617,
+    "perDocument": {
+     "n": 1831,
+     "p10": 3,
+     "p25": 3,
+     "median": 3,
+     "p75": 5,
+     "p90": 12,
+     "mean": 4.7062
+    },
+    "held": 0.2391,
+    "heldByFunction": {
+     "own-result": {
+      "claims": 915,
+      "held": 0.7322
+     },
+     "recommendation": {
+      "claims": 2873,
+      "held": 0.1646
+     },
+     "other": {
+      "claims": 3830,
+      "held": 0.1786
+     },
+     "interpretation": {
+      "claims": 775,
+      "held": 0.1677
+     },
+     "background": {
+      "claims": 221,
+      "held": 0.4525
+     },
+     "method": {
+      "claims": 3,
+      "held": 1
+     }
+    }
+   }
+  }
+ },
+ "sentenceMoves": {
+  "aec": {
+   "documents": 1857,
+   "documentsChanged": 992,
+   "sentences": 453603,
+   "mismatched": 0,
+   "rungUp": 5782,
+   "rungDown": 0,
+   "tierChanged": 0,
+   "flagAdded": 2586,
+   "flagRemoved": 3769,
+   "flagChanged": 31,
+   "overreachAdded": 0,
+   "overreachRemoved": 0,
+   "flagsBefore": 324130,
+   "flagsAfter": 322947,
+   "byFlag": {
+    "none → unsupported-assertion": 2586,
+    "unsupported-assertion → none": 3758,
+    "unsupported-assertion → overconfident": 31,
+    "overconfident → none": 11
+   }
+  },
+  "peer": {
+   "documents": 150,
+   "documentsChanged": 133,
+   "sentences": 46038,
+   "mismatched": 0,
+   "rungUp": 1720,
+   "rungDown": 0,
+   "tierChanged": 0,
+   "flagAdded": 198,
+   "flagRemoved": 1038,
+   "flagChanged": 11,
+   "overreachAdded": 0,
+   "overreachRemoved": 0,
+   "flagsBefore": 22253,
+   "flagsAfter": 21413,
+   "byFlag": {
+    "unsupported-assertion → none": 1036,
+    "none → unsupported-assertion": 198,
+    "unsupported-assertion → overconfident": 11,
+    "overconfident → none": 2
+   }
+  }
+ },
+ "structure": {
+  "documents": {
+   "peer": 150,
+   "aec": 1831
+  },
+  "measures": {
+   "depth": {
+    "auc": 0.8425,
+    "interval": [
+     0.8122,
+     0.8708
+    ],
+    "peer": {
+     "n": 150,
+     "p10": 3,
+     "p25": 4,
+     "median": 4,
+     "p75": 5,
+     "p90": 5,
+     "mean": 4.1933
+    },
+    "aec": {
+     "n": 1831,
+     "p10": 2,
+     "p25": 3,
+     "median": 3,
+     "p75": 3,
+     "p90": 4,
+     "mean": 3.0087
+    }
+   },
+   "meanDepth": {
+    "auc": 0.9046,
+    "interval": [
+     0.8755,
+     0.9303
+    ],
+    "peer": {
+     "n": 150,
+     "p10": 1.8874,
+     "p25": 1.9807,
+     "median": 2.193,
+     "p75": 2.3554,
+     "p90": 2.5596,
+     "mean": 2.1992
+    },
+    "aec": {
+     "n": 1831,
+     "p10": 1.5224,
+     "p25": 1.72,
+     "median": 1.8393,
+     "p75": 1.9091,
+     "p90": 1.9685,
+     "mean": 1.7908
+    }
+   },
+   "narrowness": {
+    "auc": 0.8337,
+    "interval": [
+     0.7986,
+     0.8672
+    ],
+    "peer": {
+     "n": 150,
+     "p10": 0.786,
+     "p25": 0.8557,
+     "median": 0.8982,
+     "p75": 0.9284,
+     "p90": 0.9513,
+     "mean": 0.8792
+    },
+    "aec": {
+     "n": 1831,
+     "p10": 0.4857,
+     "p25": 0.6854,
+     "median": 0.7969,
+     "p75": 0.8537,
+     "p90": 0.8903,
+     "mean": 0.7278
+    }
+   },
+   "branching": {
+    "auc": 0.5619,
+    "interval": [
+     0.5269,
+     0.5981
+    ],
+    "peer": {
+     "n": 150,
+     "p10": 13,
+     "p25": 18,
+     "median": 27,
+     "p75": 38.75,
+     "p90": 54.2,
+     "mean": 31.24
+    },
+    "aec": {
+     "n": 1831,
+     "p10": 7,
+     "p25": 12,
+     "median": 21,
+     "p75": 46,
+     "p90": 91,
+     "mean": 37.3572
+    }
+   },
+   "leafRatio": {
+    "auc": 0.9676,
+    "interval": [
+     0.9588,
+     0.9755
+    ],
+    "peer": {
+     "n": 150,
+     "p10": 0.2749,
+     "p25": 0.3283,
+     "median": 0.4013,
+     "p75": 0.48,
+     "p90": 0.5494,
+     "mean": 0.4047
+    },
+    "aec": {
+     "n": 1831,
+     "p10": 0,
+     "p25": 0.027,
+     "median": 0.0943,
+     "p75": 0.1682,
+     "p90": 0.25,
+     "mean": 0.1138
+    }
+   },
+   "markerRate": {
+    "auc": 0.9773,
+    "interval": [
+     0.9702,
+     0.9839
+    ],
+    "peer": {
+     "n": 150,
+     "p10": 0.2025,
+     "p25": 0.2669,
+     "median": 0.3247,
+     "p75": 0.3973,
+     "p90": 0.47,
+     "mean": 0.3318
+    },
+    "aec": {
+     "n": 1831,
+     "p10": 0,
+     "p25": 0.0065,
+     "median": 0.0351,
+     "p75": 0.0896,
+     "p90": 0.1635,
+     "mean": 0.0621
+    }
+   }
+  },
+  "composites": {
+   "threeMeasures": {
+    "parts": [
+     "depth",
+     "narrowness",
+     "leafRatio"
+    ],
+    "auc": 0.9527,
+    "interval": [
+     0.936,
+     0.9665
+    ]
+   },
+   "shapeOnly": {
+    "parts": [
+     "depth",
+     "narrowness"
+    ],
+    "auc": 0.8839,
+    "interval": [
+     0.8558,
+     0.909
+    ]
+   }
+  },
+  "backgroundAUC": {
+   "auc": 0.926,
+   "interval": [
+    0.9097,
+    0.9424
+   ],
+   "peer": 150,
+   "aec": 1831,
+   "excluded": {
+    "peer": 0,
+    "aec": 0
+   }
+  },
+  "backgroundPlusStructure": {
+   "auc": 0.9795,
+   "interval": [
+    0.9712,
+    0.9867
+   ]
+  },
+  "correlationWithBackground": {
+   "composite": {
+    "pooled": -0.4144,
+    "interval": [
+     -0.4521,
+     -0.3743
+    ],
+    "peer": 0.141,
+    "aec": -0.31
+   },
+   "depth": {
+    "pooled": -0.242,
+    "peer": 0.2325,
+    "aec": -0.1334
+   },
+   "meanDepth": {
+    "pooled": -0.2563,
+    "peer": 0.2302,
+    "aec": -0.1417
+   },
+   "narrowness": {
+    "pooled": -0.187,
+    "peer": 0.2213,
+    "aec": -0.0893
+   },
+   "branching": {
+    "pooled": -0.0829,
+    "peer": -0.0293,
+    "aec": -0.0735
+   },
+   "leafRatio": {
+    "pooled": -0.5501,
+    "peer": -0.5419,
+    "aec": -0.4582
+   },
+   "markerRate": {
+    "pooled": -0.5564,
+    "peer": -0.4901,
+    "aec": -0.4646
+   }
+  },
+  "size": {
+   "judged": {
+    "peer": {
+     "n": 150,
+     "p10": 189,
+     "p25": 236,
+     "median": 288.5,
+     "p75": 355.75,
+     "p90": 465.8,
+     "mean": 306.92
+    },
+    "aec": {
+     "n": 1831,
+     "p10": 29,
+     "p25": 53,
+     "median": 115,
+     "p75": 290,
+     "p90": 672,
+     "mean": 247.4446
+    }
+   },
+   "depthVsLnJudged": 0.6839,
+   "compositeVsLnJudged": 0.7115,
+   "overlapRange": {
+    "judged": [
+     164,
+     517.55
+    ],
+    "peer": 135,
+    "aec": 432,
+    "compositeAUC": 0.9527,
+    "depthAUC": 0.8171
+   }
+  },
+  "diagnostics": {
+   "peer": {
+    "headings": {
+     "n": 150,
+     "p10": 17.9,
+     "p25": 24.25,
+     "median": 35.5,
+     "p75": 46.75,
+     "p90": 68,
+     "mean": 39.32
+    },
+    "numbered": {
+     "n": 150,
+     "p10": 0,
+     "p25": 9,
+     "median": 13,
+     "p75": 18,
+     "p90": 23.1,
+     "mean": 13.34
+    },
+    "premiseStart": {
+     "n": 150,
+     "p10": 0,
+     "p25": 1,
+     "median": 3,
+     "p75": 6.75,
+     "p90": 9,
+     "mean": 4.3267
+    },
+    "conclusionStart": {
+     "n": 150,
+     "p10": 0,
+     "p25": 2,
+     "median": 4.5,
+     "p75": 8,
+     "p90": 12.1,
+     "mean": 5.56
+    },
+    "internal": {
+     "n": 150,
+     "p10": 4,
+     "p25": 7,
+     "median": 12,
+     "p75": 16,
+     "p90": 22,
+     "mean": 12.2267
+    },
+    "noHeading": 0,
+    "depthOne": 0
+   },
+   "aec": {
+    "headings": {
+     "n": 1831,
+     "p10": 8,
+     "p25": 15,
+     "median": 34,
+     "p75": 101,
+     "p90": 205,
+     "mean": 78.2059
+    },
+    "numbered": {
+     "n": 1831,
+     "p10": 0,
+     "p25": 0,
+     "median": 0,
+     "p75": 3,
+     "p90": 13,
+     "mean": 4.586
+    },
+    "premiseStart": {
+     "n": 1831,
+     "p10": 0,
+     "p25": 0,
+     "median": 1,
+     "p75": 2,
+     "p90": 5,
+     "mean": 1.9492
+    },
+    "conclusionStart": {
+     "n": 1831,
+     "p10": 0,
+     "p25": 0,
+     "median": 0,
+     "p75": 2,
+     "p90": 4,
+     "mean": 1.5877
+    },
+    "internal": {
+     "n": 1831,
+     "p10": 0,
+     "p25": 1,
+     "median": 3,
+     "p75": 8,
+     "p90": 19,
+     "mean": 7.4407
+    },
+    "noHeading": 0.0011,
+    "depthOne": 0.0224
+   }
+  },
+  "addedAfterFirstReading": {
+   "sizeAUC": {
+    "judged": 0.7441,
+    "withinOverlap": 0.5381
+   },
+   "connectivesPer100": {
+    "auc": 0.7587,
+    "peer": {
+     "n": 150,
+     "p10": 3.8827,
+     "p25": 5.1502,
+     "median": 7.1965,
+     "p75": 9.3214,
+     "p90": 11.9502,
+     "mean": 7.6333
+    },
+    "aec": {
+     "n": 1831,
+     "p10": 0,
+     "p25": 2.0654,
+     "median": 4.023,
+     "p75": 6.383,
+     "p90": 8.7719,
+     "mean": 4.4879
+    }
+   },
+   "numberedHeadingsAUC": 0.8179,
+   "shapeOnlyWithinOverlap": 0.8684,
+   "variants": {
+    "flatHeadings": {
+     "shapeOnly": 0.8135,
+     "depth": 0.7197,
+     "meanDepth": 0.8348,
+     "narrowness": 0.792,
+     "threeMeasures": 0.9294
+    },
+    "connectivesOnly": {
+     "shapeOnly": 0.7866,
+     "depth": 0.7067,
+     "meanDepth": 0.7584,
+     "narrowness": 0.7769,
+     "threeMeasures": 0.9157
+    }
+   }
+  }
+ },
+ "diagnostics": {
+  "claims": {
+   "auc": 0.9286,
+   "interval": [
+    0.9126,
+    0.9453
+   ],
+   "peer": 150,
+   "aec": 1831,
+   "excluded": {
+    "peer": 0,
+    "aec": 0
+   }
+  }
+ }
+}

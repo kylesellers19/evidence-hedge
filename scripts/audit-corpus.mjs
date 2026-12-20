@@ -84,6 +84,17 @@ export function listDocuments() {
   return docs
 }
 
+// The peer-reviewed comparison set (scripts/peer-fetch.mjs): its own partition,
+// never on The List, read as uploads like the AEC reports.
+export function listPeerDocuments() {
+  const dir = join(ROOT, 'checks', 'data', 'peer')
+  const file = join(dir, 'manifest.json')
+  if (!existsSync(file)) return []
+  return JSON.parse(readFileSync(file, 'utf8')).docs.map((m) => ({
+    id: `peer:${m.doi}`, corpus: 'peer', url: `https://doi.org/${m.doi}`, title: m.doi, journal: m.journal, theme: m.theme, year: m.year, mode: 'upload', pdf: join(dir, 'pdf', m.file),
+  }))
+}
+
 // ── reading, as the site reads ───────────────────────────────────────────────
 const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs')
 const lib = pdfjs.default || pdfjs

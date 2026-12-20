@@ -218,6 +218,9 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
   // Read-only, after every judgment: no tier, rung, flag or count above moves.
   // Dropped sentences are kept as where they sit and why, never their text.
   for (const c of claims) { const s = sortSentence(c); c.sort = s.sort; c.sortRule = s.rule }
+  // options.sortOff (the Part C repair's consequence test, never the app):
+  // every judged sentence in the claim set as a claim, as before Part A.
+  if (options.sortOff) for (const c of claims) { c.sort = 'claim'; c.sortRule = 'sort-off' }
   const at = locateSentences(body, sentences, attribution.layout)
   const sorted = dropped.map((d) => ({ k: d.k, offset: at[d.k]?.offset ?? null, len: d.len, rule: d.rule }))
   const sortTally = sortCounts(claims, sorted)

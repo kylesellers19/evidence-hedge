@@ -25,7 +25,12 @@
 // salience's counts, the argument under both rules, the background, the
 // single-statement consistency count, and the disclosed-method ladder
 // (checks/lib/disclosed-ladder.mjs, read from the engine root) at both reaches.
-// No text: claims are named by rank and sentence index.
+// No text: claims are named by rank and sentence index. The disclosed-method
+// ladder only with --ladder (closed by Kyle, Dec. 19).
+//
+// --corpus peer runs the peer-reviewed partition (scripts/peer-fetch.mjs);
+// --sort-off runs with every judged sentence in the claim set as a claim
+// (analyze's options.sortOff, the sort's consequence test). Neither is the app.
 //
 // --compare reads two tags and lists every document whose sentence list, tier
 // or rung differs. Flags are reported but are not the invariant.
@@ -36,7 +41,7 @@ import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { execSync } from 'node:child_process'
 import { ROOT } from '../checks/lib/corpus.mjs'
-import { listDocuments, textOf } from './audit-corpus.mjs'
+import { listDocuments, listPeerDocuments, textOf } from './audit-corpus.mjs'
 import { validateText } from '../src/ingest/validateText.js'
 import { sha, sentenceRow, compareRows } from '../checks/lib/sentences.mjs'
 
@@ -52,6 +57,11 @@ function gate(text, mode) {
   return branch.ok ? null : branch.reason
 }
 
+// --corpus peer reads the peer-reviewed partition (scripts/peer-fetch.mjs) instead of the audit corpus.
+const corpusDocs = () => (arg('corpus') === 'peer' ? listPeerDocuments() : listDocuments())
+// --sort-off: every judged sentence in the claim set as a claim (the sort's consequence test).
+const engineOptions = process.argv.includes('--sort-off') ? { sortOff: true } : {}
+
 async function engineAt(root) {
   const at = (p) => import(pathToFileURL(join(root, p)).href)
   const [{ routeDocument }, { judgmentFor }, { classifyPosture }, { analyze }] = await Promise.all([
@@ -61,7 +71,7 @@ async function engineAt(root) {
     const route = routeDocument(text, { sourceUrl })
     const { rubric } = judgmentFor(route.profile.genre.roles, route.judgment.genres)
     const cls = classifyPosture(text, rubric)
-    const result = analyze(text, rubric, cls.posture, { sourceUrl })
+    const result = analyze(text, rubric, cls.posture, { sourceUrl, ...engineOptions })
     // The standard it was held to, for the harness's rows (not the engine's result).
     Object.defineProperty(result, 'rubricId', { value: rubric.id, enumerable: false })
     return result
@@ -75,7 +85,7 @@ async function run(tag) {
   const siteRun = await engineAt(root)
   const [k, n] = arg('shard', '1/1').split('/').map(Number)
   const only = arg('only') ? new Set(arg('only').split(',')) : null
-  const mine = listDocuments().filter((d) => !only || only.has(d.id)).filter((_, i) => i % n === k - 1)
+  const mine = corpusDocs().filter((d) => !only || only.has(d.id)).filter((_, i) => i % n === k - 1)
   mkdirSync(OUT, { recursive: true })
   const file = join(OUT, `sentences-${tag}.shard-${k}.jsonl`)
   const done = new Set(existsSync(file) ? readFileSync(file, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l).id) : [])
@@ -84,7 +94,7 @@ async function run(tag) {
   const evidenceDir = arg('evidence') ? resolve(arg('evidence')) : null
   if (evidenceDir) mkdirSync(evidenceDir, { recursive: true })
   const wantArgument = process.argv.includes('--argument')
-  const ladder = wantArgument ? await import(pathToFileURL(join(root, 'checks/lib/disclosed-ladder.mjs')).href) : null
+  const ladder = wantArgument && process.argv.includes('--ladder') ? await import(pathToFileURL(join(root, 'checks/lib/disclosed-ladder.mjs')).href) : null
   let lastResult = null
   let lastText = null
   let i = 0
@@ -158,33 +168,37 @@ function argumentRow(doc, out, r, text, ladder) {
   const a = r.argument
   const ranked = new Map(r.salience.ranked.map((u) => [u.id, u]))
   const compact = (arg) => (arg.eligible
-    ? { s: arg.share.supported, n: arg.share.of, grade: arg.grade.level, steps: arg.grade.weakestSteps, weakest: arg.grade.weakest.rank }
+    ? { s: arg.share.supported, n: arg.share.of, ...(arg.weakest ? { steps: arg.weakest.steps, weakest: arg.weakest.rank } : { grade: arg.grade.level, steps: arg.grade.weakestSteps, weakest: arg.grade.weakest.rank }) }
     : { eligible: false })
   const alt = (reach) => { const d = ladder.disclosedArgument(text, r, { reach }); return { ...compact(d.argument), lifted: d.lifted } }
-  const narrow = ladder.disclosedArgument(text, r, { reach: 'narrow' })
+  const narrow = ladder ? ladder.disclosedArgument(text, r, { reach: 'narrow' }) : null
   return {
     id: doc.id, textSha: out.textSha, engine: out.engine, rubric: r.rubricId ?? null, posture: typeof r.posture === 'string' ? r.posture : r.posture?.posture ?? null,
     provenance: r.profile?.provenance?.kind ?? null, gated: (r.signals || []).some((x) => x.gate),
     words: (text.match(/\S+/g) || []).length, judged: r.claims.length, units: r.units.length,
     legacy: { score: r.documentScore?.score ?? null, flagged: r.summary.flaggedClaims, flagRate: r.claims.length ? r.summary.flaggedClaims / r.claims.length : null },
     salience: { config: r.salience.config, ...r.salience.counts, sections: r.salience.sections.map((x) => `${x.kind}:${x.how}`) },
+    // The study the document reports (profile design), for the advice-with-no-study split.
+    design: r.profile?.design ? { design: r.profile.design.design, inherited: !!r.profile.design.inherited } : null,
     argument: compact(a),
     key: a.eligible ? a.keyClaims.map((c) => {
       const u = ranked.get(c.id)
-      return [c.rank, c.score, c.supported ? 1 : 0, c.tierWeight, c.rungRank, c.ceiling, c.overreach, c.exempt ? 1 : 0, c.filled ? 1 : 0, c.statements, u.parts.function, u.parts.positions.join('+'), c.evidenceClear ? 1 : 0, c.designClear ? 1 : 0]
+      return [c.rank, c.score, c.supported ? 1 : 0, c.tierWeight, c.rungRank, c.ceiling, c.overreach, c.exempt ? 1 : 0, c.filled ? 1 : 0, c.statements, u.parts.function, u.parts.positions.join('+'), c.evidenceClear ? 1 : 0, c.designClear ? 1 : 0, c.sort, u.parts.titleTerm ? 1 : 0]
     }) : [],
     background: r.background,
     consistency: { singletons: a.consistency.singletons, disagree: a.consistency.disagree },
-    disclosed: { items: narrow.items, shown: narrow.shown, lift: narrow.lift, narrow: { ...compact(narrow.argument), lifted: narrow.lifted }, wide: alt('wide') },
+    ...(narrow ? { disclosed: { items: narrow.items, shown: narrow.shown, lift: narrow.lift, narrow: { ...compact(narrow.argument), lifted: narrow.lifted }, wide: alt('wide') } } : {}),
+    // Each key claim's canonical sentence index, so two runs' key claims can be compared (the sort-off test).
+    keyK: a.eligible ? a.keyClaims.map((c) => c.canonical) : [],
   }
 }
-const KEY_FIELDS = ['rank', 'score', 'supported', 'tierWeight', 'rungRank', 'ceiling', 'overreach', 'exempt', 'filled', 'statements', 'function', 'positions', 'evidenceClear', 'designClear']
+const KEY_FIELDS = ['rank', 'score', 'supported', 'tierWeight', 'rungRank', 'ceiling', 'overreach', 'exempt', 'filled', 'statements', 'function', 'positions', 'evidenceClear', 'designClear', 'sort', 'titleTerm']
 export { KEY_FIELDS }
 
 function merge(tag) {
   const rows = readdirSync(OUT).filter((f) => f.startsWith(`sentences-${tag}.shard-`))
     .flatMap((f) => readFileSync(join(OUT, f), 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)))
-  const order = new Map(listDocuments().map((d, i) => [d.id, i]))
+  const order = new Map(corpusDocs().map((d, i) => [d.id, i]))
   rows.sort((a, b) => order.get(a.id) - order.get(b.id))
   writeFileSync(join(OUT, `sentences-${tag}.jsonl`), rows.map((r) => JSON.stringify(r)).join('\n') + '\n')
   const st = {}

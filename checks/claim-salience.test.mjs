@@ -62,9 +62,13 @@ for (const d of benchmarkDocs()) {
     if (BANNED.test(k.reason)) fail(`${d.id}: key claim ${k.rank}'s reason uses a word readers never see: ${k.reason}`)
     if (k.filled && !/so the argument has three key claims/.test(k.reason)) fail(`${d.id}: key claim ${k.rank} filled to the floor without saying so`)
   }
+  for (const x of r.salience.sections) if (!['line', 'run-in', 'fallback'].includes(x.how)) fail(`${d.id}: section ${x.kind} found by ${x.how}`)
+  const cov = r.salience.counts.coverage
+  if (cov.document === 'heading' && !r.salience.sections.some((x) => x.how !== 'fallback')) fail(`${d.id}: coverage says heading, but no section was found by one`)
+  if (cov.summary === 'heading' && r.salience.sections.some((x) => x.kind === 'opening-fallback')) fail(`${d.id}: an opening fallback beside a summary heading`)
   const text = (k) => sentenceHash(r.claims.find((c) => c.k === k).text)
   got.documents[d.id] = a.eligible
-    ? { key: a.keyClaims.length, supported: a.share.supported, grade: a.grade.level, weakestSteps: a.grade.weakestSteps, weakest: text(a.grade.weakest.k), background: [r.background.notClear, r.background.claims] }
+    ? { key: a.keyClaims.length, supported: a.share.supported, weakestSteps: a.weakest.steps, weakest: text(a.weakest.k), coverage: r.salience.counts.coverage.document, background: [r.background.notClear, r.background.claims] }
     : { eligible: false }
 }
 if (docs && !stubMoved) fail('the evidence stub moved no rung on any benchmark document, so the invariance proves nothing')

@@ -6,8 +6,10 @@
 // once, so a restatement count has almost no range). Signals, per claim (the
 // union over its statements):
 //   · position: in a summary section (abstract, executive summary, highlights,
-//     key takeaways or findings, summary), in the conclusions, in the title
-//     block, the first claim after a heading, in the opening
+//     key takeaways or findings, summary), in a close (conclusions, looking
+//     ahead, closing thoughts, what the findings mean), in the title block, the
+//     first claim after a heading, in the opening; for a group with no heading,
+//     the opening or closing paragraphs (positional fallbacks, sections.js)
 //   · claim function (measure/claimFunction.js, unvalidated: how often it
 //     fires, and how often it says "other", is recorded with the result)
 //   · a figure or an uncommon term the title block also carries
@@ -24,14 +26,18 @@
 // stubs the evidence stage and holds the ranks identical. Read-only.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { readSalienceSections, sectionAt, SECTION_WORDS, SALIENCE_SECTIONS, SECTIONS } from './sections.js'
+import { readSalienceSections, fallbackSections, sectionAt, SECTION_WORDS, SALIENCE_SECTIONS, SECTIONS, END_MATTER } from './sections.js'
 import { anchorsIn, sameFigure, contentStems } from './anchors.js'
 import { sha256 } from './hash.js'
 
 export const SALIENCE = {
-  version: 1,
-  // Every value PROVISIONAL — not ratified.
-  position: { summary: 3, conclusion: 2, titleBlock: 3, sectionLead: 1, opening: 1 },
+  version: 2,
+  // Every value PROVISIONAL — not ratified. Version 2 (the Part C repair, Dec.
+  // 19, set before its first corpus run): a summary section the authors headed
+  // makes a key claim on its own (4, the threshold); a headed close counts more
+  // than before (3); the positional fallbacks count less than a heading (2), so
+  // a claim found only by position needs a second signal.
+  position: { summary: 4, conclusion: 3, titleBlock: 3, sectionLead: 1, opening: 1, summaryFallback: 2, conclusionFallback: 2 },
   titleTerm: 2,
   function: { 'own-result': 2, interpretation: 2, recommendation: 2, background: 0, other: 0, method: -3 },
   threshold: 4,          // a key claim scores at least this
@@ -45,7 +51,7 @@ export const SALIENCE = {
 // The config hashes every constant and pattern that can move a key claim, the
 // section reader's included.
 export const SALIENCE_CONFIG = sha256(JSON.stringify({
-  SALIENCE, SECTIONS, sections: SALIENCE_SECTIONS.map((x) => [x.kind, x.group, x.line.source, x.runIn.source]),
+  SALIENCE, SECTIONS, sections: SALIENCE_SECTIONS.map((x) => [x.kind, x.group, x.line.source, x.runIn.source]), endMatter: END_MATTER.source,
 })).slice(0, 12)
 
 const FUNCTION_WORDS = {
@@ -65,11 +71,17 @@ export function salienceView(c) {
  */
 export function rankClaims(units, views, layout) {
   const view = new Map(views.map((v) => [v.k, v]))
-  const sections = readSalienceSections(layout)
+  const headed = readSalienceSections(layout)
   const norm = layout?.norm || ''
   // The title block: the first paragraph, at most titleBlockChars.
   const firstBreak = (layout?.paraStarts || []).find((p) => p > 0) ?? norm.length
   const titleEnd = Math.min(firstBreak, SALIENCE.titleBlockChars)
+  // A group with no heading falls back on position (Part C repair).
+  const claimOffsets = units.flatMap((u) => u.members.map((m) => m.offset)).filter((o) => o != null).sort((a, b) => a - b)
+  const sections = [...headed, ...fallbackSections(layout, headed, claimOffsets, titleEnd)].sort((a, b) => a.start - b.start)
+  const coverageOf = (g) => (headed.some((x) => x.group === g) ? 'heading' : sections.some((x) => x.group === g) ? 'fallback' : 'none')
+  const coverage = { summary: coverageOf('summary'), conclusion: coverageOf('conclusion') }
+  coverage.document = headed.length ? 'heading' : sections.length ? 'fallback' : 'neither'
   const titleText = norm.slice(0, titleEnd)
   const titleFigures = anchorsIn(titleText)
   // Uncommon words: in at most titleTermMaxShare of the claim set's statements.
@@ -79,7 +91,7 @@ export function rankClaims(units, views, layout) {
   const maxDf = Math.max(1, Math.floor(SALIENCE.titleTermMaxShare * members.length))
   const titleStems = new Set(contentStems(titleText).filter((s) => (df.get(s) || 0) <= maxDf))
   // The first claim after each heading (any tracker's, or this reader's).
-  const headingStarts = [...(layout?.headings || []).map((h) => h.start), ...sections.map((s) => s.start)].sort((a, b) => a - b)
+  const headingStarts = [...(layout?.headings || []).map((h) => h.start), ...headed.map((s) => s.start)].sort((a, b) => a - b)
   const offsets = members.map((m) => m.offset).filter((o) => o != null).sort((a, b) => a - b)
   const leads = new Set()
   for (const h of headingStarts) { const o = offsets.find((x) => x > h); if (o != null) leads.add(o) }
@@ -90,9 +102,9 @@ export function rankClaims(units, views, layout) {
     for (const m of u.members) {
       const v = view.get(m.k) || {}
       const s = sectionAt(sections, m.offset)
-      if (s) { parts.positions.push(s.group); parts.sections.push(s.kind) }
+      if (s) { parts.positions.push(s.how === 'fallback' ? `${s.group}Fallback` : s.group); parts.sections.push(s.kind) }
       if (m.offset != null && m.offset < titleEnd) parts.positions.push('titleBlock')
-      else if (m.offset != null && m.offset < SALIENCE.openingChars) parts.positions.push('opening')
+      else if (m.offset != null && m.offset < SALIENCE.openingChars && s?.kind !== 'opening-fallback') parts.positions.push('opening')
       if (leads.has(m.offset)) parts.positions.push('sectionLead')
       const w = SALIENCE.function[v.function] ?? 0
       if (w > functionWeight) { functionWeight = w; parts.function = v.function || 'other' }
@@ -128,9 +140,11 @@ export function rankClaims(units, views, layout) {
     config: SALIENCE_CONFIG, version: SALIENCE.version,
     ranked: ranked.map(({ first, canonical, ...r }) => r),
     key: ranked.filter((r) => r.key).map((r) => r.id),
-    sections: sections.map((s) => ({ kind: s.kind, group: s.group, how: s.how, start: s.start, end: s.end })),
+    sections: sections.map((s) => ({ kind: s.kind, group: s.group, how: s.how, start: s.start, end: s.end, ...(s.head != null ? { head: s.head } : {}) })),
     counts: {
       claims: ranked.length, aboveThreshold: above, key: keyCount, eligible,
+      // Where the reader found the argument's sections: by heading, by position, or neither.
+      coverage,
       floorBound: eligible && above < SALIENCE.floor, capBound: above > SALIENCE.cap,
       // Claim function, unvalidated: how often each value fires in the claim set and among key claims.
       functionInClaimSet: fn, functionInKeyClaims: keyFn,

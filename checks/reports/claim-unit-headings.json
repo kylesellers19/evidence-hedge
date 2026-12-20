@@ -1,0 +1,519 @@
+{
+ "_comment": "Heading lines pulled from the AEC corpus (scripts: the session scratch miner, rule below), grouped by normalized form; only the forms the Part C repair decided on are listed, with document frequency, median relative position, and the share of occurrences in the first quarter and past 60%. No other heading text.",
+ "rule": "a line of at most 8 words and 80 characters, starting with a capital or digit, no terminal punctuation, standing alone as a paragraph or followed by a longer line; normalized by lowercasing, stripping numbering and punctuation; forms in 3 or more documents",
+ "documents": 1860,
+ "documentsWithAHeading": 1851,
+ "formsInThreeOrMore": 5620,
+ "groups": {
+  "summary group, added": [
+   {
+    "form": "summary of findings",
+    "df": 5,
+    "medPos": 0.05,
+    "early": 0.88,
+    "late": 0.13
+   },
+   {
+    "form": "summary of key findings",
+    "df": 3,
+    "medPos": 0.363,
+    "early": 0.5,
+    "late": 0
+   },
+   {
+    "form": "headline findings",
+    "df": 3,
+    "medPos": 0.039,
+    "early": 1,
+    "late": 0
+   },
+   {
+    "form": "key highlights",
+    "df": 4,
+    "medPos": 0.084,
+    "early": 1,
+    "late": 0
+   },
+   {
+    "form": "key takeaways",
+    "df": 21,
+    "medPos": 0.534,
+    "early": 0.29,
+    "late": 0.44
+   },
+   {
+    "form": "takeaways",
+    "df": 3,
+    "medPos": 0.896,
+    "early": 0,
+    "late": 0.94
+   },
+   {
+    "form": "key findings",
+    "df": 35,
+    "medPos": 0.195,
+    "early": 0.54,
+    "late": 0.21
+   },
+   {
+    "form": "key finding",
+    "df": 4,
+    "medPos": 0.507,
+    "early": 0.04,
+    "late": 0.2
+   },
+   {
+    "form": "key insights",
+    "df": 8,
+    "medPos": 0.477,
+    "early": 0.46,
+    "late": 0.38
+   },
+   {
+    "form": "key messages",
+    "df": 8,
+    "medPos": 0.498,
+    "early": 0.17,
+    "late": 0.29
+   },
+   {
+    "form": "at a glance",
+    "df": 7,
+    "medPos": 0.189,
+    "early": 0.54,
+    "late": 0.15
+   }
+  ],
+  "summary group, version 1": [
+   {
+    "form": "abstract",
+    "df": 49,
+    "medPos": 0.248,
+    "early": 0.5,
+    "late": 0.18
+   },
+   {
+    "form": "executive summary",
+    "df": 208,
+    "medPos": 0.031,
+    "early": 0.96,
+    "late": 0.01
+   },
+   {
+    "form": "summary",
+    "df": 69,
+    "medPos": 0.582,
+    "early": 0.27,
+    "late": 0.48
+   },
+   {
+    "form": "in summary",
+    "df": 5,
+    "medPos": 0.876,
+    "early": 0.14,
+    "late": 0.57
+   }
+  ],
+  "conclusion group, added": [
+   {
+    "form": "looking ahead",
+    "df": 17,
+    "medPos": 0.86,
+    "early": 0.1,
+    "late": 0.76
+   },
+   {
+    "form": "looking forward",
+    "df": 11,
+    "medPos": 0.746,
+    "early": 0.08,
+    "late": 0.69
+   },
+   {
+    "form": "moving forward",
+    "df": 8,
+    "medPos": 0.79,
+    "early": 0.11,
+    "late": 0.67
+   },
+   {
+    "form": "the way forward",
+    "df": 8,
+    "medPos": 0.83,
+    "early": 0.28,
+    "late": 0.72
+   },
+   {
+    "form": "what's next",
+    "df": 5,
+    "medPos": 0.531,
+    "early": 0.12,
+    "late": 0.37
+   },
+   {
+    "form": "outlook",
+    "df": 4,
+    "medPos": 0.746,
+    "early": 0.43,
+    "late": 0.57
+   },
+   {
+    "form": "future outlook",
+    "df": 6,
+    "medPos": 0.792,
+    "early": 0,
+    "late": 0.67
+   },
+   {
+    "form": "final thoughts",
+    "df": 9,
+    "medPos": 0.786,
+    "early": 0.11,
+    "late": 0.89
+   },
+   {
+    "form": "closing thoughts",
+    "df": 5,
+    "medPos": 0.834,
+    "early": 0.33,
+    "late": 0.67
+   },
+   {
+    "form": "the bottom line",
+    "df": 7,
+    "medPos": 0.887,
+    "early": 0,
+    "late": 0.71
+   },
+   {
+    "form": "what this means",
+    "df": 3,
+    "medPos": 0.86,
+    "early": 0,
+    "late": 0.82
+   },
+   {
+    "form": "implications",
+    "df": 7,
+    "medPos": 0.598,
+    "early": 0.09,
+    "late": 0.45
+   },
+   {
+    "form": "why it matters",
+    "df": 8,
+    "medPos": 0.601,
+    "early": 0.22,
+    "late": 0.5
+   },
+   {
+    "form": "discussion and conclusions",
+    "df": 3,
+    "medPos": 0.874,
+    "early": 0,
+    "late": 1
+   },
+   {
+    "form": "conclusions and recommendations",
+    "df": 9,
+    "medPos": 0.619,
+    "early": 0.31,
+    "late": 0.54
+   },
+   {
+    "form": "conclusion and recommendations",
+    "df": 4,
+    "medPos": 0.6,
+    "early": 0.29,
+    "late": 0.29
+   }
+  ],
+  "conclusion group, version 1": [
+   {
+    "form": "conclusion",
+    "df": 339,
+    "medPos": 0.763,
+    "early": 0.17,
+    "late": 0.63
+   },
+   {
+    "form": "conclusions",
+    "df": 67,
+    "medPos": 0.683,
+    "early": 0.2,
+    "late": 0.58
+   }
+  ],
+  "left out: advice only": [
+   {
+    "form": "recommendations",
+    "df": 53,
+    "medPos": 0.568,
+    "early": 0.25,
+    "late": 0.48
+   },
+   {
+    "form": "next steps",
+    "df": 46,
+    "medPos": 0.75,
+    "early": 0.12,
+    "late": 0.72
+   },
+   {
+    "form": "call to action",
+    "df": 14,
+    "medPos": 0.657,
+    "early": 0.25,
+    "late": 0.5
+   },
+   {
+    "form": "a call to action",
+    "df": 8,
+    "medPos": 0.862,
+    "early": 0.08,
+    "late": 0.85
+   },
+   {
+    "form": "key considerations",
+    "df": 12,
+    "medPos": 0.644,
+    "early": 0.05,
+    "late": 0.65
+   },
+   {
+    "form": "key actions",
+    "df": 3,
+    "medPos": 0.942,
+    "early": 0.08,
+    "late": 0.83
+   }
+  ],
+  "left out: position disagrees": [
+   {
+    "form": "the path forward",
+    "df": 6,
+    "medPos": 0.263,
+    "early": 0.44,
+    "late": 0.33
+   },
+   {
+    "form": "the road ahead",
+    "df": 3,
+    "medPos": 0.142,
+    "early": 0.6,
+    "late": 0.4
+   }
+  ],
+  "left out: other reasons": [
+   {
+    "form": "opportunity",
+    "df": 9,
+    "medPos": 0.701,
+    "early": 0.03,
+    "late": 0.59
+   },
+   {
+    "form": "overview",
+    "df": 73,
+    "medPos": 0.349,
+    "early": 0.41,
+    "late": 0.25
+   },
+   {
+    "form": "introduction",
+    "df": 453,
+    "medPos": 0.095,
+    "early": 0.67,
+    "late": 0.15
+   },
+   {
+    "form": "foreword",
+    "df": 155,
+    "medPos": 0.009,
+    "early": 0.99,
+    "late": 0
+   },
+   {
+    "form": "findings",
+    "df": 15,
+    "medPos": 0.417,
+    "early": 0.39,
+    "late": 0.23
+   },
+   {
+    "form": "insights",
+    "df": 51,
+    "medPos": 0.195,
+    "early": 0.53,
+    "late": 0.09
+   },
+   {
+    "form": "results",
+    "df": 31,
+    "medPos": 0.554,
+    "early": 0.1,
+    "late": 0.38
+   }
+  ],
+  "end matter": [
+   {
+    "form": "references",
+    "df": 292,
+    "medPos": 0.801,
+    "early": 0.17,
+    "late": 0.65
+   },
+   {
+    "form": "endnotes",
+    "df": 37,
+    "medPos": 0.893,
+    "early": 0.13,
+    "late": 0.84
+   },
+   {
+    "form": "notes",
+    "df": 15,
+    "medPos": 0.782,
+    "early": 0.05,
+    "late": 0.8
+   },
+   {
+    "form": "sources",
+    "df": 33,
+    "medPos": 0.621,
+    "early": 0.17,
+    "late": 0.51
+   },
+   {
+    "form": "about the authors",
+    "df": 15,
+    "medPos": 0.887,
+    "early": 0.29,
+    "late": 0.67
+   },
+   {
+    "form": "about us",
+    "df": 9,
+    "medPos": 0.945,
+    "early": 0.11,
+    "late": 0.89
+   },
+   {
+    "form": "authors",
+    "df": 125,
+    "medPos": 0.723,
+    "early": 0.25,
+    "late": 0.56
+   },
+   {
+    "form": "contributors",
+    "df": 108,
+    "medPos": 0.465,
+    "early": 0.41,
+    "late": 0.49
+   },
+   {
+    "form": "acknowledgements",
+    "df": 149,
+    "medPos": 0.141,
+    "early": 0.54,
+    "late": 0.41
+   },
+   {
+    "form": "acknowledgments",
+    "df": 67,
+    "medPos": 0.617,
+    "early": 0.23,
+    "late": 0.54
+   },
+   {
+    "form": "biography",
+    "df": 57,
+    "medPos": 0.922,
+    "early": 0,
+    "late": 1
+   },
+   {
+    "form": "biographies",
+    "df": 43,
+    "medPos": 0.872,
+    "early": 0.02,
+    "late": 0.98
+   },
+   {
+    "form": "disclaimer",
+    "df": 57,
+    "medPos": 0.877,
+    "early": 0.38,
+    "late": 0.62
+   },
+   {
+    "form": "credits",
+    "df": 44,
+    "medPos": 0.602,
+    "early": 0.18,
+    "late": 0.5
+   },
+   {
+    "form": "image credits",
+    "df": 55,
+    "medPos": 0.676,
+    "early": 0.13,
+    "late": 0.56
+   },
+   {
+    "form": "contact",
+    "df": 94,
+    "medPos": 0.991,
+    "early": 0.1,
+    "late": 0.9
+   },
+   {
+    "form": "contacts",
+    "df": 62,
+    "medPos": 0.893,
+    "early": 0.36,
+    "late": 0.59
+   },
+   {
+    "form": "contact us",
+    "df": 66,
+    "medPos": 0.97,
+    "early": 0.04,
+    "late": 0.91
+   },
+   {
+    "form": "key contacts",
+    "df": 13,
+    "medPos": 0.968,
+    "early": 0.33,
+    "late": 0.67
+   },
+   {
+    "form": "appendix",
+    "df": 49,
+    "medPos": 0.805,
+    "early": 0.22,
+    "late": 0.73
+   },
+   {
+    "form": "appendices",
+    "df": 32,
+    "medPos": 0.685,
+    "early": 0.31,
+    "late": 0.59
+   },
+   {
+    "form": "learn more",
+    "df": 5,
+    "medPos": 0.999,
+    "early": 0,
+    "late": 1
+   }
+  ]
+ },
+ "aboutFamily": {
+  "forms": 23,
+  "documentOccurrences": 411
+ }
+}

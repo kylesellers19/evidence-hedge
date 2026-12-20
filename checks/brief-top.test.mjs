@@ -140,7 +140,7 @@ const { renderMark, renderMethod } = await bundle(`
 // ── 2. the verdict mark shows the argument and links it ─────────────────────
 const markBad = []
 for (let n = 3; n <= 12; n++) for (let k = 0; k <= n; k++) {
-  const argument = { eligible: true, share: { supported: k, of: n, value: k / n }, grade: { level: k === n ? 'holds' : 'one-step', weakestSteps: k === n ? 0 : 1, weakest: { k: 0, rank: 1 } } }
+  const argument = { eligible: true, share: { supported: k, of: n, value: k / n }, weakest: { k: 0, rank: 1, steps: k === n ? 0 : 1 } }
   const box = argumentBox({ argument, claims: [{ k: 0, text: 'A claim.' }] })
   const html = renderMark(argument, box)
   if (!html.includes('href="/method#argument"') || !html.includes(`${k} of ${n} key claims hold`) || /\/ 10|method#score-/.test(html)) markBad.push(`${k}/${n}`)

@@ -8,7 +8,7 @@ import { accentFor } from '../../rubrics/accents.js'
 // encode how much of the document's argument holds (the share of its key
 // claims that hold, claim-unit Part F; it encoded the 0–10 score before),
 // annotated with a technical-drawing bracket, leader line, and a text box
-// carrying the argument read both ways: the count, and the weakest key claim.
+// carrying the argument: the count, and the weakest key claim named.
 //
 // PROVISIONAL visual constants — surface in the completion report.
 const SIZE_MIN = 96

@@ -1,35 +1,35 @@
 {
- "config": "0760b79ab619",
- "argumentVersion": 1,
+ "config": "05ec563a67e1",
+ "argumentVersion": 2,
  "documents": {
   "gold:allen-ehp-2016": {
-   "key": 8,
+   "key": 10,
    "supported": 3,
-   "grade": "one-step",
    "weakestSteps": 1,
    "weakest": "a33a70a9d439f521",
+   "coverage": "heading",
    "background": [
-    33,
-    212
+    31,
+    210
    ]
   },
   "gold:hsph-press-2015": {
-   "key": 3,
-   "supported": 2,
-   "grade": "one-step",
+   "key": 4,
+   "supported": 3,
    "weakestSteps": 1,
    "weakest": "d7d53f32663dddf2",
+   "coverage": "fallback",
    "background": [
     13,
-    18
+    17
    ]
   },
   "gold:sciencedaily-2015": {
    "key": 3,
    "supported": 3,
-   "grade": "holds",
    "weakestSteps": 0,
    "weakest": "1c06bc86e79e30c6",
+   "coverage": "fallback",
    "background": [
     24,
     32
@@ -38,9 +38,9 @@
   "gold:gba-news-2015": {
    "key": 3,
    "supported": 3,
-   "grade": "holds",
    "weakestSteps": 0,
-   "weakest": "b4881bf6f846c3c3",
+   "weakest": "520253bd76dc5018",
+   "coverage": "fallback",
    "background": [
     30,
     41
@@ -49,9 +49,9 @@
   "gold:bdc-blog-allen": {
    "key": 3,
    "supported": 2,
-   "grade": "one-step",
    "weakestSteps": 1,
    "weakest": "38f664903c28185c",
+   "coverage": "fallback",
    "background": [
     13,
     17
@@ -60,9 +60,9 @@
   "gold:naava-allen": {
    "key": 3,
    "supported": 2,
-   "grade": "one-step",
    "weakestSteps": 1,
    "weakest": "8b90a4edf1588efc",
+   "coverage": "fallback",
    "background": [
     5,
     6
@@ -70,112 +70,112 @@
   },
   "gold:gensler-gws-2024": {
    "key": 3,
-   "supported": 1,
-   "grade": "one-step",
+   "supported": 2,
    "weakestSteps": 1,
    "weakest": "c36ca8bb6e2d6379",
+   "coverage": "fallback",
    "background": [
-    13,
+    14,
     19
    ]
   },
   "gold:gensler-press-2024": {
    "key": 3,
-   "supported": 1,
-   "grade": "two-or-more",
+   "supported": 0,
    "weakestSteps": 2,
    "weakest": "953280a6c0b813b9",
+   "coverage": "fallback",
    "background": [
-    15,
+    14,
     24
    ]
   },
   "gold:bdc-gensler-news-2024": {
    "key": 3,
-   "supported": 3,
-   "grade": "holds",
-   "weakestSteps": 0,
-   "weakest": "7723a584f6aa6f23",
+   "supported": 1,
+   "weakestSteps": 1,
+   "weakest": "014f2170599fabb4",
+   "coverage": "fallback",
    "background": [
-    18,
+    16,
     28
    ]
   },
   "gold:co2meter-plants": {
-   "key": 3,
+   "key": 4,
    "supported": 0,
-   "grade": "one-step",
    "weakestSteps": 1,
    "weakest": "a91eafe638a9f191",
+   "coverage": "fallback",
    "background": [
-    66,
-    71
+    65,
+    70
    ]
   },
   "gold:jcu-timber-pilot": {
-   "key": 6,
-   "supported": 0,
-   "grade": "two-or-more",
+   "key": 8,
+   "supported": 2,
    "weakestSteps": 2,
    "weakest": "ec64b6fdf2041db9",
+   "coverage": "heading",
    "background": [
     87,
-    253
+    251
    ]
   },
   "gold:fixture-a-cadre": {
-   "key": 3,
+   "key": 4,
    "supported": 0,
-   "grade": "two-or-more",
    "weakestSteps": 2,
    "weakest": "84f9020018e68144",
+   "coverage": "heading",
    "background": [
-    175,
-    273
+    174,
+    272
    ]
   },
   "gold:fixture-b-pew-html": {
    "key": 12,
    "supported": 12,
-   "grade": "holds",
    "weakestSteps": 0,
    "weakest": "8ff714a5c2f93993",
+   "coverage": "heading",
    "background": [
     5,
     21
    ]
   },
   "gold:fixture-b-pew-report": {
-   "key": 3,
-   "supported": 3,
-   "grade": "holds",
+   "key": 10,
+   "supported": 10,
    "weakestSteps": 0,
-   "weakest": "e2f9c89957d55d2c",
+   "weakest": "3334ae0fbb9dbd53",
+   "coverage": "fallback",
    "background": [
     59,
-    200
+    193
    ]
   },
   "fixture:fixture-c-gensler-fandom-2026": {
-   "key": 9,
-   "supported": 1,
-   "grade": "two-or-more",
+   "key": 12,
+   "supported": 2,
    "weakestSteps": 3,
    "weakest": "c1bf2df0db2d70a0",
+   "coverage": "heading",
    "background": [
-    193,
-    331
+    191,
+    328
    ]
   },
   "academic:satish-ehp-2012": {
-   "key": 5,
-   "supported": 2,
-   "grade": "one-step",
+   "key": 6,
+   "supported": 3,
    "weakestSteps": 1,
    "weakest": "de3a42221d20fd17",
+   "coverage": "heading",
    "background": [
     113,
-    274
+    273
    ]
   }
  }

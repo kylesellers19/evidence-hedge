@@ -15,31 +15,65 @@
 import { HEADING_MAX_CHARS, SECTION_KINDS } from '../lexicons/attribution.js'
 
 const NUM = String.raw`(?:\d+(?:\.\d+)*\.?\s+)?`
-// kind → [group, heading, run-in heading]. PROVISIONAL — not ratified (each
-// pattern). Kyle's list (Abstract, Executive Summary, Highlights, Key
-// Takeaways, Conclusions, Summary, Closing Summary), plus Key Findings, the AEC
-// reports' usual name for the same section, a bare "Takeaway" callout, and the
-// singular "Conclusion". The run-in form is matched in the text's own case
-// only (Title Case or capitals), after a sentence's end: "… 26502459 Abstract
-// Background: …", "… scores. Conclusions: Cognitive …".
-export const SALIENCE_SECTIONS = [
-  ['abstract', 'summary', 'Abstract|ABSTRACT'],
-  ['executive-summary', 'summary', 'Executive Summary|EXECUTIVE SUMMARY'],
-  ['highlights', 'summary', '(?:Key )?Highlights|(?:KEY )?HIGHLIGHTS'],
-  ['key-takeaways', 'summary', '(?:Key )?Takeaways?|Key Findings|(?:KEY )?TAKEAWAYS?|KEY FINDINGS'],
-  ['summary', 'summary', 'Summary|SUMMARY|In Summary'],
-  ['conclusions', 'conclusion', 'Conclusions?|CONCLUSIONS?|Concluding Remarks|CONCLUDING REMARKS'],
-  ['closing-summary', 'conclusion', 'Closing Summary|CLOSING SUMMARY'],
-].map(([kind, group, words]) => ({ kind, group, line: new RegExp(`^${NUM}(?:${words})\\b`, 'i'), runIn: new RegExp(`(^|[.!?:;)\\]”"’]\\s|\\d\\s)(${words}):?\\s+(?=[A-Z“"‘])`, 'g') }))
+// kind → [group, heading words]. PROVISIONAL — not ratified (each pattern).
+// Version 1 was Kyle's list (Abstract, Executive Summary, Highlights, Key
+// Takeaways, Conclusions, Summary, Closing Summary) with Key Findings and the
+// singular forms. Version 2 (the Part C repair, Dec. 19) adds what the corpus
+// itself says: every heading line in the 1,860 AEC texts was pulled and grouped
+// by normalized form (checks/reports/claim-unit-headings.json), and a form was
+// added when it appears in three or more documents, its words name a summary or
+// a close, and its median position agrees with its group (a close sits past the
+// middle; callouts such as key takeaways are taken wherever they sit, as
+// version 1 took them). Sections that only advise (Recommendations, Next Steps,
+// Call to Action) are left out: claim function already weights advice, and
+// position would count it twice. "Opportunity" is left out: in this corpus it
+// heads a case study's challenge-and-solution triad, not a close.
+// The run-in form is matched in the text's own case only (Title Case or
+// capitals), after a sentence's end: "… 26502459 Abstract Background: …",
+// "… scores. Conclusions: Cognitive …".
+const KINDS = [
+  ['abstract', 'summary', ['Abstract']],
+  ['executive-summary', 'summary', ['Executive Summary', 'Summary of (?:Key )?Findings', 'Headline Findings']],
+  ['highlights', 'summary', ['(?:Key )?Highlights']],
+  ['key-takeaways', 'summary', ['(?:Key )?Takeaways?', 'Key Findings?', 'Key Insights', 'Key Messages', 'At a Glance']],
+  ['summary', 'summary', ['Summary', 'In Summary']],
+  ['conclusions', 'conclusion', ['Conclusions?', 'Concluding Remarks', 'Discussion and Conclusions?', 'Conclusions? and Recommendations']],
+  ['closing-summary', 'conclusion', ['Closing Summary']],
+  ['looking-ahead', 'conclusion', ['Looking (?:Ahead|Forward)', 'Moving Forward', 'The Way Forward', "What[’']s Next", '(?:Future )?Outlook']],
+  ['final-thoughts', 'conclusion', ['(?:Final|Closing) Thoughts', 'The Bottom Line']],
+  ['implications', 'conclusion', ['What This Means', 'Implications', 'Why It Matters']],
+]
+// Title Case as written, and the same words in capitals.
+const caps = (w) => w.replace(/(\\?[a-z]+)/g, (m) => (m.startsWith('\\') ? m : m.toUpperCase()))
+export const SALIENCE_SECTIONS = KINDS.map(([kind, group, list]) => {
+  const words = [...list, ...list.map(caps)].join('|')
+  return { kind, group, line: new RegExp(`^${NUM}(?:${words})\\b`, 'i'), runIn: new RegExp(`(^|[.!?:;)\\]”"’]\\s|\\d\\s)(${words}):?\\s+(?=[A-Z“"‘])`, 'g') }
+})
 export const SECTION_WORDS = {
   abstract: 'the abstract', 'executive-summary': 'the executive summary', highlights: 'the highlights',
   'key-takeaways': 'the key takeaways or findings', summary: 'the summary', conclusions: 'the conclusions', 'closing-summary': 'the closing summary',
+  'looking-ahead': 'the section looking ahead', 'final-thoughts': 'the closing thoughts', implications: 'the section on what the findings mean',
+  'opening-fallback': "the document's opening paragraphs", 'closing-fallback': "the document's closing paragraphs",
 }
 
+// End matter: where a document's body stops, for the closing fallback. Built
+// from the same heading pull: forms in three or more documents that sit past
+// the middle and carry no argument (who wrote it, whom to call, sources,
+// credits, disclaimers). PROVISIONAL — not ratified.
+export const END_MATTER = new RegExp(`^${NUM}(?:References|Bibliography|Works Cited|Endnotes|Notes|Sources|About\\b.*|Authors?|Contributors|Acknowledge?ments?|Biograph(?:y|ies)|Disclaimer|(?:Image |Photo )?Credits|Contacts?|Contact Us|Key Contacts|Appendix|Appendices|Learn More|For (?:inquiries|more information)\\b.*)$`, 'i')
+
 export const SECTIONS = {
+  version: 2,
   // The furthest a section runs, by kind (characters). PROVISIONAL — not ratified.
-  maxChars: { abstract: 2500, 'executive-summary': 6000, highlights: 4000, 'key-takeaways': 4000, summary: 4000, conclusions: 4000, 'closing-summary': 4000 },
+  maxChars: { abstract: 2500, 'executive-summary': 6000, highlights: 4000, 'key-takeaways': 4000, summary: 4000, conclusions: 4000, 'closing-summary': 4000, 'looking-ahead': 4000, 'final-thoughts': 4000, implications: 4000 },
   headingMaxWords: 8,  // PROVISIONAL — not ratified (a bare line this short, standing alone, ends a section)
+  // Positional fallbacks, for a document with no heading of a group
+  // (Part C repair). PROVISIONAL — not ratified (each value).
+  fallback: {
+    openingChars: 1500,  // from the first claim after the title block, this far: the opening paragraphs
+    closingChars: 1500,  // back from the last claim before the end matter, this far: the closing paragraphs
+    endMatterFrom: 0.5,  // end matter counts only from this share of the text on
+  },
 }
 
 // Run-in headings that end a section in text with no line breaks. PROVISIONAL
@@ -73,7 +107,7 @@ function lineHeading(text) {
 /**
  * The summary and conclusion sections of a body, in layout offsets.
  * @param {{ norm:string, lines:{start:number,text:string}[], paraStarts:number[] }} layout
- * @returns {{ kind:string, group:'summary'|'conclusion', start:number, end:number, how:'line'|'run-in' }[]}
+ * @returns {{ kind:string, group:'summary'|'conclusion', start:number, head:number, end:number, how:'line'|'run-in' }[]}  head: where the heading's own words start
  */
 export function readSalienceSections(layout) {
   if (!layout?.lines) return []
@@ -90,7 +124,7 @@ export function readSalienceSections(layout) {
   }
   // Headings: on a line of their own or opening one; then run in mid-line.
   const found = []
-  lines.forEach((l, i) => { const h = lineHeading(l.text); if (h) found.push({ kind: h.kind, group: h.group, start: l.start + h.at, line: i, how: 'line' }) })
+  lines.forEach((l, i) => { const h = lineHeading(l.text); if (h) found.push({ kind: h.kind, group: h.group, start: l.start + h.at, head: l.start, line: i, how: 'line' }) })
   const lineStarts = new Set(found.map((f) => lines[f.line].start))
   for (const h of SALIENCE_SECTIONS) {
     h.runIn.lastIndex = 0
@@ -98,7 +132,7 @@ export function readSalienceSections(layout) {
     while ((m = h.runIn.exec(layout.norm))) {
       const at = m.index + m[1].length
       if (lineStarts.has(at) || found.some((f) => f.start === at + m[2].length || Math.abs(f.start - at) <= m[2].length)) continue
-      found.push({ kind: h.kind, group: h.group, start: at + m[0].length - m[1].length, line: null, how: 'run-in' })
+      found.push({ kind: h.kind, group: h.group, start: at + m[0].length - m[1].length, head: at, line: null, how: 'run-in' })
     }
   }
   found.sort((a, b) => a.start - b.start)
@@ -117,9 +151,47 @@ export function readSalienceSections(layout) {
       if (at != null && at > f.start) end = at
     }
     if (open && f.start < open.end) open.end = f.start
-    out.push({ kind: f.kind, group: f.group, start: f.start, end, how: f.how })
+    out.push({ kind: f.kind, group: f.group, start: f.start, head: f.head, end, how: f.how })
   }
   return out.filter((s) => s.end > s.start)
+}
+
+/**
+ * Positional fallbacks (Part C repair): for a group with no heading, the
+ * opening paragraphs (summary) or the closing paragraphs (conclusion),
+ * placed by where the claim set's statements sit, so front matter (a contents
+ * page) and end matter (references, contacts, credits) are passed over.
+ * @param {object} layout  documentLayout
+ * @param {{start:number,end:number,group:string}[]} found  readSalienceSections' result
+ * @param {number[]} offsets  claim-set statements' offsets, ascending
+ * @param {number} titleEnd  where the title block ends
+ * @returns {{ kind:string, group:string, start:number, end:number, how:'fallback' }[]}
+ */
+export function fallbackSections(layout, found, offsets, titleEnd) {
+  const out = []
+  const norm = layout?.norm || ''
+  const has = (g) => found.some((s) => s.group === g)
+  const F = SECTIONS.fallback
+  const after = offsets.filter((o) => o >= titleEnd)
+  if (!after.length) return out
+  let openEnd = -1
+  if (!has('summary')) {
+    const start = after[0]
+    openEnd = Math.min(norm.length, start + F.openingChars)
+    out.push({ kind: 'opening-fallback', group: 'summary', start, end: openEnd, how: 'fallback' })
+  }
+  if (!has('conclusion')) {
+    const from = Math.floor(F.endMatterFrom * norm.length)
+    const endLine = (layout?.lines || []).find((l) => l.start >= from && l.text && l.text.length <= HEADING_MAX_CHARS && END_MATTER.test(l.text))
+    const bodyEnd = endLine ? endLine.start : norm.length
+    const last = [...after].reverse().find((o) => o < bodyEnd)
+    if (last != null) {
+      const end = last + 1
+      const start = Math.max(openEnd, end - F.closingChars, titleEnd)
+      if (end > start) out.push({ kind: 'closing-fallback', group: 'conclusion', start, end, how: 'fallback' })
+    }
+  }
+  return out
 }
 
 /** The section an offset sits in, or null. */

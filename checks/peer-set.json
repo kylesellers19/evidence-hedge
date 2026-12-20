@@ -1,0 +1,1449 @@
+{
+ "note": "The peer-reviewed comparison set: DOIs, journals and years, no titles or text. PDFs in gitignored checks/data/peer/pdf/. Never on The List. Fetched by scripts/peer-fetch.mjs.",
+ "rule": {
+  "themes": [
+   "indoor environmental quality office",
+   "biophilic design",
+   "daylight office",
+   "open-plan office",
+   "thermal comfort office workers",
+   "indoor air quality cognitive",
+   "activity-based working",
+   "workplace design wellbeing",
+   "hospital design patient outcomes",
+   "school building students performance",
+   "construction productivity",
+   "construction safety",
+   "building information modelling",
+   "cross-laminated timber",
+   "embodied carbon buildings",
+   "green building occupant satisfaction",
+   "walkability health"
+  ],
+  "journals": {
+   "Building and Environment": "0360-1323",
+   "Energy and Buildings": "0378-7788",
+   "Buildings": "2075-5309",
+   "International Journal of Environmental Research and Public Health": "1660-4601",
+   "Indoor Air": "0905-6947",
+   "Journal of Environmental Psychology": "0272-4944",
+   "Building Research & Information": "0961-3218",
+   "HERD: Health Environments Research & Design Journal": "1937-5867",
+   "Environmental Health Perspectives": "0091-6765",
+   "Automation in Construction": "0926-5805",
+   "Construction Management and Economics": "0144-6193",
+   "Journal of Construction Engineering and Management": "0733-9364",
+   "Engineering, Construction and Architectural Management": "0969-9988",
+   "Frontiers in Built Environment": "2297-3362",
+   "Sustainability": "2071-1050",
+   "Applied Ergonomics": "0003-6870",
+   "Facilities": "0263-2772",
+   "Journal of Corporate Real Estate": "1463-001X",
+   "Lighting Research & Technology": "1477-1535",
+   "Architectural Science Review": "0003-8628",
+   "Journal of Building Engineering": "2352-7102",
+   "Landscape and Urban Planning": "0169-2046",
+   "Sustainable Cities and Society": "2210-6707",
+   "Safety Science": "0925-7535",
+   "Developments in the Built Environment": "2666-1659",
+   "Smart and Sustainable Built Environment": "2046-6099",
+   "Journal of Cleaner Production": "0959-6526",
+   "Indoor and Built Environment": "1420-326X"
+  },
+  "perTheme": 9,
+  "max": 150,
+  "candidates": 40,
+  "years": "2008-2025",
+  "sort": "cited_by_count desc",
+  "fetched": "2026-12-20"
+ },
+ "docs": [
+  {
+   "doi": "10.1016/j.jenvp.2013.06.007",
+   "theme": "indoor environmental quality office",
+   "journal": "Journal of Environmental Psychology",
+   "year": 2013,
+   "citedBy": 1020,
+   "host": "escholarship.org",
+   "pdfSha": "a27bd9d297f6a64757f94755"
+  },
+  {
+   "doi": "10.1016/j.buildenv.2016.11.020",
+   "theme": "indoor environmental quality office",
+   "journal": "Building and Environment",
+   "year": 2016,
+   "citedBy": 374,
+   "host": "backend.orbit.dtu.dk",
+   "pdfSha": "1d4c0fc538cea2d0ac22aa8e"
+  },
+  {
+   "doi": "10.1016/j.buildenv.2013.08.022",
+   "theme": "indoor environmental quality office",
+   "journal": "Building and Environment",
+   "year": 2013,
+   "citedBy": 353,
+   "host": "escholarship.org",
+   "pdfSha": "4d441216db442ca9b920a59a"
+  },
+  {
+   "doi": "10.1016/j.buildenv.2017.07.003",
+   "theme": "indoor environmental quality office",
+   "journal": "Building and Environment",
+   "year": 2017,
+   "citedBy": 280,
+   "host": "ira.lib.polyu.edu.hk",
+   "pdfSha": "b5181b4cb892905dfa08ae03"
+  },
+  {
+   "doi": "10.1080/09613210902899785",
+   "theme": "indoor environmental quality office",
+   "journal": "Building Research & Information",
+   "year": 2009,
+   "citedBy": 261,
+   "host": "escholarship.org",
+   "pdfSha": "c2aea923760b26dcdda49c83"
+  },
+  {
+   "doi": "10.3390/ijerph13050444",
+   "theme": "indoor environmental quality office",
+   "journal": "International Journal of Environmental Research and Public Health",
+   "year": 2016,
+   "citedBy": 260,
+   "host": "www.mdpi.com",
+   "pdfSha": "455b1ae59987e458923069c5"
+  },
+  {
+   "doi": "10.1080/09613218.2018.1383715",
+   "theme": "indoor environmental quality office",
+   "journal": "Building Research & Information",
+   "year": 2017,
+   "citedBy": 243,
+   "host": "research.dial.uclouvain.be",
+   "pdfSha": "73425cafd02999da522f7d79"
+  },
+  {
+   "doi": "10.1016/j.buildenv.2012.09.017",
+   "theme": "indoor environmental quality office",
+   "journal": "Building and Environment",
+   "year": 2012,
+   "citedBy": 237,
+   "host": "escholarship.org",
+   "pdfSha": "68f3d78143abaaec54ceb841"
+  },
+  {
+   "doi": "10.1111/ina.12352",
+   "theme": "indoor environmental quality office",
+   "journal": "Indoor Air",
+   "year": 2016,
+   "citedBy": 214,
+   "host": "escholarship.org",
+   "pdfSha": "dca87cfcb56bb1d503ba44a2"
+  },
+  {
+   "doi": "10.3390/su5083328",
+   "theme": "biophilic design",
+   "journal": "Sustainability",
+   "year": 2013,
+   "citedBy": 478,
+   "host": "www.mdpi.com",
+   "pdfSha": "1e7987e3f8173ad37a519f74"
+  },
+  {
+   "doi": "10.3390/su12177064",
+   "theme": "biophilic design",
+   "journal": "Sustainability",
+   "year": 2020,
+   "citedBy": 243,
+   "host": "www.mdpi.com",
+   "pdfSha": "0d91b10e9f50703e1c2e8d46"
+  },
+  {
+   "doi": "10.3390/ijerph111212204",
+   "theme": "biophilic design",
+   "journal": "International Journal of Environmental Research and Public Health",
+   "year": 2014,
+   "citedBy": 194,
+   "host": "www.mdpi.com",
+   "pdfSha": "fe541629c3c4424ec70f50d9"
+  },
+  {
+   "doi": "10.3390/su13084323",
+   "theme": "biophilic design",
+   "journal": "Sustainability",
+   "year": 2021,
+   "citedBy": 115,
+   "host": "www.mdpi.com",
+   "pdfSha": "8e02160fc198b5e7e289cdf7"
+  },
+  {
+   "doi": "10.3390/buildings11040148",
+   "theme": "biophilic design",
+   "journal": "Buildings",
+   "year": 2021,
+   "citedBy": 112,
+   "host": "www.mdpi.com",
+   "pdfSha": "16f15570932a0c75259ea5c8"
+  },
+  {
+   "doi": "10.3389/fbuil.2018.00079",
+   "theme": "biophilic design",
+   "journal": "Frontiers in Built Environment",
+   "year": 2018,
+   "citedBy": 109,
+   "host": "www.frontiersin.org",
+   "pdfSha": "165d439d46e9a6c3d3b7b7fb"
+  },
+  {
+   "doi": "10.3389/fbuil.2019.00028",
+   "theme": "biophilic design",
+   "journal": "Frontiers in Built Environment",
+   "year": 2019,
+   "citedBy": 107,
+   "host": "www.frontiersin.org",
+   "pdfSha": "e1fdda3dfdb6502f17aab86f"
+  },
+  {
+   "doi": "10.1016/j.buildenv.2024.111196",
+   "theme": "biophilic design",
+   "journal": "Building and Environment",
+   "year": 2024,
+   "citedBy": 94,
+   "host": "discovery.ucl.ac.uk",
+   "pdfSha": "475a798007ce7099e1ed832e"
+  },
+  {
+   "doi": "10.3390/buildings15142516",
+   "theme": "biophilic design",
+   "journal": "Buildings",
+   "year": 2025,
+   "citedBy": 83,
+   "host": "www.mdpi.com",
+   "pdfSha": "7095045ea8141a81e3369c5c"
+  },
+  {
+   "doi": "10.1108/jcre-10-2015-0028",
+   "theme": "daylight office",
+   "journal": "Journal of Corporate Real Estate",
+   "year": 2016,
+   "citedBy": 314,
+   "host": "repository.tudelft.nl",
+   "pdfSha": "c54ca73228e4ad2969c30fd2"
+  },
+  {
+   "doi": "10.3390/ijerph17093219",
+   "theme": "daylight office",
+   "journal": "International Journal of Environmental Research and Public Health",
+   "year": 2020,
+   "citedBy": 173,
+   "host": "www.mdpi.com",
+   "pdfSha": "ec3806bc927eadbcf88ee55f"
+  },
+  {
+   "doi": "10.1177/1477153519826003",
+   "theme": "daylight office",
+   "journal": "Lighting Research & Technology",
+   "year": 2019,
+   "citedBy": 173,
+   "host": "research.dial.uclouvain.be",
+   "pdfSha": "8ed51904255f0f85bf846617"
+  },
+  {
+   "doi": "10.3390/buildings5020560",
+   "theme": "daylight office",
+   "journal": "Buildings",
+   "year": 2015,
+   "citedBy": 159,
+   "host": "www.mdpi.com",
+   "pdfSha": "b871e26dc365466e47eace3e"
+  },
+  {
+   "doi": "10.1016/j.enbuild.2012.10.057",
+   "theme": "daylight office",
+   "journal": "Energy and Buildings",
+   "year": 2013,
+   "citedBy": 159,
+   "host": "www.osti.gov",
+   "pdfSha": "fd6eb9679b868bab484ff830"
+  },
+  {
+   "doi": "10.1016/j.buildenv.2013.03.015",
+   "theme": "daylight office",
+   "journal": "Building and Environment",
+   "year": 2013,
+   "citedBy": 156,
+   "host": "infoscience.epfl.ch",
+   "pdfSha": "475173de3fdc4cbdd79b6a44"
+  },
+  {
+   "doi": "10.1016/j.buildenv.2018.05.005",
+   "theme": "daylight office",
+   "journal": "Building and Environment",
+   "year": 2018,
+   "citedBy": 150,
+   "host": "escholarship.org",
+   "pdfSha": "cdf96064d980836b7afb818a"
+  },
+  {
+   "doi": "10.1016/j.enbuild.2017.07.046",
+   "theme": "daylight office",
+   "journal": "Energy and Buildings",
+   "year": 2017,
+   "citedBy": 148,
+   "host": "corpus.ulaval.ca",
+   "pdfSha": "59fa76f1fcbab61650fc9607"
+  },
+  {
+   "doi": "10.1016/j.enbuild.2014.02.016",
+   "theme": "daylight office",
+   "journal": "Energy and Buildings",
+   "year": 2014,
+   "citedBy": 130,
+   "host": "pure.tue.nl",
+   "pdfSha": "8fc58407dc45527969f3c193"
+  },
+  {
+   "doi": "10.1080/09613218.2019.1710098",
+   "theme": "open-plan office",
+   "journal": "Building Research & Information",
+   "year": 2020,
+   "citedBy": 359,
+   "host": "repository.tudelft.nl",
+   "pdfSha": "2f8585bbe4ccb008d81986dc"
+  },
+  {
+   "doi": "10.1177/1477153507086279",
+   "theme": "open-plan office",
+   "journal": "Lighting Research & Technology",
+   "year": 2008,
+   "citedBy": 322,
+   "host": "nrc-publications.canada.ca",
+   "pdfSha": "dd98818a7d45983ced8b0cd3"
+  },
+  {
+   "doi": "10.1080/09613210802710298",
+   "theme": "open-plan office",
+   "journal": "Building Research & Information",
+   "year": 2009,
+   "citedBy": 280,
+   "host": "nrc-publications.canada.ca",
+   "pdfSha": "fcca5b7a392e6df1b84c1037"
+  },
+  {
+   "doi": "10.1080/09613218.2014.1003176",
+   "theme": "open-plan office",
+   "journal": "Building Research & Information",
+   "year": 2015,
+   "citedBy": 209,
+   "host": "nrc-publications.canada.ca",
+   "pdfSha": "faf2b2ed758fe3c3a3ceec00"
+  },
+  {
+   "doi": "10.1108/jcre-11-2016-0037",
+   "theme": "open-plan office",
+   "journal": "Journal of Corporate Real Estate",
+   "year": 2017,
+   "citedBy": 185,
+   "host": "shura.shu.ac.uk",
+   "pdfSha": "e3aa022533a8e14fa725430b"
+  },
+  {
+   "doi": "10.3390/ijerph16020280",
+   "theme": "open-plan office",
+   "journal": "International Journal of Environmental Research and Public Health",
+   "year": 2019,
+   "citedBy": 144,
+   "host": "www.mdpi.com",
+   "pdfSha": "35e6bf8fbe6a26718cd3bef1"
+  },
+  {
+   "doi": "10.1016/j.enbuild.2014.03.035",
+   "theme": "open-plan office",
+   "journal": "Energy and Buildings",
+   "year": 2014,
+   "citedBy": 97,
+   "host": "escholarship.org",
+   "pdfSha": "ac65b76c0e37357e2bbbced3"
+  },
+  {
+   "doi": "10.1016/j.enbuild.2018.02.008",
+   "theme": "open-plan office",
+   "journal": "Energy and Buildings",
+   "year": 2018,
+   "citedBy": 93,
+   "host": "strathprints.strath.ac.uk",
+   "pdfSha": "c50212e87e10ecd3d9a8a8b3"
+  },
+  {
+   "doi": "10.1016/j.jobe.2019.100846",
+   "theme": "open-plan office",
+   "journal": "Journal of Building Engineering",
+   "year": 2019,
+   "citedBy": 84,
+   "host": "backend.orbit.dtu.dk",
+   "pdfSha": "3d2f1f37af8a4a8ce25ad06a"
+  },
+  {
+   "doi": "10.1111/j.1600-0668.2011.00719.x",
+   "theme": "thermal comfort office workers",
+   "journal": "Indoor Air",
+   "year": 2011,
+   "citedBy": 212,
+   "host": "www.osti.gov",
+   "pdfSha": "13d348c9ac8da3346c4ee341"
+  },
+  {
+   "doi": "10.1016/j.buildenv.2018.11.012",
+   "theme": "thermal comfort office workers",
+   "journal": "Building and Environment",
+   "year": 2018,
+   "citedBy": 179,
+   "host": "www.osti.gov",
+   "pdfSha": "3f6dd22fb6d92c7f38870e07"
+  },
+  {
+   "doi": "10.1111/j.1600-0668.2009.00592.x",
+   "theme": "thermal comfort office workers",
+   "journal": "Indoor Air",
+   "year": 2009,
+   "citedBy": 138,
+   "host": "www.osti.gov",
+   "pdfSha": "2f68ff5f87122b777fa8b067"
+  },
+  {
+   "doi": "10.1016/j.buildenv.2021.108182",
+   "theme": "thermal comfort office workers",
+   "journal": "Building and Environment",
+   "year": 2021,
+   "citedBy": 69,
+   "host": "infoscience.epfl.ch",
+   "pdfSha": "c5524d0d98ab249efeb63117"
+  },
+  {
+   "doi": "10.3390/buildings7020036",
+   "theme": "thermal comfort office workers",
+   "journal": "Buildings",
+   "year": 2017,
+   "citedBy": 53,
+   "host": "www.mdpi.com",
+   "pdfSha": "3b497ccb87556e71eed65889"
+  },
+  {
+   "doi": "10.1016/j.buildenv.2023.110836",
+   "theme": "thermal comfort office workers",
+   "journal": "Building and Environment",
+   "year": 2023,
+   "citedBy": 33,
+   "host": "www.research.unipd.it",
+   "pdfSha": "3dc80209080a35ad4f210957"
+  },
+  {
+   "doi": "10.1016/j.enbuild.2018.11.009",
+   "theme": "thermal comfort office workers",
+   "journal": "Energy and Buildings",
+   "year": 2018,
+   "citedBy": 29,
+   "host": "spectrum.library.concordia.ca",
+   "pdfSha": "d9bf276cee9cabf836cf05ee"
+  },
+  {
+   "doi": "10.3390/buildings14072072",
+   "theme": "thermal comfort office workers",
+   "journal": "Buildings",
+   "year": 2024,
+   "citedBy": 28,
+   "host": "www.mdpi.com",
+   "pdfSha": "95c54caa0e8b51b10fcd11e9"
+  },
+  {
+   "doi": "10.1016/j.buildenv.2018.03.046",
+   "theme": "thermal comfort office workers",
+   "journal": "Building and Environment",
+   "year": 2018,
+   "citedBy": 25,
+   "host": "backend.orbit.dtu.dk",
+   "pdfSha": "f4b750fc43f1219ae1c9312a"
+  },
+  {
+   "doi": "10.3390/su13020480",
+   "theme": "indoor air quality cognitive",
+   "journal": "Sustainability",
+   "year": 2021,
+   "citedBy": 263,
+   "host": "iris.unito.it",
+   "pdfSha": "6c7abdaedfe7d64b3ffee407"
+  },
+  {
+   "doi": "10.1016/j.enbuild.2021.110782",
+   "theme": "indoor air quality cognitive",
+   "journal": "Energy and Buildings",
+   "year": 2021,
+   "citedBy": 159,
+   "host": "iris.unito.it",
+   "pdfSha": "e2b005293e2fe4596a00fe4b"
+  },
+  {
+   "doi": "10.1016/j.buildenv.2024.111551",
+   "theme": "indoor air quality cognitive",
+   "journal": "Building and Environment",
+   "year": 2024,
+   "citedBy": 39,
+   "host": "scholar.colorado.edu",
+   "pdfSha": "1b72fa876560ae6db0215f59"
+  },
+  {
+   "doi": "10.1016/j.buildenv.2023.110967",
+   "theme": "indoor air quality cognitive",
+   "journal": "Building and Environment",
+   "year": 2023,
+   "citedBy": 38,
+   "host": "discovery.ucl.ac.uk",
+   "pdfSha": "344cca95299d847dcc0e22a9"
+  },
+  {
+   "doi": "10.3390/su142215042",
+   "theme": "indoor air quality cognitive",
+   "journal": "Sustainability",
+   "year": 2022,
+   "citedBy": 31,
+   "host": "www.mdpi.com",
+   "pdfSha": "4a80d094f45f3ec4f29b22d6"
+  },
+  {
+   "doi": "10.3390/buildings15162813",
+   "theme": "indoor air quality cognitive",
+   "journal": "Buildings",
+   "year": 2025,
+   "citedBy": 19,
+   "host": "www.mdpi.com",
+   "pdfSha": "970185fd237ac5f58be5fd5a"
+  },
+  {
+   "doi": "10.3390/buildings13051307",
+   "theme": "indoor air quality cognitive",
+   "journal": "Buildings",
+   "year": 2023,
+   "citedBy": 18,
+   "host": "www.mdpi.com",
+   "pdfSha": "e4e92744de9df69aa300cfbb"
+  },
+  {
+   "doi": "10.3390/buildings14061556",
+   "theme": "indoor air quality cognitive",
+   "journal": "Buildings",
+   "year": 2024,
+   "citedBy": 17,
+   "host": "www.mdpi.com",
+   "pdfSha": "5fc5ce9775f27c45ee647ffb"
+  },
+  {
+   "doi": "10.1080/09613218.2018.1448961",
+   "theme": "indoor air quality cognitive",
+   "journal": "Building Research & Information",
+   "year": 2018,
+   "citedBy": 14,
+   "host": "discovery.ucl.ac.uk",
+   "pdfSha": "54d11c6926f4b32b93ccffcf"
+  },
+  {
+   "doi": "10.1289/ehp.1509934",
+   "theme": "activity-based working",
+   "journal": "Environmental Health Perspectives",
+   "year": 2015,
+   "citedBy": 332,
+   "host": "pure.uva.nl",
+   "pdfSha": "0aa1715f2129384effe5e7ad"
+  },
+  {
+   "doi": "10.3390/su11071890",
+   "theme": "activity-based working",
+   "journal": "Sustainability",
+   "year": 2019,
+   "citedBy": 262,
+   "host": "www.mdpi.com",
+   "pdfSha": "de15f130bf7447d8f7a4718c"
+  },
+  {
+   "doi": "10.3390/su12062525",
+   "theme": "activity-based working",
+   "journal": "Sustainability",
+   "year": 2020,
+   "citedBy": 219,
+   "host": "www.mdpi.com",
+   "pdfSha": "05a3a91e91f819c54c0f4fe6"
+  },
+  {
+   "doi": "10.3389/fbuil.2020.00110",
+   "theme": "activity-based working",
+   "journal": "Frontiers in Built Environment",
+   "year": 2020,
+   "citedBy": 215,
+   "host": "www.frontiersin.org",
+   "pdfSha": "1d0ae728e5140da3370fd5f2"
+  },
+  {
+   "doi": "10.1080/01446193.2015.1077982",
+   "theme": "activity-based working",
+   "journal": "Construction Management and Economics",
+   "year": 2015,
+   "citedBy": 191,
+   "host": "centaur.reading.ac.uk",
+   "pdfSha": "46856b04920ff84faa9438df"
+  },
+  {
+   "doi": "10.3390/su16072732",
+   "theme": "activity-based working",
+   "journal": "Sustainability",
+   "year": 2024,
+   "citedBy": 171,
+   "host": "www.mdpi.com",
+   "pdfSha": "a4adc58f39252b719ed27a18"
+  },
+  {
+   "doi": "10.3390/buildings10060098",
+   "theme": "activity-based working",
+   "journal": "Buildings",
+   "year": 2020,
+   "citedBy": 165,
+   "host": "www.mdpi.com",
+   "pdfSha": "f2c9774262cc33121daf070e"
+  },
+  {
+   "doi": "10.3390/su14010127",
+   "theme": "activity-based working",
+   "journal": "Sustainability",
+   "year": 2021,
+   "citedBy": 164,
+   "host": "www.mdpi.com",
+   "pdfSha": "b21f76bd683fa190d32cdf85"
+  },
+  {
+   "doi": "10.3390/su13020864",
+   "theme": "activity-based working",
+   "journal": "Sustainability",
+   "year": 2021,
+   "citedBy": 160,
+   "host": "www.mdpi.com",
+   "pdfSha": "03a5134c8b0a12ece57d7a77"
+  },
+  {
+   "doi": "10.3390/su14010294",
+   "theme": "workplace design wellbeing",
+   "journal": "Sustainability",
+   "year": 2021,
+   "citedBy": 713,
+   "host": "www.mdpi.com",
+   "pdfSha": "d525f6fff18d199a82e8dc16"
+  },
+  {
+   "doi": "10.3390/ijerph16081449",
+   "theme": "workplace design wellbeing",
+   "journal": "International Journal of Environmental Research and Public Health",
+   "year": 2019,
+   "citedBy": 97,
+   "host": "www.mdpi.com",
+   "pdfSha": "79c9ec947e731e20bdfb3199"
+  },
+  {
+   "doi": "10.1108/14630011111170436",
+   "theme": "workplace design wellbeing",
+   "journal": "Journal of Corporate Real Estate",
+   "year": 2011,
+   "citedBy": 92,
+   "host": "knowledge.lancashire.ac.uk",
+   "pdfSha": "12ccd1a539455e1cc49ca80c"
+  },
+  {
+   "doi": "10.3390/buildings12040417",
+   "theme": "workplace design wellbeing",
+   "journal": "Buildings",
+   "year": 2022,
+   "citedBy": 69,
+   "host": "www.mdpi.com",
+   "pdfSha": "aef2253aecbfcd6d6ed9ca57"
+  },
+  {
+   "doi": "10.3390/su11184955",
+   "theme": "workplace design wellbeing",
+   "journal": "Sustainability",
+   "year": 2019,
+   "citedBy": 55,
+   "host": "www.mdpi.com",
+   "pdfSha": "2548c70487f3aa47fe73518b"
+  },
+  {
+   "doi": "10.3390/ijerph191710719",
+   "theme": "workplace design wellbeing",
+   "journal": "International Journal of Environmental Research and Public Health",
+   "year": 2022,
+   "citedBy": 50,
+   "host": "www.mdpi.com",
+   "pdfSha": "400aa87bd3d8fd3a71b61ad7"
+  },
+  {
+   "doi": "10.3390/buildings8100133",
+   "theme": "workplace design wellbeing",
+   "journal": "Buildings",
+   "year": 2018,
+   "citedBy": 48,
+   "host": "www.mdpi.com",
+   "pdfSha": "a500f7f435b3261d56b8330a"
+  },
+  {
+   "doi": "10.3390/su13168816",
+   "theme": "workplace design wellbeing",
+   "journal": "Sustainability",
+   "year": 2021,
+   "citedBy": 44,
+   "host": "www.mdpi.com",
+   "pdfSha": "fb6974890417dd09643a7ecb"
+  },
+  {
+   "doi": "10.3390/ijerph17186753",
+   "theme": "workplace design wellbeing",
+   "journal": "International Journal of Environmental Research and Public Health",
+   "year": 2020,
+   "citedBy": 41,
+   "host": "www.mdpi.com",
+   "pdfSha": "e542cf637d85447e27c61d94"
+  },
+  {
+   "doi": "10.3390/ijerph16183318",
+   "theme": "hospital design patient outcomes",
+   "journal": "International Journal of Environmental Research and Public Health",
+   "year": 2019,
+   "citedBy": 734,
+   "host": "www.mdpi.com",
+   "pdfSha": "a04628ab60abd9e3e4db34e8"
+  },
+  {
+   "doi": "10.3390/su12093834",
+   "theme": "hospital design patient outcomes",
+   "journal": "Sustainability",
+   "year": 2020,
+   "citedBy": 558,
+   "host": "www.mdpi.com",
+   "pdfSha": "8f4fab94ae087dfde82ae31e"
+  },
+  {
+   "doi": "10.3390/ijerph14091045",
+   "theme": "hospital design patient outcomes",
+   "journal": "International Journal of Environmental Research and Public Health",
+   "year": 2017,
+   "citedBy": 128,
+   "host": "www.mdpi.com",
+   "pdfSha": "8973418841020a5f6955862d"
+  },
+  {
+   "doi": "10.3390/ijerph18105368",
+   "theme": "hospital design patient outcomes",
+   "journal": "International Journal of Environmental Research and Public Health",
+   "year": 2021,
+   "citedBy": 121,
+   "host": "www.mdpi.com",
+   "pdfSha": "79c1d5cee5ce121426f9db69"
+  },
+  {
+   "doi": "10.3390/ijerph15112346",
+   "theme": "hospital design patient outcomes",
+   "journal": "International Journal of Environmental Research and Public Health",
+   "year": 2018,
+   "citedBy": 61,
+   "host": "www.mdpi.com",
+   "pdfSha": "f47cd52dc2493638dd3dcbcb"
+  },
+  {
+   "doi": "10.3390/ijerph14101123",
+   "theme": "hospital design patient outcomes",
+   "journal": "International Journal of Environmental Research and Public Health",
+   "year": 2017,
+   "citedBy": 60,
+   "host": "www.mdpi.com",
+   "pdfSha": "94ee726877c0e92325dc145c"
+  },
+  {
+   "doi": "10.3390/ijerph19148407",
+   "theme": "hospital design patient outcomes",
+   "journal": "International Journal of Environmental Research and Public Health",
+   "year": 2022,
+   "citedBy": 59,
+   "host": "www.mdpi.com",
+   "pdfSha": "3dce281891d543d1537a5860"
+  },
+  {
+   "doi": "10.3390/ijerph15102140",
+   "theme": "hospital design patient outcomes",
+   "journal": "International Journal of Environmental Research and Public Health",
+   "year": 2018,
+   "citedBy": 53,
+   "host": "www.mdpi.com",
+   "pdfSha": "95fd5f1ac5de43d13efe3018"
+  },
+  {
+   "doi": "10.3390/ijerph19020870",
+   "theme": "hospital design patient outcomes",
+   "journal": "International Journal of Environmental Research and Public Health",
+   "year": 2022,
+   "citedBy": 51,
+   "host": "www.mdpi.com",
+   "pdfSha": "e3256e74b7bf7a0a20a6af24"
+  },
+  {
+   "doi": "10.3390/su10113896",
+   "theme": "school building students performance",
+   "journal": "Sustainability",
+   "year": 2018,
+   "citedBy": 159,
+   "host": "www.mdpi.com",
+   "pdfSha": "fd80afecd4d3cad8d5949bce"
+  },
+  {
+   "doi": "10.1016/j.buildenv.2021.108345",
+   "theme": "school building students performance",
+   "journal": "Building and Environment",
+   "year": 2021,
+   "citedBy": 94,
+   "host": "ora.ox.ac.uk",
+   "pdfSha": "8a32229db5a72233bf184b13"
+  },
+  {
+   "doi": "10.3390/su9101708",
+   "theme": "school building students performance",
+   "journal": "Sustainability",
+   "year": 2017,
+   "citedBy": 79,
+   "host": "www.mdpi.com",
+   "pdfSha": "89a6a3beb2b8b37175f9cc62"
+  },
+  {
+   "doi": "10.3390/su12052020",
+   "theme": "school building students performance",
+   "journal": "Sustainability",
+   "year": 2020,
+   "citedBy": 60,
+   "host": "www.mdpi.com",
+   "pdfSha": "8b3d4425dc5a16d86b18c2fc"
+  },
+  {
+   "doi": "10.1016/j.enbuild.2017.03.058",
+   "theme": "school building students performance",
+   "journal": "Energy and Buildings",
+   "year": 2017,
+   "citedBy": 59,
+   "host": "re.public.polimi.it",
+   "pdfSha": "756563d4f2ab688fac694892"
+  },
+  {
+   "doi": "10.3390/su10061849",
+   "theme": "school building students performance",
+   "journal": "Sustainability",
+   "year": 2018,
+   "citedBy": 58,
+   "host": "www.mdpi.com",
+   "pdfSha": "604f3cd6ec3ea62ea3888c3e"
+  },
+  {
+   "doi": "10.3389/fbuil.2016.00003",
+   "theme": "school building students performance",
+   "journal": "Frontiers in Built Environment",
+   "year": 2016,
+   "citedBy": 45,
+   "host": "www.frontiersin.org",
+   "pdfSha": "962e673077973a4b38beba7f"
+  },
+  {
+   "doi": "10.1016/j.enbuild.2024.113891",
+   "theme": "school building students performance",
+   "journal": "Energy and Buildings",
+   "year": 2024,
+   "citedBy": 43,
+   "host": "publikationen.bibliothek.kit.edu",
+   "pdfSha": "f6647f851ecf87aafb19f6f7"
+  },
+  {
+   "doi": "10.3390/buildings14051296",
+   "theme": "school building students performance",
+   "journal": "Buildings",
+   "year": 2024,
+   "citedBy": 42,
+   "host": "www.mdpi.com",
+   "pdfSha": "ca20cdda539d289009818b4a"
+  },
+  {
+   "doi": "10.1016/j.autcon.2010.09.016",
+   "theme": "construction productivity",
+   "journal": "Automation in Construction",
+   "year": 2010,
+   "citedBy": 801,
+   "host": "eprints.hud.ac.uk",
+   "pdfSha": "37abc4b00f36a86e8909a580"
+  },
+  {
+   "doi": "10.3390/ijerph18041559",
+   "theme": "construction productivity",
+   "journal": "International Journal of Environmental Research and Public Health",
+   "year": 2021,
+   "citedBy": 501,
+   "host": "www.mdpi.com",
+   "pdfSha": "e9b6189c34285fe364673b45"
+  },
+  {
+   "doi": "10.3390/su15118699",
+   "theme": "construction productivity",
+   "journal": "Sustainability",
+   "year": 2023,
+   "citedBy": 309,
+   "host": "www.mdpi.com",
+   "pdfSha": "b4265cdf7788bc7df78b0241"
+  },
+  {
+   "doi": "10.3390/su12176772",
+   "theme": "construction productivity",
+   "journal": "Sustainability",
+   "year": 2020,
+   "citedBy": 225,
+   "host": "www.mdpi.com",
+   "pdfSha": "13f0efbd7d62bb887abc2ea0"
+  },
+  {
+   "doi": "10.3390/buildings10120245",
+   "theme": "construction productivity",
+   "journal": "Buildings",
+   "year": 2020,
+   "citedBy": 219,
+   "host": "www.mdpi.com",
+   "pdfSha": "4876eed02d542283abdd3b42"
+  },
+  {
+   "doi": "10.3390/su151310462",
+   "theme": "construction productivity",
+   "journal": "Sustainability",
+   "year": 2023,
+   "citedBy": 209,
+   "host": "www.mdpi.com",
+   "pdfSha": "119a863dc1c682ada7f13ca9"
+  },
+  {
+   "doi": "10.3390/buildings9010015",
+   "theme": "construction productivity",
+   "journal": "Buildings",
+   "year": 2019,
+   "citedBy": 203,
+   "host": "www.mdpi.com",
+   "pdfSha": "8bbb64e7c018c98e559a05d8"
+  },
+  {
+   "doi": "10.3389/fbuil.2022.834671",
+   "theme": "construction productivity",
+   "journal": "Frontiers in Built Environment",
+   "year": 2022,
+   "citedBy": 192,
+   "host": "www.frontiersin.org",
+   "pdfSha": "a7eb8e0b083f5b9e0226020d"
+  },
+  {
+   "doi": "10.3390/buildings10120231",
+   "theme": "construction productivity",
+   "journal": "Buildings",
+   "year": 2020,
+   "citedBy": 184,
+   "host": "www.mdpi.com",
+   "pdfSha": "ce240760872f251655ab7562"
+  },
+  {
+   "doi": "10.1016/j.autcon.2016.05.016",
+   "theme": "construction safety",
+   "journal": "Automation in Construction",
+   "year": 2016,
+   "citedBy": 462,
+   "host": "repository.library.noaa.gov",
+   "pdfSha": "5f3b2c8c5780b5e90306894a"
+  },
+  {
+   "doi": "10.1016/j.autcon.2015.11.001",
+   "theme": "construction safety",
+   "journal": "Automation in Construction",
+   "year": 2015,
+   "citedBy": 440,
+   "host": "repository.library.noaa.gov",
+   "pdfSha": "b541d7229266fe4396b7100e"
+  },
+  {
+   "doi": "10.1061/(asce)co.1943-7862.0000109",
+   "theme": "construction safety",
+   "journal": "Journal of Construction Engineering and Management",
+   "year": 2009,
+   "citedBy": 400,
+   "host": "ora.ox.ac.uk",
+   "pdfSha": "e12181a9351f6707675bea1d"
+  },
+  {
+   "doi": "10.3390/su8060558",
+   "theme": "construction safety",
+   "journal": "Sustainability",
+   "year": 2016,
+   "citedBy": 346,
+   "host": "www.mdpi.com",
+   "pdfSha": "fe70bee43e2975f1e95d49ad"
+  },
+  {
+   "doi": "10.1016/j.ssci.2016.04.008",
+   "theme": "construction safety",
+   "journal": "Safety Science",
+   "year": 2016,
+   "citedBy": 316,
+   "host": "eprints.hud.ac.uk",
+   "pdfSha": "30847f466390b4fdec2b7cb5"
+  },
+  {
+   "doi": "10.3390/ijerph17114110",
+   "theme": "construction safety",
+   "journal": "International Journal of Environmental Research and Public Health",
+   "year": 2020,
+   "citedBy": 295,
+   "host": "www.mdpi.com",
+   "pdfSha": "9cba72198e45a78db9401b0c"
+  },
+  {
+   "doi": "10.1016/j.ssci.2018.11.029",
+   "theme": "construction safety",
+   "journal": "Safety Science",
+   "year": 2018,
+   "citedBy": 287,
+   "host": "opus.lib.uts.edu.au",
+   "pdfSha": "7169488f51ccc48edddaadf5"
+  },
+  {
+   "doi": "10.3390/su12031088",
+   "theme": "construction safety",
+   "journal": "Sustainability",
+   "year": 2020,
+   "citedBy": 282,
+   "host": "www.mdpi.com",
+   "pdfSha": "1a5c9930ee35e8c8c1a33a60"
+  },
+  {
+   "doi": "10.1016/j.autcon.2020.103310",
+   "theme": "construction safety",
+   "journal": "Automation in Construction",
+   "year": 2020,
+   "citedBy": 275,
+   "host": "discovery.ucl.ac.uk",
+   "pdfSha": "ecd61fab7b028b0435e1a2f0"
+  },
+  {
+   "doi": "10.1061/(asce)co.1943-7862.0000203",
+   "theme": "building information modelling",
+   "journal": "Journal of Construction Engineering and Management",
+   "year": 2010,
+   "citedBy": 1159,
+   "host": "eprints.hud.ac.uk",
+   "pdfSha": "4382c22f1ab22200170c1931"
+  },
+  {
+   "doi": "10.1016/j.enbuild.2011.02.005",
+   "theme": "building information modelling",
+   "journal": "Energy and Buildings",
+   "year": 2011,
+   "citedBy": 966,
+   "host": "backend.orbit.dtu.dk",
+   "pdfSha": "dea7e9695d8ab144caa80c0b"
+  },
+  {
+   "doi": "10.1016/j.enbuild.2010.04.006",
+   "theme": "building information modelling",
+   "journal": "Energy and Buildings",
+   "year": 2010,
+   "citedBy": 719,
+   "host": "spectrum.library.concordia.ca",
+   "pdfSha": "b0f3b64cc641cc33e6500f7b"
+  },
+  {
+   "doi": "10.1016/j.autcon.2021.103838",
+   "theme": "building information modelling",
+   "journal": "Automation in Construction",
+   "year": 2021,
+   "citedBy": 670,
+   "host": "discovery.ucl.ac.uk",
+   "pdfSha": "66d4dcbae4d2f8d5ee799dbb"
+  },
+  {
+   "doi": "10.1016/j.autcon.2015.04.018",
+   "theme": "building information modelling",
+   "journal": "Automation in Construction",
+   "year": 2015,
+   "citedBy": 658,
+   "host": "research.tees.ac.uk",
+   "pdfSha": "b6d6fc30ff85584984ca54c2"
+  },
+  {
+   "doi": "10.3390/su13116348",
+   "theme": "building information modelling",
+   "journal": "Sustainability",
+   "year": 2021,
+   "citedBy": 545,
+   "host": "repository.tudelft.nl",
+   "pdfSha": "9c0a1ef9c177781c417ec066"
+  },
+  {
+   "doi": "10.1016/j.autcon.2010.02.010",
+   "theme": "building information modelling",
+   "journal": "Automation in Construction",
+   "year": 2010,
+   "citedBy": 499,
+   "host": "centaur.reading.ac.uk",
+   "pdfSha": "e91f726a948229d7ef729d1e"
+  },
+  {
+   "doi": "10.3390/su10124651",
+   "theme": "building information modelling",
+   "journal": "Sustainability",
+   "year": 2018,
+   "citedBy": 496,
+   "host": "www.mdpi.com",
+   "pdfSha": "af5c690d9d9f8742f68ad3f3"
+  },
+  {
+   "doi": "10.1016/j.autcon.2018.01.001",
+   "theme": "building information modelling",
+   "journal": "Automation in Construction",
+   "year": 2018,
+   "citedBy": 494,
+   "host": "ira.lib.polyu.edu.hk",
+   "pdfSha": "75f8ff5c2445ec327e79195d"
+  },
+  {
+   "doi": "10.3390/buildings2030245",
+   "theme": "cross-laminated timber",
+   "journal": "Buildings",
+   "year": 2012,
+   "citedBy": 298,
+   "host": "www.mdpi.com",
+   "pdfSha": "0a747a83e667373aea801a11"
+  },
+  {
+   "doi": "10.1016/j.buildenv.2018.04.041",
+   "theme": "cross-laminated timber",
+   "journal": "Building and Environment",
+   "year": 2018,
+   "citedBy": 200,
+   "host": "re.public.polimi.it",
+   "pdfSha": "d5b82da757595ab3da75739a"
+  },
+  {
+   "doi": "10.3390/su8101047",
+   "theme": "cross-laminated timber",
+   "journal": "Sustainability",
+   "year": 2016,
+   "citedBy": 173,
+   "host": "www.mdpi.com",
+   "pdfSha": "6cbd9ee11262843197125a43"
+  },
+  {
+   "doi": "10.3390/su12114708",
+   "theme": "cross-laminated timber",
+   "journal": "Sustainability",
+   "year": 2020,
+   "citedBy": 167,
+   "host": "www.mdpi.com",
+   "pdfSha": "f2eb36bd9778738bcc71c617"
+  },
+  {
+   "doi": "10.3390/su9081426",
+   "theme": "cross-laminated timber",
+   "journal": "Sustainability",
+   "year": 2017,
+   "citedBy": 151,
+   "host": "www.mdpi.com",
+   "pdfSha": "644006da9a586cd8da92ed24"
+  },
+  {
+   "doi": "10.3390/su11051278",
+   "theme": "cross-laminated timber",
+   "journal": "Sustainability",
+   "year": 2019,
+   "citedBy": 149,
+   "host": "www.mdpi.com",
+   "pdfSha": "9194a3df087406143e35eb8e"
+  },
+  {
+   "doi": "10.3390/su4102707",
+   "theme": "cross-laminated timber",
+   "journal": "Sustainability",
+   "year": 2012,
+   "citedBy": 130,
+   "host": "www.mdpi.com",
+   "pdfSha": "6c476c454807b38b16b122f9"
+  },
+  {
+   "doi": "10.3390/su14010144",
+   "theme": "cross-laminated timber",
+   "journal": "Sustainability",
+   "year": 2021,
+   "citedBy": 116,
+   "host": "www.mdpi.com",
+   "pdfSha": "516d6b0798fb7ca80891e81a"
+  },
+  {
+   "doi": "10.3390/su12124845",
+   "theme": "cross-laminated timber",
+   "journal": "Sustainability",
+   "year": 2020,
+   "citedBy": 101,
+   "host": "www.mdpi.com",
+   "pdfSha": "9a8e245503a0f5cd10a8e971"
+  },
+  {
+   "doi": "10.1080/09613218.2016.1086872",
+   "theme": "embodied carbon buildings",
+   "journal": "Building Research & Information",
+   "year": 2015,
+   "citedBy": 368,
+   "host": "eprints.whiterose.ac.uk",
+   "pdfSha": "2d791a0e2f87c42b05806164"
+  },
+  {
+   "doi": "10.1016/j.jclepro.2017.02.006",
+   "theme": "embodied carbon buildings",
+   "journal": "Journal of Cleaner Production",
+   "year": 2017,
+   "citedBy": 356,
+   "host": "www.repository.cam.ac.uk",
+   "pdfSha": "25f674c770fccc47cdc9f670"
+  },
+  {
+   "doi": "10.1016/j.jclepro.2019.04.156",
+   "theme": "embodied carbon buildings",
+   "journal": "Journal of Cleaner Production",
+   "year": 2019,
+   "citedBy": 333,
+   "host": "pure-oai.bham.ac.uk",
+   "pdfSha": "998694bb42539c7266abb9fc"
+  },
+  {
+   "doi": "10.3390/buildings7010005",
+   "theme": "embodied carbon buildings",
+   "journal": "Buildings",
+   "year": 2017,
+   "citedBy": 330,
+   "host": "www.mdpi.com",
+   "pdfSha": "b4cd8c7fb83cc4c14c1b60ec"
+  },
+  {
+   "doi": "10.1016/j.enbuild.2014.04.035",
+   "theme": "embodied carbon buildings",
+   "journal": "Energy and Buildings",
+   "year": 2014,
+   "citedBy": 264,
+   "host": "strathprints.strath.ac.uk",
+   "pdfSha": "df42bd7a3653eb7f39864afb"
+  },
+  {
+   "doi": "10.1016/j.buildenv.2021.108434",
+   "theme": "embodied carbon buildings",
+   "journal": "Building and Environment",
+   "year": 2021,
+   "citedBy": 243,
+   "host": "discovery.ucl.ac.uk",
+   "pdfSha": "8cb7d14442cdeb1ca5cee8e0"
+  },
+  {
+   "doi": "10.1016/j.jclepro.2020.122998",
+   "theme": "embodied carbon buildings",
+   "journal": "Journal of Cleaner Production",
+   "year": 2020,
+   "citedBy": 211,
+   "host": "vbn.aau.dk",
+   "pdfSha": "8222f69f56000af5b93c22b5"
+  },
+  {
+   "doi": "10.3390/su11195342",
+   "theme": "embodied carbon buildings",
+   "journal": "Sustainability",
+   "year": 2019,
+   "citedBy": 203,
+   "host": "www.mdpi.com",
+   "pdfSha": "1c115479ef4fd5dbcf18e74a"
+  },
+  {
+   "doi": "10.3390/su12062436",
+   "theme": "embodied carbon buildings",
+   "journal": "Sustainability",
+   "year": 2020,
+   "citedBy": 188,
+   "host": "www.mdpi.com",
+   "pdfSha": "512162437fa15564b14ac730"
+  },
+  {
+   "doi": "10.1016/j.buildenv.2021.108183",
+   "theme": "green building occupant satisfaction",
+   "journal": "Building and Environment",
+   "year": 2021,
+   "citedBy": 107,
+   "host": "infoscience.epfl.ch",
+   "pdfSha": "bc01545e1decc745dcee3cc5"
+  },
+  {
+   "doi": "10.3390/su10082890",
+   "theme": "green building occupant satisfaction",
+   "journal": "Sustainability",
+   "year": 2018,
+   "citedBy": 67,
+   "host": "www.mdpi.com",
+   "pdfSha": "199402893fe9676229831667"
+  },
+  {
+   "doi": "10.3390/buildings11120634",
+   "theme": "green building occupant satisfaction",
+   "journal": "Buildings",
+   "year": 2021,
+   "citedBy": 63,
+   "host": "www.mdpi.com",
+   "pdfSha": "f06078643d2a0d0271db6545"
+  },
+  {
+   "doi": "10.3390/ijerph20010554",
+   "theme": "green building occupant satisfaction",
+   "journal": "International Journal of Environmental Research and Public Health",
+   "year": 2022,
+   "citedBy": 36,
+   "host": "www.mdpi.com",
+   "pdfSha": "a07a2133610765d1a88cd96c"
+  },
+  {
+   "doi": "10.3390/buildings3030639",
+   "theme": "green building occupant satisfaction",
+   "journal": "Buildings",
+   "year": 2013,
+   "citedBy": 35,
+   "host": "www.mdpi.com",
+   "pdfSha": "ce17e2adf04139eaba6fd40e"
+  },
+  {
+   "doi": "10.3390/su12052109",
+   "theme": "green building occupant satisfaction",
+   "journal": "Sustainability",
+   "year": 2020,
+   "citedBy": 29,
+   "host": "www.mdpi.com",
+   "pdfSha": "5e82dcf00f188eb8b4604cd9"
+  },
+  {
+   "doi": "10.3390/buildings9010024",
+   "theme": "green building occupant satisfaction",
+   "journal": "Buildings",
+   "year": 2019,
+   "citedBy": 26,
+   "host": "www.mdpi.com",
+   "pdfSha": "11bd902972f03ac9fcb8161e"
+  },
+  {
+   "doi": "10.3390/buildings14072115",
+   "theme": "green building occupant satisfaction",
+   "journal": "Buildings",
+   "year": 2024,
+   "citedBy": 23,
+   "host": "www.mdpi.com",
+   "pdfSha": "0bfb00a8edab7ccbf65cd3fa"
+  },
+  {
+   "doi": "10.3390/buildings12091302",
+   "theme": "green building occupant satisfaction",
+   "journal": "Buildings",
+   "year": 2022,
+   "citedBy": 20,
+   "host": "www.mdpi.com",
+   "pdfSha": "da8971a2bef6c274bf93594c"
+  },
+  {
+   "doi": "10.3390/ijerph8114160",
+   "theme": "walkability health",
+   "journal": "International Journal of Environmental Research and Public Health",
+   "year": 2011,
+   "citedBy": 632,
+   "host": "www.mdpi.com",
+   "pdfSha": "76c8be85bd7dc5c2fc3da5f4"
+  },
+  {
+   "doi": "10.3390/su14159234",
+   "theme": "walkability health",
+   "journal": "Sustainability",
+   "year": 2022,
+   "citedBy": 542,
+   "host": "www.mdpi.com",
+   "pdfSha": "bede33bff48c42a79076e312"
+  },
+  {
+   "doi": "10.3389/fbuil.2021.721218",
+   "theme": "walkability health",
+   "journal": "Frontiers in Built Environment",
+   "year": 2021,
+   "citedBy": 403,
+   "host": "www.frontiersin.org",
+   "pdfSha": "25286e4735ab45233ed847f0"
+  },
+  {
+   "doi": "10.1289/ehp.1409466",
+   "theme": "walkability health",
+   "journal": "Environmental Health Perspectives",
+   "year": 2015,
+   "citedBy": 312,
+   "host": "academica-e.unavarra.es",
+   "pdfSha": "0068f43eaf8639384577d8ad"
+  },
+  {
+   "doi": "10.3390/ijerph16020229",
+   "theme": "walkability health",
+   "journal": "International Journal of Environmental Research and Public Health",
+   "year": 2019,
+   "citedBy": 209,
+   "host": "www.mdpi.com",
+   "pdfSha": "6a16db2dc14e62a1b5e9d690"
+  },
+  {
+   "doi": "10.3390/su12187360",
+   "theme": "walkability health",
+   "journal": "Sustainability",
+   "year": 2020,
+   "citedBy": 206,
+   "host": "repositorio-aberto.up.pt",
+   "pdfSha": "fd256e3fe11ba0e7735b4137"
+  }
+ ],
+ "unreachable": 121,
+ "unreachableByHost": {
+  "europepmc.org": 13,
+  "nottingham-repository.worktribe.com": 3,
+  "usir.salford.ac.uk": 3,
+  "www.sciencedirect.com": 40,
+  "eprints.qut.edu.au": 5,
+  "gcris.iyte.edu.tr": 1,
+  "www.theseus.fi": 1,
+  "onlinelibrary.wiley.com": 5,
+  "research.aalto.fi": 1,
+  "livrepository.liverpool.ac.uk": 3,
+  "researchportal.bath.ac.uk": 1,
+  "opus.bath.ac.uk": 1,
+  "upcommons.upc.edu": 1,
+  "nectar.northampton.ac.uk": 1,
+  "iris.unil.ch": 2,
+  "pubs.acs.org": 3,
+  "pmc.ncbi.nlm.nih.gov": 5,
+  "eprints.internano.org": 1,
+  "arrow.tudublin.ie": 1,
+  "gala.gre.ac.uk": 1,
+  "dr.ntu.edu.sg": 1,
+  "uwe-repository.worktribe.com": 4,
+  "orca.cardiff.ac.uk": 3,
+  "researchonline.federation.edu.au": 1,
+  "www.mdpi.com": 2,
+  "salford-repository.worktribe.com": 2,
+  "ndownloader.figshare.com": 1,
+  "napier-repository.worktribe.com": 4,
+  "oro.open.ac.uk": 3,
+  "repositori.udl.cat": 1,
+  "hal.science": 1,
+  "www.repository.cam.ac.uk": 1,
+  "eprints.uwe.ac.uk": 1,
+  "open.library.ubc.ca": 1
+ }
+}

@@ -145,23 +145,21 @@ export function scoreText(result) {
 }
 
 /**
- * The argument (claim-unit Part F), read two ways: how many key claims hold,
- * and, after GRADE, the weakest key claim, named. Replaces the 0–10 score on
- * the brief. PROVISIONAL — not ratified (templates).
+ * The argument (claim-unit Part F): how many key claims hold, with the weakest
+ * key claim named. Replaces the 0–10 score on the brief. PROVISIONAL — not
+ * ratified (templates).
  */
-const SHORT = {
-  holds: 'The argument holds: each key claim is stated no more strongly than its evidence supports.',
-  'one-step': 'The argument falls one step short at its weakest key claim, which says more than its evidence supports.',
-}
 export function argumentBox(result) {
   const a = result.argument
   if (!a) return null
   if (!a.eligible) return { score: 'No argument', summary: 'The document makes fewer than three claims, too few to read an argument from.', weakest: null, href: `${METHOD}#${ANCHORS.argument}` }
-  const steps = a.grade.weakestSteps
-  const weakest = result.claims.find((c) => c.k === a.grade.weakest.k)
+  const { supported: s, of: n } = a.share
+  const weakest = s < n ? result.claims.find((c) => c.k === a.weakest.k) : null
   return {
-    score: `${a.share.supported} of ${a.share.of} key claims hold`,
-    summary: SHORT[a.grade.level] || `The argument falls ${steps} steps short at its weakest key claim, which says far more than its evidence supports.`,
+    score: `${s} of ${n} key claims hold`,
+    summary: s === n ? 'Each key claim is stated no more strongly than its evidence supports.'
+      : s === 0 ? 'No key claim is stated within what its evidence supports.'
+        : `${s} of the ${n} key claims ${s === 1 ? 'is' : 'are'} stated within what ${s === 1 ? 'its' : 'their'} evidence supports.`,
     weakest: weakest ? weakest.text : null,
     href: `${METHOD}#${ANCHORS.argument}`,
   }

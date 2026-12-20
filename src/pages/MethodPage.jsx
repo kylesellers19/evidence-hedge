@@ -615,7 +615,7 @@ export default function MethodPage() {
             <strong>key claims</strong> by where they sit and what they do, never by whether they hold:
           </p>
           <ul>
-            <li><strong>Where a claim sits.</strong> In an abstract, an executive summary, highlights, key takeaways or findings, a summary or the conclusions; in the title block or the opening pages; or as the first claim under a heading.</li>
+            <li><strong>Where a claim sits.</strong> In an abstract, an executive summary, highlights, key takeaways or findings, or a summary; in the conclusions, a section looking ahead, closing thoughts or a section on what the findings mean; in the title block or the opening pages; or as the first claim under a heading. A document with no such heading is read by position instead: its opening and closing paragraphs count, though for less than a heading.</li>
             <li><strong>What a claim does.</strong> Reporting the document’s own result, reading meaning into it or giving advice counts toward being key. Describing a method counts against.</li>
             <li><strong>A figure or term from the title.</strong> A claim that repeats one counts toward being key.</li>
             <li><strong>How often it is said.</strong> Saying the same thing again only breaks ties.</li>
@@ -629,10 +629,9 @@ export default function MethodPage() {
           <p>
             A key claim <strong>holds</strong> as any claim does: it is stated no more firmly than its evidence
             allows, and it claims no more cause, or firmer advice, than the study behind it supports. Advice is held
-            to the second test only. The brief reads the argument two ways and shows both. The first counts the key
-            claims that hold (“3 of 8 key claims hold”). The second follows the rule clinical guideline panels use for
-            a body of evidence: an argument is as strong as its weakest key claim. The brief names that claim and
-            says whether the argument holds, falls one step short or falls two or more steps short.
+            to the second test only. The brief counts the key claims that hold (“3 of 8 key claims hold”) and
+            names the weakest of them, the one stated furthest beyond its evidence, so a reader knows where to
+            look first.
           </p>
           <p id={ANCHORS.background}>
             The <strong>background</strong> is every other claim. The brief gives the share of them that do not

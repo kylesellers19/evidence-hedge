@@ -17,9 +17,10 @@
 //
 // Part F, per document:
 //   · the argument: how many key claims (salience.js) clear their ceilings,
-//     under two rules reported side by side: share supported (s of N), and
-//     GRADE's weakest-outcome rule (Guyatt et al. 2008; 2011): the argument is
-//     as strong as its weakest key claim, which is named
+//     as share supported (s of N), with the weakest key claim named. Version 1
+//     also read GRADE's weakest-outcome rule (Guyatt et al. 2008; 2011); it
+//     failed 97% of the corpus and was dropped (Kyle, Dec. 19). The weakest key
+//     claim stays named, as a pointer, not a verdict.
 //   · the background: the share of the other claims that do not clear,
 //     labeled as context
 // No single number. The legacy 0–10 score (scoreDocument.js) is still computed
@@ -30,13 +31,7 @@
 import { detectMismatch } from '../detectMismatch.js'
 
 export const ARGUMENT = {
-  version: 1,
-  // GRADE levels by the weakest key claim's steps past its ceiling. PROVISIONAL — not ratified.
-  levels: [
-    { key: 'holds', label: 'holds', maxSteps: 0 },
-    { key: 'one-step', label: 'one step short', maxSteps: 1 },
-    { key: 'two-or-more', label: 'two or more steps short', maxSteps: Infinity },
-  ],
+  version: 2,
 }
 
 /**
@@ -98,7 +93,6 @@ export function consistencyOf(units, claims, evidence) {
   return { singletons, disagree: disagree.length, at: disagree.slice(0, 10) }
 }
 
-const levelOf = (steps) => ARGUMENT.levels.find((l) => steps <= l.maxSteps)
 // The weakest key claim: the furthest past its ceiling; among those that clear,
 // the least room; then the more salient.
 const weaker = (a, b) => b.shortfall - a.shortfall || (a.margin ?? Infinity) - (b.margin ?? Infinity) || a.rank - b.rank
@@ -118,13 +112,11 @@ export function argumentOf(salience, evidence) {
   const n = keyClaims.length
   const supported = keyClaims.filter((c) => c.supported).length
   const weakest = [...keyClaims].sort(weaker)[0]
-  const level = levelOf(weakest.shortfall)
   return {
     version: ARGUMENT.version, eligible: true,
-    // Rule 1: share supported.
     share: { supported, of: n, value: supported / n },
-    // Rule 2: GRADE's weakest key claim.
-    grade: { holds: supported === n, level: level.key, label: level.label, weakestSteps: weakest.shortfall, weakest: { id: weakest.id, k: weakest.canonical, rank: weakest.rank } },
+    // The weakest key claim, named: a pointer, not a verdict.
+    weakest: { id: weakest.id, k: weakest.canonical, rank: weakest.rank, steps: weakest.shortfall },
     keyClaims,
   }
 }

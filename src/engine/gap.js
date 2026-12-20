@@ -152,7 +152,10 @@ export function buildGap(result, { reading = 'primary', unattributed = 'own', he
         }
         if (s.source !== 'none' && !(s.source === 'own-study' && status === 'no_own_study')) uncitedNoStudy = false
         const v = u.sort === 'prescriptive' ? cl.advice : cl.claim
-        if (v > ceiling) { ceiling = v; best = { ...s, ceiling: v, k: c.k } }
+        // On a tie with nothing, a determined own study is named: a model's
+        // claim about the world is past what the model can show (a label
+        // only; the gap is the same: gap-score's D25, design-ceilings D12).
+        if (v > ceiling || (v === ceiling && best?.source === 'none' && s.source === 'own-study' && status === 'determined')) { ceiling = v; best = { ...s, ceiling: v, k: c.k } }
       }
     }
     const axis = asserted.axis

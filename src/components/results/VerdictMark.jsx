@@ -6,11 +6,12 @@ import { METHOD, ANCHORS } from './briefTop.js'
 
 // The verdict mark — the landing sphere carried onto the results page as the
 // product's visual throughline. Its SIZE and COLOR INTENSITY (+ coherence)
-// encode how much of the document holds: the share of all its claims that
-// hold (Kyle, Dec. 20, 2026; before, the share of its key claims, and before
-// that the 0–10 score), annotated with a technical-drawing bracket, leader
-// line, and a text box carrying the count, the argument underneath, and the
-// weakest key claim named.
+// encode a value from 0 to 1: from the gap score (gap-score Part E), how close
+// the furthest key claim stays to what its evidence could show (1 less its
+// gap over the scale's largest); before, the share of all claims that hold
+// (Dec. 20, 2026), the share of key claims, and the 0–10 score. Annotated with
+// a technical-drawing bracket, leader line, and a text box carrying the score,
+// its summary, and the furthest key claim named. ParticleMark is unchanged.
 //
 // PROVISIONAL visual constants — surface in the completion report.
 const SIZE_MIN = 96
@@ -48,7 +49,7 @@ export default function VerdictMark({ whole, box, rubricId }) {
   const lift = Math.round(size * bracketLift(drawn))
 
   return (
-    <section className="flex flex-col items-center text-center mb-10" aria-label="How much of it holds">
+    <section className="flex flex-col items-center text-center mb-10" aria-label={box.ariaLabel || 'How much of it holds'}>
       <ParticleMark
         size={size}
         hue={hue}
@@ -98,7 +99,7 @@ export default function VerdictMark({ whole, box, rubricId }) {
         </p>
         {box.weakest && (
           <p className="font-sans text-[13px] text-gray-900 leading-snug mt-2 text-left">
-            <span className="text-muted">Weakest key claim: </span>“{box.weakest}”
+            <span className="text-muted">{box.weakestLabel || 'Weakest key claim'}: </span>“{box.weakest}”
           </p>
         )}
       </div>

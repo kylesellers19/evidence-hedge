@@ -18,6 +18,7 @@ import { GENRE_LABELS, PROVENANCE_LABELS, roleText } from '../../src/components/
 import { textHash } from './units.mjs'
 import { buildEvidenceSection, VERDICTS, LEVEL_LABELS, SECTION_TITLE } from '../../src/engine/evidenceSection.js'
 import { briefTop, leftOutText } from '../../src/components/results/briefTop.js'
+import { keyClaimLine, distributionOf, stepsWords } from '../../src/engine/gapCopy.js'
 
 // Copied from src/components/results/DocumentProfile.jsx (not exported there).
 const REGISTER_LABELS = {
@@ -73,6 +74,21 @@ export function briefOf(run) {
       weakestKeyClaim: top.verdictBox?.weakest ? textHash(top.verdictBox.weakest) : null,
     },
     verdict: summary.verdict,
+    // The gap (gap-score Part E): the headline, the furthest claim it quotes
+    // (hashed), the design line, the count sentence as a description, and
+    // the gap section's lines.
+    gap: result.gap ? {
+      headline: top.headline,
+      headlineClaim: top.headlineClaim ? textHash(top.headlineClaim) : null,
+      design: top.design,
+      countLine: top.counts,
+      status: result.gap.status,
+      why: result.gap.why,
+      worst: result.gap.worst ? stepsWords(result.gap.worst.gap) : null,
+      median: result.gap.median == null ? null : stepsWords(result.gap.median),
+      keyClaims: result.gap.keyGaps.map((k) => ({ rank: k.rank, claim: textHash(result.claims.find((c) => c.k === k.canonical)?.text || ''), line: keyClaimLine(k) })),
+      distribution: distributionOf(result.gap).map((d) => `${d.axis} ${d.label}: ${d.n}`),
+    } : null,
     counts: { claimsWeighed: top.stats.claims, readAsStrong: top.stats.strong, flagged: top.stats.flagged, unsupported: top.stats.unsupported, overconfident: top.stats.overconfident, overreach: top.stats.overreach, twoFlags: top.stats.twoFlags, serious: top.stats.serious, moderate: top.stats.moderate, minor: top.stats.minor },
     countsNotes: { levels: top.levels, breakdown: top.breakdown, scoreLine: top.scoreLine },
     evidenceSection: evidenceSectionOf(result, rubric, run.loaded?.pages || null),

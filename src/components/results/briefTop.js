@@ -16,6 +16,7 @@
 
 import { getRubric } from '../../rubrics/index.js'
 import { READ_AS } from '../../engine/scoreDocument.js'
+import { gapHeadline, gapBox, designLine, DISCLAIMER } from '../../engine/gapCopy.js'
 
 export const METHOD = '/method'
 export const scoreAnchor = (display) => `score-${display}`
@@ -31,6 +32,8 @@ export const ANCHORS = {
   scale: 'scale',
   argument: 'argument',
   background: 'background',
+  gap: 'gap',
+  designs: 'study-designs',
   flag: (key) => `flag-${key}`,
   level: (key) => `severity-${key}`,
   signal: (id) => `signal-${id}`,
@@ -247,21 +250,54 @@ export function notCountedText(result) {
   return `Not counted: ${adviceClaims(p.advice)}`
 }
 
+/**
+ * The top box from the gap (gap-score Part E): the worst key claim's distance
+ * as the score, the median beside it, the share of claims that hold as a
+ * description only, and the furthest claim named. It never says whether a
+ * claim is true (gapCopy.js). PROVISIONAL — not ratified (template).
+ */
+export function gapVerdictBox(result) {
+  const b = gapBox(result.gap, result.argument?.eligible ? result.whole : null)
+  if (!b) return null
+  // The furthest claim is quoted under the headline, so the box doesn't repeat it.
+  const w = result.gap.worst
+  // The share inside the box counts claims without the advice left out of it;
+  // above EXCLUDED_SHARE_PROMINENCE the box says so (brief-headline Part C).
+  const x = boxCarriesLeftOut(result) ? excludedShare(result) : null
+  return {
+    score: b.score, summary: b.summary, weakest: null, href: `${METHOD}#${ANCHORS.gap}`,
+    leftOut: x ? { lead: 'Not counted', rest: leftOutRest(x.advice, x.total) } : null,
+    ariaLabel: 'How far its claims go past their evidence',
+    // The mark's value: how close the furthest key claim stays, 1 less its gap
+    // over its scale's largest; none when the gap can't be read.
+    mark: w ? 1 - w.gap / w.max : null,
+  }
+}
+
 /** Every string at the top of the brief, as the page shows it. */
 export function briefTop(result, rubric) {
   const reading = readingOf(rubric, result.posture)
   const s = result.documentScore
   const st = claimStatsOf(result)
+  const gap = result.gap || null
+  const worst = gap?.worst?.gap > 0 ? result.claims.find((c) => c.k === gap.worst.canonical) : null
   return {
     kicker: 'Evidence brief',
     readAs: reading.readAs,
     heldTo: reading.heldTo,
-    headline: result.summary.verdict,
+    // The headline states the worst gap in words and names the design that
+    // sets it; the claim is quoted under it (gap-score Part E). The count
+    // sentence stays as a description in the stats row (counts).
+    headline: gap ? gapHeadline(gap, { noun: reading.noun, gateHeadline: result.summary.verdict }) : result.summary.verdict,
+    headlineClaim: worst ? worst.text : null,
+    counts: gap && !/speaks from experience/.test(result.summary.verdict) ? result.summary.verdict : null,
+    design: gap ? designLine(gap) : null,
+    disclaimer: gap ? DISCLAIMER : null,
     dek: s?.genreNote || null,
-    // The share of all claims that hold leads, the argument underneath (Kyle,
-    // Dec. 20); the 0–10 score stays in the result, unread here, for The
-    // List's write path until Part G.
-    verdictBox: argumentBox(result),
+    // The worst gap leads (gap-score Part D); the share of claims that hold
+    // stays as a description inside the box. The 0–10 score stays in the
+    // result, unread here, for The List's write path until Part G.
+    verdictBox: gap ? gapVerdictBox(result) : argumentBox(result),
     stats: st,
     levels: levelsText(st),
     breakdown: breakdownText(st),

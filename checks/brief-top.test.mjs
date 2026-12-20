@@ -36,6 +36,7 @@ import { loadFixture, FIXTURES } from './lib/fixtures.mjs'
 import { routeDocument } from '../src/rubrics/route.js'
 import { judgmentFor } from '../src/rubrics/index.js'
 import { analyze } from '../src/engine/analyze.js'
+import { gapBox } from '../src/engine/gapCopy.js'
 import { briefTop, argumentBox, statsOf, ANCHORS, scoreAnchor, standardAnchor, EXCLUDED_SHARE_PROMINENCE, excludedShare, notCountedParts } from '../src/components/results/briefTop.js'
 import { RUBRIC_ORDER, getRubric, HYBRIDS } from '../src/rubrics/index.js'
 import { FLAG_ORDER } from '../src/engine/patterns.js'
@@ -47,7 +48,9 @@ const log = (label, pass, extra = '') => { if (!pass) ok = false; console.log(`$
 // ── 1. reconciliation ────────────────────────────────────────────────────────
 function reconciles(top) {
   const st = top.stats
-  const h = top.headline
+  // The count sentence: the headline before the gap score, a description in
+  // the stats row since (top.counts; gap-score Part E).
+  const h = top.counts ?? top.headline
   const sum = st.unsupported + st.overconfident + st.overreach - st.twoFlags === st.flagged
   let head
   if (/no expert claims|speaks from experience/.test(h)) head = st.flagged === 0
@@ -95,7 +98,12 @@ function scoreFollows(result) {
 // EXCLUDED_SHARE_PROMINENCE the box names the advice itself and the line goes.
 function leadFollows(result, top) {
   const st = top.stats, n = result.summary.claimCounts
-  const box = !result.argument.eligible || st.claims === 0 || top.verdictBox.score === `${st.claims - st.flagged} of ${st.claims} claims hold`
+  // The box leads with the worst gap (design-ceilings Part H, from gap-score
+  // Part E); the share of claims that hold stays in it as a description,
+  // counting the row's claims, and above EXCLUDED_SHARE_PROMINENCE it says
+  // what that count leaves out (brief-headline Part C).
+  const g = gapBox(result.gap, result.argument.eligible ? result.whole : null)
+  const box = top.verdictBox.score === g.score && (!result.argument.eligible || st.claims === 0 || top.verdictBox.summary.includes(`${st.claims - st.flagged} of ${st.claims} ${st.claims === 1 ? 'claim stays' : 'claims stay'} within what their evidence shows`))
   const inBox = !!(result.argument.eligible && st.claims && n.adviceNoStudy && n.adviceNoStudy / (st.claims + n.adviceNoStudy) > EXCLUDED_SHARE_PROMINENCE)
   const advice = inBox
     ? top.scoreLine === null && top.verdictBox.leftOut?.rest === `${n.adviceNoStudy} of its ${st.claims + n.adviceNoStudy} claims, which recommend action, citing nothing, in a document that reports no study of its own.`

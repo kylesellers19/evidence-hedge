@@ -26,6 +26,9 @@ import { PROVENANCE_LABELS, ROLE_META, DESIGN_LABELS } from '../components/genre
 import { engine_commit as BENCH_ENGINE, generated as BENCH_DATE, metrics as BENCH } from '../../checks/reports/benchmark-af3c2e7.json'
 import { apDate } from '../list/entry.js'
 import { ANCHORS, scoreAnchor, standardAnchor, EXCLUDED_SHARE_PROMINENCE } from '../components/results/briefTop.js'
+import { DISCLAIMER, DESIGN_NAMES, SCALE_LINES, stepsWords } from '../engine/gapCopy.js'
+import { PERMITS } from '../engine/design/ceilings.js'
+import { UNKNOWN_TARGET_DISCOUNT } from '../engine/design/targets.js'
 import SCALE from './method-scale.json'
 
 /**
@@ -609,14 +612,66 @@ export default function MethodPage() {
           <SignalTable table={rubrics.length + 1} caption="Checks hybrids add" ids={HYBRID_AUDITS} />
           <SignalTable table={rubrics.length + 2} caption="Checks every document gets" ids={EVERY_DOCUMENT} />
 
+          {/* ── The gap (gap-score Part E) ─────────────────────────────────── */}
+          <h2 id={ANCHORS.gap}>How far each claim goes past its evidence</h2>
+          <p>
+            A brief leads with one distance: how far the furthest of a document’s key claims goes past the
+            strongest thing its evidence could show. The headline says it in words, names the kind of study that
+            sets the limit, and quotes the claim. Under it the brief gives every key claim’s distance, the median
+            beside the furthest, and every claim the document makes counted by distance.
+          </p>
+          <p><strong>{DISCLAIMER}</strong> A claim can go far past what its study shows and still turn out to hold;
+            another can stay inside it and not. The distance is about the evidence a document puts behind a claim,
+            nothing else.</p>
+          <p>
+            Claims are read on one scale and advice on another, each a step apart. A claim with nothing behind it
+            starts a step below a finding, and advice with nothing behind it a step below a suggestion.
+          </p>
+          <ol>{SCALE_LINES.claim.map((l) => <li key={l}>{l}</li>)}</ol>
+          <ol>{SCALE_LINES.advice.map((l) => <li key={l}>{l}</li>)}</ol>
+          <p>
+            The distance is the step a claim asserts less the step its evidence permits, never below none. A
+            cause on a one-time survey, which can show a link, is two steps past; a cause with nothing behind it
+            is four. What sets the limit:
+          </p>
+          <ul>
+            <li><strong>Its own study,</strong> for a claim it makes from its own work: its own result, its reading of it, its advice, or a claim tied to its own data. A sentence that names no source, in a document with a study of its own, is read as resting on that study. Where it reports more than one study, a claim tied to none of them is held to the weakest.</li>
+            <li><strong>A cited source,</strong> by the kind of study it is: named in the citing sentence (“a randomized trial found”), or fixed by the reference itself (a review journal, a “workplace survey”). A cited study is read at the most it could show, since its own text is not read here.</li>
+            <li><strong>A source of unstated design</strong> counts for {stepsWords(UNKNOWN_TARGET_DISCOUNT)} less than a link: less than a known study, more than nothing. The publisher’s own earlier work counts the same, however it was done.</li>
+            <li><strong>Nothing behind it</strong> permits nothing.</li>
+          </ul>
+          <p id={ANCHORS.designs}>What each kind of study can show:</p>
+          <ul className="eh-design-list">
+            {Object.entries(PERMITS).map(([cls, p]) => (
+              <li key={cls}>
+                <strong>{DESIGN_NAMES[cls].plain}.</strong>{' '}
+                {typeof p === 'string' ? cap(p) + '.' : Object.entries(p).map(([k, v]) => `${{ 'with-assumption': 'With the assumption its comparison rests on stated', 'without-assumption': 'Without it', 'with-controls': 'Saying what it controlled for', 'without-controls': 'Without', model: 'About the model', world: 'About the world', unstated: 'Not saying which designs it reviewed' }[k]}: ${v}.`).join(' ')}
+                {cls === 'review_synthesis' && ' Saying which it reviewed: what the strongest of them can show.'}
+              </li>
+            ))}
+            <li><strong>{DESIGN_NAMES.design_undetermined.plain}.</strong> A document that reports work of its own and never says clearly how it was done has no distance at all: the brief says it can’t be measured, and why.</li>
+          </ul>
+          <p>
+            The design is read from the document’s method sentences: its own abstract and methods section, and
+            sentences that frame its own study. Sentences that only describe a method are left out of every count.
+            So are documents that speak from experience, and documents with fewer than three claims.
+          </p>
+          <p className="eh-note">
+            Every value here is provisional. Where two readings are defensible, both are computed and the brief
+            shows the one that says less about the document: a sentence that names no source rests on the
+            document’s own study rather than on nothing, and a claim with nothing behind it is one step past what
+            it asserts rather than at the far end of the scale.
+          </p>
+
           {/* ── 10 ────────────────────────────────────────────────────────── */}
           <h2 id="argument">How much of it holds, and the argument</h2>
           <p>
-            A brief leads with how many of a document’s claims hold (“41 of 96 claims hold”). A claim said
+            A brief also says how many of a document’s claims hold (“41 of 96 claims stay within what their
+            evidence shows”), as a description beside the distance, not as its verdict. A claim said
             several ways counts once: it takes the best evidence any of its wordings cites, and the firmest
             wording any of them uses. A claim <strong>holds</strong> when it is stated no more firmly than its
             evidence allows, and claims no more cause, or firmer advice, than the study behind it supports.
-            Advice is held to the second test only. The headline above the box counts the same claims, from
+            Advice is held to the second test only. The line under the headline counts the same claims, from
             the other side: so many of them say more than their evidence shows.
           </p>
           <p>

@@ -154,6 +154,6 @@ export const PERMITS = {
   cross_sectional_survey: 'that two things go together; not that anything changed over time, and not that one thing causes another',
   case_single_site: 'what happened in that case; nothing about others like it',
   simulation_model: { model: 'what the model shows, given its inputs', world: 'nothing about the world on its own' },
-  review_synthesis: { unstated: 'that two things go together, since it does not say which designs it reviewed' },
+  review_synthesis: { unstated: 'that two things go together' },
   no_own_study: 'nothing on its own: each claim needs a source',
 }

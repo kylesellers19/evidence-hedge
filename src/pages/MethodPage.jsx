@@ -200,6 +200,7 @@ export default function MethodPage() {
               <li><a href="#flags">When a claim outruns its evidence</a></li>
               <li><a href="#design">What the study design can carry</a></li>
               <li><a href="#signals">Checks on the whole document</a></li>
+              <li><a href="#argument">The argument and the background</a></li>
               <li><a href="#score">From flags to a score</a></li>
               <li><a href="#numbers">The numbers on a brief</a></li>
               <li><a href="#scale">What makes a 1 through a 10</a></li>
@@ -608,6 +609,41 @@ export default function MethodPage() {
           <SignalTable table={rubrics.length + 2} caption="Checks every document gets" ids={EVERY_DOCUMENT} />
 
           {/* ── 10 ────────────────────────────────────────────────────────── */}
+          <h2 id="argument">The argument and the background</h2>
+          <p>
+            A brief reads a document’s argument: the claims it rests on. It picks between three and twelve{' '}
+            <strong>key claims</strong> by where they sit and what they do, never by whether they hold:
+          </p>
+          <ul>
+            <li><strong>Where a claim sits.</strong> In an abstract, an executive summary, highlights, key takeaways or findings, a summary or the conclusions; in the title block or the opening pages; or as the first claim under a heading.</li>
+            <li><strong>What a claim does.</strong> Reporting the document’s own result, reading meaning into it or giving advice counts toward being key. Describing a method counts against.</li>
+            <li><strong>A figure or term from the title.</strong> A claim that repeats one counts toward being key.</li>
+            <li><strong>How often it is said.</strong> Saying the same thing again only breaks ties.</li>
+          </ul>
+          <p>
+            A claim said several ways counts once: it takes the best evidence any of its wordings cites, and the
+            firmest wording any of them uses. When fewer than three claims score high enough, the next in line
+            make up three, and the brief says so. A document with fewer than three claims has no argument to read.
+            The brief gives the reason for each key claim in words.
+          </p>
+          <p>
+            A key claim <strong>holds</strong> as any claim does: it is stated no more firmly than its evidence
+            allows, and it claims no more cause, or firmer advice, than the study behind it supports. Advice is held
+            to the second test only. The brief reads the argument two ways and shows both. The first counts the key
+            claims that hold (“3 of 8 key claims hold”). The second follows the rule clinical guideline panels use for
+            a body of evidence: an argument is as strong as its weakest key claim. The brief names that claim and
+            says whether the argument holds, falls one step short or falls two or more steps short.
+          </p>
+          <p id={ANCHORS.background}>
+            The <strong>background</strong> is every other claim. The brief gives the share of them that do not
+            hold, as context: it shows how a document writes, not how strong its case is.
+          </p>
+          <p className="eh-note">
+            The brief shows no single score. The 0–10 score below is how the reports already on The List were
+            read, and it stays there until they are read again under the argument. Every rule in this section is
+            provisional, and none has yet been checked against people’s own picks of a document’s key claims.
+          </p>
+
           <h2 id="score">From flags to a score</h2>
           <p>
             The score is the share of a document’s claims that hold, on a scale of {W.MAX}. A claim{' '}

@@ -63,9 +63,12 @@ export function briefOf(run) {
       heldTo: top.heldTo,
       draft: !!rubric.stub,
       dek: top.dek,
-      score: top.verdictBox.score,
-      scoreHref: top.verdictBox.href,
-      verdictBox: top.verdictBox.summary,
+      // The argument box (claim-unit Part F): the count, the weakest key claim
+      // read after GRADE, and that claim, hashed (it is the document's text).
+      score: top.verdictBox?.score ?? null,
+      scoreHref: top.verdictBox?.href ?? null,
+      verdictBox: top.verdictBox?.summary ?? null,
+      weakestKeyClaim: top.verdictBox?.weakest ? textHash(top.verdictBox.weakest) : null,
     },
     verdict: summary.verdict,
     counts: { claimsWeighed: top.stats.claims, readAsStrong: top.stats.strong, flagged: top.stats.flagged, unsupported: top.stats.unsupported, overconfident: top.stats.overconfident, overreach: top.stats.overreach, twoFlags: top.stats.twoFlags, serious: top.stats.serious, moderate: top.stats.moderate, minor: top.stats.minor },

@@ -1,13 +1,14 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import ParticleMark from '../ParticleMark.jsx'
-import { METHOD, scoreAnchor } from './briefTop.js'
 import { accentFor } from '../../rubrics/accents.js'
 
 // The verdict mark — the landing sphere carried onto the results page as the
 // product's visual throughline. Its SIZE and COLOR INTENSITY (+ coherence)
-// encode the document's overall quality, annotated with a technical-drawing
-// bracket, leader line, and a text box carrying the score and one-line summary.
+// encode how much of the document's argument holds (the share of its key
+// claims that hold, claim-unit Part F; it encoded the 0–10 score before),
+// annotated with a technical-drawing bracket, leader line, and a text box
+// carrying the argument read both ways: the count, and the weakest key claim.
 //
 // PROVISIONAL visual constants — surface in the completion report.
 const SIZE_MIN = 96
@@ -23,19 +24,19 @@ const drawnDiameter = (coherence) => Math.min(1, 0.6 + 0.35 * Math.pow(1 - coher
 // 0.06 × size of air; a dispersed cloud fills the canvas and leaves none.
 const bracketLift = (diameter) => Math.max(0, (1 - diameter) / 2 - 0.06)
 
-// Score → visual mapping. Quality NEVER introduces a new hue; it only
+// Share → visual mapping. Quality NEVER introduces a new hue; it only
 // desaturates (intensity) and disperses (coherence) the rubric's OWN color.
 // If a different mapping is ratified later, only these three lines change:
-const markSize = (score) => SIZE_MIN + ((score - 1) / 9) * (SIZE_MAX - SIZE_MIN) // 1→96px, 10→220px
-const markIntensity = (score) => (score - 1) / 9                                  // 1→0 (gray), 10→1 (full hue)
-const markCoherence = (score) => (score - 1) / 9                                  // 1→0 (dispersed), 10→1 (lattice)
+const markSize = (share) => SIZE_MIN + share * (SIZE_MAX - SIZE_MIN) // none hold → 96px, all → 220px
+const markIntensity = (share) => share                                 // none → 0 (gray), all → 1 (full hue)
+const markCoherence = (share) => share                                 // none → 0 (dispersed), all → 1 (lattice)
 
-// A document with no claims has no score: the smallest mark, no hue, and
-// neither gathered nor scattered.
+// A document with too few claims for an argument: the smallest mark, no hue,
+// and neither gathered nor scattered.
 const UNSCORED_COHERENCE = 0.5
 
-export default function VerdictMark({ score, rubricId }) {
-  const s = score.score
+export default function VerdictMark({ argument, box, rubricId }) {
+  const s = argument?.eligible ? argument.share.value : null
   const scored = s != null
   const size = Math.round(scored ? markSize(s) : SIZE_MIN)
   const hue = accentFor(rubricId)
@@ -45,7 +46,7 @@ export default function VerdictMark({ score, rubricId }) {
   const lift = Math.round(size * bracketLift(drawn))
 
   return (
-    <section className="flex flex-col items-center text-center mb-10" aria-label="Overall quality">
+    <section className="flex flex-col items-center text-center mb-10" aria-label="The argument">
       <ParticleMark
         size={size}
         hue={hue}
@@ -80,17 +81,18 @@ export default function VerdictMark({ score, rubricId }) {
         className="bg-white border border-border px-5 py-3"
         style={{ maxWidth: 320 }}
       >
-        <div className="font-serif font-bold text-2xl text-gray-900 leading-none tabular-nums">
-          {scored ? (
-            // The number links to what that score means (Method, "What makes a 1 through a 10").
-            <Link className="eh-score-link" to={`${METHOD}#${scoreAnchor(score.display)}`} aria-label={`Score ${score.display} of 10: what a ${score.display} means`}>
-              {score.display} / 10
-            </Link>
-          ) : 'No score'}
+        <div className="font-serif font-bold text-2xl text-gray-900 leading-tight tabular-nums">
+          {/* The count links to how the argument is read (Method, "The argument and the background"). */}
+          <Link className="eh-score-link" to={box.href}>{box.score}</Link>
         </div>
         <p className="font-sans text-[13px] text-muted leading-snug mt-2">
-          {score.summary}
+          {box.summary}
         </p>
+        {box.weakest && (
+          <p className="font-sans text-[13px] text-gray-900 leading-snug mt-2 text-left">
+            <span className="text-muted">Weakest key claim: </span>“{box.weakest}”
+          </p>
+        )}
       </div>
     </section>
   )

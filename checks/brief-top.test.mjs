@@ -11,12 +11,15 @@
 //      every gold-corpus document and Fixture C, and on every row of the latest
 //      corpus-audit ledger that records the new top (checks/data/audit/, when
 //      present; it is gitignored).
-//   2. Every rendered score links to /method#score-N for its N: the verdict
-//      mark, rendered to markup for every score; The List and the add-to-list
-//      panel, read from source.
+//   2. The verdict mark shows the argument (claim-unit Part F), never a 0–10
+//      score, and links it to /method#argument, rendered to markup for every
+//      share of key claims that hold and for a document with no argument.
+//      Every score The List and the add-to-list panel still print links to
+//      /method#score-N for its N, read from source (until Part G).
 //   3. Every anchor a brief links to exists on the Method page, rendered to
-//      markup: #score-1 … #score-10, the count labels, each flag type, each
-//      document signal any standard or hybrid can raise, each standard.
+//      markup: #argument and #background, #score-1 … #score-10, the count
+//      labels, each flag type, each document signal any standard or hybrid can
+//      raise, each standard.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { readFileSync, readdirSync, existsSync, mkdirSync, rmSync } from 'node:fs'
@@ -28,7 +31,7 @@ import { loadFixture, FIXTURES } from './lib/fixtures.mjs'
 import { routeDocument } from '../src/rubrics/route.js'
 import { judgmentFor } from '../src/rubrics/index.js'
 import { analyze } from '../src/engine/analyze.js'
-import { briefTop, ANCHORS, scoreAnchor, standardAnchor } from '../src/components/results/briefTop.js'
+import { briefTop, argumentBox, ANCHORS, scoreAnchor, standardAnchor } from '../src/components/results/briefTop.js'
 import { RUBRIC_ORDER, getRubric, HYBRIDS } from '../src/rubrics/index.js'
 import { FLAG_ORDER } from '../src/engine/patterns.js'
 import { LEVELS } from '../src/engine/severity.js'
@@ -130,21 +133,22 @@ const { renderMark, renderMethod } = await bundle(`
   import VerdictMark from './src/components/results/VerdictMark.jsx'
   import MethodPage from './src/pages/MethodPage.jsx'
   const wrap = (el) => renderToStaticMarkup(React.createElement(MemoryRouter, null, el))
-  export const renderMark = (score) => wrap(React.createElement(VerdictMark, { score, rubricId: 'corporate' }))
+  export const renderMark = (argument, box) => wrap(React.createElement(VerdictMark, { argument, box, rubricId: 'corporate' }))
   export const renderMethod = () => wrap(React.createElement(MethodPage))
 `, 'render')
 
-// ── 2. every rendered score links to its definition ─────────────────────────
+// ── 2. the verdict mark shows the argument and links it ─────────────────────
 const markBad = []
-for (let s = 1; s <= 10; s += 0.1) {
-  const score = Math.round(s * 10) / 10
-  const display = Math.round(score)
-  const html = renderMark({ score, display, band: 'mixed', summary: 'x' })
-  if (!html.includes(`href="/method#score-${display}"`)) markBad.push(score)
+for (let n = 3; n <= 12; n++) for (let k = 0; k <= n; k++) {
+  const argument = { eligible: true, share: { supported: k, of: n, value: k / n }, grade: { level: k === n ? 'holds' : 'one-step', weakestSteps: k === n ? 0 : 1, weakest: { k: 0, rank: 1 } } }
+  const box = argumentBox({ argument, claims: [{ k: 0, text: 'A claim.' }] })
+  const html = renderMark(argument, box)
+  if (!html.includes('href="/method#argument"') || !html.includes(`${k} of ${n} key claims hold`) || /\/ 10|method#score-/.test(html)) markBad.push(`${k}/${n}`)
 }
-log('the verdict mark links every score 1.0 to 10.0 to /method#score-N for its shown N', markBad.length === 0, markBad.slice(0, 5).join(', '))
-const unscored = renderMark({ score: null, display: null, band: 'unscored', summary: 'x' })
-log('no score, no score link', !/method#score-/.test(unscored))
+log('the verdict mark shows "k of n key claims hold" for every share, links it to /method#argument, and shows no score', markBad.length === 0, markBad.slice(0, 5).join(', '))
+const none = { eligible: false, keyClaims: [] }
+const unscored = renderMark(none, argumentBox({ argument: none, claims: [] }))
+log('no argument: says so, links to /method#argument, shows no score', unscored.includes('No argument') && unscored.includes('href="/method#argument"') && !/method#score-|\/ 10/.test(unscored))
 
 // The List and the add-to-list panel: every place a score is printed links.
 const SOURCES = ['src/pages/ListPage.jsx', 'src/components/results/AddToList.jsx']
@@ -161,6 +165,7 @@ const method = renderMethod()
 const ids = new Set([...method.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))
 const dup = [...method.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]).filter((id, i, all) => all.indexOf(id) !== i)
 log('Method has #score-1 through #score-10', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].every((n) => ids.has(scoreAnchor(n))), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter((n) => !ids.has(scoreAnchor(n))).join(' '))
+log('Method has #argument and #background', ids.has(ANCHORS.argument) && ids.has(ANCHORS.background))
 const counts = [ANCHORS.readAs, ANCHORS.claims, ANCHORS.strong, ANCHORS.flagged, ANCHORS.strictest]
 log('Method has an anchor for every count label', counts.every((a) => ids.has(a)), counts.filter((a) => !ids.has(a)).join(' '))
 log('Method has an anchor for every flag type', FLAG_ORDER.every((k) => ids.has(ANCHORS.flag(k))), FLAG_ORDER.filter((k) => !ids.has(ANCHORS.flag(k))).join(' '))

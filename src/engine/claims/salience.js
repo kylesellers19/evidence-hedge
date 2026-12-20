@@ -150,5 +150,5 @@ function reasonFor(r) {
   const bits = [...where, `it ${FUNCTION_WORDS[p.function] || FUNCTION_WORDS.other}`]
   if (r.statements > 1) bits.push(`it is stated ${r.statements} times`)
   const text = bits.length > 1 ? `${bits.slice(0, -1).join('; ')}; and ${bits[bits.length - 1]}` : bits[0]
-  return `${text[0].toUpperCase()}${text.slice(1)}.${r.filled ? ' It falls below the selection score and is included to reach the floor of three key claims.' : ''}`
+  return `${text[0].toUpperCase()}${text.slice(1)}.${r.filled ? ' It scores below the line for a key claim, and is included so the argument has three key claims.' : ''}`
 }

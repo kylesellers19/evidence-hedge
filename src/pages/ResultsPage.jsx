@@ -12,7 +12,7 @@ import RubricProvenance from '../components/results/RubricProvenance.jsx'
 import VerdictMark from '../components/results/VerdictMark.jsx'
 import AddToList from '../components/results/AddToList.jsx'
 import EvidenceSection from '../components/results/EvidenceSection.jsx'
-import { briefTop, statsLabels, levelParts, scoreParts, METHOD, ANCHORS, standardAnchor } from '../components/results/briefTop.js'
+import { briefTop, statsLabels, levelParts, backgroundParts, METHOD, ANCHORS, standardAnchor } from '../components/results/briefTop.js'
 
 // The one-page evidence brief — a standalone editorial report, three layers
 // top to bottom, serving three readers at once (with how it was judged — the
@@ -34,7 +34,7 @@ export default function ResultsPage() {
   // Every string at the top of the brief, from the confirmed rubric (briefTop.js).
   const top = briefTop(result, rubric)
   const st = top.stats
-  const parts = scoreParts(result)
+  const bg = backgroundParts(result)
   const L = statsLabels(st)
   const lv = levelParts(st)
   const toMethod = (anchor) => `${METHOD}#${anchor}`
@@ -55,8 +55,8 @@ export default function ResultsPage() {
       </button>
 
       {/* ── Verdict mark — the top layer: the quality-encoding sphere ────── */}
-      {result.documentScore && (
-        <VerdictMark score={result.documentScore} rubricId={standard.id} />
+      {top.verdictBox && (
+        <VerdictMark argument={result.argument} box={top.verdictBox} rubricId={standard.id} />
       )}
 
       {/* ── Kicker, then the title block: what it was read as and the standard
@@ -113,12 +113,10 @@ export default function ResultsPage() {
             {st.twoFlags > 0 && <> ({st.twoFlags} {st.twoFlags === 1 ? 'claim has' : 'claims have'} two flags)</>}.
           </p>
         )}
-        {parts && (
+        {bg && (
           <p className="eh-stats-note">
-            {parts.holding} of {parts.claims} claims <Link to={toMethod(ANCHORS.scale)}>hold</Link>, which gives{' '}
-            {Number.isInteger(parts.base) ? `${parts.base}.0` : parts.base} of 10
-            {parts.less ? `, less ${parts.less} for ${parts.less === 1 ? 'a problem' : 'problems'} with the document as a whole` : ''}
-            {parts.floored ? '; the scale stops at 1' : ''}.
+            <Link to={toMethod(ANCHORS.background)}>Context</Link>, not part of the argument: {bg.notClear} of the {bg.claims} other{' '}
+            {bg.claims === 1 ? 'claim' : 'claims'} ({bg.pct}%) {bg.notClear === 1 ? 'does' : 'do'} not hold.
           </p>
         )}
       </div>

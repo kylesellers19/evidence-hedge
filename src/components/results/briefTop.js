@@ -29,6 +29,8 @@ export const ANCHORS = {
   flagged: 'flagged',
   strictest: 'strictest-setting',
   scale: 'scale',
+  argument: 'argument',
+  background: 'background',
   flag: (key) => `flag-${key}`,
   level: (key) => `severity-${key}`,
   signal: (id) => `signal-${id}`,
@@ -142,6 +144,41 @@ export function scoreText(result) {
   return `${p.holding} of ${p.claims} claims hold, which gives ${one(p.base)} of 10${less}${p.floored ? '; the scale stops at 1' : ''}.`
 }
 
+/**
+ * The argument (claim-unit Part F), read two ways: how many key claims hold,
+ * and, after GRADE, the weakest key claim, named. Replaces the 0–10 score on
+ * the brief. PROVISIONAL — not ratified (templates).
+ */
+const SHORT = {
+  holds: 'The argument holds: each key claim is stated no more strongly than its evidence supports.',
+  'one-step': 'The argument falls one step short at its weakest key claim, which says more than its evidence supports.',
+}
+export function argumentBox(result) {
+  const a = result.argument
+  if (!a) return null
+  if (!a.eligible) return { score: 'No argument', summary: 'The document makes fewer than three claims, too few to read an argument from.', weakest: null, href: `${METHOD}#${ANCHORS.argument}` }
+  const steps = a.grade.weakestSteps
+  const weakest = result.claims.find((c) => c.k === a.grade.weakest.k)
+  return {
+    score: `${a.share.supported} of ${a.share.of} key claims hold`,
+    summary: SHORT[a.grade.level] || `The argument falls ${steps} steps short at its weakest key claim, which says far more than its evidence supports.`,
+    weakest: weakest ? weakest.text : null,
+    href: `${METHOD}#${ANCHORS.argument}`,
+  }
+}
+
+/** The background: the claims outside the argument, as context. PROVISIONAL — not ratified (template). */
+export function backgroundParts(result) {
+  const b = result.background
+  if (!b || !result.argument?.eligible || !b.claims) return null
+  return { notClear: b.notClear, claims: b.claims, pct: Math.round((100 * b.notClear) / b.claims) }
+}
+export function backgroundText(result) {
+  const p = backgroundParts(result)
+  if (!p) return null
+  return `Context, not part of the argument: ${p.notClear} of the ${p.claims} other ${plural(p.claims, 'claim', 'claims')} (${p.pct}%) ${plural(p.notClear, 'does', 'do')} not hold.`
+}
+
 /** Every string at the top of the brief, as the page shows it. */
 export function briefTop(result, rubric) {
   const reading = readingOf(rubric, result.posture)
@@ -153,10 +190,12 @@ export function briefTop(result, rubric) {
     heldTo: reading.heldTo,
     headline: result.summary.verdict,
     dek: s?.genreNote || null,
-    verdictBox: { score: s && s.score != null ? `${s.display} / 10` : 'No score', summary: s?.summary || null, href: s && s.score != null ? `${METHOD}#${scoreAnchor(s.display)}` : null },
+    // The argument replaces the 0–10 score (claim-unit Part F); the score stays
+    // in the result, unread here, for The List's write path until Part G.
+    verdictBox: argumentBox(result),
     stats: st,
     levels: levelsText(st),
     breakdown: breakdownText(st),
-    scoreLine: scoreText(result),
+    scoreLine: backgroundText(result),
   }
 }

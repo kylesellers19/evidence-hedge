@@ -115,3 +115,66 @@ create policy "Anyone can add to The List"
   with check (origin = 'reader' and published_precision = 'day' and published_on is not null
     and ((unsupported is null and overconfident is null and overreach is null)
       or (unsupported is not null and overconfident is not null and overreach is not null)));
+
+-- ── Version 4 (Dec. 2026): the argument, replacing the score ─────────────────
+-- WRITTEN, NOT RUN. Written Dec. 19, 2026 for the claim-unit change set's
+-- Part G, which re-reads every entry and restamps it; run it then, with the
+-- restamp, and not before. Safe to run again.
+--
+-- The brief no longer shows a 0–10 score (claim-unit Part F). It reads a
+-- document's argument, its three to twelve key claims, two ways: how many of
+-- them hold (key_claims_hold of key_claims), and, after GRADE, how far its
+-- weakest key claim falls short (argument_level, argument_steps). The other
+-- claims are the background, shown as context. score stays as a legacy column:
+-- the entries already on The List keep theirs until the restamp, and an entry
+-- added after it may leave it empty. argument_version names the salience
+-- config and argument version that read the entry (src/engine/claims/), since
+-- key claims are only comparable within one. A document with fewer than three
+-- claims has no argument: all five argument columns stay empty.
+
+alter table public.list_entries alter column score drop not null;
+comment on column public.list_entries.score is
+  'Legacy 0–10 score, retired from the brief by claim-unit Part F (Dec. 2026); kept for entries read before the restamp.';
+
+alter table public.list_entries add column if not exists key_claims integer
+  check (key_claims is null or key_claims between 3 and 12);
+alter table public.list_entries add column if not exists key_claims_hold integer
+  check (key_claims_hold is null or key_claims_hold >= 0);
+alter table public.list_entries add column if not exists argument_level text
+  check (argument_level is null or argument_level in ('holds', 'one-step', 'two-or-more'));
+alter table public.list_entries add column if not exists argument_steps integer
+  check (argument_steps is null or argument_steps >= 0);
+alter table public.list_entries add column if not exists argument_version text
+  check (argument_version is null or argument_version ~ '^[0-9a-f]{12}/[0-9]+$');
+alter table public.list_entries add column if not exists background_claims integer
+  check (background_claims is null or background_claims >= 0);
+alter table public.list_entries add column if not exists background_not_hold integer
+  check (background_not_hold is null or background_not_hold >= 0);
+
+-- All of the argument or none of it, and its parts consistent: the weakest key
+-- claim holds exactly when every key claim does.
+alter table public.list_entries drop constraint if exists list_entries_argument;
+alter table public.list_entries add constraint list_entries_argument check (
+  (key_claims is null and key_claims_hold is null and argument_level is null and argument_steps is null and argument_version is null
+    and background_claims is null and background_not_hold is null)
+  or (key_claims is not null and key_claims_hold is not null and argument_level is not null and argument_steps is not null and argument_version is not null
+    and background_claims is not null and background_not_hold is not null
+    and key_claims_hold <= key_claims
+    and background_not_hold <= background_claims
+    and (argument_level = 'holds') = (key_claims_hold = key_claims)
+    and (argument_level = 'holds') = (argument_steps = 0)
+    and (argument_level <> 'one-step' or argument_steps = 1)
+    and (argument_level <> 'two-or-more' or argument_steps >= 2)));
+
+-- An entry carries a score or an argument (or both, until the restamp).
+alter table public.list_entries drop constraint if exists list_entries_score_or_argument;
+alter table public.list_entries add constraint list_entries_score_or_argument check (
+  score is not null or key_claims is not null or claims < 3);
+
+drop policy if exists "Anyone can add to The List" on public.list_entries;
+create policy "Anyone can add to The List"
+  on public.list_entries for insert
+  to anon, authenticated
+  with check (origin = 'reader' and published_precision = 'day' and published_on is not null
+    and ((unsupported is null and overconfident is null and overreach is null)
+      or (unsupported is not null and overconfident is not null and overreach is not null)));

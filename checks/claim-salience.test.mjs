@@ -24,6 +24,8 @@ import { SALIENCE, SALIENCE_CONFIG, salienceView } from '../src/engine/claims/sa
 import { ARGUMENT } from '../src/engine/claims/argument.js'
 import { sentenceHash } from '../src/engine/claims/identity.js'
 
+// docs/evidence-section.md: words never shown to readers.
+const BANNED = /\b(?:reach(?:es)?|carr(?:y|ies)|rung|tier|ground|grade|ceiling|posture|outruns?)\b/i
 const TARGET = join(ROOT, 'checks', 'targets', 'salience.json')
 const write = process.argv.includes('--write')
 const failures = []
@@ -57,7 +59,8 @@ for (const d of benchmarkDocs()) {
   if (a.eligible && (a.keyClaims.length < SALIENCE.floor || a.keyClaims.length > SALIENCE.cap)) fail(`${d.id}: ${a.keyClaims.length} key claims, outside ${SALIENCE.floor}–${SALIENCE.cap}`)
   for (const k of a.keyClaims) {
     if (!k.reason || k.reason.length < 20) fail(`${d.id}: key claim ${k.rank} gives no reason`)
-    if (k.filled && !/floor of three/.test(k.reason)) fail(`${d.id}: key claim ${k.rank} filled to the floor without saying so`)
+    if (BANNED.test(k.reason)) fail(`${d.id}: key claim ${k.rank}'s reason uses a word readers never see: ${k.reason}`)
+    if (k.filled && !/so the argument has three key claims/.test(k.reason)) fail(`${d.id}: key claim ${k.rank} filled to the floor without saying so`)
   }
   const text = (k) => sentenceHash(r.claims.find((c) => c.k === k).text)
   got.documents[d.id] = a.eligible

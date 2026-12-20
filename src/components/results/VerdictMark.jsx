@@ -2,6 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import ParticleMark from '../ParticleMark.jsx'
 import { accentFor } from '../../rubrics/accents.js'
+import { METHOD, ANCHORS } from './briefTop.js'
 
 // The verdict mark — the landing sphere carried onto the results page as the
 // product's visual throughline. Its SIZE and COLOR INTENSITY (+ coherence)
@@ -86,6 +87,12 @@ export default function VerdictMark({ whole, box, rubricId }) {
           {/* The count links to how claims and the argument are read (Method). */}
           <Link className="eh-score-link" to={box.href}>{box.score}</Link>
         </div>
+        {/* Above EXCLUDED_SHARE_PROMINENCE, what the count leaves out (briefTop.js). */}
+        {box.leftOut && (
+          <p className="font-sans text-[13px] text-gray-900 leading-snug mt-2">
+            <Link className="eh-score-link" to={`${METHOD}#${ANCHORS.background}`}>{box.leftOut.lead}</Link>: {box.leftOut.rest}
+          </p>
+        )}
         <p className="font-sans text-[13px] text-muted leading-snug mt-2">
           {box.summary}
         </p>

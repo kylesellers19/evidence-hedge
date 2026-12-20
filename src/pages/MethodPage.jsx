@@ -25,7 +25,7 @@ import { MIN_LINK_WORDS } from '../ingest/validateText.js'
 import { PROVENANCE_LABELS, ROLE_META, DESIGN_LABELS } from '../components/genre/labels.js'
 import { engine_commit as BENCH_ENGINE, generated as BENCH_DATE, metrics as BENCH } from '../../checks/reports/benchmark-af3c2e7.json'
 import { apDate } from '../list/entry.js'
-import { ANCHORS, scoreAnchor, standardAnchor } from '../components/results/briefTop.js'
+import { ANCHORS, scoreAnchor, standardAnchor, EXCLUDED_SHARE_PROMINENCE } from '../components/results/briefTop.js'
 import SCALE from './method-scale.json'
 
 /**
@@ -642,7 +642,9 @@ export default function MethodPage() {
             Advice in a document that reports no study of its own, and cites no source for it, neither holds nor
             fails. There is no study for it to go beyond, and nothing behind it either. The brief leaves it out of
             the count and says so (“Not counted: 12 claims recommend action, citing nothing, in a document that reports
-            no study of its own”).
+            no study of its own”). When that advice is more than {Math.round(EXCLUDED_SHARE_PROMINENCE * 100)}% of the
+            claims the count could take in, the box under the mark says so itself (“Not counted: 30 of its 70
+            claims”), so a count of part of the document is not read as all of it.
           </p>
           <p className="eh-note">
             The 0–10 score below is how the reports already on The List were read, and it stays there until they

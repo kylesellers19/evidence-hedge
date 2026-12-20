@@ -84,6 +84,28 @@ Paper minus firm-report share with no support attached: **−18.6 points [−23.
 - **B-P3.** Key claims change in a minority of documents: under 30% of documents with an argument get a different key set.
 - **B-P4.** Peer papers' rate moves less than firm reports' (their furniture is mostly author blocks ahead of a headed abstract, which salience reads by heading).
 
+### Part B re-measure: reading (run dc-B, engine 8a5614d; report `checks/reports/design-ceilings/chrome-leak-dc-B.json`)
+
+Shard 5 ran out of memory on the ferry report (D9). After the layout fix (71b55fb) its remainder ran on that commit. To check that rows from the two commits can be pooled, 60 documents shard 5 had already measured on 8a5614d were measured again on 71b55fb: all 60 rows are identical apart from the engine field. The tree was dirty only in `design/targets.js`, `gap.js` and the runner, none of which the measure imports. Status: 1,873 ok, 21 empty, 3 not English, 3 missing.
+
+| | Before (bh-D, brief-headline head) | After (dc-B, furniture out first) |
+|---|---|---|
+| Key claims beside or in furniture, all | 439 of 7,569, **5.80%** [5.16, 6.48] | 441 of 7,574, **5.82%** [5.19, 6.51] |
+| AEC | 428 of 7,499, 5.71% | 430 of 7,502, 5.73% |
+| Peer papers | 74 of 1,002, 7.39% [5.77, 9.06] | 77 of 1,002, 7.68% [5.96, 9.50] |
+| Documents with a leak | 18.1% | 18.2% |
+| All claims | 4.0% | 4.0% |
+
+Intervals are document-level bootstraps (mulberry32, seed 20261220, 2,000 resamples).
+
+**The rate did not move: 5.8% before and after, still above CHROME_LEAK_MAX 0.02, which stays untuned.** Cutting furniture before position changed the key set in 60 of 1,850 AEC documents (3.2%) and 5 of 150 papers (3.3%). The measure counts a key claim beside furniture in the original order (D7), and the key claims it counts are body sentences that sit next to a removed line. They are where they are because of their own position (a first paragraph after a title, a section lead after a caption), not because furniture raised them. The leaking key claims by the removed neighbour's rule (now recorded per claim): title line 156, caption 61, correspondence 42, call to action 36, affiliation 29, copyright 22, contents line 19, contributors 18, boilerplate 7, self-description 5, navigation 2, byline 2. This is the floor that position-only selection has, as the prompt expected; a selection that reads content and not only position would be needed to go lower.
+
+By document type (≥ 10 documents), after (before): firm research 5.1% (5.2%), corporate 5.5% (5.3%), research 6.3% (6.3%), general 7.2% (7.2%), firm research plus vendor study 4.1% (4.7%), journalism 6.5% (5.7%), vendor study 4.1% (4.1%), science news 7.0% (5.2%), mixed 8.5% (8.5%), brand journalism 6.7% (6.7%). No type moved beyond its noise.
+
+The narrow count, **defined after the brief-headline run's data and deciding nothing**: a pattern match, a reader-page chrome neighbour, or a neighbour that is a call to action, copyright line, boilerplate, navigation, self-description or byline. dc-B: 145 of 7,574 (1.9%), papers 11 of 1,002 (1.1%). It says where the rate comes from. It is not the measure, and the measure is 5.8%.
+
+Predictions: **B-P1 holds** (5.8%, between 4% and 8%). **B-P2 holds** (title-line neighbours, 156 of 441, the largest). **B-P3 holds** (3.2% of documents changed key set). **B-P4 is contradicted**: papers moved more than AEC (+0.29 points against +0.02), though both moves are inside their intervals.
+
 ### Part D validation (design-validate, the 150 papers), predictions written before it
 
 - **D-P1.** At 0.70, fewer than 15 of the 150 papers are determined from both the abstract and the methods passage, since an abstract states its design once; among those, agreement is at least 0.85.
@@ -103,4 +125,4 @@ Paper minus firm-report share with no support attached: **−18.6 points [−23.
 
 ## Where I am
 
-- Setup, Part A (linker not the cause), Part C, Part D (reader and validation), Part E (ceiling table) done. Run dc-B (Part B re-measure) finished, to be read. Then F, G, H.
+- Setup, Part A (linker not the cause), Part C, Part D (reader and validation), Part E (ceiling table) done. Part B re-measure read (5.8%, unmoved, floor). Then F, G, H.

@@ -51,7 +51,18 @@
    "set": "2026-12-19, before Parts C, D and F were built or run (Kyle, autonomous-run brief)",
    "population": "The List's rows (report type by text hash, one row per text) whose claim set holds at least 3 claims, so an argument exists; the shipped ladder; engine at the Parts C, D and F build.",
    "measure": "Per document, the share of its key claims that do not clear their ceiling (the complement of the share-supported rule), the new unit's flag rate. Old floor: the 90fa8b3 flag rate's minimum, 0.20, over the 1,809 List rows.",
-   "decision": "Supported if the minimum is at most 0.10 and at least 5% of documents fall below 0.20 (a tail, not one outlier). Contradicted if neither holds. Not resolved if one holds."
+   "decision": "Supported if the minimum is at most 0.10 and at least 5% of documents fall below 0.20 (a tail, not one outlier). Contradicted if neither holds. Not resolved if one holds.",
+   "reading": {
+    "result": "not resolved",
+    "on": "2026-12-19",
+    "source": "checks/reports/claim-unit-argument.json (scripts/argument-read.mjs), run claimunit-CDF at engine 877d9b9, salience config 0760b79ab619; 1,831 AEC texts with an argument",
+    "measured": {
+     "minimum": 0,
+     "shareBelow020": 0.0317,
+     "oldMinimum": 0.2
+    },
+    "why": "The minimum fell from 0.20 to 0 (55 documents have every key claim hold), meeting the first condition; but only 3.17% of documents fall below 0.20, short of the 5% the rule asks for a tail rather than a handful. The distribution moved the other way: 40.5% of documents sit at 1.0 (no key claim holds), where the old flag rate's maximum held 0.1%."
+   }
   },
   "P3": {
    "stated": "The correlation between score and log(claim count), currently -0.177, moves toward zero once the denominator is key claims.",
@@ -59,7 +70,22 @@
    "set": "2026-12-19, before Parts C, D and F were built or run (Kyle, autonomous-run brief)",
    "population": "The List's rows (report type by text hash, one row per text) whose claim set holds at least 3 claims, so an argument exists; the shipped ladder; engine at the Parts C, D and F build.",
    "measure": "Pearson r between the share of key claims supported and ln(sentences judged), the x of the old -0.177 (score against ln(claims) over the List rows); r for the old score is recomputed on the same documents and reported. Also reported, not decided: r against ln(claim units) and ln(words), and the GRADE rule.",
-   "decision": "Supported if |r| < 0.177 and the 95% bootstrap interval of r (2,000 resamples, seed 20261219) lies wholly inside (-0.177, 0.177). Contradicted if |r| >= 0.177. Otherwise not resolved."
+   "decision": "Supported if |r| < 0.177 and the 95% bootstrap interval of r (2,000 resamples, seed 20261219) lies wholly inside (-0.177, 0.177). Contradicted if |r| >= 0.177. Otherwise not resolved.",
+   "reading": {
+    "result": "supported",
+    "on": "2026-12-19",
+    "source": "checks/reports/claim-unit-argument.json (scripts/argument-read.mjs), run claimunit-CDF at engine 877d9b9, salience config 0760b79ab619; 1,831 AEC texts with an argument",
+    "measured": {
+     "r": -0.0052,
+     "interval": [
+      -0.0494,
+      0.0409
+     ],
+     "oldOnSameDocuments": -0.1767,
+     "committedOld": -0.177
+    },
+    "why": "r = -0.005 [-0.049, 0.041] against ln(sentences judged); the legacy score on the same documents gives -0.177. Against ln(words) -0.006 (legacy -0.146). The GRADE rule's weakest-claim steps rise slightly with length (r = 0.09 [0.045, 0.137]): more key claims, more chances for a weak one."
+   }
   },
   "P4": {
    "stated": "The 3,561-claim document loses most of its claims to not_a_claim and unsupportable.",
@@ -72,7 +98,19 @@
    "set": "2026-12-19, before Parts C, D and F were built or run (Kyle, autonomous-run brief)",
    "population": "The List's rows (report type by text hash, one row per text) whose claim set holds at least 3 claims, so an argument exists; the shipped ladder; engine at the Parts C, D and F build.",
    "measure": "The share of key claims supported for gold:fixture-a-cadre, gold:allen-ehp-2016 and gold:fixture-b-pew-html (the baseline's Pew); gold:fixture-b-pew-report reported too. Benchmark documents, outside the List population.",
-   "decision": "Supported if Fixture A's share is strictly below both Allen's and Pew's. Contradicted if it is at or above either."
+   "decision": "Supported if Fixture A's share is strictly below both Allen's and Pew's. Contradicted if it is at or above either.",
+   "reading": {
+    "result": "supported",
+    "on": "2026-12-19",
+    "source": "checks/reports/claim-unit-argument.json (scripts/argument-read.mjs), run claimunit-CDF at engine 877d9b9, salience config 0760b79ab619; 1,831 AEC texts with an argument",
+    "measured": {
+     "fixture-a-cadre": 0,
+     "allen-ehp-2016": 0.375,
+     "fixture-b-pew-html": 1,
+     "fixture-b-pew-report": 1
+    },
+    "why": "Fixture A 0 of 3 (two or more steps short), Allen 3 of 8 (one step short), Pew 12 of 12 (holds); Pew's report 3 of 3 (holds)."
+   }
   },
   "P6": {
    "stated": "I4's additional merges are proportionally greater in marketing material and opinion or commentary than in research reports.",
@@ -164,14 +202,78 @@
    "set": "2026-12-19, before Parts C, D and F were built or run (Kyle, autonomous-run brief)",
    "population": "The List's rows (report type by text hash, one row per text) whose claim set holds at least 3 claims, so an argument exists; the shipped ladder; engine at the Parts C, D and F build.",
    "measure": "Median per-document share of key claims that do not clear, marketing material minus research report, in points; the old 5.5 is the 90fa8b3 median flag rate, 0.816 against 0.761.",
-   "decision": "Supported if the difference is above 5.5 points and its 95% bootstrap interval (resampling documents within each type, 2,000 resamples, seed 20261219) lies wholly above 5.5. Contradicted if the difference is at or below 5.5 points. Otherwise not resolved."
+   "decision": "Supported if the difference is above 5.5 points and its 95% bootstrap interval (resampling documents within each type, 2,000 resamples, seed 20261219) lies wholly above 5.5. Contradicted if the difference is at or below 5.5 points. Otherwise not resolved.",
+   "reading": {
+    "result": "contradicted",
+    "on": "2026-12-19",
+    "source": "checks/reports/claim-unit-argument.json (scripts/argument-read.mjs), run claimunit-CDF at engine 877d9b9, salience config 0760b79ab619; 1,831 AEC texts with an argument",
+    "measured": {
+     "points": 4.17,
+     "interval": [
+      -13.33,
+      33.33
+     ],
+     "marketing": 96,
+     "research": 707,
+     "medianNotClear": {
+      "marketing": 0.7917,
+      "research": 0.75
+     },
+     "meanNotClear": {
+      "marketing": 0.7871,
+      "research": 0.7508,
+      "points": 3.6301
+     },
+     "oldFlagRateGapOnSameDocuments": {
+      "points": 5.53,
+      "interval": [
+       3.85,
+       7.6
+      ]
+     }
+    },
+    "why": "The median gap in key claims that do not hold is 4.2 points (marketing 0.792, research 0.750), interval -13.3 to 33.3; means give 3.6 points. The legacy flag rate on the same documents gives 5.5 [3.9, 7.6]. The new share separates the two types no better, and its interval is ten times wider: 86.5% of documents have exactly three key claims, so a document's share takes four values.",
+    "diagnosis": "Coarseness, not a reversal: by the GRADE rule research reports fall two or more steps short more often than marketing (29.3% against 17.7%), because their key claims are more often their own results and interpretations held to a study design. The background rate (claims outside the argument) separates them by 6.3 points, close to the old flag rate, with which it correlates 0.92."
+   }
   },
   "P9": {
    "stated": "Most documents produce 0 of N key claims supported. Expected TRUE: if it holds, the corporate rubric's ladder is the binding constraint and the unit change did not fix discrimination on its own; a finding, not a failure (Kyle, Dec. 19).",
    "set": "2026-12-19, before Parts C, D and F were built or run (Kyle, autonomous-run brief)",
    "population": "The List's rows (report type by text hash, one row per text) whose claim set holds at least 3 claims, so an argument exists; the shipped ladder; engine at the Parts C, D and F build.",
    "measure": "The share of documents whose key claims include none that clears its ceiling, with a Wilson interval. Reported under both ladders; decided on the shipped one.",
-   "decision": "Supported if the share is above 0.5. Contradicted if at or below 0.5."
+   "decision": "Supported if the share is above 0.5. Contradicted if at or below 0.5.",
+   "reading": {
+    "result": "contradicted",
+    "on": "2026-12-19",
+    "source": "checks/reports/claim-unit-argument.json (scripts/argument-read.mjs), run claimunit-CDF at engine 877d9b9, salience config 0760b79ab619; 1,831 AEC texts with an argument",
+    "measured": {
+     "documents": 1831,
+     "zeroOfN": 741,
+     "share": 0.4047,
+     "wilson": [
+      0.3824,
+      0.4274
+     ],
+     "disclosedNarrow": {
+      "documents": 739,
+      "share": 0.4036,
+      "wilson": [
+       0.3814,
+       0.4263
+      ]
+     },
+     "disclosedWide": {
+      "documents": 711,
+      "share": 0.3883,
+      "wilson": [
+       0.3662,
+       0.4108
+      ]
+     }
+    },
+    "why": "741 of 1,831 documents (40.5% [38.2, 42.7]) have no key claim that holds: many, not most. By the GRADE rule 97.0% fall short (1,776 of 1,831).",
+    "diagnosis": "The share at zero is close to what independent key claims would give: with three key claims each holding about 26% of the time, (1 - 0.26)^3 = 0.41; three-claim documents show 43.3%. Most documents would need a per-claim rate under 21% for P9 to hold. The premise that the corporate ladder binds is not borne out: on the disclosed-method ladder the share at zero moves to 40.4% (narrow) and 38.8% (wide). Key claims fail mainly on design (2,882 of 5,045 failures, 2,595 of them advice judged against a study design the document lacks) and on unsourced statements in measured terms (1,483 'other' and 501 interpretations failing on evidence alone). Own results, the claims the corporate discount touches, hold 72.6% of the time."
+   }
   }
  },
  "stopRule": "Any contradiction stops the session and is reported. Measures above are this session's reading of the stated predictions; Kyle may correct a measure before the Part G run, never after.",

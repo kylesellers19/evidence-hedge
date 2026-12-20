@@ -100,6 +100,18 @@ What the breakdown shows, detection against corpus:
 
 Part A alone should take roughly 9 to 10 points off the corpus flag rate once aggregation reads the sort (Part F): about 3.5 points from unsupportable sentences that were flagged (7.1% of judged sentences, 49.9% of them flagged), plus the evidence-ceiling flags coming off prescriptive sentences (8.1%, 75.1% flagged, keeping only overreach). From about 73% to about 64%. P1, P2 and P3 are predictions about the state after Parts B and C; none should resolve on Part A numbers. If one appears to, something unintended moved.
 
+### P2, P3, P5, P8, P9: read after the Parts C, D and F run (Dec. 19, 2026)
+
+Measures and decision rules were committed in ed603b7 before anything in C, D or F was built. Run `claimunit-CDF` at engine 877d9b9 (salience config 0760b79ab619): 1,900 documents, every sentence's tier and rung identical to 90fa8b3 (455,806 sentences), and no single-statement claim disagreeing with its sentence's flag (346,439). Population: the 1,831 AEC texts whose claim set holds three or more claims. Numbers: `checks/reports/claim-unit-argument.json`; the report: `docs/claim-unit/parts-cdf.md`.
+
+- **P2: not resolved.** Minimum 0 (from 0.20), but 3.2% of documents below 0.20 against the 5% the rule asks for. The mass moved right: 40.5% of documents at 1.0.
+- **P3: supported.** r = -0.005 [-0.049, 0.041] against ln(sentences judged); the legacy score on the same documents, -0.177.
+- **P5: supported.** Fixture A 0 of 3, Allen 3 of 8, Pew 12 of 12.
+- **P8: contradicted.** Median gap 4.2 points [-13.3, 33.3]; the legacy flag rate's gap on the same documents 5.5 [3.9, 7.6]. The share is coarse (86.5% of documents have exactly three key claims), and the background rate, not the argument, carries the old separation (6.3 points; it correlates 0.92 with the old flag rate).
+- **P9: contradicted.** 40.5% [38.2, 42.7] of documents have no key claim that holds; by the GRADE rule 97.0% fall short. The corporate ladder is not the binding constraint: the disclosed-method ladder moves the share at zero by 0.1 points (narrow) and 1.6 points (wide). Key claims fail on design, mostly advice held to a study design the document lacks (2,595 of 5,045 failures), and on unsourced statements in measured terms; own results, which the corporate discount touches, hold 72.6% of the time.
+
+None of the contradictions made the parts after it uninterpretable (hard stop 3), so the run went on. No constant was changed after the corpus run.
+
 ## Gold set 1: the sentence sort (packet drawn Dec. 19, 2026)
 
 `scripts/sort-gold.mjs`, engine 60b46b7, seed 20261219. 685 sentences for Kyle to label `claim`, `not_a_claim`, `prescriptive` or `unsupportable` (or `unsure`), with a `disclosed_absence` column. The labeling file never shows the engine's sort, its rule or the stratum, and its rows are shuffled. Text stays in the gitignored `checks/data/review/`; the key and the report carry row ids, hashes and numbers only.
@@ -157,6 +169,44 @@ Each has its own change set after Gate 5, where the 90fa8b3 baseline exists and 
 13. **The reference-list cut misses lists**: 31 documents with 10 or more reference-like lines and no cut; their markers stay unresolved.
 14. **Marker resolution**: where a list is cut, 2,695 of 4,805 markers do not resolve to an entry.
 
+## Parts C, D and F: decision log (autonomous run, Dec. 19, 2026)
+
+One line each: the decision, why, and what would reverse it.
+
+1. **Floor filled from the ranking.** Fewer than three claims at the threshold: the next-ranked fill to three, each saying so. Keeps every claim set of three or more readable, as the Part G gate item asks. Reverse: gold set 3 shows filled claims are rarely key (they are 60% of key claims).
+2. **Salience is additive, then lexicographic.** Score (position plus function plus title term), then statements, then paragraphs spanned, then document order. Restatement only breaks ties, as Kyle decided. Reverse: gold set 3 accuracy favors another combination.
+3. **Position weights**: summary 3, title block 3, conclusion 2, section lead 1, opening 1; title term 2. A key claim needs two kinds of evidence of centrality (threshold 4). Reverse: gold set 3.
+4. **Function weights follow severity's central functions.** Own result, interpretation and advice +2; background and other 0; method -3. Reverse: gold set 3, or Kyle deciding advice should not count toward an argument (it is 46.6% of key claims).
+5. **The section reader goes beyond Kyle's list** with Key Findings (the AEC reports' name for the section), "Takeaway(s)" and the singular "Conclusion". Reverse: gold set 3's section labels show false positives.
+6. **Run-in headings, lengths by kind, and enders** were added after Allen's, Satish's and JCU's abstracts and conclusions went undetected or ran into errata. They are structural fixes, frozen before the corpus run, and no constant moved after it. Reverse: gold set 3.
+7. **A claim clears** through detectMismatch on its strongest asserted member's tier (method members left out, as sentences are) and its best member's rung, at the judged posture. A disclosed absence passes only if every strongest member passed it as a sentence. This reproduces every single-statement claim's flag (0 of 346,439 disagree). Reverse: gap 2's fix, or Kyle deciding the claim level should not inherit the disclosed-absence exception.
+8. **Prescriptive key claims are judged on design alone** (Gate 1 as written).
+9. **GRADE levels**: holds (0 steps short), one step, two or more. The weakest key claim is the furthest short, then the one with least room, then the most salient. Reverse: Kyle's preferred ordinal.
+10. **Background**: the claims outside the argument, under the same rule, labeled context.
+11. **The engine keeps documentScore**, unread by the brief, because The List's write path reads it and stays untouched until Part G. The harness rows label it `legacy`, and v4 SQL makes `score` a legacy column. Reverse: none before Part G.
+12. **The brief switched now, not at Part G.** The argument box replaces the 0–10 box, and the sphere encodes the share that holds. The branch must not merge before Part G, since the add form would write a score the brief no longer shows. Reverse: Kyle preferring the switch with the restamp.
+13. **Compare: route and tab kept**, the page reduced to one line. Reverse: Kyle wanting the tab gone too.
+14. **v4 SQL**: the argument columns are all or none and consistent with each other (holds exactly when every key claim holds, steps by level); `argument_version` is the salience config and argument version. Written, not run.
+15. **Disclosed-method ladder, harness only.** Six disclosure items read with the engine's own patterns; two items lift the document's own evidence to rank 2 undiscounted, four lift it to rank 3; two reaches (narrow: what the engine reads as own evidence; wide: plus any figure with no outside link). Reverse: Kyle naming a mapping closer to AACODS.
+16. **Population**: AEC texts deduplicated by text hash, report type from The List's live field, an argument needing a claim set of three; the 22 texts not on The List are their own group. P3 and P8 intervals: 2,000 bootstrap resamples, seed 20261219 (documents for r; within type for the median gap).
+17. **`analyze(..., { stubEvidence: true })`** for the invariance check. The app never passes it, and it moved rungs on 13 of 16 benchmarks, so check:salience proves something.
+18. **Reader-facing wording** says "hold" for "clear their ceiling", keeping to docs/evidence-section.md's word list; check:salience holds the key-claim reasons to it.
+
+## Parts C, D and F: gaps found, sized
+
+Logged, not fixed here.
+
+15. **Salience rarely finds a position.** 36.0% of documents have a detected summary or conclusion section; 62.4% have no claim at the threshold; the floor binds in 83.3%; 60.0% of key claims are fill. For about five documents in six, the argument rests at least partly on function, restatement and document order.
+16. **Advice dominates the argument and fails on design.** Recommendations are 8.8% of claim-set statements but 46.6% of key claims; 82% of them do not hold, almost all on design (2,595), since a document with no study design cannot support advice. Whether advice in a document that reports no study faces the design ceiling is a rubric question at the sentence level, so it waits for a change set with its own baseline.
+17. **The share is coarse.** 86.5% of documents have exactly three key claims, so the share takes four values, and type comparisons by median are unstable (P8's interval spans 47 points). The GRADE rule's "holds" is almost all three-claim documents (54 of 55).
+18. **The weakest-claim rule leans on length.** r = 0.09 between the steps short and ln(claims): more key claims, more chances for a weak one.
+19. **Claim function mostly says "other".** "Other" is 70.1% of claim-set statements and 25.8% of key claims; the classifier names a function for 29.9%. Measured as Kyle asked; unvalidated.
+20. **Text that still speaks of a score**: The List's view label ("Every report and its score"), the branch page's posture line ("never the score"), the footer's fine print and /legal, and the add form. They are for Part G, with the restamp; CLAUDE.md requires the fine print to match the code.
+21. **Tables of contents without page numbers** open empty sections (Fixture A's). The size is unknown until gold set 3.
+22. **checks/compare-browser.mjs** expects the tool, so it fails against the notice. It is a manual browser check, not part of `npm run check`.
+23. **Disclosure items are document-level patterns.** "Limits" fires in 6.9% of documents; the engine has no reliable limitations reader, so the disclosed ladder under-credits disclosed limits.
+24. **The title block is the first paragraph of 300 characters or fewer**, often a PDF's cover line. 207 key claims sit there, and 15% of them hold.
+
 ## Ratification table: the claim unit's constants measured by its gold sets
 
 Every constant here is PROVISIONAL — not ratified. Part G's table takes them over.
@@ -172,6 +222,26 @@ Every constant here is PROVISIONAL — not ratified. Part G's table takes them o
 | Gold set 2: claim-set size | 10 to 300 sentences | `MIN_SET`, `MAX_SET` | A sampling rule |
 | Sort: lexicons | consequence 52, possibility 9, admitted absence 7 | `lexicons/unsupportable.js` | Gold set 1 (Gate 2) |
 | Salience: restatement | tiebreaker, not primary | Part C | Gold set 3: accuracy with restatement as primary and as tiebreaker |
+| Sort: anchors | five patterns (quantity, population, time, method, comparison) | `claims/sort.js`, `ANCHORS` | Gold set 1 (Gate 2) |
+| Sort: not a claim | quotation, definition and scope patterns | `claims/sort.js`, `DEFINITION`, `SCOPE` | Gold set 1 |
+| Identity: word lists | stopwords, figure qualifiers and their intervals | `lexicons/identity.js` | Gold set 2 |
+| Sections: headings | Kyle's seven, plus Key Findings, Takeaway(s), Conclusion; as a line, a line's start, or run in | `claims/sections.js`, `SALIENCE_SECTIONS` | Gold set 3 (section labels) |
+| Sections: length | abstract 2,500 characters; executive summary 6,000; the rest 4,000 | `SECTIONS.maxChars` | Gold set 3 |
+| Sections: ends | end matter; IMRaD headings outside an abstract; a bare line of 8 words or fewer | `ENDS_ANY`, `ENDS_BODY`, `SECTIONS.headingMaxWords` | Gold set 3 |
+| Salience: position | summary 3, title block 3, conclusion 2, section lead 1, opening 1 | `claims/salience.js`, `SALIENCE.position` | Gold set 3 |
+| Salience: title term | +2 for 2 uncommon words (in 5% of statements or fewer) or a figure shared with the title block | `SALIENCE.titleTerm`, `titleTermMinShared`, `titleTermMaxShare` | Gold set 3 |
+| Salience: function | own result, interpretation, advice +2; background, other 0; method -3 | `SALIENCE.function` | Gold set 3 |
+| Salience: threshold | 4 | `SALIENCE.threshold` | Gold set 3 |
+| Salience: floor | 3, filled from the ranking | `SALIENCE.floor` | Gold set 3; the Part G gate item |
+| Salience: cap | 12 | `SALIENCE.cap` | Gold set 3 (binds in 3.9%) |
+| Salience: title block and opening | first paragraph of 300 characters or fewer; opening to 1,500 | `SALIENCE.titleBlockChars`, `openingChars` | Gold set 3 |
+| Claim evidence | strongest asserted tier, best rung, largest overreach; disclosed absence passes only on every strongest member | `claims/argument.js`, `claimEvidence` | Gate 1 decisions; gap 2 |
+| Argument: GRADE levels | holds, one step short, two or more | `ARGUMENT.levels` | Kyle |
+| Argument: weakest key claim | furthest short, then least room, then most salient | `claims/argument.js` | Kyle |
+| Brief: templates | the argument box, the background line, the key-claim reasons | `briefTop.js`, `salience.js` | Kyle (copy) |
+| Brief: the mark | size, color and coherence linear in the share that holds | `VerdictMark.jsx` | Kyle (visual) |
+| Disclosed ladder (harness) | six items; 2 lift to rank 2, 4 to rank 3; narrow and wide reaches | `checks/lib/disclosed-ladder.mjs` | Measurement only; ratified only if ever shipped |
+| The List, version 4 | 3 to 12 key claims; version string config/version | `docs/the-list.sql` | Part G |
 
 ## For Part G: logged, not decided
 

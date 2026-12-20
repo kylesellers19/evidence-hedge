@@ -1,0 +1,2924 @@
+{
+ "_comment": "Claim unit Parts C, D and F: the corpus run read. Written by scripts/argument-read.mjs from checks/data/audit/argument-<tag>.shard-*.jsonl (gitignored). No text.",
+ "tag": "claimunit-CDF",
+ "engine": "877d9b9",
+ "salienceConfig": "0760b79ab619",
+ "population": {
+  "rows": 1873,
+  "aecTexts": 1854,
+  "withArgument": 1831,
+  "tooFewClaims": 23,
+  "rule": "aec: documents, one row per text (first 24 hex of its sha256); an argument needs a claim set of 3 or more"
+ },
+ "consistency": {
+  "singletons": 346439,
+  "disagree": 0
+ },
+ "gated": 0,
+ "distribution": {
+  "argument": {
+   "documents": 1831,
+   "share": {
+    "n": 1831,
+    "min": 0,
+    "p5": 0,
+    "p10": 0,
+    "p25": 0,
+    "median": 0.3333,
+    "p75": 0.3333,
+    "p90": 0.6667,
+    "max": 1,
+    "mean": 0.2654,
+    "bins": {
+     "exactly 0": 741,
+     "(0, 0.25)": 86,
+     "[0.25, 0.5)": 633,
+     "[0.5, 0.75)": 304,
+     "[0.75, 1)": 12,
+     "exactly 1": 55
+    }
+   },
+   "zeroOfN": {
+    "documents": 741,
+    "share": 0.4047,
+    "wilson": [
+     0.3824,
+     0.4274
+    ]
+   },
+   "allOfN": {
+    "documents": 55,
+    "share": 0.03
+   },
+   "grade": {
+    "levels": {
+     "two-or-more": 472,
+     "one-step": 1304,
+     "holds": 55
+    },
+    "weakestSteps": {
+     "0": 55,
+     "1": 1304,
+     "2": 433,
+     "3": 39
+    }
+   }
+  },
+  "legacy": {
+   "documents": 1809,
+   "score": {
+    "n": 1809,
+    "min": 1,
+    "p5": 1,
+    "p10": 1,
+    "p25": 1.3,
+    "median": 2,
+    "p75": 2.9,
+    "p90": 3.8,
+    "max": 8,
+    "mean": 2.2728,
+    "bands": {
+     "1–2": 854,
+     "2–3": 503,
+     "3–4": 301,
+     "4–5": 95,
+     "5–6": 45,
+     "6–7": 10,
+     "7–8": 0,
+     "8–9": 1,
+     "9–10": 0
+    },
+    "atFloor": 285,
+    "atTen": 0
+   },
+   "flagRate": {
+    "n": 1831,
+    "min": 0.2,
+    "p5": 0.5303,
+    "p10": 0.6,
+    "p25": 0.6738,
+    "median": 0.7661,
+    "p75": 0.8298,
+    "p90": 0.8816,
+    "max": 1,
+    "mean": 0.7482
+   }
+  },
+  "keyNotClear": {
+   "n": 1831,
+   "min": 0,
+   "p5": 0.3333,
+   "p10": 0.3333,
+   "p25": 0.6667,
+   "median": 0.6667,
+   "p75": 1,
+   "p90": 1,
+   "max": 1,
+   "mean": 0.7346
+  },
+  "background": {
+   "n": 1831,
+   "min": 0,
+   "p5": 0.542,
+   "p10": 0.6154,
+   "p25": 0.7097,
+   "median": 0.7813,
+   "p75": 0.8476,
+   "p90": 0.8951,
+   "max": 1,
+   "mean": 0.7667
+  }
+ },
+ "byType": {
+  "Research report": {
+   "documents": 707,
+   "share": {
+    "mean": 0.2492,
+    "median": 0.25
+   },
+   "zeroOfN": 0.3861,
+   "allOfN": 0.0269,
+   "grade": {
+    "two-or-more": 207,
+    "one-step": 481,
+    "holds": 19
+   },
+   "keyNotClear": {
+    "mean": 0.7508,
+    "median": 0.75
+   },
+   "background": {
+    "median": 0.7688
+   },
+   "legacy": {
+    "score": {
+     "mean": 2.2175,
+     "median": 2
+    },
+    "flagRate": {
+     "median": 0.7607
+    }
+   }
+  },
+  "Industry or market report": {
+   "documents": 382,
+   "share": {
+    "mean": 0.3847,
+    "median": 0.3333
+   },
+   "zeroOfN": 0.2696,
+   "allOfN": 0.0497,
+   "grade": {
+    "holds": 19,
+    "one-step": 238,
+    "two-or-more": 125
+   },
+   "keyNotClear": {
+    "mean": 0.6153,
+    "median": 0.6667
+   },
+   "background": {
+    "median": 0.7353
+   },
+   "legacy": {
+    "score": {
+     "mean": 2.9178,
+     "median": 3.2
+    },
+    "flagRate": {
+     "median": 0.6796
+    }
+   }
+  },
+  "White paper": {
+   "documents": 263,
+   "share": {
+    "mean": 0.2207,
+    "median": 0
+   },
+   "zeroOfN": 0.5057,
+   "allOfN": 0.038,
+   "grade": {
+    "two-or-more": 40,
+    "one-step": 213,
+    "holds": 10
+   },
+   "keyNotClear": {
+    "mean": 0.7793,
+    "median": 1
+   },
+   "background": {
+    "median": 0.8125
+   },
+   "legacy": {
+    "score": {
+     "mean": 2.0414,
+     "median": 1.9
+    },
+    "flagRate": {
+     "median": 0.7821
+    }
+   }
+  },
+  "Opinion or commentary": {
+   "documents": 160,
+   "share": {
+    "mean": 0.1886,
+    "median": 0
+   },
+   "zeroOfN": 0.5063,
+   "allOfN": 0.0125,
+   "grade": {
+    "one-step": 120,
+    "two-or-more": 38,
+    "holds": 2
+   },
+   "keyNotClear": {
+    "mean": 0.8114,
+    "median": 1
+   },
+   "background": {
+    "median": 0.8399
+   },
+   "legacy": {
+    "score": {
+     "mean": 1.7412,
+     "median": 1.6
+    },
+    "flagRate": {
+     "median": 0.829
+    }
+   }
+  },
+  "Other": {
+   "documents": 113,
+   "share": {
+    "mean": 0.1994,
+    "median": 0
+   },
+   "zeroOfN": 0.5398,
+   "allOfN": 0.0088,
+   "grade": {
+    "one-step": 94,
+    "two-or-more": 18,
+    "holds": 1
+   },
+   "keyNotClear": {
+    "mean": 0.8006,
+    "median": 1
+   },
+   "background": {
+    "median": 0.8269
+   },
+   "legacy": {
+    "score": {
+     "mean": 2.2027,
+     "median": 2
+    },
+    "flagRate": {
+     "median": 0.8013
+    }
+   }
+  },
+  "Marketing material": {
+   "documents": 96,
+   "share": {
+    "mean": 0.2129,
+    "median": 0.2083
+   },
+   "zeroOfN": 0.4688,
+   "allOfN": 0,
+   "grade": {
+    "one-step": 79,
+    "two-or-more": 17
+   },
+   "keyNotClear": {
+    "mean": 0.7871,
+    "median": 0.7917
+   },
+   "background": {
+    "median": 0.8316
+   },
+   "legacy": {
+    "score": {
+     "mean": 1.8333,
+     "median": 1.8
+    },
+    "flagRate": {
+     "median": 0.816
+    }
+   }
+  },
+  "News article": {
+   "documents": 58,
+   "share": {
+    "mean": 0.2996,
+    "median": 0.3333
+   },
+   "zeroOfN": 0.3793,
+   "allOfN": 0.0345,
+   "grade": {
+    "one-step": 40,
+    "two-or-more": 16,
+    "holds": 2
+   },
+   "keyNotClear": {
+    "mean": 0.7004,
+    "median": 0.6667
+   },
+   "background": {
+    "median": 0.7728
+   },
+   "legacy": {
+    "score": {
+     "mean": 2.2172,
+     "median": 1.85
+    },
+    "flagRate": {
+     "median": 0.7329
+    }
+   }
+  },
+  "not on The List": {
+   "documents": 22,
+   "share": {
+    "mean": 0.2121,
+    "median": 0
+   },
+   "zeroOfN": 0.5455,
+   "allOfN": 0.0455,
+   "grade": {
+    "one-step": 19,
+    "two-or-more": 2,
+    "holds": 1
+   },
+   "keyNotClear": {
+    "mean": 0.7879,
+    "median": 1
+   },
+   "background": {
+    "median": 1
+   },
+   "legacy": {
+    "score": {
+     "mean": null,
+     "median": null
+    },
+    "flagRate": {
+     "median": 0.7889
+    }
+   }
+  },
+  "Survey report": {
+   "documents": 19,
+   "share": {
+    "mean": 0.443,
+    "median": 0.3333
+   },
+   "zeroOfN": 0.1579,
+   "allOfN": 0.0526,
+   "grade": {
+    "two-or-more": 6,
+    "holds": 1,
+    "one-step": 12
+   },
+   "keyNotClear": {
+    "mean": 0.557,
+    "median": 0.6667
+   },
+   "background": {
+    "median": 0.7778
+   },
+   "legacy": {
+    "score": {
+     "mean": 2.2474,
+     "median": 1.8
+    },
+    "flagRate": {
+     "median": 0.7629
+    }
+   }
+  },
+  "Press release": {
+   "documents": 10,
+   "share": {
+    "mean": 0.1167,
+    "median": 0
+   },
+   "zeroOfN": 0.7,
+   "allOfN": 0,
+   "grade": {
+    "one-step": 8,
+    "two-or-more": 2
+   },
+   "keyNotClear": {
+    "mean": 0.8833,
+    "median": 1
+   },
+   "background": {
+    "median": 0.8264
+   },
+   "legacy": {
+    "score": {
+     "mean": 1.64,
+     "median": 1.45
+    },
+    "flagRate": {
+     "median": 0.7924
+    }
+   }
+  },
+  "Annual or impact report": {
+   "documents": 1,
+   "share": {
+    "mean": 0,
+    "median": 0
+   },
+   "zeroOfN": 1,
+   "allOfN": 0,
+   "grade": {
+    "two-or-more": 1
+   },
+   "keyNotClear": {
+    "mean": 1,
+    "median": 1
+   },
+   "background": {
+    "median": 0.8986
+   },
+   "legacy": {
+    "score": {
+     "mean": 1,
+     "median": 1
+    },
+    "flagRate": {
+     "median": 0.8931
+    }
+   }
+  }
+ },
+ "size": {
+  "shareVsLnJudged": {
+   "r": -0.0052,
+   "lo": -0.0494,
+   "hi": 0.0409
+  },
+  "shareVsLnUnits": {
+   "r": -0.0055,
+   "lo": -0.0496,
+   "hi": 0.0406
+  },
+  "shareVsLnWords": {
+   "r": -0.006,
+   "lo": -0.0511,
+   "hi": 0.0418
+  },
+  "gradeHoldsVsLnJudged": {
+   "r": -0.0011,
+   "lo": -0.0444,
+   "hi": 0.0421
+  },
+  "gradeStepsVsLnJudged": {
+   "r": 0.0915,
+   "lo": 0.045,
+   "hi": 0.1371
+  },
+  "backgroundVsLnJudged": {
+   "r": -0.0544,
+   "lo": -0.1163,
+   "hi": 0.0064
+  },
+  "legacyScoreVsLnJudged": {
+   "r": -0.1767,
+   "lo": -0.2262,
+   "hi": -0.1274
+  },
+  "legacyScoreVsLnWords": {
+   "r": -0.1461,
+   "lo": -0.1927,
+   "hi": -0.0981
+  },
+  "keyClaimsVsLnJudged": {
+   "r": 0.4007,
+   "lo": 0.3634,
+   "hi": 0.4351
+  }
+ },
+ "keyClaims": {
+  "perDocument": {
+   "n": 1831,
+   "min": 3,
+   "p5": 3,
+   "p10": 3,
+   "p25": 3,
+   "median": 3,
+   "p75": 3,
+   "p90": 5,
+   "max": 12,
+   "mean": 3.7067,
+   "counts": {
+    "3": 1584,
+    "4": 40,
+    "5": 24,
+    "6": 31,
+    "7": 26,
+    "8": 16,
+    "9": 13,
+    "10": 8,
+    "11": 6,
+    "12": 83
+   }
+  },
+  "aboveThreshold": {
+   "n": 1831,
+   "min": 0,
+   "p5": 0,
+   "p10": 0,
+   "p25": 0,
+   "median": 0,
+   "p75": 1,
+   "p90": 5,
+   "max": 104,
+   "mean": 1.9634,
+   "zero": 1143
+  },
+  "floorBinds": {
+   "documents": 1525,
+   "share": 0.8329
+  },
+  "capBinds": {
+   "documents": 71,
+   "share": 0.0388
+  },
+  "filledKeyClaims": {
+   "n": 4071,
+   "share": 0.5998
+  },
+  "sections": {
+   "documentsWithAny": 659,
+   "share": 0.3599,
+   "byKind": {
+    "key-takeaways": 71,
+    "conclusions": 412,
+    "abstract": 59,
+    "summary": 128,
+    "executive-summary": 220,
+    "highlights": 10
+   },
+   "byHow": {
+    "line": 1773,
+    "run-in": 180
+   }
+  },
+  "positionsOfKeyClaims": {
+   "summary+sectionLead": 440,
+   "titleBlock": 207,
+   "conclusion+sectionLead": 325,
+   "(none)": 2194,
+   "summary": 661,
+   "conclusion": 752,
+   "opening": 1443,
+   "summary+opening": 254,
+   "summary+opening+sectionLead": 89,
+   "opening+sectionLead": 197,
+   "opening+conclusion": 10,
+   "summary+conclusion": 29,
+   "opening+summary": 4,
+   "summary+opening+conclusion": 4,
+   "opening+sectionLead+conclusion": 1,
+   "sectionLead": 130,
+   "summary+conclusion+sectionLead": 8,
+   "opening+summary+sectionLead": 3,
+   "sectionLead+summary": 2,
+   "titleBlock+opening": 6,
+   "summary+sectionLead+conclusion": 4,
+   "conclusion+summary": 1,
+   "opening+conclusion+sectionLead": 4,
+   "conclusion+opening+summary": 1,
+   "conclusion+opening+sectionLead": 6,
+   "conclusion+opening": 6,
+   "sectionLead+conclusion": 4,
+   "opening+sectionLead+summary": 1,
+   "summary+opening+sectionLead+conclusion": 1
+  },
+  "claimFunction": {
+   "inClaimSet": {
+    "other": {
+     "n": 292722,
+     "share": 0.7014
+    },
+    "background": {
+     "n": 48580,
+     "share": 0.1164
+    },
+    "recommendation": {
+     "n": 36833,
+     "share": 0.0883
+    },
+    "interpretation": {
+     "n": 15484,
+     "share": 0.0371
+    },
+    "own-result": {
+     "n": 13130,
+     "share": 0.0315
+    },
+    "method": {
+     "n": 10602,
+     "share": 0.0254
+    }
+   },
+   "inKeyClaims": {
+    "recommendation": {
+     "n": 3160,
+     "share": 0.4656
+    },
+    "other": {
+     "n": 1750,
+     "share": 0.2578
+    },
+    "own-result": {
+     "n": 1025,
+     "share": 0.151
+    },
+    "interpretation": {
+     "n": 772,
+     "share": 0.1137
+    },
+    "background": {
+     "n": 79,
+     "share": 0.0116
+    },
+    "method": {
+     "n": 1,
+     "share": 0.0001
+    }
+   }
+  },
+  "keyClaimEvidence": {
+   "keyClaims": 6787,
+   "supported": 1742,
+   "failEvidenceOnly": 2049,
+   "failDesignOnly": 2882,
+   "failBoth": 114,
+   "exemptPrescriptive": 3160,
+   "rungRank": {
+    "0": 5278,
+    "1": 1003,
+    "2": 99,
+    "3": 364,
+    "4": 43
+   },
+   "rungRankOfFailing": {
+    "0": 4537,
+    "1": 320,
+    "2": 64,
+    "3": 110,
+    "4": 14
+   },
+   "tierWeight": {
+    "1": 902,
+    "2": 5580,
+    "3": 197,
+    "4": 108
+   },
+   "tierWeightOfFailing": {
+    "1": 418,
+    "2": 4357,
+    "3": 171,
+    "4": 99
+   },
+   "functionOfFailing": {
+    "recommendation": 2595,
+    "own-result": 281,
+    "interpretation": 645,
+    "other": 1483,
+    "background": 41
+   }
+  }
+ },
+ "benchmarks": {
+  "gold:gba-news-2015": {
+   "argument": {
+    "s": 3,
+    "n": 3,
+    "grade": "holds",
+    "steps": 0,
+    "weakest": 3
+   },
+   "background": {
+    "label": "context",
+    "claims": 41,
+    "notClear": 30,
+    "rate": 0.7317073170731707
+   },
+   "legacyScore": 2.6,
+   "keyClaims": [
+    {
+     "rank": 1,
+     "supported": 1,
+     "function": "recommendation",
+     "positions": ""
+    },
+    {
+     "rank": 2,
+     "supported": 1,
+     "function": "recommendation",
+     "positions": ""
+    },
+    {
+     "rank": 3,
+     "supported": 1,
+     "function": "interpretation",
+     "positions": ""
+    }
+   ],
+   "disclosed": {
+    "shown": 2,
+    "narrow": {
+     "s": 3,
+     "n": 3,
+     "grade": "holds",
+     "steps": 0,
+     "weakest": 3,
+     "lifted": 0
+    },
+    "wide": {
+     "s": 3,
+     "n": 3,
+     "grade": "holds",
+     "steps": 0,
+     "weakest": 3,
+     "lifted": 3
+    }
+   }
+  },
+  "gold:co2meter-plants": {
+   "argument": {
+    "s": 0,
+    "n": 3,
+    "grade": "one-step",
+    "steps": 1,
+    "weakest": 2
+   },
+   "background": {
+    "label": "context",
+    "claims": 71,
+    "notClear": 66,
+    "rate": 0.9295774647887324
+   },
+   "legacyScore": 1,
+   "keyClaims": [
+    {
+     "rank": 1,
+     "supported": 0,
+     "function": "other",
+     "positions": "titleBlock"
+    },
+    {
+     "rank": 2,
+     "supported": 0,
+     "function": "own-result",
+     "positions": ""
+    },
+    {
+     "rank": 3,
+     "supported": 0,
+     "function": "recommendation",
+     "positions": ""
+    }
+   ],
+   "disclosed": {
+    "shown": 2,
+    "narrow": {
+     "s": 0,
+     "n": 3,
+     "grade": "one-step",
+     "steps": 1,
+     "weakest": 2,
+     "lifted": 1
+    },
+    "wide": {
+     "s": 1,
+     "n": 3,
+     "grade": "one-step",
+     "steps": 1,
+     "weakest": 2,
+     "lifted": 4
+    }
+   }
+  },
+  "gold:bdc-blog-allen": {
+   "argument": {
+    "s": 2,
+    "n": 3,
+    "grade": "one-step",
+    "steps": 1,
+    "weakest": 3
+   },
+   "background": {
+    "label": "context",
+    "claims": 17,
+    "notClear": 13,
+    "rate": 0.7647058823529411
+   },
+   "legacyScore": 3,
+   "keyClaims": [
+    {
+     "rank": 1,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "opening"
+    },
+    {
+     "rank": 2,
+     "supported": 1,
+     "function": "own-result",
+     "positions": ""
+    },
+    {
+     "rank": 3,
+     "supported": 0,
+     "function": "other",
+     "positions": "opening"
+    }
+   ],
+   "disclosed": {
+    "shown": 2,
+    "narrow": {
+     "s": 2,
+     "n": 3,
+     "grade": "one-step",
+     "steps": 1,
+     "weakest": 3,
+     "lifted": 0
+    },
+    "wide": {
+     "s": 3,
+     "n": 3,
+     "grade": "holds",
+     "steps": 0,
+     "weakest": 3,
+     "lifted": 2
+    }
+   }
+  },
+  "gold:jcu-timber-pilot": {
+   "argument": {
+    "s": 0,
+    "n": 6,
+    "grade": "two-or-more",
+    "steps": 2,
+    "weakest": 4
+   },
+   "background": {
+    "label": "context",
+    "claims": 253,
+    "notClear": 87,
+    "rate": 0.3438735177865613
+   },
+   "legacyScore": 6.2,
+   "keyClaims": [
+    {
+     "rank": 1,
+     "supported": 0,
+     "function": "other",
+     "positions": "titleBlock"
+    },
+    {
+     "rank": 2,
+     "supported": 0,
+     "function": "other",
+     "positions": "titleBlock"
+    },
+    {
+     "rank": 3,
+     "supported": 0,
+     "function": "interpretation",
+     "positions": "conclusion"
+    },
+    {
+     "rank": 4,
+     "supported": 0,
+     "function": "interpretation",
+     "positions": "conclusion"
+    },
+    {
+     "rank": 5,
+     "supported": 0,
+     "function": "interpretation",
+     "positions": "conclusion"
+    },
+    {
+     "rank": 6,
+     "supported": 0,
+     "function": "interpretation",
+     "positions": "conclusion"
+    }
+   ],
+   "disclosed": {
+    "shown": 6,
+    "narrow": {
+     "s": 0,
+     "n": 6,
+     "grade": "two-or-more",
+     "steps": 2,
+     "weakest": 4,
+     "lifted": 2
+    },
+    "wide": {
+     "s": 0,
+     "n": 6,
+     "grade": "two-or-more",
+     "steps": 2,
+     "weakest": 4,
+     "lifted": 14
+    }
+   }
+  },
+  "gold:naava-allen": {
+   "argument": {
+    "s": 2,
+    "n": 3,
+    "grade": "one-step",
+    "steps": 1,
+    "weakest": 1
+   },
+   "background": {
+    "label": "context",
+    "claims": 6,
+    "notClear": 5,
+    "rate": 0.8333333333333334
+   },
+   "legacyScore": 4,
+   "keyClaims": [
+    {
+     "rank": 1,
+     "supported": 0,
+     "function": "other",
+     "positions": "titleBlock"
+    },
+    {
+     "rank": 2,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "opening"
+    },
+    {
+     "rank": 3,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "opening"
+    }
+   ],
+   "disclosed": {
+    "shown": 2,
+    "narrow": {
+     "s": 2,
+     "n": 3,
+     "grade": "one-step",
+     "steps": 1,
+     "weakest": 1,
+     "lifted": 2
+    },
+    "wide": {
+     "s": 2,
+     "n": 3,
+     "grade": "one-step",
+     "steps": 1,
+     "weakest": 1,
+     "lifted": 3
+    }
+   }
+  },
+  "fixture:fixture-c-gensler-fandom-2026": {
+   "argument": {
+    "s": 1,
+    "n": 9,
+    "grade": "two-or-more",
+    "steps": 3,
+    "weakest": 7
+   },
+   "background": {
+    "label": "context",
+    "claims": 331,
+    "notClear": 193,
+    "rate": 0.5830815709969789
+   },
+   "legacyScore": 3.5,
+   "keyClaims": [
+    {
+     "rank": 1,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "summary+sectionLead"
+    },
+    {
+     "rank": 2,
+     "supported": 0,
+     "function": "recommendation",
+     "positions": "summary"
+    },
+    {
+     "rank": 3,
+     "supported": 0,
+     "function": "recommendation",
+     "positions": "summary"
+    },
+    {
+     "rank": 4,
+     "supported": 0,
+     "function": "recommendation",
+     "positions": "summary"
+    },
+    {
+     "rank": 5,
+     "supported": 0,
+     "function": "other",
+     "positions": "summary+sectionLead"
+    },
+    {
+     "rank": 6,
+     "supported": 0,
+     "function": "other",
+     "positions": "summary+sectionLead"
+    },
+    {
+     "rank": 7,
+     "supported": 0,
+     "function": "other",
+     "positions": "summary+sectionLead"
+    },
+    {
+     "rank": 8,
+     "supported": 0,
+     "function": "other",
+     "positions": "summary+sectionLead"
+    },
+    {
+     "rank": 9,
+     "supported": 0,
+     "function": "other",
+     "positions": "summary+sectionLead"
+    }
+   ],
+   "disclosed": {
+    "shown": 5,
+    "narrow": {
+     "s": 1,
+     "n": 9,
+     "grade": "two-or-more",
+     "steps": 3,
+     "weakest": 7,
+     "lifted": 129
+    },
+    "wide": {
+     "s": 1,
+     "n": 9,
+     "grade": "two-or-more",
+     "steps": 3,
+     "weakest": 7,
+     "lifted": 163
+    }
+   }
+  },
+  "gold:allen-ehp-2016": {
+   "argument": {
+    "s": 3,
+    "n": 8,
+    "grade": "one-step",
+    "steps": 1,
+    "weakest": 3
+   },
+   "background": {
+    "label": "context",
+    "claims": 212,
+    "notClear": 33,
+    "rate": 0.15566037735849056
+   },
+   "legacyScore": 8.3,
+   "keyClaims": [
+    {
+     "rank": 1,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "summary"
+    },
+    {
+     "rank": 2,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "summary"
+    },
+    {
+     "rank": 3,
+     "supported": 0,
+     "function": "interpretation",
+     "positions": "conclusion+sectionLead"
+    },
+    {
+     "rank": 4,
+     "supported": 0,
+     "function": "other",
+     "positions": "summary+sectionLead"
+    },
+    {
+     "rank": 5,
+     "supported": 0,
+     "function": "interpretation",
+     "positions": "conclusion"
+    },
+    {
+     "rank": 6,
+     "supported": 0,
+     "function": "interpretation",
+     "positions": "conclusion"
+    },
+    {
+     "rank": 7,
+     "supported": 0,
+     "function": "interpretation",
+     "positions": "conclusion"
+    },
+    {
+     "rank": 8,
+     "supported": 1,
+     "function": "recommendation",
+     "positions": "conclusion"
+    }
+   ],
+   "disclosed": {
+    "shown": 6,
+    "narrow": {
+     "s": 3,
+     "n": 8,
+     "grade": "one-step",
+     "steps": 1,
+     "weakest": 3,
+     "lifted": 11
+    },
+    "wide": {
+     "s": 3,
+     "n": 8,
+     "grade": "one-step",
+     "steps": 1,
+     "weakest": 3,
+     "lifted": 26
+    }
+   }
+  },
+  "gold:gensler-gws-2024": {
+   "argument": {
+    "s": 1,
+    "n": 3,
+    "grade": "one-step",
+    "steps": 1,
+    "weakest": 1
+   },
+   "background": {
+    "label": "context",
+    "claims": 19,
+    "notClear": 13,
+    "rate": 0.6842105263157895
+   },
+   "legacyScore": 2.2,
+   "keyClaims": [
+    {
+     "rank": 1,
+     "supported": 0,
+     "function": "recommendation",
+     "positions": "opening"
+    },
+    {
+     "rank": 2,
+     "supported": 1,
+     "function": "recommendation",
+     "positions": "opening"
+    },
+    {
+     "rank": 3,
+     "supported": 0,
+     "function": "recommendation",
+     "positions": ""
+    }
+   ],
+   "disclosed": {
+    "shown": 3,
+    "narrow": {
+     "s": 1,
+     "n": 3,
+     "grade": "one-step",
+     "steps": 1,
+     "weakest": 1,
+     "lifted": 1
+    },
+    "wide": {
+     "s": 1,
+     "n": 3,
+     "grade": "one-step",
+     "steps": 1,
+     "weakest": 1,
+     "lifted": 4
+    }
+   }
+  },
+  "gold:fixture-a-cadre": {
+   "argument": {
+    "s": 0,
+    "n": 3,
+    "grade": "two-or-more",
+    "steps": 2,
+    "weakest": 1
+   },
+   "background": {
+    "label": "context",
+    "claims": 273,
+    "notClear": 175,
+    "rate": 0.6410256410256411
+   },
+   "legacyScore": 2.3,
+   "keyClaims": [
+    {
+     "rank": 1,
+     "supported": 0,
+     "function": "own-result",
+     "positions": "summary"
+    },
+    {
+     "rank": 2,
+     "supported": 0,
+     "function": "recommendation",
+     "positions": "summary"
+    },
+    {
+     "rank": 3,
+     "supported": 0,
+     "function": "other",
+     "positions": "summary+sectionLead"
+    }
+   ],
+   "disclosed": {
+    "shown": 5,
+    "narrow": {
+     "s": 0,
+     "n": 3,
+     "grade": "two-or-more",
+     "steps": 2,
+     "weakest": 1,
+     "lifted": 3
+    },
+    "wide": {
+     "s": 0,
+     "n": 3,
+     "grade": "two-or-more",
+     "steps": 2,
+     "weakest": 1,
+     "lifted": 4
+    }
+   }
+  },
+  "academic:satish-ehp-2012": {
+   "argument": {
+    "s": 2,
+    "n": 5,
+    "grade": "one-step",
+    "steps": 1,
+    "weakest": 4
+   },
+   "background": {
+    "label": "context",
+    "claims": 274,
+    "notClear": 113,
+    "rate": 0.4124087591240876
+   },
+   "legacyScore": 5.8,
+   "keyClaims": [
+    {
+     "rank": 1,
+     "supported": 0,
+     "function": "interpretation",
+     "positions": "conclusion+sectionLead"
+    },
+    {
+     "rank": 2,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "conclusion"
+    },
+    {
+     "rank": 3,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "conclusion"
+    },
+    {
+     "rank": 4,
+     "supported": 0,
+     "function": "interpretation",
+     "positions": "conclusion"
+    },
+    {
+     "rank": 5,
+     "supported": 0,
+     "function": "interpretation",
+     "positions": "conclusion"
+    }
+   ],
+   "disclosed": {
+    "shown": 5,
+    "narrow": {
+     "s": 2,
+     "n": 5,
+     "grade": "one-step",
+     "steps": 1,
+     "weakest": 4,
+     "lifted": 2
+    },
+    "wide": {
+     "s": 2,
+     "n": 5,
+     "grade": "one-step",
+     "steps": 1,
+     "weakest": 4,
+     "lifted": 26
+    }
+   }
+  },
+  "gold:hsph-press-2015": {
+   "argument": {
+    "s": 2,
+    "n": 3,
+    "grade": "one-step",
+    "steps": 1,
+    "weakest": 1
+   },
+   "background": {
+    "label": "context",
+    "claims": 18,
+    "notClear": 13,
+    "rate": 0.7222222222222222
+   },
+   "legacyScore": 3.3,
+   "keyClaims": [
+    {
+     "rank": 1,
+     "supported": 0,
+     "function": "other",
+     "positions": "titleBlock"
+    },
+    {
+     "rank": 2,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "opening"
+    },
+    {
+     "rank": 3,
+     "supported": 1,
+     "function": "interpretation",
+     "positions": "opening"
+    }
+   ],
+   "disclosed": {
+    "shown": 4,
+    "narrow": {
+     "s": 2,
+     "n": 3,
+     "grade": "one-step",
+     "steps": 1,
+     "weakest": 1,
+     "lifted": 2
+    },
+    "wide": {
+     "s": 2,
+     "n": 3,
+     "grade": "one-step",
+     "steps": 1,
+     "weakest": 1,
+     "lifted": 6
+    }
+   }
+  },
+  "gold:gensler-press-2024": {
+   "argument": {
+    "s": 1,
+    "n": 3,
+    "grade": "two-or-more",
+    "steps": 2,
+    "weakest": 1
+   },
+   "background": {
+    "label": "context",
+    "claims": 24,
+    "notClear": 15,
+    "rate": 0.625
+   },
+   "legacyScore": 3.9,
+   "keyClaims": [
+    {
+     "rank": 1,
+     "supported": 0,
+     "function": "own-result",
+     "positions": "opening"
+    },
+    {
+     "rank": 2,
+     "supported": 0,
+     "function": "own-result",
+     "positions": "opening"
+    },
+    {
+     "rank": 3,
+     "supported": 1,
+     "function": "own-result",
+     "positions": ""
+    }
+   ],
+   "disclosed": {
+    "shown": 4,
+    "narrow": {
+     "s": 1,
+     "n": 3,
+     "grade": "two-or-more",
+     "steps": 2,
+     "weakest": 1,
+     "lifted": 6
+    },
+    "wide": {
+     "s": 1,
+     "n": 3,
+     "grade": "two-or-more",
+     "steps": 2,
+     "weakest": 1,
+     "lifted": 10
+    }
+   }
+  },
+  "gold:fixture-b-pew-html": {
+   "argument": {
+    "s": 12,
+    "n": 12,
+    "grade": "holds",
+    "steps": 0,
+    "weakest": 1
+   },
+   "background": {
+    "label": "context",
+    "claims": 21,
+    "notClear": 5,
+    "rate": 0.23809523809523808
+   },
+   "legacyScore": 8.7,
+   "keyClaims": [
+    {
+     "rank": 1,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "opening+summary+sectionLead"
+    },
+    {
+     "rank": 2,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "opening+summary"
+    },
+    {
+     "rank": 3,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "summary"
+    },
+    {
+     "rank": 4,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "summary"
+    },
+    {
+     "rank": 5,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "summary"
+    },
+    {
+     "rank": 6,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "summary"
+    },
+    {
+     "rank": 7,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "summary"
+    },
+    {
+     "rank": 8,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "summary"
+    },
+    {
+     "rank": 9,
+     "supported": 1,
+     "function": "recommendation",
+     "positions": "summary"
+    },
+    {
+     "rank": 10,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "summary"
+    },
+    {
+     "rank": 11,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "summary"
+    },
+    {
+     "rank": 12,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "summary"
+    }
+   ],
+   "disclosed": {
+    "shown": 2,
+    "narrow": {
+     "s": 12,
+     "n": 12,
+     "grade": "holds",
+     "steps": 0,
+     "weakest": 1,
+     "lifted": 0
+    },
+    "wide": {
+     "s": 12,
+     "n": 12,
+     "grade": "holds",
+     "steps": 0,
+     "weakest": 1,
+     "lifted": 3
+    }
+   }
+  },
+  "gold:sciencedaily-2015": {
+   "argument": {
+    "s": 3,
+    "n": 3,
+    "grade": "holds",
+    "steps": 0,
+    "weakest": 1
+   },
+   "background": {
+    "label": "context",
+    "claims": 32,
+    "notClear": 24,
+    "rate": 0.75
+   },
+   "legacyScore": 3.1,
+   "keyClaims": [
+    {
+     "rank": 1,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "opening"
+    },
+    {
+     "rank": 2,
+     "supported": 1,
+     "function": "interpretation",
+     "positions": "opening"
+    },
+    {
+     "rank": 3,
+     "supported": 1,
+     "function": "recommendation",
+     "positions": ""
+    }
+   ],
+   "disclosed": {
+    "shown": 4,
+    "narrow": {
+     "s": 3,
+     "n": 3,
+     "grade": "holds",
+     "steps": 0,
+     "weakest": 2,
+     "lifted": 3
+    },
+    "wide": {
+     "s": 3,
+     "n": 3,
+     "grade": "holds",
+     "steps": 0,
+     "weakest": 2,
+     "lifted": 11
+    }
+   }
+  },
+  "gold:bdc-gensler-news-2024": {
+   "argument": {
+    "s": 3,
+    "n": 3,
+    "grade": "holds",
+    "steps": 0,
+    "weakest": 2
+   },
+   "background": {
+    "label": "context",
+    "claims": 28,
+    "notClear": 18,
+    "rate": 0.6428571428571429
+   },
+   "legacyScore": 3.2,
+   "keyClaims": [
+    {
+     "rank": 1,
+     "supported": 1,
+     "function": "recommendation",
+     "positions": ""
+    },
+    {
+     "rank": 2,
+     "supported": 1,
+     "function": "own-result",
+     "positions": ""
+    },
+    {
+     "rank": 3,
+     "supported": 1,
+     "function": "own-result",
+     "positions": ""
+    }
+   ],
+   "disclosed": {
+    "shown": 2,
+    "narrow": {
+     "s": 3,
+     "n": 3,
+     "grade": "holds",
+     "steps": 0,
+     "weakest": 2,
+     "lifted": 0
+    },
+    "wide": {
+     "s": 3,
+     "n": 3,
+     "grade": "holds",
+     "steps": 0,
+     "weakest": 2,
+     "lifted": 6
+    }
+   }
+  },
+  "gold:fixture-b-pew-report": {
+   "argument": {
+    "s": 3,
+    "n": 3,
+    "grade": "holds",
+    "steps": 0,
+    "weakest": 1
+   },
+   "background": {
+    "label": "context",
+    "claims": 200,
+    "notClear": 59,
+    "rate": 0.295
+   },
+   "legacyScore": 7.5,
+   "keyClaims": [
+    {
+     "rank": 1,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "opening+sectionLead"
+    },
+    {
+     "rank": 2,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "opening"
+    },
+    {
+     "rank": 3,
+     "supported": 1,
+     "function": "own-result",
+     "positions": "opening"
+    }
+   ],
+   "disclosed": {
+    "shown": 5,
+    "narrow": {
+     "s": 3,
+     "n": 3,
+     "grade": "holds",
+     "steps": 0,
+     "weakest": 1,
+     "lifted": 0
+    },
+    "wide": {
+     "s": 3,
+     "n": 3,
+     "grade": "holds",
+     "steps": 0,
+     "weakest": 1,
+     "lifted": 14
+    }
+   }
+  }
+ },
+ "underTenClaims": {
+  "documents": 45,
+  "found": 45,
+  "withArgument": 22,
+  "claimSet": {
+   "3 or more claims": 22,
+   "0 claims": 16,
+   "2 claims": 3,
+   "1 claims": 4
+  },
+  "arguments": [
+   {
+    "judged": 6,
+    "units": 5,
+    "s": 1,
+    "n": 3,
+    "grade": "one-step"
+   },
+   {
+    "judged": 4,
+    "units": 4,
+    "s": 1,
+    "n": 3,
+    "grade": "one-step"
+   },
+   {
+    "judged": 4,
+    "units": 4,
+    "s": 2,
+    "n": 3,
+    "grade": "one-step"
+   },
+   {
+    "judged": 9,
+    "units": 8,
+    "s": 2,
+    "n": 3,
+    "grade": "one-step"
+   },
+   {
+    "judged": 8,
+    "units": 8,
+    "s": 3,
+    "n": 3,
+    "grade": "holds"
+   },
+   {
+    "judged": 6,
+    "units": 6,
+    "s": 1,
+    "n": 3,
+    "grade": "one-step"
+   },
+   {
+    "judged": 7,
+    "units": 6,
+    "s": 1,
+    "n": 3,
+    "grade": "one-step"
+   },
+   {
+    "judged": 5,
+    "units": 5,
+    "s": 0,
+    "n": 3,
+    "grade": "one-step"
+   },
+   {
+    "judged": 5,
+    "units": 5,
+    "s": 1,
+    "n": 3,
+    "grade": "one-step"
+   },
+   {
+    "judged": 5,
+    "units": 4,
+    "s": 0,
+    "n": 3,
+    "grade": "one-step"
+   },
+   {
+    "judged": 9,
+    "units": 7,
+    "s": 0,
+    "n": 3,
+    "grade": "one-step"
+   },
+   {
+    "judged": 9,
+    "units": 7,
+    "s": 0,
+    "n": 3,
+    "grade": "one-step"
+   },
+   {
+    "judged": 5,
+    "units": 5,
+    "s": 0,
+    "n": 3,
+    "grade": "two-or-more"
+   },
+   {
+    "judged": 4,
+    "units": 4,
+    "s": 0,
+    "n": 3,
+    "grade": "one-step"
+   },
+   {
+    "judged": 5,
+    "units": 5,
+    "s": 1,
+    "n": 3,
+    "grade": "one-step"
+   },
+   {
+    "judged": 7,
+    "units": 7,
+    "s": 0,
+    "n": 3,
+    "grade": "one-step"
+   },
+   {
+    "judged": 6,
+    "units": 6,
+    "s": 0,
+    "n": 3,
+    "grade": "one-step"
+   },
+   {
+    "judged": 6,
+    "units": 6,
+    "s": 0,
+    "n": 3,
+    "grade": "one-step"
+   },
+   {
+    "judged": 5,
+    "units": 5,
+    "s": 0,
+    "n": 3,
+    "grade": "one-step"
+   },
+   {
+    "judged": 9,
+    "units": 9,
+    "s": 0,
+    "n": 3,
+    "grade": "two-or-more"
+   },
+   {
+    "judged": 7,
+    "units": 7,
+    "s": 1,
+    "n": 3,
+    "grade": "one-step"
+   },
+   {
+    "judged": 8,
+    "units": 7,
+    "s": 0,
+    "n": 3,
+    "grade": "one-step"
+   }
+  ]
+ },
+ "disclosedLadder": {
+  "disclosure": {
+   "items": {
+    "sample": 0.402,
+    "dated-data": 0.3965,
+    "data-shown": 0.4227,
+    "scope": 0.5603,
+    "limits": 0.0694,
+    "funding": 0.5254
+   },
+   "shown": {
+    "0": 290,
+    "1": 341,
+    "2": 382,
+    "3": 304,
+    "4": 287,
+    "5": 176,
+    "6": 51
+   },
+   "lift": {
+    "0": 631,
+    "2": 686,
+    "3": 514
+   }
+  },
+  "shipped": {
+   "documents": 1831,
+   "share": {
+    "n": 1831,
+    "min": 0,
+    "p5": 0,
+    "p10": 0,
+    "p25": 0,
+    "median": 0.3333,
+    "p75": 0.3333,
+    "p90": 0.6667,
+    "max": 1,
+    "mean": 0.2654,
+    "bins": {
+     "exactly 0": 741,
+     "(0, 0.25)": 86,
+     "[0.25, 0.5)": 633,
+     "[0.5, 0.75)": 304,
+     "[0.75, 1)": 12,
+     "exactly 1": 55
+    }
+   },
+   "zeroOfN": {
+    "documents": 741,
+    "share": 0.4047,
+    "wilson": [
+     0.3824,
+     0.4274
+    ]
+   },
+   "allOfN": {
+    "documents": 55,
+    "share": 0.03
+   },
+   "grade": {
+    "levels": {
+     "two-or-more": 472,
+     "one-step": 1304,
+     "holds": 55
+    },
+    "weakestSteps": {
+     "0": 55,
+     "1": 1304,
+     "2": 433,
+     "3": 39
+    }
+   }
+  },
+  "narrow": {
+   "documents": 1831,
+   "share": {
+    "n": 1831,
+    "min": 0,
+    "p5": 0,
+    "p10": 0,
+    "p25": 0,
+    "median": 0.3333,
+    "p75": 0.3333,
+    "p90": 0.6667,
+    "max": 1,
+    "mean": 0.2673,
+    "bins": {
+     "exactly 0": 739,
+     "(0, 0.25)": 82,
+     "[0.25, 0.5)": 634,
+     "[0.5, 0.75)": 306,
+     "[0.75, 1)": 14,
+     "exactly 1": 56
+    }
+   },
+   "zeroOfN": {
+    "documents": 739,
+    "share": 0.4036,
+    "wilson": [
+     0.3814,
+     0.4263
+    ]
+   },
+   "allOfN": {
+    "documents": 56,
+    "share": 0.0306
+   },
+   "grade": {
+    "levels": {
+     "two-or-more": 470,
+     "one-step": 1305,
+     "holds": 56
+    },
+    "weakestSteps": {
+     "0": 56,
+     "1": 1305,
+     "2": 431,
+     "3": 39
+    }
+   },
+   "statementsLifted": 19044,
+   "argumentsChanged": 21
+  },
+  "wide": {
+   "documents": 1831,
+   "share": {
+    "n": 1831,
+    "min": 0,
+    "p5": 0,
+    "p10": 0,
+    "p25": 0,
+    "median": 0.3333,
+    "p75": 0.3333,
+    "p90": 0.6667,
+    "max": 1,
+    "mean": 0.2773,
+    "bins": {
+     "exactly 0": 711,
+     "(0, 0.25)": 80,
+     "[0.25, 0.5)": 644,
+     "[0.5, 0.75)": 319,
+     "[0.75, 1)": 16,
+     "exactly 1": 61
+    }
+   },
+   "zeroOfN": {
+    "documents": 711,
+    "share": 0.3883,
+    "wilson": [
+     0.3662,
+     0.4108
+    ]
+   },
+   "allOfN": {
+    "documents": 61,
+    "share": 0.0333
+   },
+   "grade": {
+    "levels": {
+     "two-or-more": 469,
+     "one-step": 1301,
+     "holds": 61
+    },
+    "weakestSteps": {
+     "0": 61,
+     "1": 1301,
+     "2": 431,
+     "3": 38
+    }
+   },
+   "statementsLifted": 50208,
+   "argumentsChanged": 87
+  },
+  "byType": {
+   "Research report": {
+    "documents": 707,
+    "shipped": {
+     "mean": 0.2492,
+     "median": 0.25,
+     "zeroOfN": 0.3861,
+     "allOfN": 0.0269,
+     "holds": 0.0269
+    },
+    "narrow": {
+     "mean": 0.2537,
+     "median": 0.2857,
+     "zeroOfN": 0.3847,
+     "allOfN": 0.0283,
+     "holds": 0.0283
+    },
+    "wide": {
+     "mean": 0.266,
+     "median": 0.3333,
+     "zeroOfN": 0.3649,
+     "allOfN": 0.0325,
+     "holds": 0.0325
+    }
+   },
+   "Industry or market report": {
+    "documents": 382,
+    "shipped": {
+     "mean": 0.3847,
+     "median": 0.3333,
+     "zeroOfN": 0.2696,
+     "allOfN": 0.0497,
+     "holds": 0.0497
+    },
+    "narrow": {
+     "mean": 0.3855,
+     "median": 0.3333,
+     "zeroOfN": 0.267,
+     "allOfN": 0.0497,
+     "holds": 0.0497
+    },
+    "wide": {
+     "mean": 0.4005,
+     "median": 0.3333,
+     "zeroOfN": 0.2408,
+     "allOfN": 0.0524,
+     "holds": 0.0524
+    }
+   },
+   "White paper": {
+    "documents": 263,
+    "shipped": {
+     "mean": 0.2207,
+     "median": 0,
+     "zeroOfN": 0.5057,
+     "allOfN": 0.038,
+     "holds": 0.038
+    },
+    "narrow": {
+     "mean": 0.2207,
+     "median": 0,
+     "zeroOfN": 0.5057,
+     "allOfN": 0.038,
+     "holds": 0.038
+    },
+    "wide": {
+     "mean": 0.2261,
+     "median": 0.1429,
+     "zeroOfN": 0.4981,
+     "allOfN": 0.038,
+     "holds": 0.038
+    }
+   },
+   "Opinion or commentary": {
+    "documents": 160,
+    "shipped": {
+     "mean": 0.1886,
+     "median": 0,
+     "zeroOfN": 0.5063,
+     "allOfN": 0.0125,
+     "holds": 0.0125
+    },
+    "narrow": {
+     "mean": 0.1886,
+     "median": 0,
+     "zeroOfN": 0.5063,
+     "allOfN": 0.0125,
+     "holds": 0.0125
+    },
+    "wide": {
+     "mean": 0.1943,
+     "median": 0.0417,
+     "zeroOfN": 0.5,
+     "allOfN": 0.0125,
+     "holds": 0.0125
+    }
+   },
+   "Other": {
+    "documents": 113,
+    "shipped": {
+     "mean": 0.1994,
+     "median": 0,
+     "zeroOfN": 0.5398,
+     "allOfN": 0.0088,
+     "holds": 0.0088
+    },
+    "narrow": {
+     "mean": 0.1994,
+     "median": 0,
+     "zeroOfN": 0.5398,
+     "allOfN": 0.0088,
+     "holds": 0.0088
+    },
+    "wide": {
+     "mean": 0.2031,
+     "median": 0,
+     "zeroOfN": 0.5398,
+     "allOfN": 0.0088,
+     "holds": 0.0088
+    }
+   },
+   "Marketing material": {
+    "documents": 96,
+    "shipped": {
+     "mean": 0.2129,
+     "median": 0.2083,
+     "zeroOfN": 0.4688,
+     "allOfN": 0,
+     "holds": 0
+    },
+    "narrow": {
+     "mean": 0.2129,
+     "median": 0.2083,
+     "zeroOfN": 0.4688,
+     "allOfN": 0,
+     "holds": 0
+    },
+    "wide": {
+     "mean": 0.2129,
+     "median": 0.2083,
+     "zeroOfN": 0.4688,
+     "allOfN": 0,
+     "holds": 0
+    }
+   },
+   "News article": {
+    "documents": 58,
+    "shipped": {
+     "mean": 0.2996,
+     "median": 0.3333,
+     "zeroOfN": 0.3793,
+     "allOfN": 0.0345,
+     "holds": 0.0345
+    },
+    "narrow": {
+     "mean": 0.2996,
+     "median": 0.3333,
+     "zeroOfN": 0.3793,
+     "allOfN": 0.0345,
+     "holds": 0.0345
+    },
+    "wide": {
+     "mean": 0.3111,
+     "median": 0.3333,
+     "zeroOfN": 0.3621,
+     "allOfN": 0.0345,
+     "holds": 0.0345
+    }
+   },
+   "not on The List": {
+    "documents": 22,
+    "shipped": {
+     "mean": 0.2121,
+     "median": 0,
+     "zeroOfN": 0.5455,
+     "allOfN": 0.0455,
+     "holds": 0.0455
+    },
+    "narrow": {
+     "mean": 0.2121,
+     "median": 0,
+     "zeroOfN": 0.5455,
+     "allOfN": 0.0455,
+     "holds": 0.0455
+    },
+    "wide": {
+     "mean": 0.2121,
+     "median": 0,
+     "zeroOfN": 0.5455,
+     "allOfN": 0.0455,
+     "holds": 0.0455
+    }
+   },
+   "Survey report": {
+    "documents": 19,
+    "shipped": {
+     "mean": 0.443,
+     "median": 0.3333,
+     "zeroOfN": 0.1579,
+     "allOfN": 0.0526,
+     "holds": 0.0526
+    },
+    "narrow": {
+     "mean": 0.443,
+     "median": 0.3333,
+     "zeroOfN": 0.1579,
+     "allOfN": 0.0526,
+     "holds": 0.0526
+    },
+    "wide": {
+     "mean": 0.4605,
+     "median": 0.3333,
+     "zeroOfN": 0.1579,
+     "allOfN": 0.1053,
+     "holds": 0.1053
+    }
+   },
+   "Press release": {
+    "documents": 10,
+    "shipped": {
+     "mean": 0.1167,
+     "median": 0,
+     "zeroOfN": 0.7,
+     "allOfN": 0,
+     "holds": 0
+    },
+    "narrow": {
+     "mean": 0.1167,
+     "median": 0,
+     "zeroOfN": 0.7,
+     "allOfN": 0,
+     "holds": 0
+    },
+    "wide": {
+     "mean": 0.1333,
+     "median": 0,
+     "zeroOfN": 0.7,
+     "allOfN": 0,
+     "holds": 0
+    }
+   },
+   "Annual or impact report": {
+    "documents": 1,
+    "shipped": {
+     "mean": 0,
+     "median": 0,
+     "zeroOfN": 1,
+     "allOfN": 0,
+     "holds": 0
+    },
+    "narrow": {
+     "mean": 0,
+     "median": 0,
+     "zeroOfN": 1,
+     "allOfN": 0,
+     "holds": 0
+    },
+    "wide": {
+     "mean": 0,
+     "median": 0,
+     "zeroOfN": 1,
+     "allOfN": 0,
+     "holds": 0
+    }
+   }
+  }
+ },
+ "diagnosis": {
+  "supportedByFunction": {
+   "recommendation": {
+    "keyClaims": 3160,
+    "supported": 565,
+    "rate": 0.1788
+   },
+   "other": {
+    "keyClaims": 1750,
+    "supported": 267,
+    "rate": 0.1526
+   },
+   "own-result": {
+    "keyClaims": 1025,
+    "supported": 744,
+    "rate": 0.7259
+   },
+   "interpretation": {
+    "keyClaims": 772,
+    "supported": 127,
+    "rate": 0.1645
+   },
+   "background": {
+    "keyClaims": 79,
+    "supported": 38,
+    "rate": 0.481
+   },
+   "method": {
+    "keyClaims": 1,
+    "supported": 1,
+    "rate": 1
+   }
+  },
+  "supportedFilledVsAbove": {
+   "filled to the floor": {
+    "keyClaims": 4071,
+    "supported": 1142,
+    "rate": 0.2805
+   },
+   "at or above the threshold": {
+    "keyClaims": 2716,
+    "supported": 600,
+    "rate": 0.2209
+   }
+  },
+  "supportedByPosition": {
+   "(none)": {
+    "keyClaims": 2194,
+    "supported": 687,
+    "rate": 0.3131
+   },
+   "opening": {
+    "keyClaims": 1443,
+    "supported": 402,
+    "rate": 0.2786
+   },
+   "conclusion": {
+    "keyClaims": 752,
+    "supported": 120,
+    "rate": 0.1596
+   },
+   "summary": {
+    "keyClaims": 661,
+    "supported": 174,
+    "rate": 0.2632
+   },
+   "summary+sectionLead": {
+    "keyClaims": 440,
+    "supported": 110,
+    "rate": 0.25
+   },
+   "conclusion+sectionLead": {
+    "keyClaims": 325,
+    "supported": 60,
+    "rate": 0.1846
+   },
+   "summary+opening": {
+    "keyClaims": 254,
+    "supported": 58,
+    "rate": 0.2283
+   },
+   "titleBlock": {
+    "keyClaims": 207,
+    "supported": 31,
+    "rate": 0.1498
+   },
+   "opening+sectionLead": {
+    "keyClaims": 197,
+    "supported": 31,
+    "rate": 0.1574
+   },
+   "sectionLead": {
+    "keyClaims": 130,
+    "supported": 37,
+    "rate": 0.2846
+   },
+   "summary+opening+sectionLead": {
+    "keyClaims": 89,
+    "supported": 12,
+    "rate": 0.1348
+   },
+   "summary+conclusion": {
+    "keyClaims": 29,
+    "supported": 8,
+    "rate": 0.2759
+   },
+   "opening+conclusion": {
+    "keyClaims": 10,
+    "supported": 1,
+    "rate": 0.1
+   },
+   "summary+conclusion+sectionLead": {
+    "keyClaims": 8,
+    "supported": 1,
+    "rate": 0.125
+   },
+   "titleBlock+opening": {
+    "keyClaims": 6,
+    "supported": 0,
+    "rate": 0
+   },
+   "conclusion+opening+sectionLead": {
+    "keyClaims": 6,
+    "supported": 0,
+    "rate": 0
+   },
+   "conclusion+opening": {
+    "keyClaims": 6,
+    "supported": 1,
+    "rate": 0.1667
+   },
+   "opening+summary": {
+    "keyClaims": 4,
+    "supported": 1,
+    "rate": 0.25
+   },
+   "summary+opening+conclusion": {
+    "keyClaims": 4,
+    "supported": 1,
+    "rate": 0.25
+   },
+   "summary+sectionLead+conclusion": {
+    "keyClaims": 4,
+    "supported": 0,
+    "rate": 0
+   },
+   "opening+conclusion+sectionLead": {
+    "keyClaims": 4,
+    "supported": 1,
+    "rate": 0.25
+   },
+   "sectionLead+conclusion": {
+    "keyClaims": 4,
+    "supported": 2,
+    "rate": 0.5
+   },
+   "opening+summary+sectionLead": {
+    "keyClaims": 3,
+    "supported": 1,
+    "rate": 0.3333
+   },
+   "sectionLead+summary": {
+    "keyClaims": 2,
+    "supported": 1,
+    "rate": 0.5
+   },
+   "opening+sectionLead+conclusion": {
+    "keyClaims": 1,
+    "supported": 0,
+    "rate": 0
+   },
+   "conclusion+summary": {
+    "keyClaims": 1,
+    "supported": 0,
+    "rate": 0
+   },
+   "conclusion+opening+summary": {
+    "keyClaims": 1,
+    "supported": 0,
+    "rate": 0
+   },
+   "opening+sectionLead+summary": {
+    "keyClaims": 1,
+    "supported": 1,
+    "rate": 1
+   },
+   "summary+opening+sectionLead+conclusion": {
+    "keyClaims": 1,
+    "supported": 1,
+    "rate": 1
+   }
+  },
+  "supportedByRungRank": {
+   "rank 0": {
+    "keyClaims": 5278,
+    "supported": 741,
+    "rate": 0.1404
+   },
+   "rank 1": {
+    "keyClaims": 1003,
+    "supported": 683,
+    "rate": 0.681
+   },
+   "rank 3": {
+    "keyClaims": 364,
+    "supported": 254,
+    "rate": 0.6978
+   },
+   "rank 2": {
+    "keyClaims": 99,
+    "supported": 35,
+    "rate": 0.3535
+   },
+   "rank 4": {
+    "keyClaims": 43,
+    "supported": 29,
+    "rate": 0.6744
+   }
+  },
+  "supportedByTierWeight": {
+   "weight 2": {
+    "keyClaims": 5580,
+    "supported": 1223,
+    "rate": 0.2192
+   },
+   "weight 1": {
+    "keyClaims": 902,
+    "supported": 484,
+    "rate": 0.5366
+   },
+   "weight 3": {
+    "keyClaims": 197,
+    "supported": 26,
+    "rate": 0.132
+   },
+   "weight 4": {
+    "keyClaims": 108,
+    "supported": 9,
+    "rate": 0.0833
+   }
+  },
+  "failureCause": {
+   "evidenceOnly": {
+    "all": 2049,
+    "byFunction": {
+     "interpretation": 501,
+     "other": 1483,
+     "own-result": 24,
+     "background": 41
+    }
+   },
+   "designOnly": {
+    "all": 2882,
+    "byFunction": {
+     "recommendation": 2595,
+     "own-result": 244,
+     "interpretation": 43
+    }
+   },
+   "both": 114
+  },
+  "zeroOfNByKeyClaims": {
+   "3": {
+    "documents": 1584,
+    "zeroOfN": 686,
+    "share": 0.4331,
+    "meanShare": 0.2704
+   },
+   "4": {
+    "documents": 40,
+    "zeroOfN": 12,
+    "share": 0.3,
+    "meanShare": 0.325
+   },
+   "5": {
+    "documents": 24,
+    "zeroOfN": 9,
+    "share": 0.375,
+    "meanShare": 0.1667
+   },
+   "6 or more": {
+    "documents": 183,
+    "zeroOfN": 34,
+    "share": 0.1858,
+    "meanShare": 0.2217
+   }
+  },
+  "zeroOfNByRubric": {
+   "hybrid:firm-research": {
+    "documents": 586,
+    "zeroOfN": 186,
+    "share": 0.3174,
+    "meanShare": 0.3121
+   },
+   "corporate": {
+    "documents": 562,
+    "zeroOfN": 251,
+    "share": 0.4466,
+    "meanShare": 0.2536
+   },
+   "research": {
+    "documents": 226,
+    "zeroOfN": 91,
+    "share": 0.4027,
+    "meanShare": 0.2527
+   },
+   "general": {
+    "documents": 189,
+    "zeroOfN": 98,
+    "share": 0.5185,
+    "meanShare": 0.2124
+   },
+   "hybrid:firm-research+vendor-study": {
+    "documents": 75,
+    "zeroOfN": 22,
+    "share": 0.2933,
+    "meanShare": 0.2607
+   },
+   "journalism": {
+    "documents": 74,
+    "zeroOfN": 34,
+    "share": 0.4595,
+    "meanShare": 0.2381
+   },
+   "hybrid:vendor-study": {
+    "documents": 57,
+    "zeroOfN": 36,
+    "share": 0.6316,
+    "meanShare": 0.1528
+   },
+   "hybrid:science-news": {
+    "documents": 23,
+    "zeroOfN": 7,
+    "share": 0.3043,
+    "meanShare": 0.3502
+   },
+   "hybrid:mixed": {
+    "documents": 18,
+    "zeroOfN": 7,
+    "share": 0.3889,
+    "meanShare": 0.2725
+   },
+   "hybrid:brand-journalism": {
+    "documents": 10,
+    "zeroOfN": 5,
+    "share": 0.5,
+    "meanShare": 0.2333
+   },
+   "hybrid:press-release-study": {
+    "documents": 5,
+    "zeroOfN": 1,
+    "share": 0.2,
+    "meanShare": 0.15
+   },
+   "hybrid:firm-sourced-news": {
+    "documents": 2,
+    "zeroOfN": 1,
+    "share": 0.5,
+    "meanShare": 0.1667
+   },
+   "hybrid:sponsored-content": {
+    "documents": 2,
+    "zeroOfN": 1,
+    "share": 0.5,
+    "meanShare": 0.3333
+   },
+   "hybrid:brand-journalism+firm-research+science-news": {
+    "documents": 1,
+    "zeroOfN": 0,
+    "share": 0,
+    "meanShare": 0.3333
+   },
+   "hybrid:brand-journalism+vendor-study+science-news": {
+    "documents": 1,
+    "zeroOfN": 1,
+    "share": 1,
+    "meanShare": 0
+   }
+  },
+  "zeroOfNByPrescriptiveKeyClaims": {
+   "2 of 3": {
+    "documents": 443,
+    "zeroOfN": 203,
+    "share": 0.4582,
+    "meanShare": 0.2453
+   },
+   "3 of 3": {
+    "documents": 394,
+    "zeroOfN": 238,
+    "share": 0.6041,
+    "meanShare": 0.1692
+   },
+   "1 of 3": {
+    "documents": 376,
+    "zeroOfN": 122,
+    "share": 0.3245,
+    "meanShare": 0.3209
+   },
+   "0 of 3": {
+    "documents": 371,
+    "zeroOfN": 123,
+    "share": 0.3315,
+    "meanShare": 0.3567
+   },
+   "1 of 4+": {
+    "documents": 49,
+    "zeroOfN": 12,
+    "share": 0.2449,
+    "meanShare": 0.2696
+   },
+   "0 of 4+": {
+    "documents": 48,
+    "zeroOfN": 14,
+    "share": 0.2917,
+    "meanShare": 0.2406
+   },
+   "2 of 4+": {
+    "documents": 36,
+    "zeroOfN": 7,
+    "share": 0.1944,
+    "meanShare": 0.3053
+   },
+   "3 of 4+": {
+    "documents": 32,
+    "zeroOfN": 7,
+    "share": 0.2188,
+    "meanShare": 0.2038
+   },
+   "4 of 4+": {
+    "documents": 23,
+    "zeroOfN": 5,
+    "share": 0.2174,
+    "meanShare": 0.1883
+   },
+   "5 of 4+": {
+    "documents": 17,
+    "zeroOfN": 7,
+    "share": 0.4118,
+    "meanShare": 0.1554
+   },
+   "6 of 4+": {
+    "documents": 17,
+    "zeroOfN": 1,
+    "share": 0.0588,
+    "meanShare": 0.223
+   },
+   "7 of 4+": {
+    "documents": 8,
+    "zeroOfN": 2,
+    "share": 0.25,
+    "meanShare": 0.1334
+   },
+   "10 of 4+": {
+    "documents": 5,
+    "zeroOfN": 0,
+    "share": 0,
+    "meanShare": 0.1415
+   },
+   "8 of 4+": {
+    "documents": 4,
+    "zeroOfN": 0,
+    "share": 0,
+    "meanShare": 0.3125
+   },
+   "9 of 4+": {
+    "documents": 4,
+    "zeroOfN": 0,
+    "share": 0,
+    "meanShare": 0.2083
+   },
+   "11 of 4+": {
+    "documents": 2,
+    "zeroOfN": 0,
+    "share": 0,
+    "meanShare": 0.1288
+   },
+   "12 of 4+": {
+    "documents": 2,
+    "zeroOfN": 0,
+    "share": 0,
+    "meanShare": 0.2083
+   }
+  },
+  "sensitivity": {
+   "prescriptiveLeftOut": {
+    "documents": 1423,
+    "zeroOfN": 650,
+    "share": 0.4568,
+    "allHold": 0.1841
+   },
+   "noFilledKeyClaims": {
+    "documents": 306,
+    "zeroOfN": 90,
+    "share": 0.2941,
+    "holds": 0.0098
+   }
+  }
+ },
+ "predictions": {
+  "P2": {
+   "measured": {
+    "minimum": 0,
+    "shareBelow020": 0.0317,
+    "oldMinimum": 0.2
+   },
+   "reading": "not resolved"
+  },
+  "P3": {
+   "measured": {
+    "r": -0.0052,
+    "interval": [
+     -0.0494,
+     0.0409
+    ],
+    "oldOnSameDocuments": -0.1767,
+    "committedOld": -0.177
+   },
+   "reading": "supported"
+  },
+  "P5": {
+   "measured": {
+    "fixture-a-cadre": 0,
+    "allen-ehp-2016": 0.375,
+    "fixture-b-pew-html": 1,
+    "fixture-b-pew-report": 1
+   },
+   "reading": "supported"
+  },
+  "P8": {
+   "measured": {
+    "points": 4.17,
+    "interval": [
+     -13.33,
+     33.33
+    ],
+    "marketing": 96,
+    "research": 707,
+    "medianNotClear": {
+     "marketing": 0.7917,
+     "research": 0.75
+    },
+    "meanNotClear": {
+     "marketing": 0.7871,
+     "research": 0.7508,
+     "points": 3.6301
+    },
+    "oldFlagRateGapOnSameDocuments": {
+     "points": 5.53,
+     "interval": [
+      3.85,
+      7.6
+     ]
+    }
+   },
+   "reading": "contradicted"
+  },
+  "P9": {
+   "measured": {
+    "documents": 1831,
+    "zeroOfN": 741,
+    "share": 0.4047,
+    "wilson": [
+     0.3824,
+     0.4274
+    ],
+    "disclosedNarrow": {
+     "documents": 739,
+     "share": 0.4036,
+     "wilson": [
+      0.3814,
+      0.4263
+     ]
+    },
+    "disclosedWide": {
+     "documents": 711,
+     "share": 0.3883,
+     "wilson": [
+      0.3662,
+      0.4108
+     ]
+    }
+   },
+   "reading": "contradicted"
+  }
+ }
+}

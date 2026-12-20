@@ -120,6 +120,29 @@
      "seed": 20261219
     },
     "population": "aec: documents with a claim set, one row per text"
+   },
+   "reading": {
+    "date": "2026-12-19",
+    "engine": "claim-unit at 5b83d42",
+    "documents": 1838,
+    "withList": {
+     "documents": 98,
+     "meanRate": 0.0727
+    },
+    "withoutList": {
+     "documents": 1740,
+     "meanRate": 0.0355
+    },
+    "ratio": 2.0499,
+    "difference": 0.0372,
+    "differenceCI": [
+     0.0251,
+     0.0507
+    ],
+    "result": "contradicted",
+    "why": "The ratio passes (2.05) and the interval lies above zero; the difference (3.7 points) is under the 5-point floor. With the rate without a list at 3.55%, a 5-point difference needed 8.55% with one.",
+    "consequenceStated": "Kyle: if contradicted, citation detection is not working and Part E moves ahead of Part C. Kyle decides.",
+    "report": "checks/reports/claim-unit-citations.json"
    }
   }
  },

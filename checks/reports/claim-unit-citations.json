@@ -1,0 +1,976 @@
+{
+ "_comment": "Citation detection over the AEC corpus: linked external citations in the claim set against reference lists, DOIs and IMRaD headings, before and after the reference-list cut. P7 as committed before the run. Counts only. scripts/citation-detection.mjs.",
+ "tag": "claimunit-cite",
+ "population": "aec: documents with a claim set, one row per text",
+ "documents": 1838,
+ "all": {
+  "documents": 1838,
+  "statements": 417362,
+  "meanDocumentRate": 0.0374,
+  "pooledShareCited": 0.0438,
+  "externalLinksPerStatement": 0.0541,
+  "documentsWithNoCitedStatement": 1035,
+  "shareWithNoCitedStatement": 0.5631,
+  "links": {
+   "resolvedMarkers": 3465,
+   "unresolvedMarkers": 11803,
+   "hyperlinks": 1288,
+   "footnotes": 1227,
+   "captions": 4777
+  },
+  "uncitedButFormalTokenNotRouted": 3134,
+  "uncitedWithPhraseOnly": 11206,
+  "superscriptStatements": 11316,
+  "superscriptUncited": 4231,
+  "gluedDigitStatements": 14183,
+  "gluedDigitUncited": 12408,
+  "gluedDigitPerThousandStatements": 33.9825
+ },
+ "P7": {
+  "withList": {
+   "documents": 98,
+   "meanRate": 0.0727
+  },
+  "withoutList": {
+   "documents": 1740,
+   "meanRate": 0.0355
+  },
+  "ratio": 2.0499,
+  "difference": 0.0372,
+  "differenceCI": [
+   0.0251,
+   0.0507
+  ],
+  "result": "contradicted"
+ },
+ "afterCut": {
+  "detectedList": {
+   "yes": {
+    "documents": 98,
+    "statements": 51330,
+    "meanDocumentRate": 0.0727,
+    "pooledShareCited": 0.0802,
+    "externalLinksPerStatement": 0.1032,
+    "documentsWithNoCitedStatement": 9,
+    "shareWithNoCitedStatement": 0.0918,
+    "links": {
+     "resolvedMarkers": 2110,
+     "unresolvedMarkers": 2695,
+     "hyperlinks": 111,
+     "footnotes": 0,
+     "captions": 381
+    },
+    "uncitedButFormalTokenNotRouted": 239,
+    "uncitedWithPhraseOnly": 1412,
+    "superscriptStatements": 2647,
+    "superscriptUncited": 71,
+    "gluedDigitStatements": 2089,
+    "gluedDigitUncited": 1827,
+    "gluedDigitPerThousandStatements": 40.6974
+   },
+   "no": {
+    "documents": 1740,
+    "statements": 366032,
+    "meanDocumentRate": 0.0355,
+    "pooledShareCited": 0.0387,
+    "externalLinksPerStatement": 0.0472,
+    "documentsWithNoCitedStatement": 1026,
+    "shareWithNoCitedStatement": 0.5897,
+    "links": {
+     "resolvedMarkers": 1355,
+     "unresolvedMarkers": 9108,
+     "hyperlinks": 1177,
+     "footnotes": 1227,
+     "captions": 4396
+    },
+    "uncitedButFormalTokenNotRouted": 2895,
+    "uncitedWithPhraseOnly": 9794,
+    "superscriptStatements": 8669,
+    "superscriptUncited": 4160,
+    "gluedDigitStatements": 12094,
+    "gluedDigitUncited": 10581,
+    "gluedDigitPerThousandStatements": 33.0408
+   }
+  },
+  "numberedList": {
+   "yes": {
+    "documents": 63,
+    "statements": 40857,
+    "meanDocumentRate": 0.0868,
+    "pooledShareCited": 0.0906,
+    "externalLinksPerStatement": 0.1165,
+    "documentsWithNoCitedStatement": 2,
+    "shareWithNoCitedStatement": 0.0317,
+    "links": {
+     "resolvedMarkers": 1781,
+     "unresolvedMarkers": 2544,
+     "hyperlinks": 102,
+     "footnotes": 0,
+     "captions": 333
+    },
+    "uncitedButFormalTokenNotRouted": 202,
+    "uncitedWithPhraseOnly": 1122,
+    "superscriptStatements": 2565,
+    "superscriptUncited": 7,
+    "gluedDigitStatements": 1776,
+    "gluedDigitUncited": 1550,
+    "gluedDigitPerThousandStatements": 43.4687
+   },
+   "no": {
+    "documents": 1775,
+    "statements": 376505,
+    "meanDocumentRate": 0.0357,
+    "pooledShareCited": 0.0387,
+    "externalLinksPerStatement": 0.0473,
+    "documentsWithNoCitedStatement": 1033,
+    "shareWithNoCitedStatement": 0.582,
+    "links": {
+     "resolvedMarkers": 1684,
+     "unresolvedMarkers": 9259,
+     "hyperlinks": 1186,
+     "footnotes": 1227,
+     "captions": 4444
+    },
+    "uncitedButFormalTokenNotRouted": 2932,
+    "uncitedWithPhraseOnly": 10084,
+    "superscriptStatements": 8751,
+    "superscriptUncited": 4224,
+    "gluedDigitStatements": 12407,
+    "gluedDigitUncited": 10858,
+    "gluedDigitPerThousandStatements": 32.9531
+   }
+  },
+  "listOf20OrMore": {
+   "yes": {
+    "documents": 77,
+    "statements": 45848,
+    "meanDocumentRate": 0.0824,
+    "pooledShareCited": 0.0865,
+    "externalLinksPerStatement": 0.1113,
+    "documentsWithNoCitedStatement": 4,
+    "shareWithNoCitedStatement": 0.0519,
+    "links": {
+     "resolvedMarkers": 2038,
+     "unresolvedMarkers": 2584,
+     "hyperlinks": 102,
+     "footnotes": 0,
+     "captions": 379
+    },
+    "uncitedButFormalTokenNotRouted": 136,
+    "uncitedWithPhraseOnly": 1228,
+    "superscriptStatements": 2614,
+    "superscriptUncited": 59,
+    "gluedDigitStatements": 1831,
+    "gluedDigitUncited": 1597,
+    "gluedDigitPerThousandStatements": 39.9363
+   },
+   "no": {
+    "documents": 1761,
+    "statements": 371514,
+    "meanDocumentRate": 0.0355,
+    "pooledShareCited": 0.0386,
+    "externalLinksPerStatement": 0.047,
+    "documentsWithNoCitedStatement": 1031,
+    "shareWithNoCitedStatement": 0.5855,
+    "links": {
+     "resolvedMarkers": 1427,
+     "unresolvedMarkers": 9219,
+     "hyperlinks": 1186,
+     "footnotes": 1227,
+     "captions": 4398
+    },
+    "uncitedButFormalTokenNotRouted": 2998,
+    "uncitedWithPhraseOnly": 9978,
+    "superscriptStatements": 8702,
+    "superscriptUncited": 4172,
+    "gluedDigitStatements": 12352,
+    "gluedDigitUncited": 10811,
+    "gluedDigitPerThousandStatements": 33.2477
+   }
+  },
+  "bodyDoi": {
+   "none": {
+    "documents": 1735,
+    "statements": 357727,
+    "meanDocumentRate": 0.0354,
+    "pooledShareCited": 0.0374,
+    "externalLinksPerStatement": 0.0455,
+    "documentsWithNoCitedStatement": 1029,
+    "shareWithNoCitedStatement": 0.5931,
+    "links": {
+     "resolvedMarkers": 2463,
+     "unresolvedMarkers": 8363,
+     "hyperlinks": 446,
+     "footnotes": 1058,
+     "captions": 3938
+    },
+    "uncitedButFormalTokenNotRouted": 1716,
+    "uncitedWithPhraseOnly": 9304,
+    "superscriptStatements": 8489,
+    "superscriptUncited": 2940,
+    "gluedDigitStatements": 11860,
+    "gluedDigitUncited": 10446,
+    "gluedDigitPerThousandStatements": 33.1538
+   },
+   "oneToFour": {
+    "documents": 77,
+    "statements": 38894,
+    "meanDocumentRate": 0.0671,
+    "pooledShareCited": 0.077,
+    "externalLinksPerStatement": 0.097,
+    "documentsWithNoCitedStatement": 6,
+    "shareWithNoCitedStatement": 0.0779,
+    "links": {
+     "resolvedMarkers": 353,
+     "unresolvedMarkers": 2325,
+     "hyperlinks": 382,
+     "footnotes": 157,
+     "captions": 555
+    },
+    "uncitedButFormalTokenNotRouted": 808,
+    "uncitedWithPhraseOnly": 1258,
+    "superscriptStatements": 1830,
+    "superscriptUncited": 747,
+    "gluedDigitStatements": 1396,
+    "gluedDigitUncited": 1158,
+    "gluedDigitPerThousandStatements": 35.8924
+   },
+   "fiveOrMore": {
+    "documents": 26,
+    "statements": 20741,
+    "meanDocumentRate": 0.0852,
+    "pooledShareCited": 0.0918,
+    "externalLinksPerStatement": 0.1215,
+    "documentsWithNoCitedStatement": 0,
+    "shareWithNoCitedStatement": 0,
+    "links": {
+     "resolvedMarkers": 649,
+     "unresolvedMarkers": 1115,
+     "hyperlinks": 460,
+     "footnotes": 12,
+     "captions": 284
+    },
+    "uncitedButFormalTokenNotRouted": 610,
+    "uncitedWithPhraseOnly": 644,
+    "superscriptStatements": 997,
+    "superscriptUncited": 544,
+    "gluedDigitStatements": 927,
+    "gluedDigitUncited": 804,
+    "gluedDigitPerThousandStatements": 44.6941
+   }
+  },
+  "bodyImrad3of5": {
+   "yes": {
+    "documents": 55,
+    "statements": 45385,
+    "meanDocumentRate": 0.0687,
+    "pooledShareCited": 0.0592,
+    "externalLinksPerStatement": 0.0766,
+    "documentsWithNoCitedStatement": 5,
+    "shareWithNoCitedStatement": 0.0909,
+    "links": {
+     "resolvedMarkers": 683,
+     "unresolvedMarkers": 2257,
+     "hyperlinks": 169,
+     "footnotes": 8,
+     "captions": 361
+    },
+    "uncitedButFormalTokenNotRouted": 491,
+    "uncitedWithPhraseOnly": 1405,
+    "superscriptStatements": 1830,
+    "superscriptUncited": 619,
+    "gluedDigitStatements": 2364,
+    "gluedDigitUncited": 2146,
+    "gluedDigitPerThousandStatements": 52.0877
+   },
+   "no": {
+    "documents": 1783,
+    "statements": 371977,
+    "meanDocumentRate": 0.0365,
+    "pooledShareCited": 0.0419,
+    "externalLinksPerStatement": 0.0513,
+    "documentsWithNoCitedStatement": 1030,
+    "shareWithNoCitedStatement": 0.5777,
+    "links": {
+     "resolvedMarkers": 2782,
+     "unresolvedMarkers": 9546,
+     "hyperlinks": 1119,
+     "footnotes": 1219,
+     "captions": 4416
+    },
+    "uncitedButFormalTokenNotRouted": 2643,
+    "uncitedWithPhraseOnly": 9801,
+    "superscriptStatements": 9486,
+    "superscriptUncited": 3612,
+    "gluedDigitStatements": 11819,
+    "gluedDigitUncited": 10262,
+    "gluedDigitPerThousandStatements": 31.7735
+   }
+  }
+ },
+ "beforeCut": {
+  "referenceHeading": {
+   "yes": {
+    "documents": 647,
+    "statements": 272672,
+    "meanDocumentRate": 0.0596,
+    "pooledShareCited": 0.0573,
+    "externalLinksPerStatement": 0.0717,
+    "documentsWithNoCitedStatement": 162,
+    "shareWithNoCitedStatement": 0.2504,
+    "links": {
+     "resolvedMarkers": 3262,
+     "unresolvedMarkers": 10466,
+     "hyperlinks": 1164,
+     "footnotes": 1227,
+     "captions": 3433
+    },
+    "uncitedButFormalTokenNotRouted": 2683,
+    "uncitedWithPhraseOnly": 7303,
+    "superscriptStatements": 9573,
+    "superscriptUncited": 3402,
+    "gluedDigitStatements": 9679,
+    "gluedDigitUncited": 8197,
+    "gluedDigitPerThousandStatements": 35.4969
+   },
+   "no": {
+    "documents": 1191,
+    "statements": 144690,
+    "meanDocumentRate": 0.0254,
+    "pooledShareCited": 0.0185,
+    "externalLinksPerStatement": 0.0208,
+    "documentsWithNoCitedStatement": 873,
+    "shareWithNoCitedStatement": 0.733,
+    "links": {
+     "resolvedMarkers": 203,
+     "unresolvedMarkers": 1337,
+     "hyperlinks": 124,
+     "footnotes": 0,
+     "captions": 1344
+    },
+    "uncitedButFormalTokenNotRouted": 451,
+    "uncitedWithPhraseOnly": 3903,
+    "superscriptStatements": 1743,
+    "superscriptUncited": 829,
+    "gluedDigitStatements": 4504,
+    "gluedDigitUncited": 4211,
+    "gluedDigitPerThousandStatements": 31.1286
+   }
+  },
+  "referenceLines10OrMore": {
+   "yes": {
+    "documents": 88,
+    "statements": 64186,
+    "meanDocumentRate": 0.0904,
+    "pooledShareCited": 0.0876,
+    "externalLinksPerStatement": 0.1108,
+    "documentsWithNoCitedStatement": 3,
+    "shareWithNoCitedStatement": 0.0341,
+    "links": {
+     "resolvedMarkers": 1908,
+     "unresolvedMarkers": 3959,
+     "hyperlinks": 331,
+     "footnotes": 77,
+     "captions": 838
+    },
+    "uncitedButFormalTokenNotRouted": 721,
+    "uncitedWithPhraseOnly": 2102,
+    "superscriptStatements": 3745,
+    "superscriptUncited": 791,
+    "gluedDigitStatements": 2672,
+    "gluedDigitUncited": 2323,
+    "gluedDigitPerThousandStatements": 41.629
+   },
+   "no": {
+    "documents": 1750,
+    "statements": 353176,
+    "meanDocumentRate": 0.0348,
+    "pooledShareCited": 0.0359,
+    "externalLinksPerStatement": 0.0437,
+    "documentsWithNoCitedStatement": 1032,
+    "shareWithNoCitedStatement": 0.5897,
+    "links": {
+     "resolvedMarkers": 1557,
+     "unresolvedMarkers": 7844,
+     "hyperlinks": 957,
+     "footnotes": 1150,
+     "captions": 3939
+    },
+    "uncitedButFormalTokenNotRouted": 2413,
+    "uncitedWithPhraseOnly": 9104,
+    "superscriptStatements": 7571,
+    "superscriptUncited": 3440,
+    "gluedDigitStatements": 11511,
+    "gluedDigitUncited": 10085,
+    "gluedDigitPerThousandStatements": 32.5928
+   }
+  },
+  "doi": {
+   "none": {
+    "documents": 1705,
+    "statements": 345750,
+    "meanDocumentRate": 0.0344,
+    "pooledShareCited": 0.0354,
+    "externalLinksPerStatement": 0.043,
+    "documentsWithNoCitedStatement": 1026,
+    "shareWithNoCitedStatement": 0.6018,
+    "links": {
+     "resolvedMarkers": 1844,
+     "unresolvedMarkers": 7730,
+     "hyperlinks": 445,
+     "footnotes": 1058,
+     "captions": 3796
+    },
+    "uncitedButFormalTokenNotRouted": 1705,
+    "uncitedWithPhraseOnly": 9080,
+    "superscriptStatements": 7708,
+    "superscriptUncited": 2896,
+    "gluedDigitStatements": 11470,
+    "gluedDigitUncited": 10118,
+    "gluedDigitPerThousandStatements": 33.1743
+   },
+   "oneToFour": {
+    "documents": 89,
+    "statements": 44263,
+    "meanDocumentRate": 0.071,
+    "pooledShareCited": 0.0811,
+    "externalLinksPerStatement": 0.1007,
+    "documentsWithNoCitedStatement": 9,
+    "shareWithNoCitedStatement": 0.1011,
+    "links": {
+     "resolvedMarkers": 623,
+     "unresolvedMarkers": 2716,
+     "hyperlinks": 375,
+     "footnotes": 157,
+     "captions": 588
+    },
+    "uncitedButFormalTokenNotRouted": 740,
+    "uncitedWithPhraseOnly": 1331,
+    "superscriptStatements": 2388,
+    "superscriptUncited": 783,
+    "gluedDigitStatements": 1565,
+    "gluedDigitUncited": 1303,
+    "gluedDigitPerThousandStatements": 35.3568
+   },
+   "fiveOrMore": {
+    "documents": 44,
+    "statements": 27349,
+    "meanDocumentRate": 0.0859,
+    "pooledShareCited": 0.0901,
+    "externalLinksPerStatement": 0.118,
+    "documentsWithNoCitedStatement": 0,
+    "shareWithNoCitedStatement": 0,
+    "links": {
+     "resolvedMarkers": 998,
+     "unresolvedMarkers": 1357,
+     "hyperlinks": 468,
+     "footnotes": 12,
+     "captions": 393
+    },
+    "uncitedButFormalTokenNotRouted": 689,
+    "uncitedWithPhraseOnly": 795,
+    "superscriptStatements": 1220,
+    "superscriptUncited": 552,
+    "gluedDigitStatements": 1148,
+    "gluedDigitUncited": 987,
+    "gluedDigitPerThousandStatements": 41.9759
+   }
+  },
+  "imrad3of5": {
+   "yes": {
+    "documents": 64,
+    "statements": 53643,
+    "meanDocumentRate": 0.0722,
+    "pooledShareCited": 0.0645,
+    "externalLinksPerStatement": 0.0836,
+    "documentsWithNoCitedStatement": 5,
+    "shareWithNoCitedStatement": 0.0781,
+    "links": {
+     "resolvedMarkers": 995,
+     "unresolvedMarkers": 2817,
+     "hyperlinks": 204,
+     "footnotes": 8,
+     "captions": 458
+    },
+    "uncitedButFormalTokenNotRouted": 559,
+    "uncitedWithPhraseOnly": 1659,
+    "superscriptStatements": 2400,
+    "superscriptUncited": 621,
+    "gluedDigitStatements": 2654,
+    "gluedDigitUncited": 2391,
+    "gluedDigitPerThousandStatements": 49.4752
+   },
+   "no": {
+    "documents": 1774,
+    "statements": 363719,
+    "meanDocumentRate": 0.0362,
+    "pooledShareCited": 0.0408,
+    "externalLinksPerStatement": 0.0497,
+    "documentsWithNoCitedStatement": 1030,
+    "shareWithNoCitedStatement": 0.5806,
+    "links": {
+     "resolvedMarkers": 2470,
+     "unresolvedMarkers": 8986,
+     "hyperlinks": 1084,
+     "footnotes": 1219,
+     "captions": 4319
+    },
+    "uncitedButFormalTokenNotRouted": 2575,
+    "uncitedWithPhraseOnly": 9547,
+    "superscriptStatements": 8916,
+    "superscriptUncited": 3610,
+    "gluedDigitStatements": 11529,
+    "gluedDigitUncited": 10017,
+    "gluedDigitPerThousandStatements": 31.6975
+   }
+  },
+  "listInTextNotCut": {
+   "documents": 31,
+   "statements": 24409,
+   "meanDocumentRate": 0.0882,
+   "pooledShareCited": 0.0857,
+   "externalLinksPerStatement": 0.1032,
+   "documentsWithNoCitedStatement": 1,
+   "shareWithNoCitedStatement": 0.0323,
+   "links": {
+    "resolvedMarkers": 59,
+    "unresolvedMarkers": 1607,
+    "hyperlinks": 226,
+    "footnotes": 77,
+    "captions": 550
+   },
+   "uncitedButFormalTokenNotRouted": 578,
+   "uncitedWithPhraseOnly": 944,
+   "superscriptStatements": 1378,
+   "superscriptUncited": 768,
+   "gluedDigitStatements": 1012,
+   "gluedDigitUncited": 866,
+   "gluedDigitPerThousandStatements": 41.4601
+  },
+  "doiInTextNoneInBody": 30
+ },
+ "detectionFailures": {
+  "listOf20OrMoreAndNoCitedStatement": 4,
+  "of": 77,
+  "byType": {
+   "Research report": "2 of 60",
+   "Opinion or commentary": "2 of 13",
+   "White paper": "0 of 4"
+  },
+  "thoseWithFormalTokensNotRouted": 0,
+  "thoseWithSuperscripts": 2,
+  "thoseWithGluedDigits": 3,
+  "thoseWithNumberedList": 1
+ },
+ "rungs": {
+  "unsourced": {
+   "statements": 363835,
+   "share": 0.8717
+  },
+  "internal": {
+   "statements": 22562,
+   "share": 0.0541
+  },
+  "third-party": {
+   "statements": 11143,
+   "share": 0.0267
+  },
+  "primary": {
+   "statements": 9486,
+   "share": 0.0227
+  },
+  "anecdotal": {
+   "statements": 3943,
+   "share": 0.0094
+  },
+  "named": {
+   "statements": 1550,
+   "share": 0.0037
+  },
+  "cited": {
+   "statements": 1119,
+   "share": 0.0027
+  },
+  "secondary": {
+   "statements": 1081,
+   "share": 0.0026
+  },
+  "documented": {
+   "statements": 979,
+   "share": 0.0023
+  },
+  "self-reported": {
+   "statements": 579,
+   "share": 0.0014
+  },
+  "linked": {
+   "statements": 480,
+   "share": 0.0012
+  },
+  "audited": {
+   "statements": 408,
+   "share": 0.001
+  },
+  "peer-reviewed": {
+   "statements": 152,
+   "share": 0.0004
+  },
+  "verified": {
+   "statements": 30,
+   "share": 0.0001
+  },
+  "anonymous": {
+   "statements": 13,
+   "share": 0
+  },
+  "asserted": {
+   "statements": 2,
+   "share": 0
+  }
+ },
+ "unsupportedShare": 0.7334,
+ "byReportType": {
+  "Survey report": {
+   "documents": 19,
+   "statements": 2149,
+   "meanDocumentRate": 0.0004,
+   "pooledShareCited": 0.0009,
+   "externalLinksPerStatement": 0.0009,
+   "documentsWithNoCitedStatement": 18,
+   "shareWithNoCitedStatement": 0.9474,
+   "links": {
+    "resolvedMarkers": 0,
+    "unresolvedMarkers": 0,
+    "hyperlinks": 2,
+    "footnotes": 0,
+    "captions": 0
+   },
+   "uncitedButFormalTokenNotRouted": 2,
+   "uncitedWithPhraseOnly": 60,
+   "superscriptStatements": 0,
+   "superscriptUncited": 0,
+   "gluedDigitStatements": 133,
+   "gluedDigitUncited": 133,
+   "gluedDigitPerThousandStatements": 61.8893,
+   "withDetectedList": 1,
+   "withNumberedList": 1
+  },
+  "Marketing material": {
+   "documents": 96,
+   "statements": 14453,
+   "meanDocumentRate": 0.0107,
+   "pooledShareCited": 0.0191,
+   "externalLinksPerStatement": 0.0225,
+   "documentsWithNoCitedStatement": 69,
+   "shareWithNoCitedStatement": 0.7188,
+   "links": {
+    "resolvedMarkers": 7,
+    "unresolvedMarkers": 159,
+    "hyperlinks": 12,
+    "footnotes": 9,
+    "captions": 138
+   },
+   "uncitedButFormalTokenNotRouted": 57,
+   "uncitedWithPhraseOnly": 315,
+   "superscriptStatements": 166,
+   "superscriptUncited": 108,
+   "gluedDigitStatements": 310,
+   "gluedDigitUncited": 292,
+   "gluedDigitPerThousandStatements": 21.4488,
+   "withDetectedList": 0,
+   "withNumberedList": 0
+  },
+  "Research report": {
+   "documents": 707,
+   "statements": 275181,
+   "meanDocumentRate": 0.039,
+   "pooledShareCited": 0.0465,
+   "externalLinksPerStatement": 0.0599,
+   "documentsWithNoCitedStatement": 317,
+   "shareWithNoCitedStatement": 0.4484,
+   "links": {
+    "resolvedMarkers": 3098,
+    "unresolvedMarkers": 9492,
+    "hyperlinks": 1064,
+    "footnotes": 1109,
+    "captions": 1723
+   },
+   "uncitedButFormalTokenNotRouted": 2350,
+   "uncitedWithPhraseOnly": 7407,
+   "superscriptStatements": 8174,
+   "superscriptUncited": 2868,
+   "gluedDigitStatements": 9968,
+   "gluedDigitUncited": 8647,
+   "gluedDigitPerThousandStatements": 36.2234,
+   "withDetectedList": 72,
+   "withNumberedList": 52
+  },
+  "White paper": {
+   "documents": 263,
+   "statements": 22884,
+   "meanDocumentRate": 0.0144,
+   "pooledShareCited": 0.0208,
+   "externalLinksPerStatement": 0.0228,
+   "documentsWithNoCitedStatement": 214,
+   "shareWithNoCitedStatement": 0.8137,
+   "links": {
+    "resolvedMarkers": 78,
+    "unresolvedMarkers": 90,
+    "hyperlinks": 22,
+    "footnotes": 1,
+    "captions": 331
+   },
+   "uncitedButFormalTokenNotRouted": 101,
+   "uncitedWithPhraseOnly": 630,
+   "superscriptStatements": 249,
+   "superscriptUncited": 155,
+   "gluedDigitStatements": 459,
+   "gluedDigitUncited": 424,
+   "gluedDigitPerThousandStatements": 20.0577,
+   "withDetectedList": 7,
+   "withNumberedList": 1
+  },
+  "Industry or market report": {
+   "documents": 382,
+   "statements": 38794,
+   "meanDocumentRate": 0.0793,
+   "pooledShareCited": 0.0654,
+   "externalLinksPerStatement": 0.0673,
+   "documentsWithNoCitedStatement": 161,
+   "shareWithNoCitedStatement": 0.4215,
+   "links": {
+    "resolvedMarkers": 19,
+    "unresolvedMarkers": 450,
+    "hyperlinks": 23,
+    "footnotes": 0,
+    "captions": 2118
+   },
+   "uncitedButFormalTokenNotRouted": 43,
+   "uncitedWithPhraseOnly": 1320,
+   "superscriptStatements": 793,
+   "superscriptUncited": 398,
+   "gluedDigitStatements": 1542,
+   "gluedDigitUncited": 1323,
+   "gluedDigitPerThousandStatements": 39.7484,
+   "withDetectedList": 0,
+   "withNumberedList": 0
+  },
+  "Opinion or commentary": {
+   "documents": 160,
+   "statements": 40429,
+   "meanDocumentRate": 0.0227,
+   "pooledShareCited": 0.0383,
+   "externalLinksPerStatement": 0.0448,
+   "documentsWithNoCitedStatement": 88,
+   "shareWithNoCitedStatement": 0.55,
+   "links": {
+    "resolvedMarkers": 238,
+    "unresolvedMarkers": 1265,
+    "hyperlinks": 95,
+    "footnotes": 22,
+    "captions": 191
+   },
+   "uncitedButFormalTokenNotRouted": 366,
+   "uncitedWithPhraseOnly": 836,
+   "superscriptStatements": 1666,
+   "superscriptUncited": 599,
+   "gluedDigitStatements": 829,
+   "gluedDigitUncited": 717,
+   "gluedDigitPerThousandStatements": 20.5051,
+   "withDetectedList": 16,
+   "withNumberedList": 8
+  },
+  "Other": {
+   "documents": 113,
+   "statements": 9693,
+   "meanDocumentRate": 0.0037,
+   "pooledShareCited": 0.0064,
+   "externalLinksPerStatement": 0.01,
+   "documentsWithNoCitedStatement": 100,
+   "shareWithNoCitedStatement": 0.885,
+   "links": {
+    "resolvedMarkers": 5,
+    "unresolvedMarkers": 33,
+    "hyperlinks": 30,
+    "footnotes": 7,
+    "captions": 22
+   },
+   "uncitedButFormalTokenNotRouted": 31,
+   "uncitedWithPhraseOnly": 186,
+   "superscriptStatements": 85,
+   "superscriptUncited": 58,
+   "gluedDigitStatements": 284,
+   "gluedDigitUncited": 279,
+   "gluedDigitPerThousandStatements": 29.2995,
+   "withDetectedList": 1,
+   "withNumberedList": 0
+  },
+  "News article": {
+   "documents": 58,
+   "statements": 9953,
+   "meanDocumentRate": 0.0151,
+   "pooledShareCited": 0.0279,
+   "externalLinksPerStatement": 0.0359,
+   "documentsWithNoCitedStatement": 35,
+   "shareWithNoCitedStatement": 0.6034,
+   "links": {
+    "resolvedMarkers": 20,
+    "unresolvedMarkers": 203,
+    "hyperlinks": 20,
+    "footnotes": 79,
+    "captions": 35
+   },
+   "uncitedButFormalTokenNotRouted": 105,
+   "uncitedWithPhraseOnly": 346,
+   "superscriptStatements": 171,
+   "superscriptUncited": 33,
+   "gluedDigitStatements": 495,
+   "gluedDigitUncited": 443,
+   "gluedDigitPerThousandStatements": 49.7337,
+   "withDetectedList": 1,
+   "withNumberedList": 1
+  },
+  "Press release": {
+   "documents": 10,
+   "statements": 3530,
+   "meanDocumentRate": 0.0313,
+   "pooledShareCited": 0.0867,
+   "externalLinksPerStatement": 0.0975,
+   "documentsWithNoCitedStatement": 4,
+   "shareWithNoCitedStatement": 0.4,
+   "links": {
+    "resolvedMarkers": 0,
+    "unresolvedMarkers": 105,
+    "hyperlinks": 20,
+    "footnotes": 0,
+    "captions": 219
+   },
+   "uncitedButFormalTokenNotRouted": 79,
+   "uncitedWithPhraseOnly": 102,
+   "superscriptStatements": 12,
+   "superscriptUncited": 12,
+   "gluedDigitStatements": 160,
+   "gluedDigitUncited": 147,
+   "gluedDigitPerThousandStatements": 45.3258,
+   "withDetectedList": 0,
+   "withNumberedList": 0
+  },
+  "Annual or impact report": {
+   "documents": 1,
+   "statements": 153,
+   "meanDocumentRate": 0,
+   "pooledShareCited": 0,
+   "externalLinksPerStatement": 0,
+   "documentsWithNoCitedStatement": 1,
+   "shareWithNoCitedStatement": 1,
+   "links": {
+    "resolvedMarkers": 0,
+    "unresolvedMarkers": 0,
+    "hyperlinks": 0,
+    "footnotes": 0,
+    "captions": 0
+   },
+   "uncitedButFormalTokenNotRouted": 0,
+   "uncitedWithPhraseOnly": 2,
+   "superscriptStatements": 0,
+   "superscriptUncited": 0,
+   "gluedDigitStatements": 1,
+   "gluedDigitUncited": 1,
+   "gluedDigitPerThousandStatements": 6.5359,
+   "withDetectedList": 0,
+   "withNumberedList": 0
+  }
+ },
+ "parenthesizedMarkers": {
+  "documents": 129,
+  "bracketed": 1166,
+  "parenthesized": 533,
+  "documentsWith10PlusParenthesizedAndUnder3Bracketed": 12,
+  "list": [
+   {
+    "id": "aec:engineering/arup/new-horizons-common-ground-global-horizon-scan",
+    "list": 0,
+    "numbered": false,
+    "citedShare": 0.0275,
+    "parenthesized": 171
+   },
+   {
+    "id": "aec:top100/arup/grenfell-tower-inquiry-dr-lanes-phase-2-recommendations-report",
+    "list": 0,
+    "numbered": false,
+    "citedShare": 0.0773,
+    "parenthesized": 37
+   },
+   {
+    "id": "aec:top100/arup/ccr-addis-abbab",
+    "list": 0,
+    "numbered": false,
+    "citedShare": 0.2063,
+    "parenthesized": 30
+   },
+   {
+    "id": "aec:architecture/perkins-will/research-journal-vol-09-02",
+    "list": 255,
+    "numbered": true,
+    "citedShare": 0.1485,
+    "parenthesized": 27
+   },
+   {
+    "id": "aec:engineering/wsp/wind-turbine-noise-guidance-review-2023",
+    "list": 787,
+    "numbered": true,
+    "citedShare": 0.1525,
+    "parenthesized": 20
+   },
+   {
+    "id": "aec:top100/perkins-eastman/latrobe-bdc-fullreport",
+    "list": 191,
+    "numbered": true,
+    "citedShare": 0.0825,
+    "parenthesized": 20
+   },
+   {
+    "id": "aec:architecture/perkins-will/research-journal-vol-04-02",
+    "list": 331,
+    "numbered": true,
+    "citedShare": 0.1951,
+    "parenthesized": 16
+   },
+   {
+    "id": "aec:top100/corgan/residency-reshaped-report-2025",
+    "list": 40,
+    "numbered": true,
+    "citedShare": 0.0482,
+    "parenthesized": 13
+   },
+   {
+    "id": "aec:top100/arcadis-north-america/advancesinremediationv3",
+    "list": 0,
+    "numbered": false,
+    "citedShare": 0.0414,
+    "parenthesized": 13
+   },
+   {
+    "id": "aec:architecture/perkins-and-will/pw-research-journal-15-01",
+    "list": 701,
+    "numbered": true,
+    "citedShare": 0.1355,
+    "parenthesized": 11
+   },
+   {
+    "id": "aec:engineering/sweco/race-towards-green-resilient-industry-2024",
+    "list": 0,
+    "numbered": false,
+    "citedShare": 0.0243,
+    "parenthesized": 11
+   },
+   {
+    "id": "aec:top100/terracon/pipe-pile-paper-guoming",
+    "list": 19,
+    "numbered": false,
+    "citedShare": 0.1239,
+    "parenthesized": 11
+   }
+  ]
+ }
+}

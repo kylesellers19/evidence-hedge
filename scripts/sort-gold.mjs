@@ -352,6 +352,18 @@ function score() {
     const units = key.recode.filter((id) => LABELS.includes(first[id]) && LABELS.includes(again[id])).map((id) => [first[id], again[id]])
     report.intraCoder = { ...krippendorffNominal(units), recodeDays: +((statSync(RECODE_LABELED).mtimeMs - statSync(LABELED).mtimeMs) / 86400000).toFixed(1) }
   } else report.intraCoder = { status: 'pending', reason: 'no labeled re-code at checks/data/review/labeled/sort-sample-recode.csv' }
+  // Same text, labeled twice in one pass: the sample holds three sentence texts
+  // at two positions each. A free consistency check, reported beside the
+  // re-code (Kyle), never folded into it: the pairs were not chosen at random.
+  const byHash = new Map()
+  for (const r of labeled) { const k = key.rows[r.row_id]; if (!k) continue; if (!byHash.has(k.hash)) byHash.set(k.hash, []); byHash.get(k.hash).push({ row: r.row_id, label: norm(r.label), disclosed: /^y/i.test(r.disclosed_absence || '') }) }
+  const twice = [...byHash.values()].filter((xs) => xs.length > 1)
+  report.sameTextTwice = {
+    texts: twice.length,
+    agreeOnLabel: twice.filter((xs) => xs.every((x) => x.label === xs[0].label)).length,
+    agreeOnDisclosedAbsence: twice.filter((xs) => xs.every((x) => x.disclosed === xs[0].disclosed)).length,
+    pairs: twice.map((xs) => xs.map((x) => `${x.row}:${x.label || 'blank'}${x.disclosed ? '+absence' : ''}`)),
+  }
   writeFileSync(out, JSON.stringify(report, null, 1) + '\n')
   console.log(`gold set 1 scored: ${items.length} labeled rows → ${out}`)
   for (const c of LABELS) {
@@ -359,6 +371,7 @@ function score() {
     console.log(`  ${c.padEnd(14)} precision ${p.p} [${p.lo}, ${p.hi}] (${p.labeled})   recall ${r.p} [${r.lo}, ${r.hi}] (${r.labeled})`)
   }
   console.log(`  disclosed absence: ${disclosed.length} labeled yes, ${broken.length} sorted unsupportable → ${broken.length ? 'BROKEN' : 'holds'}`)
+  console.log(`  same text labeled twice: ${report.sameTextTwice.agreeOnLabel} of ${report.sameTextTwice.texts} agree`)
 }
 
 if (has('strata')) await strata()

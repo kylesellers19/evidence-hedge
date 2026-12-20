@@ -74,6 +74,28 @@ A claim split in two, with the evidence on the half the engine did not look at, 
 - **Why so few:** 4.4% of claim-set statements carry an external citation (18,449 of 419,904), and 809 of 1,873 documents have any. A missed merge rarely meets a citation.
 - **Reading.** Near zero: identity recall barely matters for correctness at today's citation linking. Upper bound, symmetric: if I4 is wrong on these joins, they are flags it would wrongly lift. To be re-read after Part E (Stage 4 citation resolution) and the Tracker B fix (gap 1), which raise the cited share.
 
+### P7: contradicted (citation detection, Dec. 19, 2026)
+
+> Documents with a detected reference list show a materially higher citation rate than documents without one. If they do not, citation detection is not working and Part E moves ahead of Part C. (Kyle, after the 4.4% reading)
+
+Committed before the run (5b83d42); read over 1,838 AEC documents with a claim set, one row per text (`scripts/citation-detection.mjs`, `checks/reports/claim-unit-citations.json`). Citation rate: claim-set statements with an external citation link over claim-set statements.
+
+- **Result: contradicted** as committed. With a detected list (98 documents) the mean rate is 7.3%; without (1,740), 3.6%. The ratio passes (2.05) and the difference's interval is above zero ([2.5, 5.1] points), but the difference, 3.7 points, is under the 5-point floor. With 3.55% as the base, 5 points needed 8.55%.
+- **Consequence as stated:** Part E ahead of Part C. Kyle's decision.
+
+What the breakdown shows, detection against corpus:
+
+- **Reference lists are rare.** The cut finds 98. In the raw text, 88 documents show 10 or more reference-like lines; the cut misses 31 of them (their markers: 59 resolved, 1,607 unresolved). 647 documents carry a reference-heading word somewhere (6.0% cited against 2.5% without), most with no list behind it.
+- **The failure Kyle named is rare.** A list of 20 or more entries and no cited statement: 4 of 77 documents.
+- **Research reports.** 317 of 707 have no cited statement; 6 of those 317 show a list, 10 or more reference lines, or a DOI. Most are reports that cite nothing, not reports whose citations go unseen.
+- **Rung 0 confirmed.** 87.2% of claim-set statements sit at the unsourced rung; 73.3% carry the unsupported flag.
+- **Gaps in detection, each counted in statements now uncited:** a citation token found but not counted, because the sentence's attribution does not route it (a proximity link), 3,134 (0.75% of the claim set); superscript markers with no numbered list or notes to read them against, 4,231 (1.0%); numeric markers in parentheses, which the detector does not read (533 against 1,166 bracketed in documents with lists; 12 documents use them almost only); digits glued to a word, a noisy heuristic for flattened superscripts, 12,408 (3.0%). Closing the first three raises the cited share from 4.4% to about 6.2%; counting the heuristic too, at most 9.1%.
+- **Resolution.** Where the cut found a list, 2,110 markers resolve to an entry and 2,695 do not. Unresolved markers still count as citations, so resolution moves rungs, not this rate.
+- **Before and after the cut agree.** The cut hands its list to linkEvidence (`analyze.js`), so it removes no resolvable target; 30 documents have DOIs only in the list. A heading word, 10 or more reference lines, DOIs (5 or more: 8.6% against 3.4% with none) and IMRaD headings (7.2% against 3.6%) split the corpus the same way before the cut as after.
+- **By type:** industry or market reports 7.9% (2,118 links to "Source:" captions), research reports 3.9%, opinion 2.3%, white papers 1.4%, marketing 1.1%, survey reports 0.04%.
+- **Calibration** (benchmark papers, outside P7's population): Fixture A 31.9% cited (a 192-entry list, 118 markers resolved), Allen 2016 13.2%, Satish 2012 10.6% (its list not cut, 52 markers unresolved), the JCU timber pilot 3.9% with a 40-entry numbered list (parenthesized markers).
+- **Reading.** The low rate is mostly the corpus: grey literature that cites little in its sentences. Detection has gaps worth about two points, and resolution leaves over half the markers unresolved where a list exists. Neither changes "almost every statement sits at rung 0".
+
 ### P1, P2, P3: expectation (Kyle, Dec. 19)
 
 Part A alone should take roughly 9 to 10 points off the corpus flag rate once aggregation reads the sort (Part F): about 3.5 points from unsupportable sentences that were flagged (7.1% of judged sentences, 49.9% of them flagged), plus the evidence-ceiling flags coming off prescriptive sentences (8.1%, 75.1% flagged, keeping only overreach). From about 73% to about 64%. P1, P2 and P3 are predictions about the state after Parts B and C; none should resolve on Part A numbers. If one appears to, something unintended moved.
@@ -87,6 +109,7 @@ Part A alone should take roughly 9 to 10 points off the corpus flag rate once ag
 - **Over-sampled on purpose:** all 25 admitted absences the guard kept as claims; 40 of 361 other sentences with admitted-absence wording; 30 unsupportable sentences carrying a word that admits a limit ("not", "unknown", "limited"), where a disclosed absence would hide; 110 unsupportable and 80 prescriptive in all; 70 judged not_a_claim (quotation, definition, scope); 120 suspected leftovers (30 chart or table rows, 30 reference-like, 30 title-like, 30 from the 24 documents of 1,500 or more judged sentences, the WSP review among them); 150 claim; 90 dropped before judgment across seven rules.
 - **The leftover heuristics pick rows; they never decide a sort.** A first "verbless" heuristic caught a quarter of all claim-sorted sentences (the engine's finite-verb probe is a short word list), so it was replaced by reference-like and title-like before the draw that stands.
 - **Labeling (Kyle):** blind in one pass is best. If split, never score partway and never re-label after seeing a score. Splitting by stratum would show the stratum, which names the engine's sort, so the file has no stratum column; its rows are shuffled, so any run of rows is a cross-section of every stratum. `--score` refuses a partly labeled file unless given `--partial`.
+- **Same text twice:** three sentence texts sit at two positions each in the sample; `--score` reports whether the two labels agree, beside the re-code and not folded into it (Kyle).
 - **Re-code:** a seeded 137 rows (20%), packeted by `--recode` no sooner than seven days after the labeled file is saved; intra-coder agreement is Krippendorff's alpha (nominal).
 - **Gate 2 reads** `checks/reports/sort-gold1-60b46b7.json` (`--score`): precision and recall per class, the confusion matrix (labeled and estimated corpus counts), the leftover share per heuristic, and the disclosed-absence invariant (nothing labeled disclosed absence sorted unsupportable).
 
@@ -128,6 +151,11 @@ Each has its own change set after Gate 5, where the 90fa8b3 baseline exists and 
 7. **I2 (coined term) is deferred** until gold set 2 and I4 measure the merge gap I1 and I3 leave.
 8. **Identity's sentence pool includes the old filter's leftovers.** Repeated citation lines and product-listing lines join into claims (the largest claim in the WSP review is 13 copies of one conference citation). Same treatment as gap 4.
 9. **A recurring technical parameter is anchor identity misfiring.** The anchor rule should eventually require a claim-bearing figure rather than any figure. A refinement for after gold set 2's labels, not now (Kyle).
+10. **Citation tokens dropped by routing.** A marker or URL in a sentence whose attribution does not route it becomes a proximity link, not a citation (`linkEvidence.js`, `ROUTES`): 3,134 claim-set statements.
+11. **Superscripts with nothing to read them against.** Superscript markers count only with a numbered reference list, or as footnote anchors when notes are found: 4,231 statements carry one and no citation.
+12. **Parenthesized numeric markers are not detected** (`extractClaims.js`, `CITATION_PATTERNS`: square brackets only): 533 in documents with lists; 12 documents use them almost only.
+13. **The reference-list cut misses lists**: 31 documents with 10 or more reference-like lines and no cut; their markers stay unresolved.
+14. **Marker resolution**: where a list is cut, 2,695 of 4,805 markers do not resolve to an entry.
 
 ## Ratification table: the claim unit's constants measured by its gold sets
 

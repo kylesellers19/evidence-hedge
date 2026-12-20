@@ -35,6 +35,8 @@ A parallel session today built, on branch `gap-score` off cc9b745 (commits 337f4
 - **D6. Part B: what "furniture first" cuts, and from what.** The filter's furniture drops (brief-headline Part D's set: navigation, calls to action, boilerplate, copyright, bylines, contents lines, captions, title lines, self-description, affiliations, contributors, correspondence, and the filter's low-likelihood demotions of these) are cut from the body, each span replaced by a paragraph break, and claim identity's member positions and salience's layout are read from what is left (`src/engine/claims/furniture.js`; SALIENCE version 4, no constant changed). Extraction, the filter, attribution, evidence linking and every judgment read the body as before: a "Source:" line is a caption to the filter but evidence to the linker, so cutting it before linking would remove evidence. A span holding a heading salience reads is never cut. The furniture spans are recorded on the result (`salience.furnitureRemoved`, sentence index and rule, no text).
 - **D7. Part B's re-measure is brief-headline Part D's measure, unchanged.** `scripts/chrome-leak.mjs` with CHROME_LEAK_MAX 0.02 from `checks/brief-headline-predictions.json`; test (b) still reads adjacency in the document's own sentence order, so a key claim that sat next to a title block before the cut still counts. Measuring adjacency in the cut text would read zero by construction and say nothing. The 1.9% narrow count stays in the report as a count defined after seeing the data, never as the measure.
 
+- **D8. Part D: the design reader is gap-score's, at 0.70.** `src/engine/design/read.js`, `classes.js`, the reader's cues in `lexicons/design.js` and the exports in `profile/design.js` come from gap-score commit 337f48b unchanged, except DESIGN_CONFIDENCE_MIN = **0.70**, the prompt's value. It is not chosen by a sweep: the prompt states it, and gap-score's sweep on the same papers is already known, so a sweep here would be choosing with the answer in view. The sweep is still printed, for information. Under the reader's confidence, s / (s + 0.5 + o), a design stated in one sentence reads 0.667, so at 0.70 a study needs its design stated at least twice. gap-score's rule that moved design-naming statements into the method count (1,094 AEC statements) is **not** brought: the prompt keeps cc9b745's method rule and asks only that the method text be read. Per study: each determined class is a study; a claim attaches to the one study whose tie words it uses (`STUDY_TIES`), and an untied claim, or one tied to more than one, takes the weakest design in the document. A quasi-experiment's identifying assumption (parallel trends, a discontinuity, a matched comparison, an instrument, or the controlled exposure of an experiment) is a field (`identifyingAssumption`), as are a cohort's controls and a review's strongest reviewed design.
+
 ## Runs
 
 ### Run dc-A (Part A), predictions written before it
@@ -80,6 +82,23 @@ Paper minus firm-report share with no support attached: **−18.6 points [−23.
 - **B-P3.** Key claims change in a minority of documents: under 30% of documents with an argument get a different key set.
 - **B-P4.** Peer papers' rate moves less than firm reports' (their furniture is mostly author blocks ahead of a headed abstract, which salience reads by heading).
 
+### Part D validation (design-validate, the 150 papers), predictions written before it
+
+- **D-P1.** At 0.70, fewer than 15 of the 150 papers are determined from both the abstract and the methods passage, since an abstract states its design once; among those, agreement is at least 0.85.
+- **D-P2.** Each passage's top class at any confidence agrees between the two passages on 0.75 to 0.85 of the papers where both name one.
+- **D-P3.** Whole document: about 12% of papers and 55 to 60% of AEC documents have no design-bearing sentence at all (read from the Part G corpus run).
+- **D-P4.** design_undetermined is above 45% of AEC documents at 0.70.
+
+### Part D validation: reading (report `checks/reports/design-ceilings/partD-design.json`)
+
+124 papers have an abstract the reader finds, 115 a methods passage; 48 abstracts and 15 methods passages name no design.
+
+- **At 0.70: 7 papers are determined from both passages, and all 7 agree: 1.00 [0.646, 1].** Per class, n is 1 to 3 (survey 2/2, simulation 3/3, case 1/1, review 1/1): **per-class precision at 0.70 is NOT INTERPRETABLE** (n ≤ 3 per class), so it is not reported as a precision.
+- **Second reading, each passage's top class at any confidence** (never pooled with the above): 48 of 59, **0.814 [0.696, 0.893]**. By class (by abstract / by methods): cross-sectional survey 26/28 [0.774, 0.980] / 26/30 [0.703, 0.947]; simulation 9/10 [0.596, 0.982] both ways; review 5/8 [0.306, 0.863] / 5/5 [0.566, 1]; cohort 3/4 / 3/3; case 3/5 [0.231, 0.882] / 3/8 [0.137, 0.694]; quasi-experimental 2/2 / 2/3; rct 0/2 / 0/0. Confusions: case study is the class most often on the other side (it takes 6 of the 11 disagreements).
+- The sweep, for information only: agreement 0.865 at 0.50 and 0.55 (52 papers), 0.875 at 0.60 and 0.65 (48), 1.00 at 0.70 to 0.80 (7), 1.00 at 0.85 (4), none above.
+- Agreement between two passages of one paper is not accuracy: both can share an error, and the reader's cues were developed on these papers (in-sample).
+- Predictions: **D-P1 holds** (7 papers; 1.00). **D-P2 holds** (0.814). D-P3 and D-P4 are read from the Part G corpus run.
+
 ## Where I am
 
-- Setup, Part A (linker not the cause), Part C done. Part B code in; run dc-B re-measures. Then D, E, F, G, H.
+- Setup, Part A (linker not the cause), Part C, Part D (reader and validation), Part E (ceiling table) done. Run dc-B (Part B re-measure) finished, to be read. Then F, G, H.

@@ -26,6 +26,7 @@ import { hostOf } from './profile/provenance.js'
 import { gradeEvidence } from './gradeEvidence.js'
 import { ownStudyContext, inDocumentSupport } from './inDocument.js'
 import { furnitureFree } from './claims/furniture.js'
+import { readDesign } from './design/read.js'
 import { detectMismatch } from './detectMismatch.js'
 import { PATTERN_META, FLAG_ORDER } from './patterns.js'
 import { runSignals } from './signals/index.js'
@@ -235,6 +236,14 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
   const sortTally = sortCounts(claims, sorted)
   if (sortTally.unsupportable > 0) signals.push(unsupportableSignal(sortTally.unsupportable))
 
+  // ── The document's own study design, read from its method text (gap-score
+  // Part A, design/read.js). Read-only: no flag, tier or rung reads it.
+  // Work of its own: an own result, a confident own-current attribution, a
+  // link to its own study, or an in-document tie.
+  const ownWork = claims.some((c) => c.function === 'own-result' || c.inDocument || c.evidence?.ownStudy ||
+    (c.attribution?.label === 'own-current' && c.attribution?.confidence === 'high'))
+  const designRead = readDesign(body, { publisher, ownWork, inherited: !!profile.design.inherited, described: profile.design.inherited ? profile.design.design : null, layout: attribution.layout })
+
   // ── Claim identity (claim-unit Part B): restatements grouped into claims ──
   // Read-only, like the sort: reads text, sort, tier and position, never a rung
   // or a flag. Ids are stable only within IDENTITY_CONFIG, recorded with them.
@@ -315,7 +324,7 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
   // ── Claim records (change set 5): read-only, after every judgment ─────────
   const records = claims.map((c) => buildClaimRecord(c, { profile, design: profile.design }))
 
-  return {
+  const result = {
     claims,
     records,
     references,
@@ -328,6 +337,7 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
     argument,
     background,
     whole,
+    designRead,
     profile,
     patterns,
     signals,
@@ -345,6 +355,7 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
       sortCounts: sortTally,
     },
   }
+  return result
 }
 
 // Unsupportable sentences, counted as one document signal under every rubric.

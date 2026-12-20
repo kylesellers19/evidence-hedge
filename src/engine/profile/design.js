@@ -44,20 +44,20 @@ export const DESIGN_CEILINGS = {
 }
 
 // Tie order: the more specific design first.
-const PRECEDENCE = ['rct', 'controlled-experiment', 'quasi-experimental', 'cohort-longitudinal', 'repeated-cross-sectional', 'pre-post-uncontrolled', 'cross-sectional', 'systematic-review', 'case-qualitative', 'modeling', 'narrative-review']
+export const PRECEDENCE = ['rct', 'controlled-experiment', 'quasi-experimental', 'cohort-longitudinal', 'repeated-cross-sectional', 'pre-post-uncontrolled', 'cross-sectional', 'systematic-review', 'case-qualitative', 'modeling', 'narrative-review']
 const DERIVATIVE = new Set(['academic-press-office', 'news-outlet', 'trade-press', 'firm-vendor', 'individual'])
 export const CITATION_DENSE_MIN = 15 // PROVISIONAL — not ratified (citations to others → narrative review)
 const CUE_CAP = 3
-const BY_NAME_DESIGNS = new Set(['cross-sectional', 'repeated-cross-sectional', 'modeling'])
+export const BY_NAME_DESIGNS = new Set(['cross-sectional', 'repeated-cross-sectional', 'modeling'])
 
-const CUES = Object.fromEntries(Object.entries(DESIGN_CUES).map(([d, list]) => [d, list.map((src) => new RegExp(src, 'i'))]))
-const FRAME = new RegExp(OWN_STUDY_FRAME, 'i')
+export const CUES = Object.fromEntries(Object.entries(DESIGN_CUES).map(([d, list]) => [d, list.map((src) => new RegExp(src, 'i'))]))
+export const FRAME = new RegExp(OWN_STUDY_FRAME, 'i')
 const FIRST_PERSON = /\b(?:we|our)\b/i
-const OTHER_WORK = /\(\s*[A-Z][\p{L}'’-]+(?:\s+(?:et\s+al\.?|and|&)\s*[A-Z]?[\p{L}'’-]*)?,?\s*(?:19|20)\d{2}[a-z]?\s*\)|\[\d+(?:[-,]\s*\d+)*\]|\bet\s+al\.?|\b[a-z]{3,}\d{1,3}(?:[,–-]\d{1,3})+\b/u
+export const OTHER_WORK = /\(\s*[A-Z][\p{L}'’-]+(?:\s+(?:et\s+al\.?|and|&)\s*[A-Z]?[\p{L}'’-]*)?,?\s*(?:19|20)\d{2}[a-z]?\s*\)|\[\d+(?:[-,]\s*\d+)*\]|\bet\s+al\.?|\b[a-z]{3,}\d{1,3}(?:[,–-]\d{1,3})+\b/u
 // A design named only to be denied ("does not provide a control … unlike an
 // RCT") is not evidence for it. Design is read from positive evidence only, so
 // disclosing what a study lacks never moves it to a stricter or looser class.
-const NEGATED_BEFORE = /(?:\b(?:not|no|never|without|unlike|rather\s+than|instead\s+of|lacks?|absence\s+of|nor|as\s+would\s+be|as\s+in\s+an?)\b|n't\b)[^.;]{0,110}$/i
+export const NEGATED_BEFORE = /(?:\b(?:not|no|never|without|unlike|rather\s+than|instead\s+of|lacks?|absence\s+of|nor|as\s+would\s+be|as\s+in\s+an?)\b|n't\b)[^.;]{0,110}$/i
 const DISCLAIMERS = SELF_DISCLAIMER.map((src) => new RegExp(src, 'i'))
 const sentencesOf = (t) => t.replace(/\s+/g, ' ').split(/(?<=[.!?])\s+(?=[A-Z0-9"“(])/)
 

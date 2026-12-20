@@ -46,11 +46,20 @@
   },
   "P2": {
    "stated": "The corpus flag-rate distribution grows a left tail; the minimum falls well below 0.20.",
-   "measure": "Per document, the share of claim units that do not hold. The minimum across the corpus, against 0.20. The statement gives no number for 'well below'; the value is reported and judged at Gate 6."
+   "measureGate1": "Per document, the share of claim units that do not hold. The minimum across the corpus, against 0.20. The statement gives no number for 'well below'; the value is reported and judged at Gate 6.",
+   "restated": "The distribution grows a left tail; the minimum moves well below the old 0.20 flag-rate floor equivalent (Kyle, Dec. 19).",
+   "set": "2026-12-19, before Parts C, D and F were built or run (Kyle, autonomous-run brief)",
+   "population": "The List's rows (report type by text hash, one row per text) whose claim set holds at least 3 claims, so an argument exists; the shipped ladder; engine at the Parts C, D and F build.",
+   "measure": "Per document, the share of its key claims that do not clear their ceiling (the complement of the share-supported rule), the new unit's flag rate. Old floor: the 90fa8b3 flag rate's minimum, 0.20, over the 1,809 List rows.",
+   "decision": "Supported if the minimum is at most 0.10 and at least 5% of documents fall below 0.20 (a tail, not one outlier). Contradicted if neither holds. Not resolved if one holds."
   },
   "P3": {
    "stated": "The correlation between score and log(claim count), currently -0.177, moves toward zero once the denominator is key claims.",
-   "measure": "Pearson r between the supported share of key claims and log(claim units), across the corpus; |r| below 0.177."
+   "measureGate1": "Pearson r between the supported share of key claims and log(claim units), across the corpus; |r| below 0.177.",
+   "set": "2026-12-19, before Parts C, D and F were built or run (Kyle, autonomous-run brief)",
+   "population": "The List's rows (report type by text hash, one row per text) whose claim set holds at least 3 claims, so an argument exists; the shipped ladder; engine at the Parts C, D and F build.",
+   "measure": "Pearson r between the share of key claims supported and ln(sentences judged), the x of the old -0.177 (score against ln(claims) over the List rows); r for the old score is recomputed on the same documents and reported. Also reported, not decided: r against ln(claim units) and ln(words), and the GRADE rule.",
+   "decision": "Supported if |r| < 0.177 and the 95% bootstrap interval of r (2,000 resamples, seed 20261219) lies wholly inside (-0.177, 0.177). Contradicted if |r| >= 0.177. Otherwise not resolved."
   },
   "P4": {
    "stated": "The 3,561-claim document loses most of its claims to not_a_claim and unsupportable.",
@@ -58,7 +67,12 @@
   },
   "P5": {
    "stated": "Fixture A, Allen et al. and Pew keep their current relative order (2.3 < 8.3 < 8.7 on the old scale, whatever the new scale renders them as).",
-   "measure": "fixture-a-cadre < allen-ehp-2016 < fixture-b-pew-html on the supported share of key claims."
+   "measureGate1": "fixture-a-cadre < allen-ehp-2016 < fixture-b-pew-html on the supported share of key claims.",
+   "restated": "Fixture A ranks below Allen and Pew (Kyle, Dec. 19).",
+   "set": "2026-12-19, before Parts C, D and F were built or run (Kyle, autonomous-run brief)",
+   "population": "The List's rows (report type by text hash, one row per text) whose claim set holds at least 3 claims, so an argument exists; the shipped ladder; engine at the Parts C, D and F build.",
+   "measure": "The share of key claims supported for gold:fixture-a-cadre, gold:allen-ehp-2016 and gold:fixture-b-pew-html (the baseline's Pew); gold:fixture-b-pew-report reported too. Benchmark documents, outside the List population.",
+   "decision": "Supported if Fixture A's share is strictly below both Allen's and Pew's. Contradicted if it is at or above either."
   },
   "P6": {
    "stated": "I4's additional merges are proportionally greater in marketing material and opinion or commentary than in research reports.",
@@ -144,7 +158,22 @@
     "consequenceStated": "Kyle: if contradicted, citation detection is not working and Part E moves ahead of Part C. Kyle decides.",
     "report": "checks/reports/claim-unit-citations.json"
    }
+  },
+  "P8": {
+   "stated": "The marketing-versus-research separation widens beyond 5.5 points (Kyle, Dec. 19).",
+   "set": "2026-12-19, before Parts C, D and F were built or run (Kyle, autonomous-run brief)",
+   "population": "The List's rows (report type by text hash, one row per text) whose claim set holds at least 3 claims, so an argument exists; the shipped ladder; engine at the Parts C, D and F build.",
+   "measure": "Median per-document share of key claims that do not clear, marketing material minus research report, in points; the old 5.5 is the 90fa8b3 median flag rate, 0.816 against 0.761.",
+   "decision": "Supported if the difference is above 5.5 points and its 95% bootstrap interval (resampling documents within each type, 2,000 resamples, seed 20261219) lies wholly above 5.5. Contradicted if the difference is at or below 5.5 points. Otherwise not resolved."
+  },
+  "P9": {
+   "stated": "Most documents produce 0 of N key claims supported. Expected TRUE: if it holds, the corporate rubric's ladder is the binding constraint and the unit change did not fix discrimination on its own; a finding, not a failure (Kyle, Dec. 19).",
+   "set": "2026-12-19, before Parts C, D and F were built or run (Kyle, autonomous-run brief)",
+   "population": "The List's rows (report type by text hash, one row per text) whose claim set holds at least 3 claims, so an argument exists; the shipped ladder; engine at the Parts C, D and F build.",
+   "measure": "The share of documents whose key claims include none that clears its ceiling, with a Wilson interval. Reported under both ladders; decided on the shipped one.",
+   "decision": "Supported if the share is above 0.5. Contradicted if at or below 0.5."
   }
  },
- "stopRule": "Any contradiction stops the session and is reported. Measures above are this session's reading of the stated predictions; Kyle may correct a measure before the Part G run, never after."
+ "stopRule": "Any contradiction stops the session and is reported. Measures above are this session's reading of the stated predictions; Kyle may correct a measure before the Part G run, never after.",
+ "stopRuleAutonomousRun": "For the Parts C, D and F run (Dec. 19): a contradicted prediction is recorded and diagnosed, and the run continues, unless it makes the parts after it uninterpretable (Kyle)."
 }

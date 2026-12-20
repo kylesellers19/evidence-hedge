@@ -1051,7 +1051,9 @@ function BriefNumbers({ rubrics }) {
         <dt id={ANCHORS.claims}>Claims weighed</dt>
         <dd>
           Every claim we kept (see <a href="#claims">Finding the claims</a>), counted once however many
-          sentences say it (see <a href="#argument">How much of it holds</a>). A claim that only describes a
+          sentences say it (see <a href="#argument">How much of it holds</a>). Several sentences can be one
+          claim, since a document often says the same thing more than once; the section “What each claim stands
+          on” counts every sentence, so its totals run higher. A claim that only describes a
           method is not weighed, and advice in a document that reports no study of its own, citing nothing, is
           counted apart, on the line marked “Not counted.”
         </dd>

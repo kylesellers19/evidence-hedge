@@ -1,0 +1,169 @@
+{
+ "t": 0.48,
+ "minClusterSize": 3,
+ "predicateAgreementMin": 0.6,
+ "stabilityMin": 0.7,
+ "pairsMax": 300,
+ "seeds": [
+  20261221,
+  20261222,
+  20261223,
+  20261224,
+  20261225
+ ],
+ "boots": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "reruns": {
+  "stab-s20261221": {
+   "pop": "primary",
+   "seed": 20261221,
+   "boot": null,
+   "dmax": 0.48,
+   "points": 334444,
+   "merges": 161219,
+   "inversions": 0,
+   "seconds": 4407,
+   "mergesSha256": "3c89c532a44d317c9b237f9ac0772dbe7ad961c37944abe4dd8da59213f93f0d"
+  },
+  "stab-s20261222": {
+   "pop": "primary",
+   "seed": 20261222,
+   "boot": null,
+   "dmax": 0.48,
+   "points": 334444,
+   "merges": 161219,
+   "inversions": 0,
+   "seconds": 4407,
+   "mergesSha256": "ea348100044a2b7ca318cb725456fd052643153a9271075ebc893907aa354e5b"
+  },
+  "stab-s20261223": {
+   "pop": "primary",
+   "seed": 20261223,
+   "boot": null,
+   "dmax": 0.48,
+   "points": 334444,
+   "merges": 161219,
+   "inversions": 0,
+   "seconds": 4408,
+   "mergesSha256": "f078a4a09849d35b511401565106de007c2cf5838f9e5c19fa6a1c11e2981ff8"
+  },
+  "stab-s20261224": {
+   "pop": "primary",
+   "seed": 20261224,
+   "boot": null,
+   "dmax": 0.48,
+   "points": 334444,
+   "merges": 161219,
+   "inversions": 0,
+   "seconds": 4409,
+   "mergesSha256": "3b13ae445c65531722c92b6496a1a9af18770cc3748bab1382cb039bb01712d4"
+  },
+  "stab-s20261225": {
+   "pop": "primary",
+   "seed": 20261225,
+   "boot": null,
+   "dmax": 0.48,
+   "points": 334444,
+   "merges": 161219,
+   "inversions": 0,
+   "seconds": 4406,
+   "mergesSha256": "0c2b5464882fb0254c0499e8d21dfd829c359bc05c51ebcf62e7bc88533406f5"
+  },
+  "stab-b1": {
+   "pop": "primary",
+   "seed": 20261220,
+   "boot": 1,
+   "dmax": 0.48,
+   "points": 209353,
+   "merges": 93353,
+   "inversions": 0,
+   "seconds": 1682,
+   "mergesSha256": "2caa931eae83105e1a8369692206fcf86c8d9bd1338ac277ccb695a1cb48e3ba"
+  },
+  "stab-b2": {
+   "pop": "primary",
+   "seed": 20261220,
+   "boot": 2,
+   "dmax": 0.48,
+   "points": 214320,
+   "merges": 97915,
+   "inversions": 0,
+   "seconds": 1745,
+   "mergesSha256": "45d4aa87ccf4076c5cb9c9569ec2525b0bc10901d8a805c7ade0c3315378c444"
+  },
+  "stab-b3": {
+   "pop": "primary",
+   "seed": 20261220,
+   "boot": 3,
+   "dmax": 0.48,
+   "points": 211037,
+   "merges": 95646,
+   "inversions": 0,
+   "seconds": 1736,
+   "mergesSha256": "5afb36df232698c32012bdc14cfedb680528544bbc7d6a8b197cf1f456e49101"
+  },
+  "stab-b4": {
+   "pop": "primary",
+   "seed": 20261220,
+   "boot": 4,
+   "dmax": 0.48,
+   "points": 213475,
+   "merges": 95744,
+   "inversions": 0,
+   "seconds": 1715,
+   "mergesSha256": "371c99db791fa7aa82d17b72fb99a75f5a30ee84410addc99e6602e09817a92d"
+  },
+  "stab-b5": {
+   "pop": "primary",
+   "seed": 20261220,
+   "boot": 5,
+   "dmax": 0.48,
+   "points": 205074,
+   "merges": 93500,
+   "inversions": 0,
+   "seconds": 1691,
+   "mergesSha256": "6ee3f4532185de77ae14a3e91d033edf228ef602b4ba4cb3784d044c58a4c6a6"
+  }
+ },
+ "clustersAtMinSize": 17954,
+ "impure": 15388,
+ "unstable": 2279,
+ "impureAndUnstable": 1646,
+ "excluded": 16021,
+ "excludedShare": 0.8923,
+ "kept": 1933,
+ "stabilityQuartiles": [
+  0.2876,
+  0.7778,
+  0.875,
+  1.0,
+  1.0
+ ],
+ "seedStabilityQuartiles": [
+  0.4286,
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "bootStabilityQuartiles": [
+  0.0,
+  0.5,
+  0.7016,
+  1.0,
+  1.0
+ ],
+ "purityQuartiles": [
+  0.0182,
+  0.25,
+  0.3333,
+  0.5,
+  1.0
+ ],
+ "firstPassPredicateFailShare": 0.8571
+}

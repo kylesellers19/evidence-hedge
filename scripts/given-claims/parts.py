@@ -28,7 +28,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA, F, PRIVATE, REPORTS, SEED, read_tag, ledger_hashes, ledger_rows, report_types, write_json  # noqa: E402
 from cluster import labels_at  # noqa: E402
-from sweep import MIN_CLUSTER_SIZE, context, wilson  # noqa: E402
+from sweep import MIN_CLUSTER_SIZE, PREDICATE_AGREEMENT_MIN, context, wilson  # noqa: E402
+from stability import STABILITY_MIN  # noqa: E402
 from embed_texts import texts_by_hash  # noqa: E402
 
 DATED_SHARE_MIN = 0.50     # PROVISIONAL — not ratified
@@ -206,9 +207,9 @@ def main():
     for c_str, s in stab.items():
         c = int(c_str)
         why = []
-        if s["purity"] < 0.60:
+        if s["purity"] < PREDICATE_AGREEMENT_MIN:
             why.append("impure")
-        if s["stability"] is None or s["stability"] < 0.70:
+        if s["stability"] is None or s["stability"] < STABILITY_MIN:
             why.append("unstable")
         if why:
             excluded["+".join(why)] += 1
@@ -227,6 +228,19 @@ def main():
         V = np.asarray(emb[[row_of[hashes[i]] for i in pts]], dtype=np.float64)
         s = V.sum(axis=0)
         return hashes[pts[int(np.argmax(V @ s))]]
+
+    def spread(c, medoid_hash):
+        """Within-cluster spread over the distinct texts: mean pairwise cosine
+        distance (exact, from the vector sum) and the largest distance to the medoid."""
+        pts = sorted(set(point_members[c]))
+        V = np.asarray(emb[[row_of[hashes[i]] for i in pts]], dtype=np.float64)
+        m = len(pts)
+        s_ = V.sum(axis=0)
+        mean_pair = 1.0 - (float(s_ @ s_) - float((V * V).sum())) / (m * (m - 1)) if m > 1 else 0.0
+        mv = np.asarray(emb[row_of[medoid_hash]], dtype=np.float64)
+        return {"meanPairwiseDistance": round(mean_pair, 4), "maxDistanceToMedoid": round(float((1.0 - V @ mv).max()), 4)}
+
+    firm_of = {i: (rows[i].get("firm") or "?") for i in ids}
 
     def part_c(mem):
         nm = len(mem)
@@ -247,7 +261,7 @@ def main():
             "unresolvedMarker": {"reach": round(cnt(lambda r: get(r, "reachUnresolved") > 0) / nm, 4), "medianCitations": float(np.median([get(r, "citesUnresolved") for _, r in mem]))},
             "speaker": {"reach": round(cnt(lambda r: get(r, "reachSpeaker") > 0) / nm, 4)},
             "keywordOnly": {"reach": round(cnt(lambda r: get(r, "reachKeyword") > 0) / nm, 4)},
-            "rungProducedBy": dict(Counter(("proximity" if r[F["producer"]].startswith("proximity:") else "own study" if r[F["producer"]].startswith("in-document:") else r[F["producer"]]) for _, r in mem)),
+            "rungProducedBy": dict(sorted(Counter(("proximity" if r[F["producer"]].startswith("proximity:") else "own study" if r[F["producer"]].startswith("in-document:") else r[F["producer"]]) for _, r in mem).items())),
         }
         return res
 
@@ -259,7 +273,8 @@ def main():
         prev = {"overall": rate(len(docs), N)}
         for sk in ("class", "classEngine", "type", "year"):
             got = Counter(strata[sk][d] for d in docs if d in strata[sk])
-            prev[sk] = {v: rate(got.get(v, 0), stratum_n[sk][v]) for v in sorted(stratum_n[sk])}
+            # strata with no documents in the cluster are left out; each stratum's n is in partB.strata
+            prev[sk] = {v: {kk: vv for kk, vv in rate(got[v], stratum_n[sk][v]).items() if kk != "n"} for v in sorted(got)}
         pc = part_c(mem)
         # Part F: firm-or-vendor against nonprofit research (resolved classes).
         side = {FV: [x for x in mem if pub[x[0]] == FV], NP: [x for x in mem if pub[x[0]] == NP]}
@@ -275,7 +290,9 @@ def main():
         else:
             f["tested"] = False
             f["heldOut"] = f"fewer than {MIN_STRATUM_N} documents on a side"
+        firms = Counter(firm_of[d] for d in docs)
         out_clusters.append({"id": cid(c), "texts": len(set(point_members[c])), "members": len(mem), "documents": len(docs),
+                             "firms": len(firms), "topFirmShareOfDocuments": round(firms.most_common(1)[0][1] / len(docs), 4),
                              "purity": stab[str(c)]["purity"], "stability": stab[str(c)]["stability"],
                              "prevalence": prev, "citation": pc, "partF": f, "_label": c})
 
@@ -289,27 +306,51 @@ def main():
         mx, my = (float(np.median(xs)), float(np.median(ys))) if pts else (None, None)
         reg = Counter(("prevalence-high" if x > mx else "prevalence-low") + "/" + ("citation-high" if y > my else "citation-low") for x, y in pts)
         indep = [cl["citation"][field]["reachIndependent"] for cl in out_clusters]
-        d[field] = {"spearman": spearman(xs, ys), "spearmanIndependent": spearman(xs, indep), "medianPrevalence": mx, "medianCitation": my, "regions": dict(reg),
-                    "zeroCitationClusters": sum(1 for y in ys if y == 0)}
+        d[field] = {"spearman": spearman(xs, ys), "spearmanIndependent": spearman(xs, indep), "medianPrevalence": mx, "medianCitation": my, "regions": dict(sorted(reg.items())),
+                    "zeroCitationClusters": sum(1 for y in ys if y == 0),
+                    **({"medianNote": "the median citation rate across clusters is 0, so citation-high means any member reaches a rung"} if my == 0 else {})}
         (REPORTS / f"map-{field}.svg").write_text(svg_map(pts, "prevalence (share of the 1,813 documents)", f"share of members reaching a rung ({field} links)",
                                                           f"Claim clusters: prevalence against citation rate, {field} links", stamp))
         # Within firm-or-vendor documents only (prevalence in that class, citation among its members).
         fvN = stratum_n["class"][FV]
         xs2, ys2 = [], []
         for cl in out_clusters:
-            k = cl["prevalence"]["class"][FV]["k"]
+            k = cl["prevalence"]["class"].get(FV, {"k": 0})["k"]
             mem_fv = [x for x in members[cl["_label"]] if pub[x[0]] == FV]
             if mem_fv:
                 xs2.append(k / fvN)
                 ys2.append(sum(1 for _, r in mem_fv if r[F["reachResolved" if field == "resolved" else "reachProximity"]] > 0) / len(mem_fv))
         d[field]["spearmanFirmVendorOnly"] = spearman(xs2, ys2)
 
+    # Prevalence per publisher class: documents holding at least one claim in a kept cluster.
+    in_kept = defaultdict(set)
+    for cl in out_clusters:
+        for dd in {x[0] for x in members[cl["_label"]]}:
+            in_kept[dd].add(cl["id"])
+    by_class = {}
+    for cls_ in sorted(stratum_n["class"]):
+        dl = [i for i in ids if pub[i] == cls_]
+        k = sum(1 for i in dl if in_kept.get(i))
+        by_class[cls_] = {**rate(k, len(dl)), "ci": wilson(k, len(dl)) if len(dl) > NOT_A_RATE_N else None,
+                          "meanKeptClustersPerDocument": round(sum(len(in_kept.get(i, ())) for i in dl) / len(dl), 3) if dl else None}
+    d["prevalenceByClass"] = by_class
+
     # Prediction 2: the most prevalent clusters, by publisher class.
     top = sorted(out_clusters, key=lambda cl: (-cl["documents"], cl["id"]))[:20]
     inc = Counter(pub[dd] for cl in top for dd in {x[0] for x in members[cl["_label"]]})
     base = Counter(pub.values())
-    p2 = {"topN": len(top), "documentIncidences": dict(inc), "firmVendorShare": round(inc[FV] / sum(inc.values()), 4) if inc else None,
-          "corpusFirmVendorShare": round(base[FV] / N, 4)}
+    p2 = {"topN": len(top), "documentIncidences": dict(sorted(inc.items())), "firmVendorShare": round(inc[FV] / sum(inc.values()), 4) if inc else None,
+          "corpusFirmVendorShare": round(base[FV] / N, 4),
+          "topClustersFromOneFirm": sum(1 for cl in top if cl["firms"] == 1),
+          "topClustersMostlyOneFirm": sum(1 for cl in top if cl["topFirmShareOfDocuments"] >= 0.8)}
+    # Prevalence counted in firms rather than documents (a second reading of prevalence, secondary).
+    rank_docs = {cl["id"]: r for r, cl in enumerate(sorted(out_clusters, key=lambda cl: (-cl["documents"], cl["id"])))}
+    top_f = sorted(out_clusters, key=lambda cl: (-cl["firms"], -cl["documents"], cl["id"]))[:20]
+    inc_f = Counter(pub[dd] for cl in top_f for dd in {x[0] for x in members[cl["_label"]]})
+    p2["byFirmFrequency"] = {"topN": len(top_f), "documentIncidences": dict(sorted(inc_f.items())),
+                             "firmVendorShare": round(inc_f[FV] / sum(inc_f.values()), 4) if inc_f else None,
+                             "overlapWithDocumentTop20": sum(1 for cl in top_f if rank_docs[cl["id"]] < 20)}
+    d["spearmanFirmFrequency"] = {field: spearman([cl["firms"] for cl in out_clusters], [cl["citation"][field]["reach"] for cl in out_clusters]) for field in ("resolved", "proximity")}
 
     # Part F summary.
     tested = [cl for cl in out_clusters if cl["partF"]["tested"]]
@@ -317,8 +358,29 @@ def main():
     unk_share = round(sum(1 for i in ids if pub[i] == "unknown") / comp_n, 4)
     fsum = {"firmVendorDocuments": base[FV], "nonprofitDocuments": base[NP], "unknownDocuments": base["unknown"],
             "unknownShareOfComparisonSet": unk_share, "unknownPrinted": unk_share > 0.10,
-            "resolution": how, "clustersTested": len(tested), "clustersHeldOut": len(out_clusters) - len(tested), "minStratumN": MIN_STRATUM_N,
+            "resolution": dict(sorted(how.items())), "clustersTested": len(tested), "clustersHeldOut": len(out_clusters) - len(tested), "minStratumN": MIN_STRATUM_N,
             "underpowered": f"UNDERPOWERED: {base[NP]} nonprofit-research documents against {base[FV]} firm-or-vendor; {len(tested)} of {len(out_clusters)} clusters have {MIN_STRATUM_N} documents on each side. Differences below are descriptive, not evidence of a difference between the classes."}
+    # Secondary reading: pooled over the kept clusters, one incidence per
+    # (document, cluster), reaching if any of the document's members in the
+    # cluster reaches. Incidences within a document are not independent, so the
+    # interval is too narrow; descriptive only, and never pooled with the
+    # per-cluster reading above.
+    pooled = {}
+    for field, fld in (("resolved", "reachResolved"), ("proximity", "reachProximity"), ("ownStudy", "reachOwnStudy"), ("resolvedIndependent", "reachIndependentResolved")):
+        kk = {FV: [0, 0], NP: [0, 0]}
+        for cl in out_clusters:
+            per_doc = defaultdict(bool)
+            for dd, r in members[cl["_label"]]:
+                if pub[dd] in kk:
+                    per_doc[dd] |= r[F[fld]] > 0
+            for dd, hit in per_doc.items():
+                kk[pub[dd]][1] += 1
+                kk[pub[dd]][0] += int(hit)
+        (k1, n1), (k2, n2) = kk[FV], kk[NP]
+        pooled[field] = {"firmVendor": [k1, n1], "nonprofit": [k2, n2],
+                         "firmVendorRate": round(k1 / n1, 4) if n1 else None, "nonprofitRate": round(k2 / n2, 4) if n2 else None,
+                         "difference": round(k2 / n2 - k1 / n1, 4) if n1 and n2 else None, "ciTooNarrow": newcombe(k1, n1, k2, n2)}
+    fsum["pooledSecondary"] = {"unit": "document-cluster incidence", "note": "secondary reading; incidences within one document are not independent, so the interval is narrower than it should be; descriptive only", **pooled}
     if tested:
         for field in ("resolved", "proximity", "ownStudy"):
             ranked = sorted(tested, key=lambda cl: (cl["partF"][field]["difference"], cl["id"]))
@@ -343,23 +405,37 @@ def main():
             continue
         spent[src] += take
         labels[cl["id"]] = {"label": " ".join(words[:take]) + (" …" if take < len(words) else ""), "medoidHash": h[:16], "source": src}
+    members_out = {}
     for cl in out_clusters:
         cl["medoidHash"] = labels[cl["id"]]["medoidHash"]
+        h = med(cl["_label"])
+        cl["spread"] = spread(cl["_label"], h)
+        members_out[cl["id"]] = {"texts": sorted({hashes[i][:16] for i in point_members[cl["_label"]]}),
+                                 "members": sorted([dd, r[F["unit"]]] for dd, r in members[cl["_label"]])}
         del cl["_label"]
     write_json(PRIVATE / "labels.json", labels)
+    write_json(PRIVATE / "members.json", members_out)
 
     report = {
         "stamp": stamp, "t": t, "chosen": chosen, "engine": "f7298d9 (union fields at 6d90758)", "ledgerTag": "gc-A0", "seed": SEED,
         "constants": {"MIN_CLUSTER_SIZE": MIN_CLUSTER_SIZE, "DATED_SHARE_MIN": DATED_SHARE_MIN, "MIN_STRATUM_N": MIN_STRATUM_N, "notARateAtOrBelow": NOT_A_RATE_N},
-        "partA": {"clustersAtMinSize": stab_summary["clustersAtMinSize"], "excluded": dict(excluded), "kept": len(out_clusters)},
-        "partB": {"documents": N, "strata": {k: dict(v) for k, v in stratum_n.items()},
+        "partA": {"clustersAtMinSize": stab_summary["clustersAtMinSize"], "excluded": dict(sorted(excluded.items())), "kept": len(out_clusters)},
+        "partB": {"stamp": stamp, "documents": N, "strata": {k: dict(sorted(v.items())) for k, v in stratum_n.items()},
                   "yearView": {"datedShareByType": dated_share, "excludedTypes": {k: v for k, v in dated_share.items() if v < DATED_SHARE_MIN},
                                "datedDocuments": len(year), "datedDocumentsInYearView": len(year_ok), "dateSource": "source_unknown (every existing date; none added in Phase 1)"}},
-        "partD": {"primary": "resolved", "note": REGION_NOTE, **d, "prediction2": p2},
-        "partF": fsum,
+        "partC": {"stamp": stamp, "readings": "every rate twice, resolved-linked and proximity-linked, never pooled; own-study links in their own column",
+                  **{fld: {"clustersWithAnyReach": sum(1 for cl in out_clusters if cl["citation"][fld]["reach"] > 0),
+                           "reachQuartiles": [round(float(x), 4) for x in np.quantile([cl["citation"][fld]["reach"] for cl in out_clusters], [0, 0.25, 0.5, 0.75, 1])] if out_clusters else None,
+                           "memberWeightedReach": round(sum(cl["citation"][fld]["reach"] * cl["members"] for cl in out_clusters) / max(1, sum(cl["members"] for cl in out_clusters)), 4)}
+                     for fld in ("resolved", "proximity", "ownStudy", "unresolvedMarker", "speaker", "keywordOnly")}},
+        "partD": {"stamp": stamp, "primary": "resolved", "note": REGION_NOTE, **d, "prediction2": p2},
+        "partF": {"stamp": stamp, **fsum},
         "clusters": sorted(out_clusters, key=lambda cl: (-cl["documents"], cl["id"])),
     }
+    report["clustersNote"] = "per-cluster prevalence lists only the strata the cluster's documents fall in; each stratum's n is in partB.strata; a rate over eleven documents or fewer is null"
+    clusters_ = report.pop("clusters")
     write_json(REPORTS / "parts-bcdf.json", report)
+    (REPORTS / "clusters.json").write_text(json.dumps({"stamp": stamp, "t": t, "note": report["clustersNote"], "clusters": clusters_}, separators=(",", ":")) + "\n")
     print(json.dumps({k: report[k] for k in ("stamp", "t", "partA")}, indent=1))
     print(json.dumps(report["partD"], indent=1)[:3000])
     print(json.dumps({k: v for k, v in fsum.items() if not k.startswith("extremes")}, indent=1))

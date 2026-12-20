@@ -16,7 +16,13 @@ import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT } from '../checks/lib/corpus.mjs'
 import { listDocuments } from './audit-corpus.mjs'
-import { wilson } from './design-validate.mjs'
+// Wilson 95% interval (as in design-validate.mjs, which runs on import).
+function wilson(k, n, z = 1.96) {
+  if (!n) return [null, null]
+  const p = k / n, d = 1 + z * z / n
+  const c = (p + z * z / (2 * n)) / d, h = (z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / d
+  return [Math.round((c - h) * 1000) / 1000, Math.round((c + h) * 1000) / 1000]
+}
 
 const arg = (name, dflt = null) => { const i = process.argv.indexOf(`--${name}`); return i < 0 ? dflt : process.argv[i + 1] }
 const TAG = arg('tag', 'dc-G')
@@ -99,7 +105,7 @@ function paired(fNow, fShip) {
 }
 
 // ── The run ──────────────────────────────────────────────────────────────────
-const VARIANTS = Object.keys(now.aec.find((d) => d.gap)?.gap || {}).filter((k) => k !== 'tally' && k !== 'scored')
+const VARIANTS = Object.keys(now.aec.find((d) => d.gap)?.gap || {}).filter((k) => k !== 'tally' && k !== 'scored' && k !== 'supports')
 const near = (g) => (g.axis === 'a' ? g.worst >= g.max : g.worst >= g.max - 1)
 function reading(v, rows) {
   const withGap = rows.filter((d) => d.gap)

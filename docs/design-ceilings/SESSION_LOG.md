@@ -138,6 +138,45 @@ The prompt's predictions, stated as given:
 
 What I expect, written down because gap-score's run (gs-D, at DESIGN_CONFIDENCE_MIN 0.50, with its method rule) is already known to me, so these are not blind: G-P1 contradicted again, 30% to 45% near the maximum; G-P2's first half holds and its second does not (a claim with nothing behind it, `none`, contributes the most steps); G-P3 holds, at 50% or more at 0.70; G-P4 contradicted (worst-gap AUC under 0.6, below the shares). A coverage note: at 0.70, papers whose design is stated once will be design_undetermined, so the paper side of G-P4 shrinks and its comparison is over the documents both measures can read.
 
+### Part G corpus run: reading (dc-G, dc-G-peer, engine d7015b8; reports `checks/reports/design-ceilings/partG-gap-dc-G.json` and `partD-design.json`'s `documents`)
+
+1,854 AEC documents (deduplicated by text) and 150 papers. Claim counts are identical to cc9b745's (run ed-lead): 365,684 AEC claims and 36,849 paper claims, with 0 documents whose count moved. Method statements stay out of every count and denominator.
+
+**The design read (Part D, whole documents).** AEC: determined 325, no study of its own 461, **design_undetermined 1,068 (57.6% [55.3, 59.8])**. 1,062 (57.3% [55.0, 59.5]) have no design-bearing sentence at all. Determined classes, primary mapping: study over time 116, single case 109, one-time survey 42, model 39, review 19, with no randomized trial and no controlled comparison. 115 of the 116 "studies over time" are repeated surveys (quarterly and annual market reports). Under the secondary mapping, which reads a repeated survey as a one-time survey and is computed beside the primary, never pooled: one-time survey 156, single case 110, model 39, review 19, study over time 1. No AEC document states a controlled comparison, so no identifying assumption is ever surfaced in AEC; papers: 5 controlled comparisons, all 5 with a stated assumption. Papers: determined 98, undetermined 48 (32.0% [25.1, 39.8]), no study of its own 4; no design sentence 18 (12.0% [7.7, 18.2]). Paper classes: one-time survey 46, single case 14, model 14, review 11, controlled comparison 5, randomized trial 5, study over time 3.
+
+**Coverage.** The gap can be read for 764 of 1,854 AEC documents (41.2%): 1,067 are undetermined and 23 have fewer than three claims. Of those 764, about 450 report no study of their own. Papers: 102 of 150 (68.0%).
+
+**The worst gap (the verdict), AEC, among the 764:** 0 steps 109, 0.5 2, 1 167, 1.5 15, 2 92, 2.5 13, 3 78, 4 222 (claim scale, max 4); advice scale (max 2): 0 1, 1 24, 1.5 2, 2 39. Median 2 (IQR 1 to 4). **Median key-claim gap beside it: median 1.** Every key claim's gap (AEC): claim 0 1,084 · 0.5 22 · 1 1,177 · 1.5 20 · 2 228 · 2.5 44 · 3 143 · 4 315; advice 0 14 · 1 109 · 1.5 11 · 2 122. Papers, among 102: worst median 2 (IQR 2 to 3), median key-claim gap 0.
+
+**Where the steps come from (every scored claim, AEC, primary):** describe with nothing behind it 25.9% of all steps; cause with nothing 24.3%; cause on a source of unstated design 8.7%; cause on a single case 8.6%; associate with nothing 6.4%; firm advice with nothing 5.5%; cause on the weakest of several studies 4.1%; change with nothing 2.0%; **cause on a one-time survey 1.7%**. On key claims, cause with nothing is the largest (31.3% of key-claim steps), then describe with nothing (26.7%). The worst claim's cell, by documents: cause with nothing 217, describe with nothing 123, associate with nothing 62, cause on a single case 41.
+
+**Supports, Part F (per statement, AEC):** own study 374,375; nothing 340,133; design_unknown 50,901; design_stated 2,528; self 162; design_inferable 34. Papers: own study 30,898; nothing 22,169; design_unknown 16,549; design_stated 789; design_inferable 187; self 7. A cited work's design is almost never known from the citing document: in AEC, 4.8% of the supports that point to another work (2,562 of 53,463, the publisher's own earlier work left out) say or fix its design.
+
+**By document type (AEC, primary; worst-gap median, share near the maximum among those read):** firm research 586 documents, 276 read, median 1, 27.9% near max; corporate 565, 149, 2, 49.7%; research 227, 78, 2, 51.3%; general 208, 82, 2, 51.2%; firm research plus vendor study 75, 75, 4, 69.3%; journalism 74, 16, 1.5, 43.8%; vendor study 57, 57, 4, 56.1%; science news 23, 14, 2.5, 42.9%.
+**By publisher class:** Design 1,118, 447 read, median 2, 52.3%; Construction 532, 208, 1, 22.6%; Architecture 124, 68, 3, 66.2%; Engineering 41, 21, 2, 33.3%; AEC technology 29, 16, 2, 31.3%; Construction data 10, 4, 2, 25.0%.
+
+**Separation, papers from firm reports (AUC: the chance a random report reads worse than a random paper; document bootstraps, seed 20261220, 2,000 resamples):**
+
+| Measure | AUC | Documents (papers / reports) |
+|---|---|---|
+| Worst key-claim gap (the new verdict) | **0.477 [0.428, 0.528]** | 102 / 764 |
+| Median key-claim gap | 0.638 [0.583, 0.694] | 102 / 764 |
+| Share of claims that hold (cc9b745's lead, retired as verdict) | 0.910 [0.889, 0.929] | 150 / 1,831 |
+| Share of key claims that hold (retired) | 0.669 [0.626, 0.712] | 150 / 1,826 |
+
+Paired on the same documents (102 papers and 764 reports): worst gap less lead share −0.438 [−0.491, −0.385]; worst gap less key-claim share −0.221 [−0.287, −0.150].
+
+Second readings (worst-gap AUC; near-max share, AEC): secondary design 0.495, 44.5%; unattributed rests on nothing 0.414, 54.6%; hedge lowers a step 0.476, 43.1%; literal maximum for uncited claims in no-study documents 0.660, 69.1%; "studies show" given nothing 0.470, 44.4%; discount 0 0.478, 44.4%; discount 1 0.479, 46.3%; self given nothing 0.477, 44.4%. No second reading changes a prediction's outcome except literalMax on G-P1 (69.1% near max). literalMax is the reading that says more against the document, so it is not the primary (gap-score's D18).
+
+**Predictions against outcomes:**
+- **G-P1 contradicted.** 339 of 764 AEC documents whose gap can be read are near the maximum: 44.4% [40.9, 47.9], under half. Over all AEC documents it is 18.3%. The worst gap is spread, not piled at the top: 4 steps 222, 1 step 167, none 109. Since P1 does not hold, no banding is proposed (the prompt asked for banding only if P1 held strongly). My expectation (30% to 45%) held.
+- **G-P2 contradicted on both halves under the primary mapping.** The most common determinable design is the study over time (116), almost all repeated surveys, ahead of the single case (109) and the one-time survey (42). Under the secondary mapping, never pooled, the one-time survey is the most common (156). Either way, causal claims on a survey are not the largest source of gap: 1.7% of all steps. The largest are claims with nothing behind them (describe 25.9%, cause 24.3%).
+- **G-P3 holds.** design_undetermined 57.6% [55.3, 59.8], above 40%.
+- **G-P4 contradicted.** The worst gap separates papers from firm reports worse than either retired share (AUC 0.477 against 0.910 and 0.669; paired differences −0.438 and −0.221, both intervals below zero). The median key-claim gap does better than the worst (0.638) but not better than the shares.
+- **D-P3 holds** (AEC 57.3%, papers 12.0% with no design sentence). **D-P4 holds** (57.6% undetermined at 0.70).
+
+What this means, without retuning anything: on the documents where it can be read, the worst gap does not tell a paper from a firm report. That is expected of a measure that asks how far the furthest claim outruns its design and not how often claims do. Papers state a design and then sometimes assert a cause on a survey (2 steps). Firm reports with no study of their own reach 1 step for every uncited finding, and the worst of a few key claims lands in the same range for both. The share counts how many claims hold and separates them far better. That is a property of the measures, not a defect to tune away. It belongs in front of Kyle with the ratification table.
+
 ## Where I am
 
 - Setup, Part A (linker not the cause), Part C, Part D (reader and validation), Part E (ceiling table) done. Part B re-measure read (5.8%, unmoved, floor). Then F, G, H.

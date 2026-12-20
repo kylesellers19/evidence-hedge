@@ -1,19 +1,20 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Salience (claim-unit Part C): which claims carry the document's argument.
 //
-// Position and claim function lead; restatement count and spread only break
-// ties (decided after the I4 reading, Dec. 19: over 90% of claims are stated
-// once, so a restatement count has almost no range). Signals, per claim (the
-// union over its statements):
+// Position leads; restatement count and spread only break ties (decided after
+// the I4 reading, Dec. 19: over 90% of claims are stated once, so a
+// restatement count has almost no range). Signals, per claim (the union over
+// its statements):
 //   · position: in a summary section (abstract, executive summary, highlights,
 //     key takeaways or findings, summary), in a close (conclusions, looking
 //     ahead, closing thoughts, what the findings mean), in the title block, the
 //     first claim after a heading, in the opening; for a group with no heading,
 //     the opening or closing paragraphs (positional fallbacks, sections.js)
-//   · claim function (measure/claimFunction.js, unvalidated: how often it
-//     fires, and how often it says "other", is recorded with the result)
-//   · a figure or an uncommon term the title block also carries
 //   · restatement: statements, then the paragraphs they span (tiebreak only)
+// Version 3 (evidence-detection Part 4, Kyle, Dec. 20, 2026) removed two
+// signals: claim function (an unvalidated classifier) and a figure or uncommon
+// term the title block also carries. A claim's function is still recorded
+// with the result (FUNCTION_LABEL picks the label), never scored.
 // Typographic prominence needs layout the normalizer discards (a logged gap).
 //
 // The argument is the claims scoring at or above THRESHOLD, at most CAP; when
@@ -27,37 +28,39 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { readSalienceSections, fallbackSections, sectionAt, SECTION_WORDS, SALIENCE_SECTIONS, SECTIONS, END_MATTER } from './sections.js'
-import { anchorsIn, sameFigure, contentStems } from './anchors.js'
 import { sha256 } from './hash.js'
 
 export const SALIENCE = {
-  version: 2,
+  version: 3,
   // Every value PROVISIONAL — not ratified. Version 2 (the Part C repair, Dec.
   // 19, set before its first corpus run): a summary section the authors headed
   // makes a key claim on its own (4, the threshold); a headed close counts more
   // than before (3); the positional fallbacks count less than a heading (2), so
   // a claim found only by position needs a second signal.
+  // Version 3 removed the function weights and the title term, nothing else.
   position: { summary: 4, conclusion: 3, titleBlock: 3, sectionLead: 1, opening: 1, summaryFallback: 2, conclusionFallback: 2 },
-  titleTerm: 2,
-  function: { 'own-result': 2, interpretation: 2, recommendation: 2, background: 0, other: 0, method: -3 },
   threshold: 4,          // a key claim scores at least this
   floor: 3,              // fewer reach it: the next-ranked fill to three; a claim set under three has no argument
   cap: 12,               // at most this many key claims
   titleBlockChars: 300,  // the title block: the body's first paragraph, at most this long
   openingChars: 1500,    // the opening: what follows the title block, up to this offset
-  titleTermMinShared: 2, // uncommon content words a claim must share with the title block
-  titleTermMaxShare: 0.05, // uncommon: in at most this share of the claim set's statements
+  // A claim whose every statement describes a method is never a key claim: the
+  // engine does not judge a method statement (analyze.js), so as a key claim
+  // it would hold by default. Version 2's method weight (-3) did this in part;
+  // with the weights gone it is a rule of eligibility, not a score. Decided
+  // after the first Part 4 reading, which let 139 method claims into the peer
+  // papers' arguments (evidence-detection Part 4).
+  methodKey: false,
 }
+// The label a claim's function is recorded under, when its statements differ:
+// the version 2 weights' order, kept for the record and the validation's
+// function-only baseline. Never scored.
+export const FUNCTION_LABEL = { 'own-result': 2, interpretation: 2, recommendation: 2, background: 0, other: 0, method: -3 }
 // The config hashes every constant and pattern that can move a key claim, the
 // section reader's included.
 export const SALIENCE_CONFIG = sha256(JSON.stringify({
   SALIENCE, SECTIONS, sections: SALIENCE_SECTIONS.map((x) => [x.kind, x.group, x.line.source, x.runIn.source]), endMatter: END_MATTER.source,
 })).slice(0, 12)
-
-const FUNCTION_WORDS = {
-  'own-result': "reports the document's own result", interpretation: "interprets the document's results",
-  recommendation: "is the document's advice", background: 'describes background', other: 'has no function the classifier names', method: 'describes a method',
-}
 
 /** What salience may read of a statement: nothing from the evidence stage. */
 export function salienceView(c) {
@@ -82,14 +85,7 @@ export function rankClaims(units, views, layout) {
   const coverageOf = (g) => (headed.some((x) => x.group === g) ? 'heading' : sections.some((x) => x.group === g) ? 'fallback' : 'none')
   const coverage = { summary: coverageOf('summary'), conclusion: coverageOf('conclusion') }
   coverage.document = headed.length ? 'heading' : sections.length ? 'fallback' : 'neither'
-  const titleText = norm.slice(0, titleEnd)
-  const titleFigures = anchorsIn(titleText)
-  // Uncommon words: in at most titleTermMaxShare of the claim set's statements.
   const members = units.flatMap((u) => u.members)
-  const df = new Map()
-  for (const m of members) for (const s of new Set(contentStems(view.get(m.k)?.text || ''))) df.set(s, (df.get(s) || 0) + 1)
-  const maxDf = Math.max(1, Math.floor(SALIENCE.titleTermMaxShare * members.length))
-  const titleStems = new Set(contentStems(titleText).filter((s) => (df.get(s) || 0) <= maxDf))
   // The first claim after each heading (any tracker's, or this reader's).
   const headingStarts = [...(layout?.headings || []).map((h) => h.start), ...headed.map((s) => s.start)].sort((a, b) => a - b)
   const offsets = members.map((m) => m.offset).filter((o) => o != null).sort((a, b) => a - b)
@@ -97,8 +93,8 @@ export function rankClaims(units, views, layout) {
   for (const h of headingStarts) { const o = offsets.find((x) => x > h); if (o != null) leads.add(o) }
 
   const ranked = units.map((u) => {
-    const parts = { positions: [], sections: [], function: null, titleTerm: false }
-    let functionWeight = -Infinity
+    const parts = { positions: [], sections: [], function: null }
+    let label = -Infinity
     for (const m of u.members) {
       const v = view.get(m.k) || {}
       const s = sectionAt(sections, m.offset)
@@ -106,26 +102,24 @@ export function rankClaims(units, views, layout) {
       if (m.offset != null && m.offset < titleEnd) parts.positions.push('titleBlock')
       else if (m.offset != null && m.offset < SALIENCE.openingChars && s?.kind !== 'opening-fallback') parts.positions.push('opening')
       if (leads.has(m.offset)) parts.positions.push('sectionLead')
-      const w = SALIENCE.function[v.function] ?? 0
-      if (w > functionWeight) { functionWeight = w; parts.function = v.function || 'other' }
-      if (!parts.titleTerm) {
-        const shared = new Set(contentStems(v.text || '').filter((x) => titleStems.has(x)))
-        const figure = titleFigures.length && anchorsIn(v.text || '').some((a) => titleFigures.some((t) => sameFigure(a, t)))
-        if (shared.size >= SALIENCE.titleTermMinShared || figure) parts.titleTerm = true
-      }
+      const w = FUNCTION_LABEL[v.function] ?? 0
+      if (w > label) { label = w; parts.function = v.function || 'other' }
     }
     parts.positions = [...new Set(parts.positions)]
     parts.sections = [...new Set(parts.sections)]
-    const score = parts.positions.reduce((s, p) => s + SALIENCE.position[p], 0) + (parts.titleTerm ? SALIENCE.titleTerm : 0) + (Number.isFinite(functionWeight) ? functionWeight : 0)
+    const score = parts.positions.reduce((s, p) => s + SALIENCE.position[p], 0)
     const spread = new Set(u.members.map((m) => m.paragraph)).size
     const first = Math.min(...u.members.map((m) => (m.offset == null ? Infinity : m.offset)))
     return { id: u.id, score, statements: u.statements, spread, first, canonical: u.canonical, parts }
   })
-  // Position and function first; restatement and spread break ties; then document order.
-  ranked.sort((a, b) => b.score - a.score || b.statements - a.statements || b.spread - a.spread || a.first - b.first || a.canonical - b.canonical)
-  const above = ranked.filter((r) => r.score >= SALIENCE.threshold).length
-  const eligible = ranked.length >= SALIENCE.floor
-  const keyCount = !eligible ? 0 : Math.min(SALIENCE.cap, Math.max(SALIENCE.floor, above))
+  // Position first; restatement and spread break ties; then document order.
+  // Method claims, when they cannot be key, rank after every other claim.
+  const barred = (r) => !SALIENCE.methodKey && r.parts.function === 'method'
+  ranked.sort((a, b) => barred(a) - barred(b) || b.score - a.score || b.statements - a.statements || b.spread - a.spread || a.first - b.first || a.canonical - b.canonical)
+  const candidates = ranked.filter((r) => !barred(r)).length
+  const above = ranked.filter((r) => !barred(r) && r.score >= SALIENCE.threshold).length
+  const eligible = candidates >= SALIENCE.floor
+  const keyCount = !eligible ? 0 : Math.min(SALIENCE.cap, candidates, Math.max(SALIENCE.floor, above))
   ranked.forEach((r, i) => {
     r.rank = i + 1
     r.key = i < keyCount
@@ -160,9 +154,9 @@ function reasonFor(r) {
   if (p.positions.includes('titleBlock')) where.push('it is in the title block')
   else if (p.positions.includes('opening')) where.push("it is in the document's opening")
   if (p.positions.includes('sectionLead')) where.push('it opens a section')
-  if (p.titleTerm) where.push('it repeats a figure or term from the title')
-  const bits = [...where, `it ${FUNCTION_WORDS[p.function] || FUNCTION_WORDS.other}`]
+  const bits = [...where]
   if (r.statements > 1) bits.push(`it is stated ${r.statements} times`)
+  if (!bits.length) bits.push('nothing in where it sits marks it out; it comes next in the ranking')
   const text = bits.length > 1 ? `${bits.slice(0, -1).join('; ')}; and ${bits[bits.length - 1]}` : bits[0]
   return `${text[0].toUpperCase()}${text.slice(1)}.${r.filled ? ' It scores below the line for a key claim, and is included so the argument has three key claims.' : ''}`
 }

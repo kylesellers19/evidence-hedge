@@ -109,9 +109,19 @@ const MEASURES = {
   background: (d) => (d.background.rate == null ? null : 1 - d.background.rate),
   legacy: (d) => d.legacy.score,
 }
+// Diagnostics, read only with --diagnostics (added at Part 5, deciding nothing):
+//   claims  the share of all claims, key and context together, that hold
+//           (advice with no study left out of both counts)
+const DIAGNOSTICS = {
+  claims: (d) => {
+    const a = d.argument, b = d.background
+    const judged = (a.n - (a.a || 0)) + (b.claims || 0)
+    return judged > 0 ? (a.s + (b.claims - b.notClear)) / judged : null
+  },
+}
 const valuesOf = (rows, f) => rows.map(f).filter((x) => x != null && Number.isFinite(x))
 function aucOf(name, peer, aec) {
-  const f = MEASURES[name]
+  const f = MEASURES[name] || DIAGNOSTICS[name]
   const a = valuesOf(peer, f), b = valuesOf(aec, f)
   return { auc: r4(auc(a, b)), interval: boot((p, q) => auc(valuesOf(p, f), valuesOf(q, f)), peer, aec), peer: a.length, aec: b.length, excluded: { peer: peer.length - a.length, aec: aec.length - b.length } }
 }
@@ -307,6 +317,7 @@ if (BEFORE) {
   report.sentenceMoves = moves(TAG, BEFORE, rubricOf)
 }
 if (process.argv.includes('--structure')) report.structure = structureRead(cur)
+if (process.argv.includes('--diagnostics')) report.diagnostics = Object.fromEntries(Object.keys(DIAGNOSTICS).map((k) => [k, aucOf(k, cur.peer, cur.aec)]))
 mkdirSync(REPORTS, { recursive: true })
 writeFileSync(join(REPORTS, `${PART}.json`), JSON.stringify(report, null, 1) + '\n')
 const line = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, [v.auc, v.interval]]))

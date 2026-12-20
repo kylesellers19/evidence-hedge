@@ -1,0 +1,187 @@
+{
+ "generated": "2026-12-20",
+ "after": {
+  "tag": "ed-P4m",
+  "identity": {
+   "units": 328,
+   "documents": 328,
+   "keyClaims": 1003,
+   "keyHits": 62,
+   "expected": 7.6131,
+   "lift": 8.1439,
+   "interval": [
+    6.2398,
+    10.2777
+   ],
+   "keyHitRate": 0.0618
+  },
+  "containment": {
+   "units": 328,
+   "documents": 328,
+   "keyClaims": 1003,
+   "keyHits": 139,
+   "expected": 31.9394,
+   "lift": 4.352,
+   "interval": [
+    3.6613,
+    5.0917
+   ],
+   "keyHitRate": 0.1386
+  },
+  "byCorpus": {
+   "aec": {
+    "units": 204,
+    "documents": 204,
+    "keyClaims": 631,
+    "keyHits": 27,
+    "expected": 4.1759,
+    "lift": 6.4657,
+    "interval": [
+     4.1851,
+     9.1358
+    ],
+    "keyHitRate": 0.0428
+   },
+   "peer": {
+    "units": 122,
+    "documents": 122,
+    "keyClaims": 366,
+    "keyHits": 35,
+    "expected": 3.409,
+    "lift": 10.2669,
+    "interval": [
+     7.4321,
+     13.7345
+    ],
+    "keyHitRate": 0.0956
+   }
+  },
+  "bySource": {
+   "abstract": {
+    "units": 155,
+    "documents": 155,
+    "keyClaims": 465,
+    "keyHits": 40,
+    "expected": 3.9355,
+    "lift": 10.1639,
+    "interval": [
+     7.4372,
+     13.1959
+    ],
+    "keyHitRate": 0.086
+   },
+   "executive-summary": {
+    "units": 173,
+    "documents": 173,
+    "keyClaims": 538,
+    "keyHits": 22,
+    "expected": 3.6776,
+    "lift": 5.9822,
+    "interval": [
+     3.6672,
+     8.7831
+    ],
+    "keyHitRate": 0.0409
+   }
+  },
+  "baselines": {
+   "keyHit": 8.1439,
+   "firstK": 3.2838,
+   "restatedK": 7.7498,
+   "positionK": 7.8812,
+   "functionK": 6.5676
+  }
+ },
+ "before": {
+  "tag": "ed-P3",
+  "identity": {
+   "units": 328,
+   "documents": 328,
+   "keyClaims": 1697,
+   "keyHits": 78,
+   "expected": 13.543,
+   "lift": 5.7594,
+   "interval": [
+    4.4978,
+    7.0621
+   ],
+   "keyHitRate": 0.046
+  },
+  "containment": {
+   "units": 328,
+   "documents": 328,
+   "keyClaims": 1697,
+   "keyHits": 194,
+   "expected": 60.1702,
+   "lift": 3.2242,
+   "interval": [
+    2.7723,
+    3.7467
+   ],
+   "keyHitRate": 0.1143
+  },
+  "byCorpus": {
+   "aec": {
+    "units": 204,
+    "documents": 204,
+    "keyClaims": 937,
+    "keyHits": 39,
+    "expected": 6.9394,
+    "lift": 5.6201,
+    "interval": [
+     3.8866,
+     7.6193
+    ],
+    "keyHitRate": 0.0416
+   },
+   "peer": {
+    "units": 122,
+    "documents": 122,
+    "keyClaims": 752,
+    "keyHits": 39,
+    "expected": 6.5567,
+    "lift": 5.9481,
+    "interval": [
+     4.1698,
+     7.6834
+    ],
+    "keyHitRate": 0.0519
+   }
+  },
+  "bySource": {
+   "abstract": {
+    "units": 155,
+    "documents": 155,
+    "keyClaims": 907,
+    "keyHits": 42,
+    "expected": 7.617,
+    "lift": 5.514,
+    "interval": [
+     3.9582,
+     7.1419
+    ],
+    "keyHitRate": 0.0463
+   },
+   "executive-summary": {
+    "units": 173,
+    "documents": 173,
+    "keyClaims": 790,
+    "keyHits": 36,
+    "expected": 5.926,
+    "lift": 6.0749,
+    "interval": [
+     4.1629,
+     8.3511
+    ],
+    "keyHitRate": 0.0456
+   }
+  },
+  "baselines": {
+   "keyHit": 5.7594,
+   "firstK": 2.5105,
+   "restatedK": 6.2763,
+   "positionK": 5.7594,
+   "functionK": 5.0949
+  }
+ }
+}

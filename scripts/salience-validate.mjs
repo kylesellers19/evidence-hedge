@@ -57,7 +57,7 @@ function gate(text, mode) {
 
 const root = resolve(arg('engine', ROOT))
 const at = (p) => import(pathToFileURL(join(root, p)).href)
-const [{ routeDocument }, { judgmentFor }, { classifyPosture }, { analyze }, { identifyClaims }, { contentStems }, { SALIENCE }, { segmentDocument }, { documentLayout }] = await Promise.all([
+const [{ routeDocument }, { judgmentFor }, { classifyPosture }, { analyze }, { identifyClaims }, { contentStems }, { SALIENCE, FUNCTION_LABEL }, { segmentDocument }, { documentLayout }] = await Promise.all([
   at('src/rubrics/route.js'), at('src/rubrics/index.js'), at('src/engine/classifyPosture.js'), at('src/engine/analyze.js'),
   at('src/engine/claims/identity.js'), at('src/engine/claims/anchors.js'), at('src/engine/claims/salience.js'),
   at('src/engine/measure/segment.js'), at('src/engine/attribution.js'),
@@ -203,7 +203,8 @@ function validate(doc, text) {
       const topBy = (score) => [...r2.salience.ranked].map((u, i) => ({ ui: unitIx.get(u.id), s: score(u), first: i })).sort((a, b) => b.s - a.s || a.first - b.first).slice(0, K).map((x) => x.ui)
       const hitsOf = (list) => list.filter((ui) => hitUnit.has(ui)).length
       const posScore = (u) => u.parts.positions.reduce((s, q) => s + (SALIENCE.position[q] || 0), 0)
-      const fnScore = (u) => SALIENCE.function[u.parts.function] ?? 0
+      // Version 3 scores no function; the baseline keeps the version 2 weights.
+      const fnScore = (u) => (SALIENCE.function || FUNCTION_LABEL)[u.parts.function] ?? 0
       const docOrder = r2.units.map((u, i) => ({ i, o: Math.min(...u.members.map((m) => m.offset ?? Infinity)) })).sort((a, b) => a.o - b.o).slice(0, K).map((x) => x.i)
       const restated = r2.units.map((u, i) => ({ i, s: u.statements, o: Math.min(...u.members.map((m) => m.offset ?? Infinity)) })).sort((a, b) => b.s - a.s || a.o - b.o).slice(0, K).map((x) => x.i)
       row[rule] = {

@@ -30,7 +30,9 @@ Hard stop 1 is replaced. Sentence tiers, rungs and flags move on purpose now, on
 | Part 3b: a hedge is not a disclosure | f249ff2 | 0.637 [0.601, 0.674] | 0.932 [0.917, 0.948] | 0.924 [0.907, 0.942] |
 | Part 3c-1: superscripts with nothing to read them against (gap 11) | eb5631a | 0.641 [0.605, 0.678] | 0.930 [0.914, 0.946] | 0.921 [0.904, 0.939] |
 | Part 3c-2: parenthesized numeric markers (gap 12) | 53575d1 | 0.641 [0.605, 0.678] | 0.930 [0.914, 0.946] | 0.922 [0.904, 0.939] |
-| Part 3c-3: a resolved marker carries its entry's DOI (gap 14) | this commit | 0.641 [0.605, 0.678] | 0.930 [0.915, 0.946] | 0.922 [0.904, 0.939] |
+| Part 3c-3: a resolved marker carries its entry's DOI (gap 14) | 3c496db | 0.641 [0.605, 0.678] | 0.930 [0.915, 0.946] | 0.922 [0.904, 0.939] |
+| Part 4, literal: salience by position only (not shipped) | run ed-P4 | 0.716 [0.677, 0.756] | 0.926 [0.910, 0.942] | 0.922 [0.904, 0.939] |
+| Part 4: salience by position only, method claims never key | this commit | 0.669 [0.627, 0.712] | 0.926 [0.910, 0.942] | 0.922 [0.904, 0.939] |
 
 ## Part 0: the shape of the claim structure
 
@@ -284,3 +286,47 @@ Across the bundle: AEC 4,355 rungs up in 968 documents, 2,586 flags added (3b) a
 The prediction assumed detection gaps cost the peer papers more than the reports. Most did not touch either group much. The one large gap (unread superscripts) cost the reports more: once the reports' footnotes count, the old score separates the groups slightly less.
 
 **P17, "after Parts 1 to 3 the background still beats the argument": supported.** The background AUC exceeds the argument's by 0.286 [0.249, 0.324] on the same 1,846 documents. Parts 1 to 3 raised the argument from 0.584 to 0.641 and left the background at 0.930, from 0.932.
+
+## Part 4: salience by position only
+
+**The change** (`src/engine/claims/salience.js`, version 3, config d671724a2a72). Claim function (+2 for an own result, an interpretation or advice, −3 for a method) and the title term (+2 for a claim sharing a figure or two uncommon words with the title block) are gone from the score. A claim's score is now its position alone: a summary or a close, the title block, the opening, the first claim after a heading. The threshold (4), the floor of three and the cap of 12 are unchanged. A claim's function is still recorded as a label, and the validation's function-only baseline keeps the old weights; neither is scored.
+
+**Two readings, and what I shipped.** The first reading removed the function weights entirely. That let method statements into the argument: 139 key claims in 73 of the 150 peer papers, against 133 in 99 of 1,850 AEC documents. The engine never judges a method statement (the brief says so: "…describe its methods and aren't judged"), so a method key claim holds by default, and the peer papers' abstracts are full of them.
+
+The shipped version keeps one rule of eligibility: a claim whose every statement describes a method is never key (`SALIENCE.methodKey = false`). This is not a weight. It keeps the argument consistent with what the engine judges. I decided it after the first reading, so both readings are reported.
+
+| Paired change, Part 3c-3 → 4 | Argument | Background | Old score |
+|---|---|---|---|
+| Literal (method claims can be key) | +0.075 [0.048, 0.102] | −0.004 [−0.006, −0.002] | 0.000 |
+| Shipped (method claims never key) | +0.028 [0.002, 0.054] | −0.004 [−0.006, −0.003] | 0.000 |
+
+About two thirds of the literal gain was method statements holding by default. What remains, +0.028, is just outside noise.
+
+**What the argument is made of now.**
+
+| Key claims | Before (Part 3c-3) | After |
+|---|---|---|
+| Peer, total | 1,414 (median 10.5 a paper) | 1,002 (median 6.5) |
+| Peer, own results / interpretations / advice / "other" | 202 / 396 / 206 / 574 | 123 / 84 / 71 / 680 |
+| AEC, total | 8,617 | 7,490 |
+| AEC, own results / interpretations / advice / "other" | 915 / 775 / 2,873 / 3,830 | 311 / 300 / 635 / 5,879 |
+| AEC documents with exactly three key claims | 1,198 of 1,850 | 1,522 of 1,850 (82%) |
+| AEC key claims that are advice with no study | 1,975 | 401 |
+
+Without the +2, fewer claims reach the threshold, so the floor fills more arguments. Most key claims are now ones the function classifier calls "other". Advice falls out of the AEC arguments: 2,873 key claims to 635.
+
+The background falls slightly in both readings: the claims that leave the argument join the background. Peer papers' share is unchanged at the median (0.333). The AEC median falls from 0.167 to 0.111, and the share of AEC documents with no key claim holding goes from 44.7% to 48.9%.
+
+**P13, the held-out summary lift.** Reader `scripts/salience-lift.mjs`; reports `part4-salience-lift.json` and `-literal.json`. It reproduces the recorded 5.759 at claimunit-C2 and at ed-P3: Parts 1 to 3 never touched salience.
+
+| | Lift, identity | AEC | Peer | Containment rule | Top k by position (baseline) | Top k by function (baseline) |
+|---|---|---|---|---|---|---|
+| Before (version 2) | 5.76 [4.50, 7.06] | 5.62 | 5.95 | 3.22 | 5.76 | 5.09 |
+| Literal | 7.88 [5.97, 10.00] | 6.71 | 9.39 | 4.35 | 7.88 | 6.57 |
+| Shipped | 8.14 [6.24, 10.28] | 6.47 | 10.27 | 4.35 | 7.88 | 6.57 |
+
+Position alone picks claims the authors put in their own summary more often than position plus function did. One caveat, not separated here: the lift is per key claim, and the argument shrank. Fewer key claims means only the best-placed are chosen, and a top-of-ranking pick finds the summary more often whatever the signals. Even so, the function weights were not helping. Before the change, the version 2 baseline "top k by position alone" already matched the full score's 5.76, while function alone reached 5.09.
+
+**The title term** had no reading of its own. Its effect is folded into the change, since the two were removed together, as the change set asked.
+
+Re-recorded on purpose: the salience check's targets (config d671724a2a72; the Pew report goes from 10 key claims to 3, the JCU pilot from 8 to 3). The brief's argument box reads the new key claims; no other brief text changed.

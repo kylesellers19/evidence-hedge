@@ -1,27 +1,27 @@
 {
- "config": "05ec563a67e1",
+ "config": "d671724a2a72",
  "argumentVersion": 3,
  "documents": {
   "gold:allen-ehp-2016": {
-   "key": 10,
-   "supported": 4,
+   "key": 6,
+   "supported": 3,
    "weakestSteps": 1,
-   "weakest": "a33a70a9d439f521",
+   "weakest": "429c7d8093f9bdb2",
    "coverage": "heading",
    "background": [
-    30,
-    210
+    33,
+    214
    ]
   },
   "gold:hsph-press-2015": {
-   "key": 4,
-   "supported": 3,
+   "key": 3,
+   "supported": 1,
    "weakestSteps": 1,
    "weakest": "d7d53f32663dddf2",
    "coverage": "fallback",
    "background": [
-    13,
-    17
+    12,
+    18
    ]
   },
   "gold:sciencedaily-2015": {
@@ -39,46 +39,45 @@
   "gold:gba-news-2015": {
    "key": 3,
    "supported": 1,
-   "adviceNoStudy": 2,
-   "weakestSteps": 0,
-   "weakest": "520253bd76dc5018",
+   "weakestSteps": 1,
+   "weakest": "bdc77bb502893406",
    "coverage": "fallback",
    "background": [
-    30,
-    39,
-    2
+    28,
+    37,
+    4
    ]
   },
   "gold:bdc-blog-allen": {
    "key": 3,
-   "supported": 2,
+   "supported": 0,
    "weakestSteps": 1,
    "weakest": "38f664903c28185c",
    "coverage": "fallback",
    "background": [
-    14,
+    12,
     17
    ]
   },
   "gold:naava-allen": {
    "key": 3,
-   "supported": 2,
+   "supported": 0,
    "weakestSteps": 1,
    "weakest": "8b90a4edf1588efc",
    "coverage": "fallback",
    "background": [
-    5,
+    3,
     6
    ]
   },
   "gold:gensler-gws-2024": {
    "key": 3,
-   "supported": 2,
+   "supported": 0,
    "weakestSteps": 1,
-   "weakest": "c36ca8bb6e2d6379",
+   "weakest": "f1f7d3fb08b26a2b",
    "coverage": "fallback",
    "background": [
-    14,
+    12,
     19
    ]
   },
@@ -95,37 +94,37 @@
   },
   "gold:bdc-gensler-news-2024": {
    "key": 3,
-   "supported": 0,
-   "adviceNoStudy": 1,
+   "supported": 1,
    "weakestSteps": 1,
    "weakest": "014f2170599fabb4",
    "coverage": "fallback",
    "background": [
     16,
-    28
+    27,
+    1
    ]
   },
   "gold:co2meter-plants": {
-   "key": 4,
+   "key": 3,
    "supported": 0,
-   "weakestSteps": 1,
-   "weakest": "a91eafe638a9f191",
+   "weakestSteps": 3,
+   "weakest": "5a445576c6475c95",
    "coverage": "fallback",
    "background": [
-    65,
-    69,
+    66,
+    70,
     1
    ]
   },
   "gold:jcu-timber-pilot": {
-   "key": 8,
-   "supported": 2,
+   "key": 3,
+   "supported": 0,
    "weakestSteps": 2,
-   "weakest": "ec64b6fdf2041db9",
+   "weakest": "12bd255c54f7b9cb",
    "coverage": "heading",
    "background": [
-    78,
-    251
+    81,
+    256
    ]
   },
   "gold:fixture-a-cadre": {
@@ -151,14 +150,14 @@
    ]
   },
   "gold:fixture-b-pew-report": {
-   "key": 10,
-   "supported": 10,
+   "key": 3,
+   "supported": 3,
    "weakestSteps": 0,
    "weakest": "3334ae0fbb9dbd53",
    "coverage": "fallback",
    "background": [
     47,
-    193
+    200
    ]
   },
   "fixture:fixture-c-gensler-fandom-2026": {
@@ -173,14 +172,14 @@
    ]
   },
   "academic:satish-ehp-2012": {
-   "key": 6,
-   "supported": 4,
+   "key": 3,
+   "supported": 2,
    "weakestSteps": 1,
-   "weakest": "de3a42221d20fd17",
+   "weakest": "391d4b874fc0b375",
    "coverage": "heading",
    "background": [
-    106,
-    273
+    107,
+    276
    ]
   }
  }

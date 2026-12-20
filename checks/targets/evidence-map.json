@@ -1,12 +1,12 @@
 {
   "recorded": "2026-12-20",
-  "engine_commit": "eb5631a-dirty",
+  "engine_commit": "53575d1-dirty",
   "rows": {
     "allen-ehp-2016": [
       {
         "kind": "reference",
         "grade": "linked",
-        "rung": "primary",
+        "rung": "peer-reviewed",
         "claims": 3,
         "reaches": "absolute",
         "pastIt": 0,
@@ -15,8 +15,26 @@
       {
         "kind": "reference",
         "grade": "linked",
-        "rung": "primary",
+        "rung": "peer-reviewed",
         "claims": 3,
+        "reaches": "absolute",
+        "pastIt": 0,
+        "overreach": 0
+      },
+      {
+        "kind": "reference",
+        "grade": "linked",
+        "rung": "peer-reviewed",
+        "claims": 2,
+        "reaches": "absolute",
+        "pastIt": 0,
+        "overreach": 0
+      },
+      {
+        "kind": "reference",
+        "grade": "linked",
+        "rung": "peer-reviewed",
+        "claims": 5,
         "reaches": "absolute",
         "pastIt": 0,
         "overreach": 0
@@ -26,15 +44,6 @@
         "grade": "linked",
         "rung": "primary",
         "claims": 2,
-        "reaches": "absolute",
-        "pastIt": 0,
-        "overreach": 0
-      },
-      {
-        "kind": "reference",
-        "grade": "linked",
-        "rung": "primary",
-        "claims": 7,
         "reaches": "absolute",
         "pastIt": 0,
         "overreach": 0
@@ -710,7 +719,7 @@
       {
         "kind": "reference",
         "grade": "linked",
-        "rung": "primary",
+        "rung": "peer-reviewed",
         "claims": 1,
         "reaches": "absolute",
         "pastIt": 0,
@@ -829,9 +838,9 @@
       {
         "kind": "reference",
         "grade": "linked",
-        "rung": "third-party",
+        "rung": "audited",
         "claims": 2,
-        "reaches": "assertive",
+        "reaches": "absolute",
         "pastIt": 0,
         "overreach": 0
       },
@@ -865,8 +874,17 @@
       {
         "kind": "reference",
         "grade": "linked",
+        "rung": "audited",
+        "claims": 36,
+        "reaches": "absolute",
+        "pastIt": 0,
+        "overreach": 0
+      },
+      {
+        "kind": "reference",
+        "grade": "linked",
         "rung": "third-party",
-        "claims": 59,
+        "claims": 23,
         "reaches": "assertive",
         "pastIt": 0,
         "overreach": 3

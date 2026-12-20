@@ -61,8 +61,11 @@ const TOKEN_BASIS = { numeric: 'marker', 'author-year': 'marker', url: 'hyperlin
 //                   numbered reference list (gap 12): after a word or closing
 //                   mark, before a stop or a comma, every number within the
 //                   list, not after "Figure", "Table", "Eq." and the like
+//   resolved DOI    a marker that resolves, unambiguously, to a reference
+//                   entry carrying a DOI cites that DOI, as a DOI in the
+//                   sentence does (gap 14: resolution now moves a rung)
 export const CITATION_GAPS = {
-  version: 2,
+  version: 3,
   superscriptMin: 3,
 }
 const PAREN_MARKER = /(?<=\p{L}|[%)\]”"’])\s?\((\d{1,3}(?:\s*[–-]\s*\d{1,3}|(?:\s*,\s*\d{1,3})+)?)\)(?=\s*[.,;:]|\s*$)/gu
@@ -148,6 +151,7 @@ export function linkEvidence({ claims, attribution, where, layout, references, d
     let ownStudyLink = false
     const markerLinks = (t) => {
       for (const r of resolveMarker(t, entries)) {
+        if (r.entry?.doi && !r.ambiguous) citations.push({ type: 'doi', raw: r.entry.doi, via: 'reference' })
         links.push(r.entry
           ? { basis: 'marker', anchor: r.cite, target: { kind: 'reference', index: r.entry.index, text: r.entry.text.slice(0, 160), ...(r.entry.doi ? { doi: r.entry.doi } : {}) }, confidence: r.ambiguous ? 'low' : 'high' }
           : { basis: 'marker', anchor: r.cite, target: { kind: 'unresolved-marker' }, confidence: 'low' })

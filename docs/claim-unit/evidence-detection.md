@@ -29,7 +29,8 @@ Hard stop 1 is replaced. Sentence tiers, rungs and flags move on purpose now, on
 | Part 3a: "Abstract" opens a results section | 6836938 | 0.637 [0.601, 0.675] | 0.931 [0.915, 0.947] | 0.923 [0.905, 0.940] |
 | Part 3b: a hedge is not a disclosure | f249ff2 | 0.637 [0.601, 0.674] | 0.932 [0.917, 0.948] | 0.924 [0.907, 0.942] |
 | Part 3c-1: superscripts with nothing to read them against (gap 11) | eb5631a | 0.641 [0.605, 0.678] | 0.930 [0.914, 0.946] | 0.921 [0.904, 0.939] |
-| Part 3c-2: parenthesized numeric markers (gap 12) | this commit | 0.641 [0.605, 0.678] | 0.930 [0.914, 0.946] | 0.922 [0.904, 0.939] |
+| Part 3c-2: parenthesized numeric markers (gap 12) | 53575d1 | 0.641 [0.605, 0.678] | 0.930 [0.914, 0.946] | 0.922 [0.904, 0.939] |
+| Part 3c-3: a resolved marker carries its entry's DOI (gap 14) | this commit | 0.641 [0.605, 0.678] | 0.930 [0.915, 0.946] | 0.922 [0.904, 0.939] |
 
 ## Part 0: the shape of the claim structure
 
@@ -252,3 +253,34 @@ The rule is strict on purpose: "(1) reduce costs, (2) test…" is an enumeration
 The sample count of statements with a parenthesized number (166 in 50 peer papers) was mostly enumerations, years, equations and markers mid-sentence. The rule leaves mid-sentence markers out ("as shown (12) and later"). That is a recall gap kept on purpose, since letting them in would admit enumerations.
 
 Re-recorded on purpose: the evidence map, the evidence section and the benchmark sentences (the JCU pilot).
+
+### Part 3c-3: a resolved marker carries its entry's DOI (gap 14)
+
+**Why resolution moved nothing before.** Grading reads token types. A marker that resolved to a reference entry and one that did not both added the same "numeric" token, so resolving more markers could not move a rung. The claim-unit doc's line "resolution moves rungs, not this rate" was true of the evidence map, not of grading.
+
+**The rule** (`linkEvidence.js`, `CITATION_GAPS.version 3`, provisional). A marker that resolves unambiguously to an entry carrying a DOI now also cites that DOI, as a DOI written in the sentence does. On the research ladder that is the peer-reviewed rung.
+
+**What it moved.** 126 AEC sentences in 28 documents and 366 peer sentences in 15 papers go up a rung. No AEC flag moves; 5 peer flags come off. Every paired change is 0.000.
+
+A sentence that already cites a numbered source sits at the "primary" rung, which already clears its tier, so the DOI changes the rung and almost never the flag. And few markers resolve to an entry with a DOI, because the cut finds a list in few documents and resolution fails on more than half the markers where it does (gap 14's 2,695 of 4,805). Making more markers resolve is the remaining work. It would move the evidence map more than any of the three measures.
+
+### The bundle, and P16 and P17
+
+Read from the Part 2 commit (run ed-P2) to Part 3c-3 (run ed-P3c3), paired on the same documents. Report: `part3-bundle.json`.
+
+| Paired change, Part 2 → 3c-3 | Argument | Background | Old score |
+|---|---|---|---|
+| The bundle | +0.011 [−0.000, 0.026] | −0.001 [−0.003, 0.002] | −0.001 [−0.003, 0.001] |
+| 3a, Abstract | +0.007 [0.000, 0.017] | 0.000 | +0.000 |
+| 3b, hedge not a disclosure | +0.000 | +0.001 [0.000, 0.002] | +0.001 [0.000, 0.003] |
+| 3c-1, superscripts | +0.004 [−0.002, 0.014] | −0.002 [−0.004, 0.000] | −0.003 [−0.004, −0.001] |
+| 3c-2, parenthesized markers | 0.000 | +0.000 | +0.000 |
+| 3c-3, resolved DOIs | 0.000 | +0.000 | +0.000 |
+
+Across the bundle: AEC 4,355 rungs up in 968 documents, 2,586 flags added (3b) and 2,678 removed; peer 486 up in 105 papers, 198 added, 86 removed.
+
+**P16, "the detection bundle raises all three AUCs": not resolved.** No AUC rises with its interval above zero, and none falls with its interval below zero across the bundle. In substance, the bundle leaves all three where they were.
+
+The prediction assumed detection gaps cost the peer papers more than the reports. Most did not touch either group much. The one large gap (unread superscripts) cost the reports more: once the reports' footnotes count, the old score separates the groups slightly less.
+
+**P17, "after Parts 1 to 3 the background still beats the argument": supported.** The background AUC exceeds the argument's by 0.286 [0.249, 0.324] on the same 1,846 documents. Parts 1 to 3 raised the argument from 0.584 to 0.641 and left the background at 0.930, from 0.932.

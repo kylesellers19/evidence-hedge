@@ -207,14 +207,211 @@
    "set": "2026-12-20, before Part 3 was built or run",
    "population": "The instrument's population, from the commit before Part 3 (after Part 2) to the commit after Part 3's last change; each of Part 3's three commits is also read on its own.",
    "measure": "The paired change in each of the three AUCs (argument, background, old score) across the bundle.",
-   "decision": "Supported if all three rise, each with a paired interval above zero. Contradicted if any of the three falls with a paired interval below zero. Otherwise not resolved."
+   "decision": "Supported if all three rise, each with a paired interval above zero. Contradicted if any of the three falls with a paired interval below zero. Otherwise not resolved.",
+   "reading": {
+    "result": "not resolved",
+    "on": "2026-12-20",
+    "source": "checks/reports/evidence-detection/part3-bundle.json: run ed-P3c3 (after Part 3c-3) against ed-P2 (the Part 2 commit, 7027129); each part read on its own in its own report",
+    "measured": {
+     "argument": {
+      "auc": 0.6409,
+      "interval": [
+       0.605,
+       0.678
+      ],
+      "change": 0.011,
+      "changeInterval": [
+       -0.0004,
+       0.026
+      ],
+      "paired": {
+       "peer": 150,
+       "aec": 1831
+      }
+     },
+     "background": {
+      "auc": 0.9302,
+      "interval": [
+       0.9145,
+       0.946
+      ],
+      "change": -0.0006,
+      "changeInterval": [
+       -0.0028,
+       0.002
+      ],
+      "paired": {
+       "peer": 150,
+       "aec": 1831
+      }
+     },
+     "legacy": {
+      "auc": 0.9216,
+      "interval": [
+       0.9043,
+       0.9393
+      ],
+      "change": -0.001,
+      "changeInterval": [
+       -0.0031,
+       0.0012
+      ],
+      "paired": {
+       "peer": 150,
+       "aec": 1831
+      }
+     }
+    },
+    "byPart": [
+     {
+      "part": "part3a-abstract",
+      "argument": [
+       0.0069,
+       [
+        0.0004,
+        0.0171
+       ]
+      ],
+      "background": [
+       0,
+       [
+        -0.0001,
+        0.0002
+       ]
+      ],
+      "legacy": [
+       0.0002,
+       [
+        0,
+        0.0005
+       ]
+      ]
+     },
+     {
+      "part": "part3b-disclosure",
+      "argument": [
+       0.0001,
+       [
+        -0.0058,
+        0.0045
+       ]
+      ],
+      "background": [
+       0.0011,
+       [
+        0.0002,
+        0.0021
+       ]
+      ],
+      "legacy": [
+       0.0013,
+       [
+        0,
+        0.0025
+       ]
+      ]
+     },
+     {
+      "part": "part3c1-superscripts",
+      "argument": [
+       0.004,
+       [
+        -0.0015,
+        0.0137
+       ]
+      ],
+      "background": [
+       -0.002,
+       [
+        -0.004,
+        0.0004
+       ]
+      ],
+      "legacy": [
+       -0.0027,
+       [
+        -0.0044,
+        -0.0009
+       ]
+      ]
+     },
+     {
+      "part": "part3c2-parenthesized",
+      "argument": [
+       0,
+       [
+        0,
+        0
+       ]
+      ],
+      "background": [
+       0.0001,
+       [
+        0,
+        0.0003
+       ]
+      ],
+      "legacy": [
+       0.0001,
+       [
+        0,
+        0.0003
+       ]
+      ]
+     },
+     {
+      "part": "part3c3-resolved-doi",
+      "argument": [
+       0,
+       [
+        0,
+        0
+       ]
+      ],
+      "background": [
+       0.0001,
+       [
+        0,
+        0.0003
+       ]
+      ],
+      "legacy": [
+       0.0001,
+       [
+        0,
+        0.0004
+       ]
+      ]
+     }
+    ],
+    "note": "No AUC rises with its interval above zero, and none falls with its interval below zero across the bundle, so the rule reads not resolved. In substance the bundle leaves all three where they were: argument +0.011 [-0.000, 0.026], background -0.001 [-0.003, 0.002], old score -0.001 [-0.003, 0.001]. One part alone moved a measure outside noise in each direction: 3a raised the argument (+0.007 [0.000, 0.017]); 3c-1 (unread superscripts now cite) lowered the old score (-0.003 [-0.004, -0.001]), because it gives grey literature citations it had. The prediction assumed detection gaps hurt the peer papers more; the superscript gap hurt the AEC reports more."
+   }
   },
   "P17": {
    "stated": "After Parts 1 to 3, the background still beats the argument. Expected true; if it holds, the product leads with the background rate and the argument verdict becomes the explanation underneath it (Kyle, Dec. 20).",
    "set": "2026-12-20, before Part 1 was built or run",
    "population": "The instrument's population at the commit after Part 3 (before Part 4), the documents with both a share and a background rate.",
    "measure": "The background AUC minus the argument AUC on the same documents, with a bootstrap interval of the difference.",
-   "decision": "Supported if the difference is above zero with its interval above zero. Contradicted if it is below zero with its interval below zero (the argument separates better). Not resolved if the interval includes zero."
+   "decision": "Supported if the difference is above zero with its interval above zero. Contradicted if it is below zero with its interval below zero (the argument separates better). Not resolved if the interval includes zero.",
+   "reading": {
+    "result": "supported",
+    "on": "2026-12-20",
+    "source": "checks/reports/evidence-detection/part3-bundle.json (backgroundMinusArgument), run ed-P3c3, the commit after Part 3 and before Part 4",
+    "measured": {
+     "difference": 0.2863,
+     "interval": [
+      0.2489,
+      0.3244
+     ],
+     "documents": {
+      "peer": 150,
+      "aec": 1699
+     },
+     "background": 0.9302,
+     "argument": 0.6409
+    },
+    "note": "The background beats the argument by 0.286 [0.249, 0.324] on the same 1,846 documents. Parts 1 to 3 together raised the argument from 0.584 to 0.641 and left the background at 0.930 (from 0.932)."
+   }
   },
   "P18": {
    "stated": "Structure (depth, branching, leaf ratio) separates peer from grey at AUC above 0.70 with no evidence detection involved (Kyle, Dec. 20).",

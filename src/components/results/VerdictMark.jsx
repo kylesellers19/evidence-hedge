@@ -97,9 +97,11 @@ export default function VerdictMark({ whole, box, rubricId }) {
         {/* Above EXCLUDED_SHARE_PROMINENCE, what the count leaves out (briefTop.js):
             under the count, or under the description when the count sits there. */}
         {box.leftOut && !box.leftOutAfter && leftOutLine(box.leftOut)}
-        <p className="font-sans text-[13px] text-muted leading-snug mt-2">
-          {box.summary}
-        </p>
+        {box.summary && (
+          <p className="font-sans text-[13px] text-muted leading-snug mt-2">
+            {box.summary}
+          </p>
+        )}
         {box.leftOut && box.leftOutAfter && leftOutLine(box.leftOut)}
         {box.weakest && (
           <p className="font-sans text-[13px] text-gray-900 leading-snug mt-2 text-left">

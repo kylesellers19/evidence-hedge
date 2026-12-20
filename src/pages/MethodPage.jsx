@@ -617,8 +617,10 @@ export default function MethodPage() {
           <p>
             A brief leads with one distance: how far the furthest of a document’s key claims goes past the
             strongest thing its evidence could show. The headline says it in words, names the kind of study that
-            sets the limit, and quotes the claim. Under it the brief gives every key claim’s distance, the median
-            beside the furthest, and every claim the document makes counted by distance.
+            sets the limit, and quotes the claim. On the same line it gives the median key claim’s distance (half
+            the key claims go no further), so a reader can tell whether the furthest claim is the exception or the
+            pattern. Under it the brief gives
+            every key claim’s distance and every claim the document makes counted by distance.
           </p>
           <p><strong>{DISCLAIMER}</strong> A claim can go far past what its study shows and still turn out to hold;
             another can stay inside it and not. The distance is about the evidence a document puts behind a claim,

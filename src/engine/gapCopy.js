@@ -111,16 +111,51 @@ export function gapHeadline(gap, { noun = 'document', gateHeadline = null } = {}
   return `Its furthest claim ${asserts}, ${stepsWords(w.gap)} past what ${sourcePhrase(w.source, w.sourceDesign, w.weakest)} can ${can}.`
 }
 
-/** The top box: the worst gap as the score, the median beside it, the share as a description. */
+/**
+ * The median beside the worst, on the headline's line (consolidation Part E):
+ * whether the furthest claim is the exception or the pattern is answered where
+ * the furthest is named, or not at all. Four wordings are offered for Kyle to
+ * choose from; MEDIAN_WORDING is the one shown until he does. "count" is not
+ * the median: it says how many key claims go as far as the furthest.
+ * PROVISIONAL — not ratified, not chosen.
+ */
+const medianWith = (subject, verb) => (g) => {
+  const m = g.median
+  return m === 0 ? `${subject} stays within its evidence` : m === g.worst.gap ? `${subject} goes as far` : `${subject} ${verb} ${stepsWords(m)} past`
+}
+export const MEDIAN_WORDINGS = {
+  median: medianWith('the median key claim', 'goes'),
+  half: (g) => (g.median === 0 ? 'half its key claims stay within their evidence' : g.median === g.worst.gap ? 'half its key claims go as far' : `half its key claims go no more than ${stepsWords(g.median)} past`),
+  typical: medianWith('a typical key claim', 'goes'),
+  count: (g) => {
+    const n = g.keyGaps.filter((k) => k.gap === g.worst.gap).length
+    return n === 1 ? `it is the only one of its ${g.keyGaps.length} key claims to go that far` : `${n} of its ${g.keyGaps.length} key claims go that far`
+  },
+}
+export const MEDIAN_WORDING = 'median'
+
+/** The median's clause, or null when there is nothing beside the worst to say. */
+export function medianClause(gap, wording = MEDIAN_WORDING) {
+  if (!gap || gap.status !== 'scored' || !gap.worst || gap.worst.gap === 0 || gap.median == null) return null
+  return MEDIAN_WORDINGS[wording](gap)
+}
+
+/** The headline with the median joined to it: one sentence. */
+export function gapHeadlineWithMedian(gap, opts = {}, wording = MEDIAN_WORDING) {
+  const h = gapHeadline(gap, opts)
+  const c = medianClause(gap, wording)
+  return h && c ? `${h.replace(/\.$/, '')}; ${c}.` : h
+}
+
+/** The top box: the worst gap as the score, the share as a description. The median is on the headline's line. */
 export function gapBox(gap, whole) {
   if (!gap) return null
   // The share of claims that hold, retired as a verdict, kept as a description.
-  const share = whole && whole.of > 0 ? ` ${whole.held} of ${whole.of} ${whole.of === 1 ? 'claim stays' : 'claims stay'} within what their evidence shows.` : ''
-  if (gap.status !== 'scored') return { score: 'Not measured', summary: `${cap(gap.why)}.${share}`, worst: null }
+  const share = whole && whole.of > 0 ? `${whole.held} of ${whole.of} ${whole.of === 1 ? 'claim stays' : 'claims stay'} within what their evidence shows.` : ''
+  if (gap.status !== 'scored') return { score: 'Not measured', summary: `${cap(gap.why)}.${share ? ` ${share}` : ''}`, worst: null }
   const w = gap.worst
   const score = w.gap === 0 ? 'Within its evidence' : `${cap(stepsWords(w.gap))} past`
-  const median = gap.median === 0 ? 'The median key claim stays within its evidence.' : `The median key claim goes ${stepsWords(gap.median)} past.`
-  return { score, summary: `${median}${share}`, worst: w.gap > 0 ? w : null }
+  return { score, summary: share || null, worst: w.gap > 0 ? w : null }
 }
 
 /** One key claim's line in the gap section. */

@@ -16,7 +16,7 @@
 
 import { getRubric } from '../../rubrics/index.js'
 import { READ_AS } from '../../engine/scoreDocument.js'
-import { gapHeadline, gapBox, designLine, DISCLAIMER } from '../../engine/gapCopy.js'
+import { gapHeadline, gapHeadlineWithMedian, gapBox, designLine, DISCLAIMER } from '../../engine/gapCopy.js'
 
 export const METHOD = '/method'
 export const scoreAnchor = (display) => `score-${display}`
@@ -289,9 +289,10 @@ export function briefTop(result, rubric) {
     readAs: reading.readAs,
     heldTo: reading.heldTo,
     // The headline states the worst gap in words and names the design that
-    // sets it; the claim is quoted under it (gap-score Part E). The count
+    // sets it, with the median key claim on the same line (consolidation
+    // Part E); the claim is quoted under it (gap-score Part E). The count
     // sentence stays as a description in the stats row (counts).
-    headline: gap ? gapHeadline(gap, { noun: reading.noun, gateHeadline: result.summary.verdict }) : result.summary.verdict,
+    headline: gap ? gapHeadlineWithMedian(gap, { noun: reading.noun, gateHeadline: result.summary.verdict }) : result.summary.verdict,
     headlineClaim: worst ? worst.text : null,
     counts: gap && !/speaks from experience/.test(result.summary.verdict) ? result.summary.verdict : null,
     design: gap ? designLine(gap) : null,

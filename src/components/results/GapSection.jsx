@@ -4,8 +4,9 @@ import { keyClaimLine, distributionOf, stepsWords, DISCLAIMER } from '../../engi
 import { METHOD, ANCHORS } from './briefTop.js'
 
 // How far each key claim goes past what its evidence could show (gap-score
-// Part E): every key claim's distance, the worst and the median side by side,
-// and every scored claim counted by distance. Read from result.gap (gap.js).
+// Part E): every key claim's distance, the furthest marked, and every scored
+// claim counted by distance. The median is on the headline's line
+// (consolidation Part E). Read from result.gap (gap.js).
 //
 // The gap measures the distance between what a claim asserts and what its
 // study design could show. It never says whether a claim is true, and nothing
@@ -28,7 +29,8 @@ export default function GapSection({ result }) {
       ) : (
         <>
           <p className="eh-stats-note">
-            Furthest: <b>{stepsWords(gap.worst.gap)}</b>. Median of its {gap.keyGaps.length} key claims: <b>{stepsWords(gap.median)}</b>.{' '}
+            {/* The median sits on the headline's line (consolidation Part E). */}
+            Furthest of its {gap.keyGaps.length} key claims: <b>{stepsWords(gap.worst.gap)}</b>.{' '}
             <Link to={`${METHOD}#${ANCHORS.gap}`}>What a step is</Link>
           </p>
           <ol className="eh-gap-list">

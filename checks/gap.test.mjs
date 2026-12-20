@@ -33,7 +33,7 @@ import { routeDocument } from '../src/rubrics/route.js'
 import { judgmentFor } from '../src/rubrics/index.js'
 import { analyze } from '../src/engine/analyze.js'
 import { briefTop } from '../src/components/results/briefTop.js'
-import { DISCLAIMER, TRUTH_WORDS, gapHeadline, gapBox, designLine, keyClaimLine, distributionOf, sourcePhrase } from '../src/engine/gapCopy.js'
+import { DISCLAIMER, TRUTH_WORDS, gapHeadline, gapBox, designLine, keyClaimLine, distributionOf, sourcePhrase, MEDIAN_WORDINGS, medianClause, gapHeadlineWithMedian } from '../src/engine/gapCopy.js'
 import { CLAIM_LEVELS, ADVICE_LEVELS, CLAIM_MAX_GAP, ADVICE_MAX_GAP } from '../src/engine/design/ceilings.js'
 
 let ok = true
@@ -85,6 +85,7 @@ const worded = []
 const sectionBad = []
 const arith = []
 const named = []
+const medianOff = [], medianTwice = []
 const unread = []
 let scored = 0
 const design = {}
@@ -100,6 +101,8 @@ for (const r of runs) {
     gapHeadline(g, { noun: rubric.documentNoun, gateHeadline: result.summary.verdict }), designLine(g),
     gapBox(g, result.whole)?.score, gapBox(g, result.whole)?.summary, top.headline, top.design, top.verdictBox?.score, top.verdictBox?.summary,
     ...g.keyGaps.map(keyClaimLine), ...distributionOf(g).map((d) => d.label),
+    // The median's three candidate wordings (consolidation Part E), each joined to the headline.
+    ...Object.keys(MEDIAN_WORDINGS).map((w) => gapHeadlineWithMedian(g, { noun: rubric.documentNoun, gateHeadline: result.summary.verdict }, w)),
   ]
   for (const s of strings) { const w = badWords(s); if (w) worded.push(`${r.id}: "${w}" in ${s}`) }
   const html = renderGap(result)
@@ -127,7 +130,10 @@ for (const r of runs) {
       const furthest = result.claims.find((c) => c.k === g.worst.canonical)
       const phrase = g.worst.source === 'none' || g.worst.source == null ? 'nothing behind it' : sourcePhrase(g.worst.source, g.worst.sourceDesign, g.worst.weakest)
       if (!furthest || top.headlineClaim !== furthest.text || !top.headline.includes(phrase)) named.push(r.id)
+      // 5. The median on the headline's line, and nowhere else (consolidation Part E).
+      if (!top.headline.endsWith(`; ${medianClause(g)}.`)) medianOff.push(r.id)
     }
+    if (/median/i.test(text(html)) || /median/i.test(top.verdictBox?.summary || '')) medianTwice.push(r.id)
   } else if (!g.why || g.worst || g.median != null) unread.push(r.id)
 }
 log(`no gap string reads as a challenge to a claim's truth, or uses a word kept from readers [${runs.length} documents]`, worded.length === 0, worded.slice(0, 3).join(' · '))
@@ -135,6 +141,7 @@ log(`the gap section, as rendered, carries the disclaimer and no such word [${ru
 log(`every scored key claim's gap is its asserted level less its limit; the worst and the median follow [${scored} scored]`, arith.length === 0, arith.slice(0, 3).join(', '))
 log('a gap that can’t be read says why and shows no worst or median', unread.length === 0, unread.join(', '))
 log('the headline names the furthest claim’s limit, and the brief quotes the claim', named.length === 0, named.join(', '))
+log('the median key claim is on the headline’s line, and not repeated in the box or the section below', medianOff.length === 0 && medianTwice.length === 0, [...medianOff, ...medianTwice].join(', '))
 
 // 2. The Method page and the code comments.
 const method = text(renderMethod())

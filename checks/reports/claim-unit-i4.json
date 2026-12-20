@@ -1,0 +1,696 @@
+{
+ "_comment": "I4 (SPICED information matching, research repo claimunit.i4) against I1+I3 (the shipped identity), per List report type. P6 as committed in checks/claim-unit-predictions.json before the run. Numbers only. scripts/i4-gap.mjs.",
+ "tag": "claimunit-B",
+ "identityVersion": 5,
+ "link": 4,
+ "linkDensity": 0.5,
+ "bootstrap": {
+  "resamples": 2000,
+  "seed": 20261219
+ },
+ "model": [
+  "copenlu/spiced@c32c33ade11aea83eab9e69f0683840a885f28d7"
+ ],
+ "listTypesFile": "list-report-types-20261219.json",
+ "corpus": {
+  "documents": 1873,
+  "rebuiltClaimsDifferFromEngine": 0,
+  "claimSetSentences": 419904,
+  "claimsI1I3": 396204,
+  "i1i3Merges": 23700,
+  "i4OnlyMerges": 10033,
+  "reductionI1I3": 0.0564,
+  "reductionWithI4": 0.0803,
+  "i4Pairs": 75973,
+  "i4PairsNotAlreadyLinkedByI1OrI3": 38141,
+  "sensitivity": {
+   "4": {
+    "i4OnlyMerges": 10033,
+    "pairs": 75973
+   },
+   "3.75": {
+    "i4OnlyMerges": 25088,
+    "pairs": 132937
+   },
+   "4.25": {
+    "i4OnlyMerges": 3352,
+    "pairs": 49011
+   },
+   "4.5": {
+    "i4OnlyMerges": 975,
+    "pairs": 34528
+   }
+  }
+ },
+ "byReportType": {
+  "Research report": {
+   "documents": 707,
+   "claimSetSentences": 275181,
+   "i1i3Merges": 18103,
+   "i4OnlyMerges": 7274,
+   "i4OnlyShareOfClaimSet": 0.0264,
+   "ratio": {
+    "p": 0.4018,
+    "lo": 0.3407,
+    "hi": 0.4711
+   },
+   "claimCountChangeFromI4": -0.0283,
+   "documentsWithI1I3Merges": 565,
+   "documentsWithI4OnlyMerges": 571,
+   "restated": {
+    "i1i3": 11157,
+    "withI4": 15357
+   },
+   "ranking": {
+    "topRestatedWithI4": 1723,
+    "alsoTopUnderI1I3": {
+     "p": 0.5734,
+     "lo": 0.5466,
+     "hi": 0.5986
+    },
+    "documentsWithNoRestatedClaimUnderI1I3ButSomeWithI4": 74
+   },
+   "sensitivity": {
+    "4": {
+     "i4OnlyMerges": 7274,
+     "ratio": 0.4018
+    },
+    "3.75": {
+     "i4OnlyMerges": 17969,
+     "ratio": 0.9926
+    },
+    "4.25": {
+     "i4OnlyMerges": 2395,
+     "ratio": 0.1323
+    },
+    "4.5": {
+     "i4OnlyMerges": 698,
+     "ratio": 0.0386
+    }
+   },
+   "restatementSeen": {
+    "totalShareOfClaimSet": 0.0922,
+    "i1i3ShareOfTotal": 0.7134
+   },
+   "robustness": {
+    "tenLargestHold": {
+     "i1i3Merges": 0.1823,
+     "i4OnlyMerges": 0.1345
+    },
+    "ratioWithoutTenLargest": 0.4253,
+    "meanDocumentShare": {
+     "i1i3": 0.0452,
+     "i4Only": 0.0231
+    },
+    "ratioOfDocumentMeans": 0.5118
+   },
+   "eligible": true
+  },
+  "Industry or market report": {
+   "documents": 382,
+   "claimSetSentences": 38794,
+   "i1i3Merges": 953,
+   "i4OnlyMerges": 421,
+   "i4OnlyShareOfClaimSet": 0.0109,
+   "ratio": {
+    "p": 0.4418,
+    "lo": 0.3557,
+    "hi": 0.5476
+   },
+   "claimCountChangeFromI4": -0.0111,
+   "documentsWithI1I3Merges": 187,
+   "documentsWithI4OnlyMerges": 152,
+   "restated": {
+    "i1i3": 697,
+    "withI4": 992
+   },
+   "ranking": {
+    "topRestatedWithI4": 487,
+    "alsoTopUnderI1I3": {
+     "p": 0.6304,
+     "lo": 0.5861,
+     "hi": 0.6767
+    },
+    "documentsWithNoRestatedClaimUnderI1I3ButSomeWithI4": 48
+   },
+   "sensitivity": {
+    "4": {
+     "i4OnlyMerges": 421,
+     "ratio": 0.4418
+    },
+    "3.75": {
+     "i4OnlyMerges": 1126,
+     "ratio": 1.1815
+    },
+    "4.25": {
+     "i4OnlyMerges": 145,
+     "ratio": 0.1522
+    },
+    "4.5": {
+     "i4OnlyMerges": 35,
+     "ratio": 0.0367
+    }
+   },
+   "restatementSeen": {
+    "totalShareOfClaimSet": 0.0354,
+    "i1i3ShareOfTotal": 0.6936
+   },
+   "robustness": {
+    "tenLargestHold": {
+     "i1i3Merges": 0.1196,
+     "i4OnlyMerges": 0.2375
+    },
+    "ratioWithoutTenLargest": 0.3826,
+    "meanDocumentShare": {
+     "i1i3": 0.0259,
+     "i4Only": 0.0109
+    },
+    "ratioOfDocumentMeans": 0.4217
+   },
+   "eligible": true
+  },
+  "White paper": {
+   "documents": 263,
+   "claimSetSentences": 22884,
+   "i1i3Merges": 466,
+   "i4OnlyMerges": 461,
+   "i4OnlyShareOfClaimSet": 0.0201,
+   "ratio": {
+    "p": 0.9893,
+    "lo": 0.756,
+    "hi": 1.3697
+   },
+   "claimCountChangeFromI4": -0.0206,
+   "documentsWithI1I3Merges": 98,
+   "documentsWithI4OnlyMerges": 155,
+   "restated": {
+    "i1i3": 374,
+    "withI4": 709
+   },
+   "ranking": {
+    "topRestatedWithI4": 362,
+    "alsoTopUnderI1I3": {
+     "p": 0.3674,
+     "lo": 0.3068,
+     "hi": 0.4258
+    },
+    "documentsWithNoRestatedClaimUnderI1I3ButSomeWithI4": 85
+   },
+   "sensitivity": {
+    "4": {
+     "i4OnlyMerges": 461,
+     "ratio": 0.9893
+    },
+    "3.75": {
+     "i4OnlyMerges": 1276,
+     "ratio": 2.7382
+    },
+    "4.25": {
+     "i4OnlyMerges": 131,
+     "ratio": 0.2811
+    },
+    "4.5": {
+     "i4OnlyMerges": 31,
+     "ratio": 0.0665
+    }
+   },
+   "restatementSeen": {
+    "totalShareOfClaimSet": 0.0405,
+    "i1i3ShareOfTotal": 0.5027
+   },
+   "robustness": {
+    "tenLargestHold": {
+     "i1i3Merges": 0.412,
+     "i4OnlyMerges": 0.2039
+    },
+    "ratioWithoutTenLargest": 1.3394,
+    "meanDocumentShare": {
+     "i1i3": 0.0123,
+     "i4Only": 0.0191
+    },
+    "ratioOfDocumentMeans": 1.5502
+   },
+   "eligible": true
+  },
+  "Opinion or commentary": {
+   "documents": 160,
+   "claimSetSentences": 40429,
+   "i1i3Merges": 1294,
+   "i4OnlyMerges": 663,
+   "i4OnlyShareOfClaimSet": 0.0164,
+   "ratio": {
+    "p": 0.5124,
+    "lo": 0.4229,
+    "hi": 0.6388
+   },
+   "claimCountChangeFromI4": -0.0169,
+   "documentsWithI1I3Merges": 118,
+   "documentsWithI4OnlyMerges": 116,
+   "restated": {
+    "i1i3": 1001,
+    "withI4": 1467
+   },
+   "ranking": {
+    "topRestatedWithI4": 359,
+    "alsoTopUnderI1I3": {
+     "p": 0.5404,
+     "lo": 0.4895,
+     "hi": 0.5909
+    },
+    "documentsWithNoRestatedClaimUnderI1I3ButSomeWithI4": 20
+   },
+   "sensitivity": {
+    "4": {
+     "i4OnlyMerges": 663,
+     "ratio": 0.5124
+    },
+    "3.75": {
+     "i4OnlyMerges": 1999,
+     "ratio": 1.5448
+    },
+    "4.25": {
+     "i4OnlyMerges": 203,
+     "ratio": 0.1569
+    },
+    "4.5": {
+     "i4OnlyMerges": 35,
+     "ratio": 0.027
+    }
+   },
+   "restatementSeen": {
+    "totalShareOfClaimSet": 0.0484,
+    "i1i3ShareOfTotal": 0.6612
+   },
+   "robustness": {
+    "tenLargestHold": {
+     "i1i3Merges": 0.2682,
+     "i4OnlyMerges": 0.2594
+    },
+    "ratioWithoutTenLargest": 0.5185,
+    "meanDocumentShare": {
+     "i1i3": 0.0225,
+     "i4Only": 0.0139
+    },
+    "ratioOfDocumentMeans": 0.6152
+   },
+   "eligible": true
+  },
+  "Other": {
+   "documents": 113,
+   "claimSetSentences": 9693,
+   "i1i3Merges": 565,
+   "i4OnlyMerges": 310,
+   "i4OnlyShareOfClaimSet": 0.032,
+   "ratio": {
+    "p": 0.5487,
+    "lo": 0.3408,
+    "hi": 0.9687
+   },
+   "claimCountChangeFromI4": -0.034,
+   "documentsWithI1I3Merges": 59,
+   "documentsWithI4OnlyMerges": 54,
+   "restated": {
+    "i1i3": 414,
+    "withI4": 557
+   },
+   "ranking": {
+    "topRestatedWithI4": 165,
+    "alsoTopUnderI1I3": {
+     "p": 0.5879,
+     "lo": 0.5,
+     "hi": 0.6724
+    },
+    "documentsWithNoRestatedClaimUnderI1I3ButSomeWithI4": 15
+   },
+   "sensitivity": {
+    "4": {
+     "i4OnlyMerges": 310,
+     "ratio": 0.5487
+    },
+    "3.75": {
+     "i4OnlyMerges": 621,
+     "ratio": 1.0991
+    },
+    "4.25": {
+     "i4OnlyMerges": 152,
+     "ratio": 0.269
+    },
+    "4.5": {
+     "i4OnlyMerges": 80,
+     "ratio": 0.1416
+    }
+   },
+   "restatementSeen": {
+    "totalShareOfClaimSet": 0.0903,
+    "i1i3ShareOfTotal": 0.6457
+   },
+   "robustness": {
+    "tenLargestHold": {
+     "i1i3Merges": 0.5204,
+     "i4OnlyMerges": 0.3484
+    },
+    "ratioWithoutTenLargest": 0.7454,
+    "meanDocumentShare": {
+     "i1i3": 0.0397,
+     "i4Only": 0.031
+    },
+    "ratioOfDocumentMeans": 0.7802
+   },
+   "eligible": true
+  },
+  "Marketing material": {
+   "documents": 96,
+   "claimSetSentences": 14453,
+   "i1i3Merges": 381,
+   "i4OnlyMerges": 278,
+   "i4OnlyShareOfClaimSet": 0.0192,
+   "ratio": {
+    "p": 0.7297,
+    "lo": 0.5151,
+    "hi": 1.1055
+   },
+   "claimCountChangeFromI4": -0.0198,
+   "documentsWithI1I3Merges": 54,
+   "documentsWithI4OnlyMerges": 59,
+   "restated": {
+    "i1i3": 342,
+    "withI4": 531
+   },
+   "ranking": {
+    "topRestatedWithI4": 161,
+    "alsoTopUnderI1I3": {
+     "p": 0.528,
+     "lo": 0.4527,
+     "hi": 0.6013
+    },
+    "documentsWithNoRestatedClaimUnderI1I3ButSomeWithI4": 18
+   },
+   "sensitivity": {
+    "4": {
+     "i4OnlyMerges": 278,
+     "ratio": 0.7297
+    },
+    "3.75": {
+     "i4OnlyMerges": 721,
+     "ratio": 1.8924
+    },
+    "4.25": {
+     "i4OnlyMerges": 85,
+     "ratio": 0.2231
+    },
+    "4.5": {
+     "i4OnlyMerges": 9,
+     "ratio": 0.0236
+    }
+   },
+   "restatementSeen": {
+    "totalShareOfClaimSet": 0.0456,
+    "i1i3ShareOfTotal": 0.5781
+   },
+   "robustness": {
+    "tenLargestHold": {
+     "i1i3Merges": 0.5696,
+     "i4OnlyMerges": 0.4964
+    },
+    "ratioWithoutTenLargest": 0.8537,
+    "meanDocumentShare": {
+     "i1i3": 0.0165,
+     "i4Only": 0.0173
+    },
+    "ratioOfDocumentMeans": 1.046
+   },
+   "eligible": true
+  },
+  "News article": {
+   "documents": 58,
+   "claimSetSentences": 9953,
+   "i1i3Merges": 1144,
+   "i4OnlyMerges": 330,
+   "i4OnlyShareOfClaimSet": 0.0332,
+   "ratio": {
+    "p": 0.2885,
+    "lo": 0.2195,
+    "hi": 0.3767
+   },
+   "claimCountChangeFromI4": -0.0375,
+   "documentsWithI1I3Merges": 41,
+   "documentsWithI4OnlyMerges": 33,
+   "restated": {
+    "i1i3": 573,
+    "withI4": 686
+   },
+   "ranking": {
+    "topRestatedWithI4": 111,
+    "alsoTopUnderI1I3": {
+     "p": 0.6396,
+     "lo": 0.55,
+     "hi": 0.7304
+    },
+    "documentsWithNoRestatedClaimUnderI1I3ButSomeWithI4": 8
+   },
+   "sensitivity": {
+    "4": {
+     "i4OnlyMerges": 330,
+     "ratio": 0.2885
+    },
+    "3.75": {
+     "i4OnlyMerges": 697,
+     "ratio": 0.6093
+    },
+    "4.25": {
+     "i4OnlyMerges": 140,
+     "ratio": 0.1224
+    },
+    "4.5": {
+     "i4OnlyMerges": 51,
+     "ratio": 0.0446
+    }
+   },
+   "restatementSeen": {
+    "totalShareOfClaimSet": 0.1481,
+    "i1i3ShareOfTotal": 0.7761
+   },
+   "robustness": {
+    "tenLargestHold": {
+     "i1i3Merges": 0.9406,
+     "i4OnlyMerges": 0.8667
+    },
+    "ratioWithoutTenLargest": 0.6471,
+    "meanDocumentShare": {
+     "i1i3": 0.045,
+     "i4Only": 0.0161
+    },
+    "ratioOfDocumentMeans": 0.358
+   },
+   "eligible": true
+  },
+  "Survey report": {
+   "documents": 19,
+   "claimSetSentences": 2149,
+   "i1i3Merges": 170,
+   "i4OnlyMerges": 39,
+   "i4OnlyShareOfClaimSet": 0.0181,
+   "ratio": {
+    "p": 0.2294,
+    "lo": 0.1626,
+    "hi": 0.3404
+   },
+   "claimCountChangeFromI4": -0.0197,
+   "documentsWithI1I3Merges": 13,
+   "documentsWithI4OnlyMerges": 12,
+   "restated": {
+    "i1i3": 118,
+    "withI4": 145
+   },
+   "ranking": {
+    "topRestatedWithI4": 39,
+    "alsoTopUnderI1I3": {
+     "p": 0.8205,
+     "lo": 0.6765,
+     "hi": 0.9355
+    },
+    "documentsWithNoRestatedClaimUnderI1I3ButSomeWithI4": 2
+   },
+   "sensitivity": {
+    "4": {
+     "i4OnlyMerges": 39,
+     "ratio": 0.2294
+    },
+    "3.75": {
+     "i4OnlyMerges": 102,
+     "ratio": 0.6
+    },
+    "4.25": {
+     "i4OnlyMerges": 9,
+     "ratio": 0.0529
+    },
+    "4.5": {
+     "i4OnlyMerges": 1,
+     "ratio": 0.0059
+    }
+   },
+   "restatementSeen": {
+    "totalShareOfClaimSet": 0.0973,
+    "i1i3ShareOfTotal": 0.8134
+   },
+   "robustness": {
+    "tenLargestHold": {
+     "i1i3Merges": 0.8765,
+     "i4OnlyMerges": 0.8974
+    },
+    "ratioWithoutTenLargest": 0.1905,
+    "meanDocumentShare": {
+     "i1i3": 0.0602,
+     "i4Only": 0.0157
+    },
+    "ratioOfDocumentMeans": 0.2601
+   },
+   "eligible": false
+  },
+  "Press release": {
+   "documents": 10,
+   "claimSetSentences": 3530,
+   "i1i3Merges": 439,
+   "i4OnlyMerges": 146,
+   "i4OnlyShareOfClaimSet": 0.0414,
+   "ratio": {
+    "p": 0.3326,
+    "lo": 0.2678,
+    "hi": 2.1333
+   },
+   "claimCountChangeFromI4": -0.0472,
+   "documentsWithI1I3Merges": 7,
+   "documentsWithI4OnlyMerges": 8,
+   "restated": {
+    "i1i3": 332,
+    "withI4": 372
+   },
+   "ranking": {
+    "topRestatedWithI4": 23,
+    "alsoTopUnderI1I3": {
+     "p": 0.5217,
+     "lo": 0.3077,
+     "hi": 0.7143
+    },
+    "documentsWithNoRestatedClaimUnderI1I3ButSomeWithI4": 1
+   },
+   "sensitivity": {
+    "4": {
+     "i4OnlyMerges": 146,
+     "ratio": 0.3326
+    },
+    "3.75": {
+     "i4OnlyMerges": 332,
+     "ratio": 0.7563
+    },
+    "4.25": {
+     "i4OnlyMerges": 52,
+     "ratio": 0.1185
+    },
+    "4.5": {
+     "i4OnlyMerges": 19,
+     "ratio": 0.0433
+    }
+   },
+   "restatementSeen": {
+    "totalShareOfClaimSet": 0.1657,
+    "i1i3ShareOfTotal": 0.7504
+   },
+   "robustness": {
+    "tenLargestHold": {
+     "i1i3Merges": 1,
+     "i4OnlyMerges": 1
+    },
+    "ratioWithoutTenLargest": null,
+    "meanDocumentShare": {
+     "i1i3": 0.0452,
+     "i4Only": 0.0299
+    },
+    "ratioOfDocumentMeans": 0.6616
+   },
+   "eligible": false
+  },
+  "Annual or impact report": {
+   "documents": 1,
+   "claimSetSentences": 153,
+   "i1i3Merges": 2,
+   "i4OnlyMerges": 1,
+   "i4OnlyShareOfClaimSet": 0.0065,
+   "ratio": {
+    "p": 0.5,
+    "lo": 0.5,
+    "hi": 0.5
+   },
+   "claimCountChangeFromI4": -0.0066,
+   "documentsWithI1I3Merges": 1,
+   "documentsWithI4OnlyMerges": 1,
+   "restated": {
+    "i1i3": 2,
+    "withI4": 3
+   },
+   "ranking": {
+    "topRestatedWithI4": 3,
+    "alsoTopUnderI1I3": {
+     "p": 0.6667,
+     "lo": 0.6667,
+     "hi": 0.6667
+    },
+    "documentsWithNoRestatedClaimUnderI1I3ButSomeWithI4": 0
+   },
+   "sensitivity": {
+    "4": {
+     "i4OnlyMerges": 1,
+     "ratio": 0.5
+    },
+    "3.75": {
+     "i4OnlyMerges": 5,
+     "ratio": 2.5
+    },
+    "4.25": {
+     "i4OnlyMerges": 0,
+     "ratio": 0
+    },
+    "4.5": {
+     "i4OnlyMerges": 0,
+     "ratio": 0
+    }
+   },
+   "restatementSeen": {
+    "totalShareOfClaimSet": 0.0196,
+    "i1i3ShareOfTotal": 0.6667
+   },
+   "robustness": {
+    "tenLargestHold": {
+     "i1i3Merges": 1,
+     "i4OnlyMerges": 1
+    },
+    "ratioWithoutTenLargest": null,
+    "meanDocumentShare": {
+     "i1i3": 0.0131,
+     "i4Only": 0.0065
+    },
+    "ratioOfDocumentMeans": 0.5
+   },
+   "eligible": false
+  }
+ },
+ "P6": {
+  "research": {
+   "p": 0.4018,
+   "lo": 0.3407,
+   "hi": 0.4711
+  },
+  "marketing": {
+   "p": 0.7297,
+   "lo": 0.5151,
+   "hi": 1.1055
+  },
+  "opinion": {
+   "p": 0.5124,
+   "lo": 0.4229,
+   "hi": 0.6388
+  },
+  "result": "supported",
+  "note": "I4 merges are counted as I4 makes them; its precision is unmeasured until gold set 2 is labeled. Bootstrap intervals resample documents within a type. The top-restated-claims comparison is sensitive to ties among two-statement claims (broken by position in the document)."
+ }
+}

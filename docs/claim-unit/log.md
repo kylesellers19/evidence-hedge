@@ -33,6 +33,29 @@ The measure and its decision rule are in `checks/claim-unit-predictions.json`, c
 
 What it decides (Kyle, not pre-committed): the Gate 1 decision (app and harness run I1 and I3; I4 is a research-repo upper bound) holds only if the gap is small or genre-neutral. If P6 confirms a material genre bias, the options are (a) a semantic tier in the browser (a pinned published model, but heavier and less client-only), (b) two labeled score definitions, corpus and live scan, never compared (against one score definition everywhere), or (c) The List ranks within report type only, and the known bias is published. Two effects are sized: the background rate (identity's 5.6% reduction against Part C's much larger cut) and salience (the missed restatements may be exactly the ones that would rank a claim).
 
+### P6: supported (I4 run, Dec. 19, 2026)
+
+I4 (SPICED, copenlu/spiced at c32c33a, CPU, one thread) scored every same-sort pair in each of the 1,873 claim sets (419,904 sentences); 75,973 pairs reach IMS 4.0, 38,141 of them not already linked by I1 or I3. Joined under the shipped rule, they add 10,033 merges. The run's record is in the research repo (`reports/claimunit/i4-run-claimunit-B.json`); the reading is `checks/reports/claim-unit-i4.json`.
+
+| Report type (documents) | I1+I3 merges | I4-only merges | Ratio [95% CI] | I1+I3's share of all restatement found |
+|---|---|---|---|---|
+| Research report (707) | 18,103 | 7,274 | 0.40 [0.34, 0.47] | 71% |
+| Industry or market (382) | 953 | 421 | 0.44 [0.36, 0.55] | 69% |
+| White paper (263) | 466 | 461 | 0.99 [0.76, 1.37] | 50% |
+| Opinion or commentary (160) | 1,294 | 663 | 0.51 [0.42, 0.64] | 66% |
+| Other (113) | 565 | 310 | 0.55 [0.34, 0.97] | 65% |
+| Marketing material (96) | 381 | 278 | 0.73 [0.52, 1.11] | 58% |
+| News article (58) | 1,144 | 330 | 0.29 [0.22, 0.38] | 78% |
+
+- **Result: supported** on the committed rule: both named genres above research reports, both intervals wholly above its point estimate. Opinion clears it by 0.02.
+- **Robustness** (not the committed measure): the order holds without each type's ten largest documents (research 0.43, marketing 0.85, opinion 0.52) and on per-document means (0.51, 1.05, 0.62); it holds at IMS 3.75 and 4.25 and reverses at 4.5, where I4 adds only 975 merges corpus-wide.
+- **Size.** The bias is relative, not absolute. I4 adds 2.4% of the claim set's sentences as merges (identity's reduction 5.6% to 8.0%); in marketing 1.9% of its claim set, in research reports 2.6%. Marketing restates less in total even with I4 (4.6% of its claim set against 9.2%), and I1+I3 see a smaller part of what it does restate (58% against 71%). Both halves of the framing hold: a detection bias, and less restatement than assumed.
+- **Background rate.** Adding I4 changes each type's claim count by 1.1% (industry) to 3.8% (news): research reports 2.8%, white papers 2.1%, marketing 2.0%, opinion 1.7%. The genres differ by about a point, and the denominator would shrink more for research reports than for marketing. Minor for the background rate, as Kyle expected; its effect on a flag rate waits for Part D's claim-level rule.
+- **Salience.** Large, and in every genre. Of each document's three most restated claims with I4, I1+I3's top three hold 53% in marketing, 57% in research reports, 54% in opinion, 63% in industry, 64% in news, and 37% in white papers. Documents with no restated claim under I1+I3 but some with I4: white papers 85 of 263 (32%), marketing 18 of 96 (19%), industry 48 of 382, opinion 20 of 160, research reports 74 of 707 (10%), news 8 of 58. Ties among two-statement claims make the top three fragile, so the held shares overstate the instability somewhat.
+- **Unpredicted:** white papers have the highest ratio; news articles the lowest.
+- **Unmeasured:** I4's precision. An IMS of 4.0 is a cosine of 0.75, and topical sentences in one document can reach it without stating one claim; gold set 2 measures it (`identity-gold.mjs --score` reports I4's link precision and how many of Kyle's pairs left apart I4 joins). Until then the I4-only counts are an upper bound.
+- **Decision:** Kyle's (options a, b, c above). Nothing is pre-committed.
+
 ### P1, P2, P3: expectation (Kyle, Dec. 19)
 
 Part A alone should take roughly 9 to 10 points off the corpus flag rate once aggregation reads the sort (Part F): about 3.5 points from unsupportable sentences that were flagged (7.1% of judged sentences, 49.9% of them flagged), plus the evidence-ceiling flags coming off prescriptive sentences (8.1%, 75.1% flagged, keeping only overreach). From about 73% to about 64%. P1, P2 and P3 are predictions about the state after Parts B and C; none should resolve on Part A numbers. If one appears to, something unintended moved.
@@ -58,7 +81,7 @@ Part A alone should take roughly 9 to 10 points off the corpus flag rate once ag
 - **Claim object** (`result.units`): id (`c` + SHA-256 of the identity configuration and the canonical sentence), sort, statements, canonical, members (sentence index, sentence hash, paragraph, offset), direct links with their tiers, anchors, tier (strongest member's), tier spread. `result.identity` carries the configuration hash and version; every sentence carries `claimId`. Recommendations and findings never join.
 - **Corpus:** 1,900 documents, no tier, rung or flag moved. 59,760 links (I1 17,023; I3 48,626; both 5,889). Largest claim per document: median 2, 99th percentile 16, maximum 59. 131 claims in 104 documents have members more than one tier apart (listed in `checks/reports/claim-unit-partB.json`).
 - **Checks:** `check:identity` (anchor forms and masks; stated identity cases; average linkage against a chain; read-only and deterministic; the benchmark documents; the configuration held to the rules' source, `checks/targets/identity-config.json`).
-- **Ready, not run:** `scripts/identity-gold.mjs` (the 30 documents for gold sets 2 to 4, stratified by List report type and 90fa8b3 score tercile, claim sets of 10 to 300 sentences; one labeling CSV per document; Gate 3 scoring by sentence hash, over- and under-merging per tier). The claim-set text for I4 is exported to the research repo's gitignored `data/claimunit/`.
+- **Gold set 2 (drawn Dec. 19):** 30 documents (`checks/claim-unit-gold-docs.json`), 2,396 claim-set sentences, one labeling CSV per document in `checks/data/review/identity/` (gitignored). Per type: research reports 6, industry or market 5, white papers 4, marketing 4, opinion 3, and 2 each of news, survey, press release and other; each type's places go round the three 90fa8b3 score terciles (cuts 1.6 and 2.6) from a seeded start. Claim sets of 10 to 300 sentences, so a document is labeled whole. At most one document per firm within a type and two per firm overall: the first pick held three of one contractor's quarterly look-aheads and four of one firm's white papers, templated near-copies that would weigh one firm's habits several times (`MAX_PER_FIRM`, provisional). Labels are matched by sentence hash. `--score` reports over- and under-merging under the shipped join (average linkage), the old single linkage and the shipped join with I4's links, link precision and recall per tier, and how many of Kyle's pairs left apart I4 links.
 
 ## Gaps: logged, not fixed here
 

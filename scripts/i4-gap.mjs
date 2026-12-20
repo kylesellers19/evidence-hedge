@@ -148,6 +148,22 @@ function main() {
         i4OnlyMerges: sum(xs, (d) => d.i4only[t]),
         ratio: r4(sum(xs, (d) => d.i4only[t]) / sum(xs, (d) => d.m13)),
       }])),
+      // How much restatement each tier sees: I1+I3's share of all the merges found with I4.
+      restatementSeen: {
+        totalShareOfClaimSet: r4((sum(xs, (d) => d.m13) + sum(xs, (d) => d.i4only[LINK])) / sum(xs, (d) => d.n)),
+        i1i3ShareOfTotal: r4(sum(xs, (d) => d.m13) / (sum(xs, (d) => d.m13) + sum(xs, (d) => d.i4only[LINK]))),
+      },
+      // Robustness, not the committed measure: the ratio of sums weighs long documents most.
+      robustness: (() => {
+        const big = [...xs].sort((a, b) => b.n - a.n), ten = big.slice(0, 10), rest = big.slice(10)
+        const mean = (f) => xs.reduce((s2, d) => s2 + f(d), 0) / xs.length
+        return {
+          tenLargestHold: { i1i3Merges: r4(sum(ten, (d) => d.m13) / sum(xs, (d) => d.m13)), i4OnlyMerges: r4(sum(ten, (d) => d.i4only[LINK]) / sum(xs, (d) => d.i4only[LINK])) },
+          ratioWithoutTenLargest: r4(sum(rest, (d) => d.i4only[LINK]) / sum(rest, (d) => d.m13)),
+          meanDocumentShare: { i1i3: r4(mean((d) => d.m13 / d.n)), i4Only: r4(mean((d) => d.i4only[LINK] / d.n)) },
+          ratioOfDocumentMeans: r4(mean((d) => d.i4only[LINK] / d.n) / mean((d) => d.m13 / d.n)),
+        }
+      })(),
       eligible: xs.length >= MIN_DOCS,
     }
     perType[type] = entry
@@ -179,8 +195,9 @@ function main() {
     corpus,
     byReportType: perType,
     P6: { research: R, marketing: M, opinion: O, result,
-      note: 'I4 merges are counted as I4 makes them; its precision is unmeasured until gold set 2 is labeled. Bootstrap intervals resample documents within a type.' },
+      note: 'I4 merges are counted as I4 makes them; its precision is unmeasured until gold set 2 is labeled. Bootstrap intervals resample documents within a type. The top-restated-claims comparison is sensitive to ties among two-statement claims (broken by position in the document).' },
   }
+  if (arg('dump')) writeFileSync(arg('dump'), docs.map((d) => JSON.stringify(d)).join('\n') + '\n')   // per document, numbers and ids only
   const out = join(ROOT, 'checks', 'reports', 'claim-unit-i4.json')
   writeFileSync(out, JSON.stringify(report, null, 1) + '\n')
   console.log(`I4 gap over ${docs.length} documents (${mismatched} rebuilt differently from the engine, excluded) → ${out}`)

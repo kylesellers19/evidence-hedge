@@ -75,6 +75,33 @@
      "resamples": 2000,
      "seed": 20261219
     }
+   },
+   "reading": {
+    "date": "2026-12-19",
+    "engine": "claim-unit at c6372d4 (identity version 5; claim sets exported at Part B, rebuilt and checked against the engine's for all 1,873 documents)",
+    "ratios": {
+     "Research report": [
+      0.4018,
+      0.3407,
+      0.4711
+     ],
+     "Marketing material": [
+      0.7297,
+      0.5151,
+      1.1055
+     ],
+     "Opinion or commentary": [
+      0.5124,
+      0.4229,
+      0.6388
+     ]
+    },
+    "result": "supported",
+    "margin": "Opinion's interval clears the research point estimate by 0.02 (0.4229 against 0.4018).",
+    "robustness": "Without each type's ten largest documents: research 0.43, marketing 0.85, opinion 0.52. Ratio of per-document mean shares: research 0.51, marketing 1.05, opinion 0.62. At IMS 3.75 and 4.25 the order holds; at 4.5 it reverses (marketing 0.024, opinion 0.027, research 0.039), where I4 adds 975 merges corpus-wide.",
+    "size": "I4 adds 10,033 merges, 2.4% of the claim set (identity's reduction 5.6% to 8.0%). In absolute terms I4 adds no more in marketing (1.9% of its claim set) than in research reports (2.6%); the bias is relative: I1+I3 see 58% of marketing's restatement found with I4 and 71% of research reports'. Marketing restates less in total, with I4 (4.6% of its claim set against 9.2%).",
+    "unpredicted": "White papers have the highest ratio (0.99; I1+I3 see half of their restatement); news articles the lowest (0.29).",
+    "report": "checks/reports/claim-unit-i4.json"
    }
   }
  },

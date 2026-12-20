@@ -1,0 +1,6 @@
+{
+ "_comment": "Claim identity: the version, the configuration hash recorded beside every claim id, and a hash of the rules' source. A change to the source raises IDENTITY.version and re-records this file (node checks/claim-identity.test.mjs --write).",
+ "version": 3,
+ "config": "6995e8371149",
+ "source": "6fc54fdf473d879d"
+}

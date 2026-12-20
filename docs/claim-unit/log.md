@@ -15,6 +15,15 @@ The predictions and their measures were committed before any run (`checks/claim-
 - **What it means.** Part A was never going to shrink this document; Part C (salience) is what separates a review's restated findings from its argument, and Part B collapses the restatements. The diagnosis raises the expected value of Parts B and C.
 - **Not done.** No constant was adjusted and no rule added to rescue it. Gold set 1 sizes the leftover problem per rule, with intervals.
 
+### P1: contradicted (Part B, Dec. 19, 2026)
+
+> Collapsing restatements reduces claim counts most in marketing material and least in research reports, and the flag-rate gap between those two genres widens beyond its current 5.5 points.
+
+- **Reading.** On the committed measure (median reduction from judged sentences to claims, per List report type, types with 50 or more rows), marketing material ranks 4th of 7 (0.109) and research reports 3rd (0.113); news articles reduce most (0.158), industry or market reports least (0.089). Identity alone (claim-set sentences to claims) puts research reports first (0.025) and marketing 4th (0.007). The first half is false either way, so the conjunction is false; its flag-rate half needs Parts D and F. (`checks/reports/claim-unit-partB.json`)
+- **Diagnosis.** Identity collapses 5.6% of the claim set (419,904 sentences to 396,204 claims). Most of the committed measure's reduction is Part A's sort, not identity. Research reports restate their results in the same figures and words (abstract, executive summary, conclusions), which I1 and I3 see; marketing material, if it restates, does so in other words, which only a semantic tier would see.
+- **Caveat.** The reading is at an identity configuration Gate 3 has not measured. If I1 and I3 under-merge paraphrase, gold set 2 and I4 will show where; changing a threshold for that reason is ratification, not rescue.
+- **Not done.** No constant was adjusted. The gold set 2 draw and the I4 run wait for Kyle.
+
 ### P1, P2, P3: expectation (Kyle, Dec. 19)
 
 Part A alone should take roughly 9 to 10 points off the corpus flag rate once aggregation reads the sort (Part F): about 3.5 points from unsupportable sentences that were flagged (7.1% of judged sentences, 49.9% of them flagged), plus the evidence-ceiling flags coming off prescriptive sentences (8.1%, 75.1% flagged, keeping only overreach). From about 73% to about 64%. P1, P2 and P3 are predictions about the state after Parts B and C; none should resolve on Part A numbers. If one appears to, something unintended moved.
@@ -30,6 +39,16 @@ Part A alone should take roughly 9 to 10 points off the corpus flag rate once ag
 - **Re-code:** a seeded 137 rows (20%), packeted by `--recode` no sooner than seven days after the labeled file is saved; intra-coder agreement is Krippendorff's alpha (nominal).
 - **Gate 2 reads** `checks/reports/sort-gold1-60b46b7.json` (`--score`): precision and recall per class, the confusion matrix (labeled and estimated corpus counts), the leftover share per heuristic, and the disclosed-absence invariant (nothing labeled disclosed absence sorted unsupportable).
 
+## Part B: claim identity (Dec. 19, 2026)
+
+- **I1 anchor** (`claims/anchors.js`): figures with a unit (percent, "six in ten", fractions before "of", money, multiples, quantities with a unit word), each an interval from its written precision, widened by a bound or an approximation ("more than 60%"); years, figure and table numbers, reference markers, dates and list numbers masked. Two sentences link when a figure matches in value and unit, its referent agrees or is unread, and the sentences share enough words (Jaccard 0.15, or 0.25 with an unread referent). The transformation is recorded ("Six in ten ≈ 61%").
+- **I3 lexical:** character 5-gram Jaccard 0.5, or the shorter sentence's content words 80% contained in the longer (at least 5 words, word Jaccard 0.3). Candidates: pairs sharing two of the document's less common words, a figure in the same unit, or the identical text.
+- **Joining:** average linkage on the links (two groups join when at least half the pairs between them are linked). Changed from single linkage before any gold label, for a structural reason: single linkage chained a long technical review's recurring parameters ("10 minutes", "35 dB") into one claim of 116 statements. Identical sentences are always candidates (a 25-times-repeated sentence of common words proposed no pair otherwise).
+- **Claim object** (`result.units`): id (`c` + SHA-256 of the identity configuration and the canonical sentence), sort, statements, canonical, members (sentence index, sentence hash, paragraph, offset), direct links with their tiers, anchors, tier (strongest member's), tier spread. `result.identity` carries the configuration hash and version; every sentence carries `claimId`. Recommendations and findings never join.
+- **Corpus:** 1,900 documents, no tier, rung or flag moved. 59,760 links (I1 17,023; I3 48,626; both 5,889). Largest claim per document: median 2, 99th percentile 16, maximum 59. 131 claims in 104 documents have members more than one tier apart (listed in `checks/reports/claim-unit-partB.json`).
+- **Checks:** `check:identity` (anchor forms and masks; stated identity cases; average linkage against a chain; read-only and deterministic; the benchmark documents; the configuration held to the rules' source, `checks/targets/identity-config.json`).
+- **Ready, not run:** `scripts/identity-gold.mjs` (the 30 documents for gold sets 2 to 4, stratified by List report type and 90fa8b3 score tercile, claim sets of 10 to 300 sentences; one labeling CSV per document; Gate 3 scoring by sentence hash, over- and under-merging per tier). The claim-set text for I4 is exported to the research repo's gitignored `data/claimunit/`.
+
 ## Gaps: logged, not fixed here
 
 Each has its own change set after Gate 5, where the 90fa8b3 baseline exists and a score movement can be attributed to it.
@@ -41,6 +60,7 @@ Each has its own change set after Gate 5, where the 90fa8b3 baseline exists and 
 5. **Premise splitting.** The empirical premise under a recommendation is not split out; the overreach check runs on the recommendation sentence itself, which has a 90fa8b3 tier and rung.
 6. **Typographic prominence** (a statistic set in large type) needs PDF layout the normalizer discards. Part C records it and does not build it.
 7. **I2 (coined term) is deferred** until gold set 2 and I4 measure the merge gap I1 and I3 leave.
+8. **Identity's sentence pool includes the old filter's leftovers.** Repeated citation lines and product-listing lines join into claims (the largest claim in the WSP review is 13 copies of one conference citation). Same treatment as gap 4.
 
 ## Before Gate 5
 

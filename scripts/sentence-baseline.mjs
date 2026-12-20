@@ -3,7 +3,7 @@
 // build: the baseline the claim-unit change set holds itself to (acceptance
 // standard 1: no sentence's tier or rung moves; only aggregation changes).
 //
-//   node scripts/sentence-baseline.mjs --engine <root> --tag <tag> [--shard 1/4] [--only <id>,<id>]
+//   node scripts/sentence-baseline.mjs --engine <root> --tag <tag> [--shard 1/4] [--only <id>,<id>] [--claimset <dir>]
 //   node scripts/sentence-baseline.mjs --tag <tag> --merge
 //   node scripts/sentence-baseline.mjs --compare <tagA>,<tagB>
 //
@@ -69,6 +69,9 @@ async function run(tag) {
   mkdirSync(OUT, { recursive: true })
   const file = join(OUT, `sentences-${tag}.shard-${k}.jsonl`)
   const done = new Set(existsSync(file) ? readFileSync(file, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l).id) : [])
+  const claimset = arg('claimset') ? resolve(arg('claimset')) : null
+  if (claimset) mkdirSync(claimset, { recursive: true })
+  let lastResult = null
   let i = 0
   for (const doc of mine) {
     i++
@@ -82,6 +85,7 @@ async function run(tag) {
         if (refused) out = { id: doc.id, engine, status: refused, textSha: sha(got.text).slice(0, 24) }
         else {
           const result = siteRun(got.text, doc.mode === 'link' ? doc.url : '')
+          lastResult = result
           out = {
             id: doc.id, engine, status: 'ok', textSha: sha(got.text).slice(0, 24), claims: result.claims.length,
             s: sentenceRow(result),
@@ -91,6 +95,13 @@ async function run(tag) {
               sorts: result.claims.map((c) => (c.sortRule ? `${c.sort}:${c.sortRule}` : c.sort)),
               dropped: (result.sorted || []).reduce((m, d) => ({ ...m, [d.rule]: (m[d.rule] || 0) + 1 }), {}),
             } : {}),
+            // From Part B on: each judged sentence's claim (an index into the
+            // document's claims, -1 outside the claim set) and the identity counts.
+            ...(Array.isArray(result.units) ? {
+              identity: { config: result.identity.config, counts: result.identity.counts },
+              claim: (() => { const ix = new Map(result.units.map((u, i) => [u.id, i])); return result.claims.map((c) => (c.claimId ? ix.get(c.claimId) : -1)) })(),
+              tierSpread: result.units.filter((u) => u.tierDisagreement).map((u) => [result.units.indexOf(u), u.tierSpread, u.statements]),
+            } : {}),
           }
         }
       }
@@ -98,6 +109,15 @@ async function run(tag) {
       out = { id: doc.id, engine, status: 'error', reason: String(e?.stack || e).slice(0, 400) }
     }
     appendFileSync(file, JSON.stringify(out) + '\n')
+    // --claimset <dir>: the claim set's text, for I4 in the research repo (its data/ is gitignored).
+    if (claimset && out.status === 'ok' && lastResult?.units) {
+      const ix = new Map(lastResult.units.map((u, i) => [u.id, i]))
+      appendFileSync(join(claimset, `claimset-${tag}.shard-${k}.jsonl`), JSON.stringify({
+        id: doc.id, textSha: out.textSha, config: lastResult.identity.config,
+        s: lastResult.claims.map((c, i) => [i, c.k, c.claimId ? ix.get(c.claimId) : -1, c.sort, c.text]).filter((x) => x[2] >= 0),
+      }) + '\n')
+    }
+    lastResult = null
     if (i % 100 === 0 || out.status === 'error') console.log(`[${k}/${n}] ${i}/${mine.length} ${doc.id} ${out.status}`)
   }
   console.log(`[${k}/${n}] done: ${mine.length}`)

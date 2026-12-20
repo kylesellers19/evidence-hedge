@@ -1,0 +1,883 @@
+{
+ "_comment": "Claim unit, Part B: claim identity (I1 anchor, I3 lexical; I2 deferred, I4 research-only) over the corpus, numbers and ids only. Engine: branch claim-unit at Part B (the tree of this commit, run as claimunit-B). Rows: checks/data/audit/sentences-claimunit-B.jsonl (gitignored).",
+ "identityConfig": [
+  "6995e8371149"
+ ],
+ "invariance": {
+  "documents": 1900,
+  "judgedSentences": 455806,
+  "sameAs90fa8b3": 1900,
+  "tierOrRungMoved": 0,
+  "flagMoved": 0
+ },
+ "identity": {
+  "claimSetSentences": 419904,
+  "claims": 396204,
+  "reduction": 0.056,
+  "links": {
+   "total": 59760,
+   "I1": 17023,
+   "I3": 48626,
+   "both": 5889,
+   "withinClaims": 53897
+  },
+  "largestClaimPerDocument": {
+   "median": 2,
+   "p99": 16,
+   "max": 59
+  }
+ },
+ "tierDisagreements": {
+  "claims": 131,
+  "documents": 104,
+  "list": [
+   {
+    "document": "aec:architecture/perkins-and-will/pw-research-journal-14-02",
+    "claim": 39,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:architecture/perkins-and-will/pw-research-journal-14-02",
+    "claim": 754,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:architecture/nbbj/nbbj-uw-arc-heavenly-rooms-open-office-acoustics-2020",
+    "claim": 362,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:architecture/sasaki/sasaki-state-of-the-city-experience-2020",
+    "claim": 57,
+    "spread": 3,
+    "statements": 2
+   },
+   {
+    "document": "aec:construction/dpr-construction/q2-2024-market-conditions-report",
+    "claim": 92,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:construction/linesight/construction-insights-q3-2024-americas",
+    "claim": 7,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:construction/mace/uk-market-view-q1-2025",
+    "claim": 21,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:engineering/arcadis/global-construction-disputes-2022",
+    "claim": 1,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:engineering/arcadis/sustainable-cities-index-2022",
+    "claim": 20,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:engineering/walter-p-moore/embodied-carbon-clearer-view-2020",
+    "claim": 82,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:engineering/sweco/circular-city-transformation-2023",
+    "claim": 34,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:engineering/atkinsrealis/career-deflection-report",
+    "claim": 54,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:engineering/atkinsrealis/career-deflection-report",
+    "claim": 133,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:engineering/atkinsrealis/career-deflection-report",
+    "claim": 146,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:engineering/jacobs/what-can-global-north-learn-from-global-south",
+    "claim": 11,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:engineering/ramboll/scope-3-decarbonisation-barriers",
+    "claim": 45,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:engineering/wsp/wind-turbine-noise-guidance-review-2023",
+    "claim": 42,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:engineering/wsp/wind-turbine-noise-guidance-review-2023",
+    "claim": 106,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:engineering/wsp/wind-turbine-noise-guidance-review-2023",
+    "claim": 157,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:engineering/wsp/wind-turbine-noise-guidance-review-2023",
+    "claim": 727,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:engineering/wsp/wind-turbine-noise-guidance-review-2023",
+    "claim": 756,
+    "spread": 2,
+    "statements": 5
+   },
+   {
+    "document": "aec:engineering/aecom/uk-private-companies-climate-related-reporting-assessment",
+    "claim": 33,
+    "spread": 2,
+    "statements": 7
+   },
+   {
+    "document": "aec:top100/burns-and-mcdonnell/Tracking-the-Life-Span-of-PV-Power-Systems-white-paper-burns-mcdonnell-957513",
+    "claim": 52,
+    "spread": 3,
+    "statements": 7
+   },
+   {
+    "document": "aec:top100/weitz-company/building-the-future-of-green-energy",
+    "claim": 0,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/gensler/evolving-immersive-the-2025-immersive-industry-report",
+    "claim": 566,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:architecture/hks/cadre/Midwest-SICU-Report_ISSUU",
+    "claim": 217,
+    "spread": 3,
+    "statements": 3
+   },
+   {
+    "document": "aec:architecture/hlw/HLW-Media-Production-Facility-Cost-Report-2023",
+    "claim": 62,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:architecture/hlw/HLW-Media-Production-Facility-Cost-Report-2023",
+    "claim": 211,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:architecture/perkins-will/research-journal-vol-01-01",
+    "claim": 411,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:architecture/perkins-will/research-journal-vol-01-01",
+    "claim": 569,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:architecture/perkins-will/research-journal-vol-01-01",
+    "claim": 700,
+    "spread": 2,
+    "statements": 13
+   },
+   {
+    "document": "aec:architecture/perkins-will/research-journal-vol-02-01",
+    "claim": 682,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:architecture/perkins-will/research-journal-vol-03-02",
+    "claim": 268,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:architecture/perkins-will/research-journal-vol-04-01",
+    "claim": 25,
+    "spread": 3,
+    "statements": 9
+   },
+   {
+    "document": "aec:architecture/perkins-will/research-journal-vol-10-02",
+    "claim": 455,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:architecture/perkins-will/research-journal-vol-11-01",
+    "claim": 172,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:architecture/perkins-will/research-journal-vol-13-01",
+    "claim": 474,
+    "spread": 2,
+    "statements": 4
+   },
+   {
+    "document": "aec:technology/autodesk/2025-sdm-report-final",
+    "claim": 281,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:technology/autodesk/deloitte-state-of-data-capabilities-in-construction",
+    "claim": 14,
+    "spread": 2,
+    "statements": 7
+   },
+   {
+    "document": "aec:technology/constructconnect/2022-q4-construction-starts-forecast",
+    "claim": 90,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:technology/constructconnect/2023-q3-construction-starts-forecast",
+    "claim": 93,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:technology/deltek/2023-ae-clarity-report",
+    "claim": 219,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:technology/deltek/2023-emea-apac-clarity-report",
+    "claim": 120,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:technology/dodge/accelerating-digital-transformation-through-bim-smartmarket-2021",
+    "claim": 46,
+    "spread": 2,
+    "statements": 7
+   },
+   {
+    "document": "aec:technology/dodge/safety-management-in-construction-smartmarket-2026",
+    "claim": 275,
+    "spread": 3,
+    "statements": 2
+   },
+   {
+    "document": "aec:technology/trimble/data-centric-owner-smartmarket-report",
+    "claim": 13,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:technology/trimble/data-centric-owner-smartmarket-report",
+    "claim": 177,
+    "spread": 3,
+    "statements": 3
+   },
+   {
+    "document": "aec:technology/trimble/data-centric-owner-smartmarket-report",
+    "claim": 183,
+    "spread": 2,
+    "statements": 6
+   },
+   {
+    "document": "aec:technology/trimble/data-centric-owner-smartmarket-report",
+    "claim": 299,
+    "spread": 3,
+    "statements": 3
+   },
+   {
+    "document": "aec:technology/trimble/connected-construction-engineers-perspective",
+    "claim": 13,
+    "spread": 2,
+    "statements": 7
+   },
+   {
+    "document": "aec:top100/dpr-construction/market-conditions-report-q3-2024",
+    "claim": 45,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/dpr-construction/market-conditions-report-q1-2025",
+    "claim": 90,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/gilbane/q3-2025-market-conditions-report",
+    "claim": 150,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/pcl/growing-and-greening-canadian-construction",
+    "claim": 485,
+    "spread": 3,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/jacobs/yarra-valley-water-towards-zero-carbon-future",
+    "claim": 34,
+    "spread": 3,
+    "statements": 5
+   },
+   {
+    "document": "aec:top100/jacobs/yarra-valley-water-towards-zero-carbon-future",
+    "claim": 243,
+    "spread": 3,
+    "statements": 3
+   },
+   {
+    "document": "aec:top100/jacobs/yarra-valley-water-towards-zero-carbon-future",
+    "claim": 254,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/jacobs/iota-leak-detection-report-2023",
+    "claim": 17,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:top100/hok/hok-forward-2018",
+    "claim": 36,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/aecom/cdp-cities-report-2012",
+    "claim": 10,
+    "spread": 3,
+    "statements": 59
+   },
+   {
+    "document": "aec:top100/aecom/pavement-design-national-highways-60657227",
+    "claim": 635,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/aecom/highways-england-60618808-subtask-1",
+    "claim": 14,
+    "spread": 2,
+    "statements": 45
+   },
+   {
+    "document": "aec:top100/aecom/highways-england-60618808-subtask-1",
+    "claim": 50,
+    "spread": 2,
+    "statements": 8
+   },
+   {
+    "document": "aec:top100/aecom/highways-england-60618808-subtask-1",
+    "claim": 259,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/perkins-and-will/designing-for-future-mobility-2024",
+    "claim": 128,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/corgan/design-informed-by-the-pandemic",
+    "claim": 824,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/corgan/design-lessons-from-teachers-whitepaper-2022",
+    "claim": 44,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:top100/hok/observation-care-navigating-the-challenges",
+    "claim": 27,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/wsp/net-zero-carbon-construction-swe-210305",
+    "claim": 24,
+    "spread": 2,
+    "statements": 5
+   },
+   {
+    "document": "aec:top100/wsp/lhvlitreviewdraftreportv20",
+    "claim": 769,
+    "spread": 3,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arcadis-north-america/demystifying-intelligent-water-report",
+    "claim": 40,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arcadis-north-america/improvingbusinessperformancethroughesgdigitaltransformation",
+    "claim": 63,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arcadis-north-america/international-construction-costs-2017-pdf",
+    "claim": 59,
+    "spread": 3,
+    "statements": 3
+   },
+   {
+    "document": "aec:top100/nv5-global/eefa-potential-study",
+    "claim": 100,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/nv5-global/final-report-va-2-ers-impacts",
+    "claim": 183,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/nv5-global/mn-energy-efficiency-potential-study",
+    "claim": 10,
+    "spread": 2,
+    "statements": 6
+   },
+   {
+    "document": "aec:top100/nv5-global/njeepotentialreport-finalwithappa-h-5-24-19",
+    "claim": 697,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/pbk/bethel-hanberry-es-biophilic-assessment",
+    "claim": 93,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arup/a-screen-new-deal-a-routemap-to-sustainable-film-production",
+    "claim": 29,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:top100/arup/achieving-zero-carbon-buildings",
+    "claim": 933,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:top100/arup/addis-ababa-water-resilience-profile",
+    "claim": 794,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arup/arup-c40-the-future-of-urban-consumption-in-a-1-5c-world",
+    "claim": 28,
+    "spread": 2,
+    "statements": 41
+   },
+   {
+    "document": "aec:top100/arup/arup-c40-the-future-of-urban-consumption-in-a-1-5c-world",
+    "claim": 179,
+    "spread": 2,
+    "statements": 4
+   },
+   {
+    "document": "aec:top100/arup/arup-c40-the-future-of-urban-consumption-in-a-1-5c-world",
+    "claim": 195,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:top100/arup/ccr-greater-manchester",
+    "claim": 17,
+    "spread": 3,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arup/cities-alive-in-arid-environments",
+    "claim": 347,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arup/cities-alive-towards-a-walking-world",
+    "claim": 209,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arup/cities-alive-towards-a-walking-world",
+    "claim": 233,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arup/cycling-for-everyone-a-guide-for-inclusive-cycling-in-cities-and-towns",
+    "claim": 48,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:top100/arup/cycling-for-everyone-a-guide-for-inclusive-cycling-in-cities-and-towns",
+    "claim": 220,
+    "spread": 3,
+    "statements": 3
+   },
+   {
+    "document": "aec:top100/arup/delivering-sustainably-walkable-neighbourhoods",
+    "claim": 123,
+    "spread": 3,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arup/dhajji-dewari-affordable-seismically-resistant-and-sustainable-housing",
+    "claim": 542,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arup/enabling-trust-in-water-trading",
+    "claim": 105,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:top100/arup/fire-safe-design-of-mass-timber-buildings-may2024",
+    "claim": 535,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arup/future-cities-africa-ethiopia",
+    "claim": 131,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arup/grenfell-tower-inquiry-dr-lanes-phase-2-recommendations-report",
+    "claim": 1674,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arup/grenfell-tower-inquiry-dr-lanes-phase-2-recommendations-report",
+    "claim": 1686,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:top100/arup/healthcare-without-harm-roadmap-for-healthcare-decarbonisation",
+    "claim": 32,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:top100/arup/healthcares-carbon-footprint",
+    "claim": 22,
+    "spread": 3,
+    "statements": 5
+   },
+   {
+    "document": "aec:top100/arup/heat-risk-and-adaptation-in-the-urban-built-environment-v2",
+    "claim": 225,
+    "spread": 2,
+    "statements": 7
+   },
+   {
+    "document": "aec:top100/arup/hull-water-resilience-profile",
+    "claim": 324,
+    "spread": 2,
+    "statements": 5
+   },
+   {
+    "document": "aec:top100/arup/hydrogen-in-aviation",
+    "claim": 88,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arup/hydrogen-production-from-thermal-electricity-constraint-management",
+    "claim": 340,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:top100/arup/kigali-water-resilience-profile",
+    "claim": 839,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arup/kigali-water-resilience-profile",
+    "claim": 840,
+    "spread": 2,
+    "statements": 4
+   },
+   {
+    "document": "aec:top100/arup/manual-for-the-design-of-bamboo-structures",
+    "claim": 853,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arup/net-zero-buildings-halving-construction-missions-today",
+    "claim": 1,
+    "spread": 2,
+    "statements": 4
+   },
+   {
+    "document": "aec:top100/arup/net-zero-opertationa-buildings-state-of-the-art",
+    "claim": 25,
+    "spread": 2,
+    "statements": 7
+   },
+   {
+    "document": "aec:top100/arup/net-zero-opertationa-buildings-state-of-the-art",
+    "claim": 34,
+    "spread": 3,
+    "statements": 5
+   },
+   {
+    "document": "aec:top100/arup/net-zero-opertationa-buildings-state-of-the-art",
+    "claim": 73,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:top100/arup/queering-public-space",
+    "claim": 1,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:top100/arup/raising-sydneys-care-factor",
+    "claim": 238,
+    "spread": 2,
+    "statements": 5
+   },
+   {
+    "document": "aec:top100/arup/the-arup-journal-2002-issue-2",
+    "claim": 800,
+    "spread": 3,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arup/the-arup-journal-2005-issue-2",
+    "claim": 384,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arup/the-arup-journal-2007-issue-2",
+    "claim": 737,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arup/the-arup-journal-2008-issue-2",
+    "claim": 703,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arup/the-arup-journal-2014-issue-2",
+    "claim": 1674,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arup/the-arup-journal-2024-issue-2",
+    "claim": 633,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:top100/arup/the-change-framework-poster",
+    "claim": 70,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arup/the-change-framework-report-v1",
+    "claim": 94,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arup/the-circular-economy-opportunity-for-urban-industrial-innovation-in-ch",
+    "claim": 622,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arup/the-global-green-economy-report",
+    "claim": 45,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:top100/arup/uk-germany-joint-hydrogen-export-study",
+    "claim": 1140,
+    "spread": 2,
+    "statements": 5
+   },
+   {
+    "document": "aec:top100/arup/urban-rewilding-the-value-and-co-benefits-of-nature-in-urban-spaces",
+    "claim": 1,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "aec:top100/arup/water-security-for-energy-and-industry-in-the-humber",
+    "claim": 125,
+    "spread": 2,
+    "statements": 4
+   },
+   {
+    "document": "aec:top100/kpf/kpf-journal-2022-issue-ii",
+    "claim": 35,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "aec:top100/kpf/ui-urban-pulse-capturing-rhythm-of-cities",
+    "claim": 318,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "gold:gba-news-2015",
+    "claim": 16,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "gold:fixture-b-pew-report",
+    "claim": 84,
+    "spread": 2,
+    "statements": 3
+   },
+   {
+    "document": "gold:fixture-b-pew-report",
+    "claim": 87,
+    "spread": 2,
+    "statements": 2
+   },
+   {
+    "document": "gold:fixture-b-pew-report",
+    "claim": 94,
+    "spread": 2,
+    "statements": 2
+   }
+  ]
+ },
+ "byReportType": {
+  "Research report": {
+   "documents": 708,
+   "committedMeasure": 0.113,
+   "identityOnly": 0.025
+  },
+  "Industry or market report": {
+   "documents": 383,
+   "committedMeasure": 0.089,
+   "identityOnly": 0.0
+  },
+  "White paper": {
+   "documents": 263,
+   "committedMeasure": 0.106,
+   "identityOnly": 0.0
+  },
+  "Opinion or commentary": {
+   "documents": 160,
+   "committedMeasure": 0.12,
+   "identityOnly": 0.014
+  },
+  "Other": {
+   "documents": 113,
+   "committedMeasure": 0.092,
+   "identityOnly": 0.006
+  },
+  "Marketing material": {
+   "documents": 96,
+   "committedMeasure": 0.109,
+   "identityOnly": 0.007
+  },
+  "News article": {
+   "documents": 59,
+   "committedMeasure": 0.158,
+   "identityOnly": 0.022
+  },
+  "Survey report": {
+   "documents": 19,
+   "committedMeasure": 0.103,
+   "identityOnly": 0.068
+  },
+  "Press release": {
+   "documents": 11,
+   "committedMeasure": 0.113,
+   "identityOnly": 0.015
+  },
+  "Annual or impact report": {
+   "documents": 1,
+   "committedMeasure": 0.05,
+   "identityOnly": 0.013
+  }
+ },
+ "predictions": {
+  "P1": {
+   "prediction": "Collapsing restatements reduces claim counts most in marketing material and least in research reports, and the flag-rate gap between those two genres widens beyond its current 5.5 points.",
+   "measure": "Per report type (The List's report_type), the median reduction from sentences judged as claims at 90fa8b3 to claim units (sort claim or prescriptive) after identity; marketing material highest, research report lowest of the types with at least 50 rows. Flag-rate gap: ... (checks/claim-unit-predictions.json)",
+   "reading": "First half contradicted on the committed measure: of the seven types with 50 or more rows, marketing material ranks 4th (0.109) and research report 3rd (0.113); news articles reduce most (0.158), industry or market reports least (0.089). Identity alone (claim-set sentences to claims) gives the opposite order at the top: research reports collapse most (0.025), marketing 4th (0.007). The flag-rate half needs Parts D and F; a conjunction with one false half is false.",
+   "result": "contradicted",
+   "caveat": "Read at an identity configuration not yet measured against gold set 2 (Gate 3) or I4: if I1 and I3 under-merge paraphrase, the identity half of the reading moves when the gap is known."
+  }
+ }
+}

@@ -19,13 +19,11 @@
 // A document whose file is absent (gitignored fixtures in CI) is a SKIP.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { readFileSync, existsSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { ROOT, CACHE, COMMITTED, loadCorpus, extractPdfFile } from './lib/corpus.mjs'
+import { ROOT } from './lib/corpus.mjs'
 import { sha, sentenceRow, compareRows } from './lib/sentences.mjs'
-import { normalizeText } from '../src/ingest/normalizer.js'
-import { readerBodyToText } from '../src/ingest/fetchLink.js'
-import { validateText } from '../src/ingest/validateText.js'
+import { benchmarkDocs, gate } from './lib/benchmark-docs.mjs'
 import { routeDocument } from '../src/rubrics/route.js'
 import { judgmentFor, getRubric, RUBRIC_ORDER } from '../src/rubrics/index.js'
 import { classifyPosture } from '../src/engine/classifyPosture.js'
@@ -68,34 +66,7 @@ check('sort: an admitted absence is read as one', isAdmittedAbsence('We did not 
 // ── the documents, read as the corpus audit reads them ───────────────────────
 const target = JSON.parse(readFileSync(join(ROOT, 'checks', 'targets', 'sentences-90fa8b3.json'), 'utf8'))
 
-async function readDoc(d) {
-  if (d.source === 'reader') {
-    for (const p of [join(COMMITTED, `${d.id}.raw.txt`), join(CACHE, `${d.id}.raw.txt`)]) if (existsSync(p)) return { text: readerBodyToText(readFileSync(p, 'utf8')), mode: 'link', sourceUrl: d.url || '' }
-    return null
-  }
-  if (d.source === 'committed') {
-    const p = join(ROOT, d.path)
-    if (!existsSync(p)) return null
-    if (p.endsWith('.pdf')) return { text: await extractPdfFile(p), mode: 'upload', sourceUrl: '' }
-    return { text: normalizeText(readFileSync(p, 'utf8').trim()), mode: 'paste', sourceUrl: '' }
-  }
-  const pdf = join(CACHE, `${d.id}.pdf`)
-  if (existsSync(pdf)) return { text: await extractPdfFile(pdf), mode: 'upload', sourceUrl: '' }
-  for (const p of [join(COMMITTED, `${d.id}.txt`), join(CACHE, `${d.id}.txt`)]) if (existsSync(p)) return { text: readFileSync(p, 'utf8'), mode: 'upload', sourceUrl: '' }
-  return null
-}
-const docs = loadCorpus().map((d) => ({ id: `gold:${d.id}`, read: () => readDoc(d) }))
-for (const [id, path] of [['fixture:fixture-c-gensler-fandom-2026', 'checks/data/fixtures/fixture-c-gensler-fandom-2026.pdf'], ['academic:satish-ehp-2012', 'checks/data/academic/satish-ehp-2012.pdf']]) {
-  docs.push({ id, read: async () => (existsSync(join(ROOT, path)) ? { text: await extractPdfFile(join(ROOT, path)), mode: 'upload', sourceUrl: '' } : null) })
-}
-
-function gate(text, mode) {
-  if (!text.trim()) return 'empty'
-  const first = mode === 'upload' ? validateText(text, { path: 'file' }) : validateText(text, { path: mode })
-  if (!first.ok && !(mode === 'upload' && first.reason === 'empty')) return first.reason
-  const branch = validateText(text)
-  return branch.ok ? null : branch.reason
-}
+const docs = benchmarkDocs()
 
 let ran = 0
 let sentences = 0

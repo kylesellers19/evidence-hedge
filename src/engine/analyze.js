@@ -31,6 +31,7 @@ import { isDisclosedAbsence } from './disclosure.js'
 import { scoreDocument, SCORE_WEIGHTS } from './scoreDocument.js'
 import { severityOf, levelCounts, bySeverity } from './severity.js'
 import { sortSentence, sortCounts } from './claims/sort.js'
+import { identifyClaims, IDENTITY, IDENTITY_CONFIG } from './claims/identity.js'
 
 /** @typedef {import('./types.js').RubricConfig} RubricConfig */
 /** @typedef {import('./types.js').AnalysisResult} AnalysisResult */
@@ -216,6 +217,12 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
   const sortTally = sortCounts(claims, sorted)
   if (sortTally.unsupportable > 0) signals.push(unsupportableSignal(sortTally.unsupportable))
 
+  // ── Claim identity (claim-unit Part B): restatements grouped into claims ──
+  // Read-only, like the sort: reads text, sort, tier and position, never a rung
+  // or a flag. Ids are stable only within IDENTITY_CONFIG, recorded with them.
+  const identity = identifyClaims(claims, at)
+  for (const c of claims) c.claimId = identity.idOf.get(c) ?? null
+
   // ── Severity: how much each overstatement matters (severity.js) ───────────
   // Read-only: nothing below that counts flags or scores reads it.
   for (const c of claims) c.severity = severityOf(c)
@@ -273,6 +280,8 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
     references,
     attribution: { sentences: attribution.sentences },
     sorted,
+    units: identity.units,
+    identity: { config: IDENTITY_CONFIG, version: IDENTITY.version, tiers: IDENTITY.tiers, counts: identity.counts },
     profile,
     patterns,
     signals,

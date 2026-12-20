@@ -16,7 +16,7 @@ import { signalTitle } from '../../src/engine/signals/titles.js'
 import { PATTERN_META } from '../../src/engine/patterns.js'
 import { GENRE_LABELS, PROVENANCE_LABELS, roleText } from '../../src/components/genre/labels.js'
 import { textHash } from './units.mjs'
-import { buildEvidenceSection, VERDICTS, LEVEL_LABELS } from '../../src/engine/evidenceSection.js'
+import { buildEvidenceSection, VERDICTS, LEVEL_LABELS, SECTION_TITLE } from '../../src/engine/evidenceSection.js'
 import { briefTop, leftOutText } from '../../src/components/results/briefTop.js'
 import { keyClaimLine, distributionOf, stepsWords } from '../../src/engine/gapCopy.js'
 
@@ -163,6 +163,8 @@ function evidenceSectionOf(result, rubric, pages) {
   const place = s.where.places[s.where.opensOn]
   const row = s.sources.rows.find((r) => r.key === s.sources.opensOn)
   return {
+    title: SECTION_TITLE,
+    relation: s.relation,
     dek: s.dek,
     bar: VERDICTS.map((v) => ({ verdict: v.label, count: s.counts[v.key] })),
     methods: s.methods,

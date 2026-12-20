@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react'
-import { buildEvidenceSection, VERDICTS, LEVEL_LABELS, STATEMENTS_LINE } from '../../engine/evidenceSection.js'
+import { buildEvidenceSection, VERDICTS, LEVEL_LABELS, STATEMENTS_LINE, SECTION_TITLE } from '../../engine/evidenceSection.js'
 import '../../styles/evidence-section.css'
 
-// What each claim stands on: the brief's evidence section (docs/evidence-section.md).
+// What each statement stands on: the brief's evidence section (docs/evidence-section.md).
 // Four questions, in the order a reader asks them: how much of this stands on
 // anything (the bar), which claims to check first, where they are, and what
 // the claims lean on. Every label sits on or beside the mark it names.
@@ -68,7 +68,7 @@ export default function EvidenceSection({ result, rubric, pages }) {
   if (s.gated) {
     return (
       <section className="es" aria-labelledby="es-title">
-        <h2 id="es-title" className="es-title">What each claim stands on</h2>
+        <h2 id="es-title" className="es-title">{SECTION_TITLE}</h2>
         <p className="es-dek">{s.sentence}</p>
       </section>
     )
@@ -105,7 +105,8 @@ export default function EvidenceSection({ result, rubric, pages }) {
 
   return (
     <section className="es" aria-labelledby="es-title">
-      <h2 id="es-title" className="es-title">What each claim stands on</h2>
+      <h2 id="es-title" className="es-title">{SECTION_TITLE}</h2>
+      {s.relation && <p className="es-relation">{s.relation}</p>}
       <p className="es-dek">{s.dek}</p>
       <p className="eh-stats-note">{STATEMENTS_LINE}</p>
 

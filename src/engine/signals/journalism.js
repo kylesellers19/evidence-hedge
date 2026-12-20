@@ -16,7 +16,7 @@ function perClaimSourcing(doc, claims) {
   return {
     id: 'per-claim-sourcing',
     severity: 'flag',
-    summary: `Only ${Math.round(share * 100)}% of the strongest claims carry any attribution.`,
+    summary: `Only ${Math.round(share * 100)}% of the strongest statements carry any attribution.`,
     evidence: top.filter((c) => c.citations.length === 0 && c.rung.rank < 1).slice(0, 3).map((c) => c.text),
   }
 }

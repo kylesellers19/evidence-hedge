@@ -1,6 +1,6 @@
 # Evidence section
 
-The section of the evidence brief under the verdict: "What each claim stands on". It replaced the From / Via / To figure. Built in `src/engine/evidenceSection.js` (the reading) and `src/components/results/EvidenceSection.jsx` (the page); held by `npm run check:evidencesection` (`checks/evidence-section.test.mjs`).
+The section of the evidence brief under the verdict: "What each statement stands on" (titled "What each claim stands on" until Dec. 20, 2026). It replaced the From / Via / To figure. Built in `src/engine/evidenceSection.js` (the reading) and `src/components/results/EvidenceSection.jsx` (the page); held by `npm run check:evidencesection` (`checks/evidence-section.test.mjs`).
 
 The rules below are the design brief's, word for word, and they override design defaults. Where the brief left something open, or where its build target and its rules disagreed, the decision taken is recorded under **Decisions**.
 
@@ -28,7 +28,7 @@ Use these four verdicts, word for word, everywhere: on the bar, in lists, in rea
 
 - **The two that need checking together are "need checking".** That is overstates its source, plus stated as fact with nothing cited.
 - **Each claim that needs checking has a level: Serious, Moderate or Minor** (`src/engine/severity.js`; defined on the Method page under "How much an overstatement matters"). The level says how much the overstatement matters; the verdict says what kind it is. They are separate words and never merge.
-- **Method statements are counted, not shown.** They get one line under the bar, and only when there are any: "N more sentences describe its methods and aren't judged."
+- **Method statements are counted, not shown.** They get one line under the bar, and only when there are any: "N more statements describe its methods and aren't judged."
 - **If the posture gate fired,** the whole section is one sentence: "Written from experience, so no claim here owes a source."
 
 Each claim shown gets one reason line of 12 words or fewer, in plain words, from a template:
@@ -92,3 +92,8 @@ Added 2026-12-20 (gap score, Part E; `docs/gap-score/SESSION_LOG.md` D27):
 
 - **The section counts statements.** It always counted sentences; its counts now say so: "142 of 231 statements are stated as fact with nothing cited", "Page 21: 4 of 12 statements need checking", "1 statement leans on this", "24 more statements describe its methods and aren’t judged". One line under the dek relates them to the headline's claims: "Each statement is one sentence: a claim said three times is one claim in the count above and three statements here." Label only: no number moves, and Fixture A's recorded dek is relabeled to match.
 - **The headline above the section is the gap** ("Its furthest claim asserts a cause, two steps past what its one-time survey can show"); the count sentence it replaced sits in the stats row. A gap section between the stats row and this section lists each key claim's distance.
+
+Added 2026-12-20 (design ceilings, Part C, carried onto gap-score by that branch's D14; `docs/design-ceilings/SESSION_LOG.md` D5):
+
+- **The title says statements:** "What each statement stands on".
+- **One line at the top relates the two counts:** "35 claims across 53 statements", the headline's claim count and this section's statement count, above the dek. The line under the dek (above) still says what a statement is. The statements include advice left out of the count and sentences sorted as not a claim, so the claims are not a partition of them. Label only: no recorded number moves.

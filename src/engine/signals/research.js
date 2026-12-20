@@ -56,7 +56,7 @@ function secondaryEvidenceDominance(doc, claims) {
     return {
       id: 'secondary-evidence-dominance',
       severity: 'note',
-      summary: `Top-tier claims lean on discursive framing (argued/suggested) over empirical verbs (found/measured): ${dis} vs ${emp}.`,
+      summary: `Top-tier statements lean on discursive framing (argued/suggested) over empirical verbs (found/measured): ${dis} vs ${emp}.`,
       evidence,
     }
   }

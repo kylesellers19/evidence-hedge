@@ -39,6 +39,14 @@ const NEEDS = new Set(VERDICTS.filter((v) => v.needs).map((v) => v.key))
 /** A claim's level, as the section names it beside the claim. */
 export const LEVEL_LABELS = { serious: 'Serious', moderate: 'Moderate', minor: 'Minor' }
 export const GATED_SENTENCE = 'Written from experience, so no claim here owes a source.'
+// The section counts statements: a statement is one sentence the engine kept
+// and judged (design-ceilings Part C, label only). Its first line relates them
+// to the claims the headline counts, each once however often it is said.
+export const SECTION_TITLE = 'What each statement stands on'
+export function relationLine(claims, statements) {
+  if (claims == null || !statements) return null
+  return `${claims} ${claims === 1 ? 'claim' : 'claims'} across ${statements} ${statements === 1 ? 'statement' : 'statements'}`
+}
 export const CHECK_FIRST = 6   // PROVISIONAL — not ratified (3 shown, then 3 more)
 export const PARTS = 12        // twelfths of pasted text
 export const SOURCE_ROWS = 8   // at most, "Nothing" last
@@ -267,7 +275,7 @@ function sourceLabels(ctx) {
     'described-study': ['The study it reports', 'named in the text, with no citation'],
     speaker: ['People it quotes', 'a named or unnamed speaker'],
     unresolved: ['Citations it never lists', '(Author, year) with no matching entry'],
-    proximity: ['A citation nearby', 'in the same sentence, not tied to the claim'],
+    proximity: ['A citation nearby', 'in the same statement, not tied to the claim'],
     publisher: ['Its own earlier work', 'its publisher’s own pages'],
     keyword: ['A kind of source, named', '“analysts”, “an independent survey”'],
     unnamed: ['“Research shows”', 'research it never names'],
@@ -393,6 +401,7 @@ export function buildEvidenceSection(result, rubric, options = {}) {
   return {
     gated: false,
     total: claims.length,
+    relation: relationLine(result.summary?.claimCounts?.claims ?? null, claims.length),
     counts,
     needs: needs.length,
     dek: dekOf(counts, claims.length),
@@ -430,15 +439,15 @@ function inTurn(list) {
 // The dek: the largest problem first, then the second.
 function dekOf(counts, total) {
   const said = {
-    fact: [(n) => `${n} of ${total} claims ${n === 1 ? 'is' : 'are'} stated as fact with nothing cited.`, (n) => `Another ${n} ${n === 1 ? 'is' : 'are'} stated as fact with nothing cited.`],
-    overstates: [(n) => `${n} of ${total} claims ${n === 1 ? 'says more than the source it cites' : 'say more than the source they cite'}.`, (n) => `Another ${n} ${n === 1 ? 'says more than the source it cites' : 'say more than the source they cite'}.`],
+    fact: [(n) => `${n} of ${total} statements ${n === 1 ? 'is' : 'are'} stated as fact with nothing cited.`, (n) => `Another ${n} ${n === 1 ? 'is' : 'are'} stated as fact with nothing cited.`],
+    overstates: [(n) => `${n} of ${total} statements ${n === 1 ? 'says more than the source it cites' : 'say more than the source they cite'}.`, (n) => `Another ${n} ${n === 1 ? 'says more than the source it cites' : 'say more than the source they cite'}.`],
   }
   const problems = ['fact', 'overstates'].filter((k) => counts[k] > 0).sort((a, b) => counts[b] - counts[a])
-  if (!problems.length) return total === 1 ? 'Its one claim doesn’t need checking.' : `None of its ${total} claims needs checking.`
+  if (!problems.length) return total === 1 ? 'Its one statement doesn’t need checking.' : `None of its ${total} statements needs checking.`
   return problems.map((k, i) => said[k][i === 0 ? 0 : 1](counts[k])).join(' ')
 }
 
 function methodsLine(n) {
   if (!n) return null
-  return n === 1 ? '1 more sentence describes its methods and isn’t judged.' : `${n} more sentences describe its methods and aren’t judged.`
+  return n === 1 ? '1 more statement describes its methods and isn’t judged.' : `${n} more statements describe its methods and aren’t judged.`
 }

@@ -30,6 +30,8 @@ A parallel session today built, on branch `gap-score` off cc9b745 (commits 337f4
   Otherwise the linker is not the cause, and the session continues through F and G. Severity's own legs are read beside it (D4) but do not enter the rule.
 - **D4. The severity finding read directly.** For each document's serious failing claims (the same roll-up as brief-headline), which leg made it large: steps of tier over the rung's ceiling, the design overreach distance, or a causal claim citing nothing; and whether the claim had support attached and a matchable numeral marker.
 
+- **D5. Part C: one word for the unit.** "Statements" wherever the brief, the signals or the Method page count or name the sentence unit; "claim" now means only the unit the headline counts. The evidence section's title becomes "What each statement stands on", since its old title named the sentence unit "claim". Its first line is "N claims across M statements" (claimCounts.claims over the section's judged statements, as the prompt's form; the statements include advice left out and sentences sorted as not a claim, which the design brief says). Its design brief (`docs/evidence-section.md`) and Fixture A's recorded dek are changed to match; descriptions of how text is split into sentences keep "sentence", with "each one a statement". Label only: Fixture C's target moved in four labels and gained the title and relation fields; no number moved.
+
 ## Runs
 
 ### Run dc-A (Part A), predictions written before it

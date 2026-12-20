@@ -6,6 +6,8 @@
 
 .es-title { font: 600 24px/1.2 var(--eh-serif); color: var(--eh-ink); margin: 0; }
 .es-dek { font: 18px/1.45 var(--eh-serif); color: var(--eh-ink-soft); margin: 6px 0 20px; }
+/* The relation of statements to the headline's claims, above the dek. */
+.es-relation { font: 13px/1.4 var(--eh-sans); color: var(--eh-ink-soft); margin: 6px 0 0; }
 .es-h { font: 600 16px/1.3 var(--eh-sans); color: var(--eh-ink); margin: 36px 0 6px; }
 
 /* The four verdicts as marks: bar segments, page lines, row bars. */

@@ -1,6 +1,6 @@
 # Evidence section
 
-The section of the evidence brief under the verdict: "What each claim stands on". It replaced the From / Via / To figure. Built in `src/engine/evidenceSection.js` (the reading) and `src/components/results/EvidenceSection.jsx` (the page); held by `npm run check:evidencesection` (`checks/evidence-section.test.mjs`).
+The section of the evidence brief under the verdict: "What each statement stands on" (titled "What each claim stands on" until Dec. 20, 2026). It replaced the From / Via / To figure. Built in `src/engine/evidenceSection.js` (the reading) and `src/components/results/EvidenceSection.jsx` (the page); held by `npm run check:evidencesection` (`checks/evidence-section.test.mjs`).
 
 The rules below are the design brief's, word for word, and they override design defaults. Where the brief left something open, or where its build target and its rules disagreed, the decision taken is recorded under **Decisions**.
 
@@ -28,7 +28,7 @@ Use these four verdicts, word for word, everywhere: on the bar, in lists, in rea
 
 - **The two that need checking together are "need checking".** That is overstates its source, plus stated as fact with nothing cited.
 - **Each claim that needs checking has a level: Serious, Moderate or Minor** (`src/engine/severity.js`; defined on the Method page under "How much an overstatement matters"). The level says how much the overstatement matters; the verdict says what kind it is. They are separate words and never merge.
-- **Method statements are counted, not shown.** They get one line under the bar, and only when there are any: "N more sentences describe its methods and aren't judged."
+- **Method statements are counted, not shown.** They get one line under the bar, and only when there are any: "N more statements describe its methods and aren't judged."
 - **If the posture gate fired,** the whole section is one sentence: "Written from experience, so no claim here owes a source."
 
 Each claim shown gets one reason line of 12 words or fewer, in plain words, from a template:
@@ -87,3 +87,9 @@ Added 2026-11-30 (fix S, `checks/severity-predictions.json`):
 - **A page's panel counts its serious claims** after its needs-checking count: "Page 21: 4 of 12 claims need checking, 1 of them serious." With one claim that needs checking: ", and it is serious."
 - **The "Show all" list stays in document order**, each claim with its level; the order by level is the check-first list's job.
 - **The dek and the bar do not change.** The headline above the section says how many of the flagged are serious, and the line under the stats row splits them by level.
+
+Added 2026-12-20 (design ceilings, Part C; `docs/design-ceilings/SESSION_LOG.md` D5):
+
+- **The section counts statements, and says so.** A statement is one sentence the engine kept and judged; the section has always counted them. Its title is "What each statement stands on", its dek says "142 of 231 statements are stated as fact with nothing cited", its page panels "4 of 12 statements need checking", its rows "1 statement leans on this", its methods line "24 more statements describe its methods and aren't judged". The word "claim" on the brief now means only the unit the headline counts, each claim once however often it is said.
+- **One line at the top relates the two:** "35 claims across 53 statements", the headline's claim count and this section's statement count, above the dek. The statements include advice left out of the count and sentences sorted as not a claim, so the claims are not a partition of them.
+- **This replaces the earlier rule that the dek does not change**, as far as its unit word: its numbers and its order do not change. Label only; Fixture A's recorded dek is relabeled and no recorded number moves.

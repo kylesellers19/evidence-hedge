@@ -47,7 +47,7 @@ function registerMismatch(doc, claims) {
   return {
     id: 'register-mismatch',
     severity: 'flag',
-    summary: `Adopts a research-like register, yet ${short.length} of ${top.length} top-tier claims fall short of independent (third-party or audited) evidence — marketing in a lab coat.`,
+    summary: `Adopts a research-like register, yet ${short.length} of ${top.length} top-tier statements fall short of independent (third-party or audited) evidence — marketing in a lab coat.`,
     evidence: short.slice(0, 3).map((c) => c.text),
   }
 }

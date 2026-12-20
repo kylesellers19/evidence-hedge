@@ -159,7 +159,7 @@ export default function MethodPage() {
           <p className="eh-kicker">Method</p>
           <h1 className="eh-hed">How Evidence Hedge weighs a document</h1>
           <p className="eh-dek">
-            It finds every sentence that makes a claim, measures how strongly the claim is stated and checks
+            It finds every statement that makes a claim, measures how strongly the claim is stated and checks
             whether the evidence beside it can carry that much. The score counts the places where the two
             come apart, so a report earns a high score by stating its findings as firmly as its evidence
             allows, and no more.
@@ -170,8 +170,8 @@ export default function MethodPage() {
           <p>
             Most misleading reports are not wrong so much as sure. A survey of a few hundred people becomes
             “companies that adopt hybrid work grow faster,” and a vendor’s own pilot becomes “proven to cut
-            costs.” The sentence may even be true, but nothing on the page shows it. Evidence Hedge looks for
-            that gap one sentence at a time, and it judges a research paper, a press release, a news story and
+            costs.” The statement may even be true, but nothing on the page shows it. Evidence Hedge looks for
+            that gap one statement at a time, and it judges a research paper, a press release, a news story and
             a marketing page each against the evidence its own genre can reasonably be expected to show.
           </p>
           <p>
@@ -313,7 +313,7 @@ export default function MethodPage() {
           {/* ── 3 ─────────────────────────────────────────────────────────── */}
           <h2 id="claims">Finding the claims</h2>
           <p>
-            The text is split into sentences, with care for abbreviations such as “et al.” and “Fig.” A short
+            The text is split into sentences, each one a statement, with care for abbreviations such as “et al.” and “Fig.” A short
             paragraph with no closing punctuation, such as a heading, a label or a line of a cover, ends where
             the paragraph does, so it is not read as the start of the sentence below it. Standing alone, a line
             with no verb and no closing punctuation is a label, such as a heading, a chart label or a table row,
@@ -458,7 +458,7 @@ export default function MethodPage() {
           <h2 id="flags">When a claim outruns its evidence</h2>
           <p>
             Every standard sets a ceiling for each rung of its ladder: the most certainty that grade of evidence
-            can carry. Under the research standard an unsourced sentence may only be stated tentatively, while
+            can carry. Under the research standard an unsourced statement may only be stated tentatively, while
             a peer-reviewed finding may be stated outright. A claim above its ceiling is flagged, in one of
             three ways.
           </p>
@@ -527,7 +527,7 @@ export default function MethodPage() {
             Not every flagged claim matters alike. Each gets one of three levels, from two questions the
             reading has already answered. Is it the document’s own case: its own result, its reading of its
             results, or its advice? And is it a large overstatement, {STEP_WORDS[LARGE_STEPS]} or more steps past what
-            its evidence allows? A plain sentence that cites nothing is one step past; “proves” or “always”
+            its evidence allows? A plain statement that cites nothing is one step past; “proves” or “always”
             with nothing cited is two or three. A cause stated outright from a one-time survey, which can show
             only a link, is two steps past; firm advice from the same survey is one. A cause stated outright
             with nothing cited counts as large too.
@@ -546,12 +546,12 @@ export default function MethodPage() {
             </dd>
             <dt id={ANCHORS.level('minor')}>Minor</dt>
             <dd>
-              Neither: a background or passing sentence one step past its evidence, most often a plain sentence
+              Neither: a background or passing statement one step past its evidence, most often a plain statement
               that cites nothing. Most flagged claims are minor.
             </dd>
           </dl>
           <p>
-            A claim said several ways takes the most serious level of any of its sentences. The levels order
+            A claim said several ways takes the most serious level of any of its statements. The levels order
             the brief. The headline says how many flagged claims are serious, the claims to
             check first start with the serious ones, and each pattern’s examples lead with its most serious.
             The levels do not change the score: every claim that does not hold counts once. A level is only as
@@ -628,7 +628,7 @@ export default function MethodPage() {
             <li><strong>How often it is said.</strong> Saying the same thing again only breaks ties.</li>
           </ul>
           <p>
-            A sentence that only describes a method is never a key claim: a brief does not judge methods. When
+            A statement that only describes a method is never a key claim: a brief does not judge methods. When
             fewer than three claims score high enough, the next in line make up three, and the brief says so. A
             document with fewer than three claims has no argument to read, and no count either. The brief gives
             the reason for each key claim in words.
@@ -1053,9 +1053,10 @@ function BriefNumbers({ rubrics }) {
         <dt id={ANCHORS.claims}>Claims weighed</dt>
         <dd>
           Every claim we kept (see <a href="#claims">Finding the claims</a>), counted once however many
-          sentences say it (see <a href="#argument">How much of it holds</a>). Several sentences can be one
-          claim, since a document often says the same thing more than once; the section “What each claim stands
-          on” counts every sentence, so its totals run higher. A claim that only describes a
+          statements say it (see <a href="#argument">How much of it holds</a>). Several statements can be one
+          claim, since a document often says the same thing more than once; the section “What each statement
+          stands on” counts every statement, so its totals run higher, and its first line gives the two
+          together (“35 claims across 53 statements”). A claim that only describes a
           method is not weighed, and advice in a document that reports no study of its own, citing nothing, is
           counted apart, on the line marked “Not counted.”
         </dd>
@@ -1077,7 +1078,7 @@ function BriefNumbers({ rubrics }) {
           claims that are not flagged are the claims that hold, the number the brief leads with. The headline
           also says how many of the flagged are <a href="#severity">serious</a>, and the line under the row
           splits them into serious, moderate and minor. The 0–10 score given to the reports on The List
-          counts sentences, not claims.
+          counts statements, not claims.
         </dd>
         <dt id={ANCHORS.strictest}>The strictest setting</dt>
         <dd>

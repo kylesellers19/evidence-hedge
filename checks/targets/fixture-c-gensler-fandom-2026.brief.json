@@ -1,7 +1,7 @@
 {
   "fixture": "fixture-c-gensler-fandom-2026",
   "recorded": "2026-12-20",
-  "engine_commit": "c92dc5a-dirty",
+  "engine_commit": "303f15f-dirty",
   "source": "The brief Kyle pasted on 2026-11-08 from the app at build e3fc8a7 (src unchanged since dc34856), recorded with --write and checked against the paste field by field: header, counts, judgment, profile, the 5 signals, the 3 patterns and their 8 example lines, the distribution and the 21 provenance entries.",
   "brief": {
     "header": {
@@ -34,7 +34,9 @@
       "scoreLine": null
     },
     "evidenceSection": {
-      "dek": "219 of 416 claims are stated as fact with nothing cited. Another 11 say more than the source they cite.",
+      "title": "What each statement stands on",
+      "relation": "321 claims across 416 statements",
+      "dek": "219 of 416 statements are stated as fact with nothing cited. Another 11 say more than the source they cite.",
       "bar": [
         {
           "verdict": "Backed by a source",
@@ -53,7 +55,7 @@
           "count": 39
         }
       ],
-      "methods": "24 more sentences describe its methods and aren’t judged.",
+      "methods": "24 more statements describe its methods and aren’t judged.",
       "needChecking": 230,
       "checkFirst": [
         {
@@ -715,7 +717,7 @@
         "rows": [
           {
             "label": "A citation nearby",
-            "sub": "in the same sentence, not tied to the claim",
+            "sub": "in the same statement, not tied to the claim",
             "claims": 8,
             "backed": 7,
             "overstates": 1,
@@ -924,7 +926,7 @@
         "id": "register-mismatch",
         "title": "Register mismatch",
         "tag": "Flag",
-        "summary": "Adopts a research-like register, yet 11 of 11 top-tier claims fall short of independent (third-party or audited) evidence — marketing in a lab coat.",
+        "summary": "Adopts a research-like register, yet 11 of 11 top-tier statements fall short of independent (third-party or audited) evidence — marketing in a lab coat.",
         "evidence": [
           {
             "sha": "c1bb0e1fcf33",

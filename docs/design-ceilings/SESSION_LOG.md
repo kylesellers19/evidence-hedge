@@ -183,6 +183,25 @@ What this means, without retuning anything: on the documents where it can be rea
 - Fixture A (CADRE): box "Four steps past", with "The median key claim goes one step past. 73 of 207 claims stay within what their evidence shows."; headline "Its furthest claim asserts a cause, four steps past what its model can show.", with the claim quoted; evidence section "207 claims across 231 statements".
 - **D13. A misread, logged and not fixed after the run.** Fixture A is a state-of-the-field review, and the document profile reads it as a narrative review. The design reader determines it a **model** (0.857, 3 sentences). The stored spans show why: three sentences about the field's methods ("Agent-based modeling and computational simulation enable…", "computational modeling" in a contributor's bio), in garbled two-column text under a heading the layout reads as methods. Its own framing ("state of the field review", "synthesizes emerging evidence") matches no review cue. Fixing the cues now would make run dc-G stale, so it is reported instead. It is the first thing a person should read in the design reader: method words about a field, or a contributor's work, read as the document's own method. The matched spans make it auditable.
 
+## D14. Which branch carries forward (Kyle: "make a decision", Dec. 20)
+
+**gap-score carries forward; design-ceilings is retired into it** (tag `design-ceilings-retired`).
+- **The consolidation is there.** Kyle's consolidation change set was built on gap-score: brief-headline folded in, bounds on every headline figure, length as the null, the median on the headline's line. Rebuilding that here would duplicate a finished change set.
+- **Its threshold is the one with evidence.** DESIGN_CONFIDENCE_MIN 0.50 was chosen by a criterion stated before the sweep (agreement 0.865 [0.747, 0.933] over 52 papers). 0.70 rests on 7 papers, gives no interpretable per-class precision, and mostly encodes the confidence formula (a design stated once reads 0.667). It stays PROVISIONAL either way, and run dc-G stands as the 0.70 reading.
+- **The verdict question is the same under both.** The worst gap fails to separate papers from firm reports at 0.50 (0.457) and at 0.70 (0.477); the threshold moves coverage, not what Kyle has to decide.
+
+Carried to gap-score:
+- the `documentLayout` memory fix (D9), whose output is identical;
+- `scripts/worktree-setup.sh` and its CLAUDE.md note;
+- Part C's evidence-section title ("What each statement stands on") and its relation line ("N claims across M statements"), which Kyle asked for and gap-score did not have;
+- this log, the completion report, Part A's measure (`scripts/support-links.mjs`) and the four reports, as the record.
+
+Not carried:
+- **Part B's furniture filter.** It did not move the leak (5.8% before and after), changed key sets in 3.2% of documents with no measured gain, and would move every key-set figure the consolidation recorded. It stays on the tag for when selection reads content.
+- **The 0.70 threshold** and this branch's two Part F additions (the self-citation second reading, which changed nothing, and the supports count).
+
+Still open, on gap-score: Fixture A's misread (D13) applies there too (0.857, above both thresholds), and fixing it needs a corpus re-run.
+
 ## Where I am
 
-- **Done.** Setup; Part A (linker not the cause); Part B (furniture out first; 5.8%, unmoved, the floor); Part C (statements); Part D (reader at 0.70, validation); Part E (ceiling table); Part F (citation targets); Part G (run dc-G read against predictions); Part H (the brief, check:gap). `npm run check` (39 scripts) and `npm run build` pass; browser checked. Completion report: `COMPLETION_REPORT.md`. Nothing pushed.
+- **Done.** Setup; Part A (linker not the cause); Part B (furniture out first; 5.8%, unmoved, the floor); Part C (statements); Part D (reader at 0.70, validation); Part E (ceiling table); Part F (citation targets); Part G (run dc-G read against predictions); Part H (the brief, check:gap). `npm run check` (39 scripts) and `npm run build` pass; browser checked. Completion report: `COMPLETION_REPORT.md`. Nothing pushed. **Retired (D14): gap-score carries forward.**

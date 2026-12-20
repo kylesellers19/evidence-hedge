@@ -36,6 +36,15 @@
 // --sort-off runs with every judged sentence in the claim set as a claim
 // (analyze's options.sortOff, the sort's consequence test). Neither is the app.
 //
+// --union (given-claims Phase 1, Part A0) writes union-<tag>.shard-k.jsonl
+// beside the sentence rows: per document, every claim's evidence union
+// (claims/argument.js, evidenceUnion: best rung, the link type that produced
+// it, every link type, citation count, independence, the rank each link class
+// reaches alone) with its salience place and canonical sentence. No text.
+//
+// --corpus press runs the firm announcements in checks/data/press (read as
+// scripts/press-validate.mjs reads them: the saved text, no gate, no address).
+//
 // --compare reads two tags and lists every document whose sentence list, tier
 // or rung differs. Flags are reported but are not the invariant.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -62,7 +71,13 @@ function gate(text, mode) {
 }
 
 // --corpus peer reads the peer-reviewed partition (scripts/peer-fetch.mjs) instead of the audit corpus.
-const corpusDocs = () => (arg('corpus') === 'peer' ? listPeerDocuments() : listDocuments())
+const corpusDocs = () => (arg('corpus') === 'peer' ? listPeerDocuments() : arg('corpus') === 'press' ? listPressDocuments() : listDocuments())
+// The firm announcements (scripts/press-validate.mjs): reachable ones only.
+function listPressDocuments() {
+  const file = join(ROOT, 'checks', 'data', 'press', 'manifest.json')
+  if (!existsSync(file)) return []
+  return JSON.parse(readFileSync(file, 'utf8')).filter((m) => m.http === '200' && m.words).map((m) => ({ id: `press:${m.report}`, corpus: 'press', mode: 'press', report: m.report, url: m.url, txt: join(ROOT, m.file) }))
+}
 // --sort-off: every judged sentence in the claim set as a claim (the sort's consequence test).
 const engineOptions = {
   ...(process.argv.includes('--sort-off') ? { sortOff: true } : {}),
@@ -82,6 +97,7 @@ async function engineAt(root) {
     const result = analyze(text, rubric, cls.posture, { sourceUrl, ...engineOptions })
     // The standard it was held to, for the harness's rows (not the engine's result).
     Object.defineProperty(result, 'rubricId', { value: rubric.id, enumerable: false })
+    Object.defineProperty(result, 'rubricLadder', { value: rubric.ladder, enumerable: false })
     return result
   }
 }
@@ -102,6 +118,7 @@ async function run(tag) {
   const evidenceDir = arg('evidence') ? resolve(arg('evidence')) : null
   if (evidenceDir) mkdirSync(evidenceDir, { recursive: true })
   const wantArgument = process.argv.includes('--argument')
+  const union = process.argv.includes('--union') ? await import(pathToFileURL(join(root, 'src/engine/claims/argument.js')).href) : null
   const ladder = wantArgument && process.argv.includes('--ladder') ? await import(pathToFileURL(join(root, 'checks/lib/disclosed-ladder.mjs')).href) : null
   const structure = wantArgument && process.argv.includes('--structure') ? await structureAt(root) : null
   let lastResult = null
@@ -112,10 +129,10 @@ async function run(tag) {
     if (done.has(doc.id)) continue
     let out
     try {
-      const got = await textOf(doc)
+      const got = doc.mode === 'press' ? (existsSync(doc.txt) ? { text: readFileSync(doc.txt, 'utf8') } : { missing: true }) : await textOf(doc)
       if (got.missing) out = { id: doc.id, engine, status: 'missing' }
       else {
-        const refused = gate(got.text, doc.mode)
+        const refused = doc.mode === 'press' ? null : gate(got.text, doc.mode)
         if (refused) out = { id: doc.id, engine, status: refused, textSha: sha(got.text).slice(0, 24) }
         else {
           const result = siteRun(got.text, doc.mode === 'link' ? doc.url : '')
@@ -161,6 +178,9 @@ async function run(tag) {
         id: doc.id, textSha: out.textSha,
         e: lastResult.claims.filter((c) => c.claimId).map((c) => [c.k, external(c) ? 1 : 0, c.evidence?.status === 'unlinked' ? 0 : 1, c.flag || null]),
       }) + '\n')
+    }
+    if (union && out.status === 'ok' && lastResult?.units) {
+      appendFileSync(join(OUT, `union-${tag}.shard-${k}.jsonl`), JSON.stringify(unionRow(doc, out, lastResult, union)) + '\n')
     }
     if (wantArgument && out.status === 'ok' && lastResult?.argument) {
       const row = argumentRow(doc, out, lastResult, lastText, ladder)
@@ -221,6 +241,32 @@ function argumentRow(doc, out, r, text, ladder) {
     keyK: a.eligible ? a.keyClaims.map((c) => c.canonical) : [],
   }
 }
+// Every claim's evidence union (--union, given-claims Part A0), with no text:
+// one row per identity unit, in result.units order (the index the sentence
+// rows' claim array points at). Fields: UNION_FIELDS.
+function unionRow(doc, out, r, { evidenceUnion, UNION }) {
+  const publisher = r.profile?.provenance?.publisher || []
+  const unions = evidenceUnion(r.units, r.claims, { ladder: r.rubricLadder, publisher })
+  const place = new Map(r.salience.ranked.map((x, i) => [x.id, [i, x.score, x.key ? 1 : 0, x.parts?.function ?? null]]))
+  const byK = new Map(r.claims.map((c) => [c.k, c]))
+  return {
+    id: doc.id, textSha: out.textSha, engine: out.engine, union: UNION.version, rubric: r.rubricId ?? null,
+    provenance: r.profile?.provenance?.kind ?? null, publisherNamed: publisher.length > 0,
+    u: r.units.map((u, i) => {
+      const e = unions.get(u.id)
+      const [rank, score, key, fn] = place.get(u.id) || [null, null, 0, null]
+      const tierWeight = Math.max(...u.members.map((m) => byK.get(m.k)?.tier?.weight ?? -1))
+      return [i, u.sort, u.statements, u.canonical, sha(byK.get(u.canonical)?.text || '').slice(0, 16), e.rungRank, e.producer, e.types.join('|'), e.citations, e.proximity, e.independent ? 1 : 0,
+        e.reach.resolved, e.reach.unresolved, e.reach.proximity, e.reach.speaker, e.reach.ownStudy, e.reach.keyword, e.reachIndependent.resolved, e.reachIndependent.proximity,
+        rank, score, key, fn, tierWeight]
+    }),
+  }
+}
+const UNION_FIELDS = ['unit', 'sort', 'statements', 'canonicalK', 'canonicalHash', 'rungRank', 'producer', 'types', 'citations', 'proximity', 'independent',
+  'reachResolved', 'reachUnresolved', 'reachProximity', 'reachSpeaker', 'reachOwnStudy', 'reachKeyword', 'reachIndependentResolved', 'reachIndependentProximity',
+  'salienceRank', 'salienceScore', 'key', 'function', 'tierWeight']
+export { UNION_FIELDS }
+
 const KEY_FIELDS = ['rank', 'score', 'supported', 'tierWeight', 'rungRank', 'ceiling', 'overreach', 'exempt', 'filled', 'statements', 'function', 'positions', 'evidenceClear', 'designClear', 'sort', 'titleTerm', 'outcome']
 export { KEY_FIELDS }
 

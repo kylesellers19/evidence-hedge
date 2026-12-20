@@ -62,8 +62,11 @@ export const citesExternal = (c) => (c.evidence?.links || []).some((l) =>
  *   noStudy: the document reports no study of its own (Part 2's advice outcome)
  * @returns {Map<string, object>}
  */
-export function claimEvidence(units, claims, { tolerance, posture, gate = false, noStudy = false }) {
+export function claimEvidence(units, claims, { tolerance, posture, gate = false, noStudy = false, ladder = null, publisher = [] }) {
   const byK = new Map(claims.map((c) => [c.k, c]))
+  // The evidence union (given-claims Part A0), only when the caller passes the
+  // ladder: analyze does not, so the engine's result is unchanged.
+  const unions = ladder ? evidenceUnion(units, claims, { ladder, publisher }) : null
   const table = tolerance.ceilings[posture] ?? tolerance.ceilings.default
   const out = new Map()
   for (const u of units) {
@@ -98,6 +101,184 @@ export function claimEvidence(units, claims, { tolerance, posture, gate = false,
       outcome, supported: outcome === 'holds', shortfall,
       // How much room a claim that clears has (its ceiling less its tier); 0 at the edge.
       margin: evidenceClear && !exempt ? ceiling - tier.weight : null,
+      ...(unions ? { union: unions.get(u.id) } : {}),
+    })
+  }
+  return out
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// The evidence union, recorded for every claim (given-claims Phase 1, Part A0).
+// Measurement only: it reads the statements' links, citation tokens and rungs,
+// which linkEvidence and grading set, and changes none of them. Nothing on the
+// brief, the score or The List reads it; the harness records it.
+//
+// Per link, a full type: basis and target ("marker:reference",
+// "marker:unresolved", "hyperlink:url", "hyperlink:url-own", "hyperlink:doi",
+// "footnote:note", "caption:source", "caption:figure", "caption:own-study",
+// "section-scope:own-study", "proximity:<token type>", "speaker"), and whether
+// it is independent of the publishing organization. Independent claims less
+// (standing rule 4): never a link from a statement the document attributes to
+// its own prior or current work, never a link to the publisher's own site,
+// never a reference, note, caption or anchor that names the publisher, never a
+// speaker (a quote cannot be told from the firm's own staff: claim-unit gap 3),
+// never the document's own study.
+//
+// Per claim, over its statements:
+//   rung, rungRank     the best rung (as claimEvidence reads it)
+//   producer           the full type that produced that rung on the statement
+//                      that holds it: a link type, "in-document:<basis>" (the
+//                      document's own study), "keyword" (the rung's words, no
+//                      link), "none" (the floor), or "other" (a token with no
+//                      link, such as an "et al." phrase, or a rule citation)
+//   types              every link type across the statements, sorted
+//   citations          distinct citation links (marker, footnote, hyperlink,
+//                      source caption); proximity links counted apart
+//   independent        any independent link that reaches a rung above the floor
+//   reach              the best rank each link class reaches on its own, read
+//                      on the ladder by token type only (never pooled): resolved
+//                      (marker:reference, footnote, hyperlink, caption:source),
+//                      unresolved (marker:unresolved), proximity, speaker,
+//                      ownStudy (the engine's in-document rung), keyword
+//   reachIndependent   the same for independent links, resolved and proximity
+//
+// Every value PROVISIONAL — not ratified. Set Dec. 20, 2026, before the run.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const UNION = { version: 1 }
+export const RESOLVED_TYPES = ['marker:reference', 'footnote:note', 'hyperlink:url', 'hyperlink:doi', 'caption:source']
+const RESOLVED = new Set(RESOLVED_TYPES)
+const CITATION_BASES = new Set(['marker', 'footnote', 'hyperlink'])
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const namesPublisher = (text, names) => !!text && names.some((n) => n && new RegExp(`\\b${escapeRe(n)}`, 'i').test(text))
+const OWN_VOICE = /\b(?:our|we|us)\b/i
+
+// The token type a note is graded as (linkEvidence's noteCitation, read the same way).
+function noteType(text = '') {
+  if (/\b10\.\d{4,}\//.test(text)) return 'doi'
+  if (/https?:\/\//.test(text)) return 'url'
+  if (/\b(?:19|20)\d{2}\b/.test(text) && /[A-Z][\p{L}'’-]+/u.test(text)) return 'author-year'
+  return 'phrase'
+}
+
+/** A link's full type, the citation token types it hands grading, and its independence. */
+export function linkRecord(l, c, publisher = []) {
+  const kind = l.target?.kind
+  const tok = (raw) => (c.citations || []).find((t) => t.raw === raw || t.raw.slice(0, 120) === raw || t.raw.slice(0, 200) === raw)
+  let type
+  let tokens = []
+  if (l.basis === 'marker') {
+    type = kind === 'reference' ? 'marker:reference' : 'marker:unresolved'
+    tokens = [/[A-Za-z]/.test(l.anchor || '') ? 'author-year' : 'numeric']
+    if (kind === 'reference' && l.target.doi && l.confidence === 'high') tokens.push('doi')
+  } else if (l.basis === 'hyperlink') {
+    const t = tok(l.anchor) || tok(l.target?.url)
+    const tt = t?.type || (/\b10\.\d{4,}\/|doi\.org\//i.test(l.anchor || '') ? 'doi' : 'url')
+    type = `hyperlink:${tt === 'url-own' ? 'url-own' : tt === 'doi' ? 'doi' : 'url'}`
+    tokens = [tt]
+  } else if (l.basis === 'footnote') {
+    type = 'footnote:note'
+    tokens = [noteType(l.target?.text)]
+  } else if (l.basis === 'caption') {
+    type = kind === 'source' ? 'caption:source' : kind === 'figure' ? 'caption:figure' : 'caption:own-study'
+    tokens = kind === 'source' ? ['phrase'] : []
+  } else if (l.basis === 'section-scope') {
+    type = 'section-scope:own-study'
+  } else if (l.basis === 'proximity') {
+    type = `proximity:${l.target?.type || 'unknown'}`
+    tokens = [l.target?.type].filter(Boolean)
+  } else if (l.basis === 'speaker') {
+    type = 'speaker'
+    tokens = ['phrase']
+  } else type = `${l.basis}:${kind || 'unknown'}`
+  const label = c.attribution?.label
+  const citing = CITATION_BASES.has(l.basis) || type === 'caption:source' || l.basis === 'proximity'
+  const text = l.target?.text || l.anchor || ''
+  const independent = citing && label !== 'own-prior' && label !== 'own-current' &&
+    !tokens.includes('url-own') && !namesPublisher(text, publisher) &&
+    !(type === 'caption:source' && OWN_VOICE.test(text))
+  return { type, tokens, independent }
+}
+
+// The best rank a set of token types reaches on the ladder, by type only.
+function rankOf(tokens, ladder) {
+  if (!tokens.length) return 0
+  const have = new Set(tokens)
+  let best = 0
+  for (const r of ladder) if (r.rank > best && r.match?.types?.some((t) => have.has(t))) best = r.rank
+  return best
+}
+const wordHit = (rung, text) => (rung.match?.keywords || []).some((k) => new RegExp(`\\b${escapeRe(k)}\\b`, 'i').test(text))
+
+/** One statement's union fields. */
+function statementUnion(c, ladder, publisher) {
+  const recs = (c.evidence?.links || []).map((l) => ({ ...linkRecord(l, c, publisher), key: `${l.basis}|${l.anchor}|${l.target?.index ?? l.target?.number ?? l.target?.url ?? ''}` }))
+  const of = (pred) => recs.filter(pred).flatMap((r) => r.tokens)
+  const reach = {
+    resolved: rankOf(of((r) => RESOLVED.has(r.type)), ladder),
+    unresolved: rankOf(of((r) => r.type === 'marker:unresolved'), ladder),
+    proximity: rankOf(of((r) => r.type.startsWith('proximity:')), ladder),
+    speaker: rankOf(of((r) => r.type === 'speaker'), ladder),
+    ownStudy: c.inDocument ? c.rung.rank : 0,
+    keyword: 0,
+  }
+  const reachIndependent = {
+    resolved: rankOf(of((r) => r.independent && RESOLVED.has(r.type)), ladder),
+    proximity: rankOf(of((r) => r.independent && r.type.startsWith('proximity:')), ladder),
+  }
+  // What produced the statement's rung.
+  let producer
+  if (!c.rung || c.rung.rank === 0) producer = 'none'
+  else if (c.inDocument) producer = `in-document:${c.inDocumentBasis || 'unknown'}`
+  else {
+    const want = new Set(c.rung.match?.types || [])
+    const order = (t) => (RESOLVED.has(t) ? 0 : t === 'marker:unresolved' ? 1 : t === 'speaker' ? 3 : t.startsWith('proximity:') ? 2 : 4)
+    const hit = recs.filter((r) => r.tokens.some((t) => want.has(t))).sort((a, b) => order(a.type) - order(b.type) || (a.type < b.type ? -1 : a.type > b.type ? 1 : 0))[0]
+    if (hit) producer = hit.type
+    else if (wordHit(c.rung, c.text)) { producer = 'keyword'; reach.keyword = c.rung.rank }
+    else producer = 'other'
+  }
+  return { recs, reach, reachIndependent, producer }
+}
+
+/**
+ * The evidence union for every claim (Part A0).
+ * @param {object[]} units   identity units
+ * @param {object[]} claims  judged statements
+ * @param {{ ladder: object[], publisher?: string[] }} ctx
+ * @returns {Map<string, object>}
+ */
+export function evidenceUnion(units, claims, { ladder, publisher = [] }) {
+  const byK = new Map(claims.map((c) => [c.k, c]))
+  const out = new Map()
+  for (const u of units) {
+    const members = u.members.map((m) => byK.get(m.k)).filter(Boolean)
+    if (!members.length) continue
+    // The best rung, as claimEvidence picks it (first of the highest).
+    const best = members.reduce((b, c) => (c.rung.rank > b.rung.rank ? c : b), members[0])
+    const per = new Map(members.map((c) => [c.k, statementUnion(c, ladder, publisher)]))
+    const types = new Set()
+    const cites = new Set()
+    const near = new Set()
+    for (const c of members) {
+      const s = per.get(c.k)
+      for (const r of s.recs) {
+        types.add(r.type)
+        if (CITATION_BASES.has(r.type.split(':')[0]) || r.type === 'caption:source') cites.add(r.key)
+        if (r.type.startsWith('proximity:')) near.add(r.key)
+      }
+      if (c.inDocument) types.add(`in-document:${c.inDocumentBasis || 'unknown'}`)
+    }
+    const max = (f) => Math.max(0, ...members.map((c) => f(per.get(c.k))))
+    const reach = Object.fromEntries(['resolved', 'unresolved', 'proximity', 'speaker', 'ownStudy', 'keyword'].map((k) => [k, max((s) => s.reach[k])]))
+    const reachIndependent = { resolved: max((s) => s.reachIndependent.resolved), proximity: max((s) => s.reachIndependent.proximity) }
+    out.set(u.id, {
+      rung: best.rung.key, rungRank: best.rung.rank,
+      producer: per.get(best.k).producer,
+      types: [...types].sort(),
+      citations: cites.size, proximity: near.size,
+      independent: reachIndependent.resolved > 0 || reachIndependent.proximity > 0,
+      reach, reachIndependent,
     })
   }
   return out

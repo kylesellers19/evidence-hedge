@@ -32,7 +32,9 @@ import { CHROME_LINES, CHROME_PHRASES } from '../src/engine/lexicons/site-chrome
 import { NAV_CTA } from '../src/engine/lexicons/nav-cta.js'
 import { FINITE_VERB, isCallToAction, hasAdviceGuard, classifyNonClaim } from '../src/engine/nonClaimFilter.js'
 import { phraseRe } from '../src/engine/signals/util.js'
-import { claimEvidenceOf, failingClaims, topLineCandidates } from '../src/components/results/topLineCandidates.js'
+// Part B's candidate top lines (topLineCandidates.js) stay on brief-headline:
+// gap-score's headline supersedes them (consolidation Part A). Rows written on
+// gap-score carry partB and rebuilt as null.
 import { excludedShare, boxCarriesLeftOut, EXCLUDED_SHARE_PROMINENCE } from '../src/components/results/briefTop.js'
 import { sha } from '../checks/lib/sentences.mjs'
 
@@ -167,20 +169,11 @@ function measure(doc, text) {
   })
   const allLeak = r.units.filter((u) => unitTests(u).length).length
 
-  // Part B: the candidates' inputs, and the rebuilt outcomes against the engine's counts.
-  const ev = claimEvidenceOf(r, rubric)
+  // Part B's inputs are not measured here (see the import note).
   const want = r.summary.claimCounts
-  const got = claimCountsOf(r.units, ev, r.claims, { strongWeight: Infinity })
-  const rebuilt = Object.keys(want).filter((k) => k !== 'strong').every((k) => got[k] === want[k])
-  const cands = topLineCandidates(r, rubric)
-  const failing = failingClaims(r, rubric, ev)
   const held = want.claims - want.flagged
-  const worstUnit = cands ? unitOf.get(cands.worst.claim) : null
-  const partB = cands ? {
-    top: cands.breadth.level, nTop: failing.filter((c) => c.level === cands.breadth.level).length, failing: cands.failing,
-    far: cands.distance.steps, breadthShows: cands.breadth.shows, coincidesWithHeld: cands.breadth.shows != null && cands.breadth.shows === held,
-    worstKey: !!cands.worst.key, worstLeaks: worstUnit ? unitTests(worstUnit) : [],
-  } : null
+  const rebuilt = null
+  const partB = null
 
   const x = excludedShare(r)
   return {

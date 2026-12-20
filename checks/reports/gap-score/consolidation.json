@@ -908,6 +908,280 @@
     }
    }
   },
+  "variants": {
+   "primary": {
+    "aecNearMax": {
+     "point": 0.385,
+     "lower": 0.222,
+     "upper": 0.459,
+     "scored": 1066,
+     "unscoreable": 788,
+     "width": 0.237,
+     "withheld": true
+    },
+    "aecMedianWorst": {
+     "point": 2,
+     "lower": 0.25,
+     "upper": 2,
+     "width": 0.438,
+     "withheld": true
+    },
+    "peerNearMax": {
+     "point": 0.339,
+     "lower": 0.287,
+     "upper": 0.387,
+     "scored": 127,
+     "unscoreable": 23,
+     "width": 0.1,
+     "withheld": false
+    },
+    "auc": {
+     "point": 0.4568,
+     "lower": 0.2744,
+     "upper": 0.5794,
+     "width": 0.305,
+     "withheld": true
+    }
+   },
+   "secondaryDesign": {
+    "aecNearMax": {
+     "point": 0.386,
+     "lower": 0.223,
+     "upper": 0.46,
+     "scored": 1067,
+     "unscoreable": 787,
+     "width": 0.237,
+     "withheld": true
+    },
+    "aecMedianWorst": {
+     "point": 2,
+     "lower": 1,
+     "upper": 2,
+     "width": 0.25,
+     "withheld": true
+    },
+    "peerNearMax": {
+     "point": 0.341,
+     "lower": 0.287,
+     "upper": 0.387,
+     "scored": 126,
+     "unscoreable": 24,
+     "width": 0.1,
+     "withheld": false
+    },
+    "auc": {
+     "point": 0.468,
+     "lower": 0.2796,
+     "upper": 0.5877,
+     "width": 0.308,
+     "withheld": true
+    }
+   },
+   "unattributedNone": {
+    "aecNearMax": {
+     "point": 0.532,
+     "lower": 0.488,
+     "upper": 0.544,
+     "scored": 1066,
+     "unscoreable": 788,
+     "width": 0.056,
+     "withheld": false
+    },
+    "aecMedianWorst": {
+     "point": 2.5,
+     "lower": 2,
+     "upper": 2.5,
+     "width": 0.125,
+     "withheld": false
+    },
+    "peerNearMax": {
+     "point": 0.622,
+     "lower": 0.627,
+     "upper": 0.627,
+     "scored": 127,
+     "unscoreable": 23,
+     "width": 0,
+     "withheld": false
+    },
+    "auc": {
+     "point": 0.4081,
+     "lower": 0.3911,
+     "upper": 0.4124,
+     "width": 0.021,
+     "withheld": false
+    }
+   },
+   "hedgeLowered": {
+    "aecNearMax": {
+     "point": 0.361,
+     "lower": 0.208,
+     "upper": 0.446,
+     "scored": 1066,
+     "unscoreable": 788,
+     "width": 0.238,
+     "withheld": true
+    },
+    "aecMedianWorst": {
+     "point": 2,
+     "lower": 0,
+     "upper": 2,
+     "width": 0.5,
+     "withheld": true
+    },
+    "peerNearMax": {
+     "point": 0.331,
+     "lower": 0.28,
+     "upper": 0.38,
+     "scored": 127,
+     "unscoreable": 23,
+     "width": 0.1,
+     "withheld": false
+    },
+    "auc": {
+     "point": 0.4542,
+     "lower": 0.2716,
+     "upper": 0.587,
+     "width": 0.315,
+     "withheld": true
+    }
+   },
+   "literalMax": {
+    "aecNearMax": {
+     "point": 0.563,
+     "lower": 0.324,
+     "upper": 0.561,
+     "scored": 1066,
+     "unscoreable": 788,
+     "width": 0.237,
+     "withheld": true
+    },
+    "aecMedianWorst": {
+     "point": 3,
+     "lower": 0.25,
+     "upper": 3,
+     "width": 0.688,
+     "withheld": true
+    },
+    "peerNearMax": {
+     "point": 0.354,
+     "lower": 0.3,
+     "upper": 0.4,
+     "scored": 127,
+     "unscoreable": 23,
+     "width": 0.1,
+     "withheld": false
+    },
+    "auc": {
+     "point": 0.5856,
+     "lower": 0.3472,
+     "upper": 0.6402,
+     "width": 0.293,
+     "withheld": true
+    }
+   },
+   "unnamedNone": {
+    "aecNearMax": {
+     "point": 0.386,
+     "lower": 0.223,
+     "upper": 0.46,
+     "scored": 1066,
+     "unscoreable": 788,
+     "width": 0.237,
+     "withheld": true
+    },
+    "aecMedianWorst": {
+     "point": 2,
+     "lower": 0.5,
+     "upper": 2,
+     "width": 0.375,
+     "withheld": true
+    },
+    "peerNearMax": {
+     "point": 0.37,
+     "lower": 0.32,
+     "upper": 0.413,
+     "scored": 127,
+     "unscoreable": 23,
+     "width": 0.093,
+     "withheld": false
+    },
+    "auc": {
+     "point": 0.4499,
+     "lower": 0.2717,
+     "upper": 0.5701,
+     "width": 0.298,
+     "withheld": true
+    }
+   },
+   "discount0": {
+    "aecNearMax": {
+     "point": 0.385,
+     "lower": 0.222,
+     "upper": 0.46,
+     "scored": 1066,
+     "unscoreable": 788,
+     "width": 0.238,
+     "withheld": true
+    },
+    "aecMedianWorst": {
+     "point": 2,
+     "lower": 0,
+     "upper": 2,
+     "width": 0.5,
+     "withheld": true
+    },
+    "peerNearMax": {
+     "point": 0.339,
+     "lower": 0.287,
+     "upper": 0.387,
+     "scored": 127,
+     "unscoreable": 23,
+     "width": 0.1,
+     "withheld": false
+    },
+    "auc": {
+     "point": 0.4583,
+     "lower": 0.275,
+     "upper": 0.5804,
+     "width": 0.305,
+     "withheld": true
+    }
+   },
+   "discount1": {
+    "aecNearMax": {
+     "point": 0.408,
+     "lower": 0.246,
+     "upper": 0.493,
+     "scored": 1066,
+     "unscoreable": 788,
+     "width": 0.247,
+     "withheld": true
+    },
+    "aecMedianWorst": {
+     "point": 2,
+     "lower": 0.5,
+     "upper": 2,
+     "width": 0.375,
+     "withheld": true
+    },
+    "peerNearMax": {
+     "point": 0.394,
+     "lower": 0.347,
+     "upper": 0.433,
+     "scored": 127,
+     "unscoreable": 23,
+     "width": 0.086,
+     "withheld": false
+    },
+    "auc": {
+     "point": 0.4571,
+     "lower": 0.2765,
+     "upper": 0.5802,
+     "width": 0.304,
+     "withheld": true
+    }
+   }
+  },
   "byDocumentType": {
    "hybrid:firm-research": {
     "documents": 586,

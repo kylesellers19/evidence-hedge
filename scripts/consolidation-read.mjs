@@ -155,8 +155,8 @@ function keyGap(k, side) {
 }
 // A document's worst and median key-claim gap. side: point | worst | best;
 // reading: data (primary) | scale (the scale's maximum, whatever it asserts).
-function gapOf(d, side = 'point', reading = 'data') {
-  const p = d.gap.primary
+function gapOf(d, side = 'point', reading = 'data', v = 'primary') {
+  const p = d.gap[v]
   if (p.st) return { worst: p.worst, axis: p.axis === 'a' ? 'a' : 'c', max: p.max, med: p.med }
   if (side === 'point') return null
   const keys = p.keys || []
@@ -178,8 +178,8 @@ const argShare = (d) => argShareOf(shipById.get(d.id))
 // The candidates, oriented so higher reads better. value(d, side): side
 // 'point' gives a value only where the document is scored; 'worst'/'best'
 // give the bound's value for an unscoreable document (C4, C6 primary).
-function gapCandidate(field, reading = 'data') {
-  return (d, side) => { const g = gapOf(d, side, reading); return g ? -g[field] : null }
+function gapCandidate(field, reading = 'data', v = 'primary') {
+  return (d, side) => { const g = gapOf(d, side, reading, v); return g ? -g[field] : null }
 }
 function shareCandidate(f) {
   return (d, side) => {
@@ -213,15 +213,16 @@ function aucBounds(f) {
     literal: { allWorst: r4(auc(valuesAt(P, f, 'worst'), valuesAt(A, f, 'worst'))), allBest: r4(auc(valuesAt(P, f, 'best'), valuesAt(A, f, 'best'))) },
   }
 }
-function nearBounds(rows, reading = 'data') {
-  const s = rows.filter(scored), u = rows.filter((d) => !scored(d))
-  const k = s.filter((d) => near(gapOf(d))).length
-  const kw = u.filter((d) => near(gapOf(d, 'worst', reading))).length
-  const kb = u.filter((d) => near(gapOf(d, 'best', reading))).length
+function nearBounds(rows, reading = 'data', v = 'primary') {
+  const sc = (d) => !!d.gap[v].st
+  const s = rows.filter(sc), u = rows.filter((d) => !sc(d))
+  const k = s.filter((d) => near(gapOf(d, 'point', reading, v))).length
+  const kw = u.filter((d) => near(gapOf(d, 'worst', reading, v))).length
+  const kb = u.filter((d) => near(gapOf(d, 'best', reading, v))).length
   return { point: r3(k / s.length), lower: r3((k + kb) / rows.length), upper: r3((k + kw) / rows.length), scored: s.length, unscoreable: u.length }
 }
-function medianBounds(rows, field, reading = 'data') {
-  const at = (side) => median(rows.map((d) => gapOf(d, side, reading)).filter(Boolean).map((g) => g[field]))
+function medianBounds(rows, field, reading = 'data', v = 'primary') {
+  const at = (side) => median(rows.map((d) => gapOf(d, side, reading, v)).filter(Boolean).map((g) => g[field]))
   return { point: at('point'), lower: at('best'), upper: at('worst') }
 }
 // P2b: where the steps come from, every claim with a recorded tally (as
@@ -318,6 +319,18 @@ function strata(rows, keyOf) {
     return [k, { documents: xs.length, scored: n.scored, nearMax: { ...n, width: r3(n.upper - n.lower), withheld: n.upper - n.lower > BOUND_WIDTH_UNREPORTABLE }, medianWorst: { ...m, width: r3((m.upper - m.lower) / 4), withheld: (m.upper - m.lower) / 4 > BOUND_WIDTH_UNREPORTABLE } }]
   }))
 }
+// The second readings (COMPLETION_REPORT.md's table), bounded as the primary.
+const VARIANTS = Object.keys(now.aec[0].gap).filter((k) => k !== 'tally' && k !== 'scored')
+function variants() {
+  return Object.fromEntries(VARIANTS.map((v) => {
+    const n = nearBounds(now.aec, 'data', v), m = medianBounds(now.aec, 'worst', 'data', v), p = nearBounds(now.peer, 'data', v)
+    const P = now.peer, A = now.aec, f = gapCandidate('worst', 'data', v)
+    const au = { point: r4(auc(valuesAt(P, f, 'point'), valuesAt(A, f, 'point'))), lower: r4(auc(valuesAt(P, f, 'worst'), valuesAt(A, f, 'best'))), upper: r4(auc(valuesAt(P, f, 'best'), valuesAt(A, f, 'worst'))) }
+    const w = (b, scale = 1) => ({ ...b, width: r3((b.upper - b.lower) / scale), withheld: (b.upper - b.lower) / scale > BOUND_WIDTH_UNREPORTABLE })
+    return [v, { aecNearMax: w(n), aecMedianWorst: w(m, 4), peerNearMax: w(p), auc: w(au) }]
+  }))
+}
+
 // C6 secondary: each share on every document where it exists (no bound).
 const ownDocuments = {
   retiredShare: r4(auc(shipped.peer.map(leadShareOf).filter(fin), shipped.aec.map(leadShareOf).filter(fin))),
@@ -536,7 +549,7 @@ const report = {
   constants: { BOUND_WIDTH_UNREPORTABLE, NULL_MARGIN, CALIPER, KIND },
   rows: { aec: now.aec.length, peer: now.peer.length, unreadable: unreadable.length },
   partB: partB(),
-  partC: { headline: headline(), byDocumentType: strata(now.aec, FIELDS.documentType), byPublisherClass: strata(now.aec, FIELDS.publisherClass), sharesOnTheirOwnDocuments: ownDocuments },
+  partC: { headline: headline(), variants: variants(), byDocumentType: strata(now.aec, FIELDS.documentType), byPublisherClass: strata(now.aec, FIELDS.publisherClass), sharesOnTheirOwnDocuments: ownDocuments },
   partD: partD(),
   partF: partF(),
   gate3,

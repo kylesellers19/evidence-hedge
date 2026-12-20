@@ -1,6 +1,6 @@
 {
   "recorded": "2026-12-20",
-  "engine_commit": "6836938-dirty",
+  "engine_commit": "f249ff2-dirty",
   "rows": {
     "allen-ehp-2016": [
       {
@@ -1014,7 +1014,7 @@
         "kind": "own-implied",
         "grade": "loose",
         "rung": "primary",
-        "claims": 107,
+        "claims": 105,
         "reaches": "absolute",
         "pastIt": 0,
         "overreach": 1
@@ -1023,7 +1023,7 @@
         "kind": "own-implied",
         "grade": "loose",
         "rung": "secondary",
-        "claims": 16,
+        "claims": 15,
         "reaches": "assertive",
         "pastIt": 2,
         "overreach": 0
@@ -1059,7 +1059,7 @@
         "kind": "unresolved",
         "grade": "loose",
         "rung": "primary",
-        "claims": 1,
+        "claims": 7,
         "reaches": "absolute",
         "pastIt": 0,
         "overreach": 0
@@ -1131,9 +1131,9 @@
         "kind": "none",
         "grade": "none",
         "rung": "unsourced",
-        "claims": 79,
+        "claims": 76,
         "reaches": "hedged",
-        "pastIt": 48,
+        "pastIt": 46,
         "overreach": 0
       }
     ]

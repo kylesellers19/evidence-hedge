@@ -50,6 +50,17 @@ const ROUTES = {
   undetermined: ['marker', 'footnote', 'caption', 'hyperlink', 'section-scope', 'speaker'],
 }
 const TOKEN_BASIS = { numeric: 'marker', 'author-year': 'marker', url: 'hyperlink', 'url-own': 'hyperlink', doi: 'hyperlink' }
+
+// Citation-detection gaps (evidence-detection Part 3c, Dec. 20, 2026; the
+// claim-unit doc's gaps 11, 12 and 14). PROVISIONAL — not ratified.
+//   superscriptMin  a superscript marker with no numbered reference list and no
+//                   note to read it against still cites, as an unresolved
+//                   marker, in a document where at least this many statements
+//                   carry one (one stray superscript is not a citation system)
+export const CITATION_GAPS = {
+  version: 1,
+  superscriptMin: 3,
+}
 const NO_OWN_STUDY = new Set(['none-reported', 'narrative-review'])
 const ORG = new RegExp(NAMED_ORG)
 const NARRATIVE_CITE = /[A-Z][\p{L}'’-]+(?:\s+(?:et\s+al\.?|and|&)(?:\s+[A-Z][\p{L}'’-]+)?)?\s+\((?:19|20)\d{2}[a-z]?\)/gu
@@ -114,6 +125,8 @@ export function linkEvidence({ claims, attribution, where, layout, references, d
   const captions = captionsOf(layout, publisher, hasOwnStudy)
   const notes = notesOf(layout)
   const numbered = entries.some((e) => e.number != null)
+  // Statements carrying a superscript marker (gap 11).
+  const superscripted = claims.filter((c) => new RegExp(SUPERSCRIPT_MARKER.source, 'u').test(c.text)).length
 
   return claims.map((c, i) => {
     const a = attribution[i]
@@ -165,6 +178,7 @@ export function linkEvidence({ claims, attribution, where, layout, references, d
     }
 
     // Footnotes
+    const noted = new Set()
     if (routed.has('footnote') && notes.size) {
       const anchors = [...c.text.matchAll(FOOTNOTE_ANCHOR)].map((m) => [m[0], Number(m[1])])
       if (!numbered) for (const raw of superscripts) for (const n of fromSuperscript(raw).split(/[,–-]/)) anchors.push([raw, Number(n)])
@@ -173,6 +187,20 @@ export function linkEvidence({ claims, attribution, where, layout, references, d
         if (!note) continue
         links.push({ basis: 'footnote', anchor, target: { kind: 'note', number: n, text: note }, confidence: 'high' })
         citations.push(noteCitation(note))
+        noted.add(anchor)
+      }
+    }
+
+    // A superscript with no list and no note to read it against (gap 11): an
+    // unresolved marker, in a document that marks at least superscriptMin
+    // statements this way. With no list, a superscript reads as a note anchor,
+    // so a sentence that routes footnotes takes it as well as one that routes
+    // markers (the first reading routed markers only: 176 sentences moved).
+    if (!numbered && superscripted >= CITATION_GAPS.superscriptMin && (routed.has('marker') || routed.has('footnote'))) {
+      for (const raw of superscripts) {
+        if (noted.has(raw)) continue
+        links.push({ basis: 'marker', anchor: raw, target: { kind: 'unresolved-marker', reason: 'no reference list or note' }, confidence: 'low' })
+        citations.push({ type: 'numeric', raw: `[${fromSuperscript(raw)}]` })
       }
     }
 

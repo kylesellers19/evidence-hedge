@@ -1,6 +1,6 @@
 {
   "recorded": "2026-12-20",
-  "engine_commit": "6836938-dirty",
+  "engine_commit": "f249ff2-dirty",
   "documents": {
     "allen-ehp-2016": {
       "counts": {
@@ -714,16 +714,16 @@
     },
     "fixture-b-pew-report": {
       "counts": {
-        "backed": 166,
+        "backed": 169,
         "overstates": 4,
-        "fact": 49,
-        "cautious": 7,
+        "fact": 47,
+        "cautious": 6,
         "method": 33
       },
       "rows": [
         [
           "Citations it never lists",
-          1,
+          7,
           0,
           0,
           0
@@ -758,7 +758,7 @@
         ],
         [
           "Its own data or figures",
-          120,
+          117,
           3,
           0,
           0
@@ -774,8 +774,8 @@
           "Nothing",
           0,
           0,
-          48,
-          7
+          46,
+          6
         ]
       ],
       "checkFirst": [

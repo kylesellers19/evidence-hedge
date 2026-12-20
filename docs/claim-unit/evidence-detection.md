@@ -27,7 +27,8 @@ Hard stop 1 is replaced. Sentence tiers, rungs and flags move on purpose now, on
 | Part 1, same-rung variant (not shipped) | run ed-P1s0 | 0.632 [0.590, 0.674] | 0.924 [0.908, 0.941] | 0.914 [0.896, 0.932] |
 | Part 2: advice with no study, its own outcome | 7027129 | 0.630 [0.593, 0.668] | 0.931 [0.915, 0.947] | 0.923 [0.905, 0.940] |
 | Part 3a: "Abstract" opens a results section | 6836938 | 0.637 [0.601, 0.675] | 0.931 [0.915, 0.947] | 0.923 [0.905, 0.940] |
-| Part 3b: a hedge is not a disclosure | this commit | 0.637 [0.601, 0.674] | 0.932 [0.917, 0.948] | 0.924 [0.907, 0.942] |
+| Part 3b: a hedge is not a disclosure | f249ff2 | 0.637 [0.601, 0.674] | 0.932 [0.917, 0.948] | 0.924 [0.907, 0.942] |
+| Part 3c-1: superscripts with nothing to read them against (gap 11) | this commit | 0.641 [0.605, 0.678] | 0.930 [0.914, 0.946] | 0.921 [0.904, 0.939] |
 
 ## Part 0: the shape of the claim structure
 
@@ -205,3 +206,32 @@ Every added flag is on a sentence at the "measured" certainty tier with nothing 
 The added flags fall almost equally on both groups (+0.8% against +0.9%), so they barely separate them. On the brief, Fixture C gains two uncited flags (228 to 230 of 416), and the context line goes from 191 to 192 of 328.
 
 Re-recorded on purpose: Fixture C's brief, the evidence map (Allen 2016, the BDC blog, CO2Meter, the JCU pilot), the evidence section (the same four) and the salience arguments' background counts.
+
+## Part 3c: the citation gaps (claim-unit gaps 10 to 14)
+
+Each gap gets its own commit and reading, so each movement can be traced to one change. First I checked which gaps can move a rung at all. Grading reads the types of a claim's citation tokens (`gradeEvidence.js`), and on a sample (50 peer papers, 154 AEC documents) I counted the statements each gap touches. Counts only, in `scratchpad/ed/gap-try.mjs`, not committed.
+
+- **Gap 10, tokens dropped by routing: no change.** A token the attribution does not route becomes a proximity link, but `linkEvidence.js` still adds it to the claim's citations, and grading reads those. On the sample, no statement with a formal proximity token sits at the lowest rung (0 of 106 peer, 0 of 235 AEC). Routing decides how the brief shows the link ("a citation nearby, not tied to the claim"), not the rung. So closing it would move none of the three measures, and how the brief words it is a display decision outside this run.
+- **Gap 13, the reference-list cut: no change.** Changing the cut changes the sentence set itself (lines move between body and references), so no sentence-level reading before and after would be paired. Its 31 documents' markers already count as citations, unresolved. The only thing they lose is gap 14's upgrade.
+- **Gaps 11, 12 and 14** are below, one commit each.
+
+### Part 3c-1: superscripts with nothing to read them against (gap 11)
+
+**The rule** (`linkEvidence.js`, `CITATION_GAPS.superscriptMin = 3`, provisional). A superscript marker counted only against a numbered reference list, or as a note anchor where the note was found. Now one with neither counts as an unresolved marker, as an unresolved bracket marker already did, in a document where at least three statements carry one: one stray superscript is not a citation system.
+
+**Two readings.** The first gate copied the list case, which takes a marker only where the sentence's attribution routes markers. That moved 176 AEC sentences. With no list, the attribution reads a superscript as a note anchor, so most such sentences route footnotes, not markers. The rule now takes either route. The first reading is kept in `part3c1-superscripts-marker-route.json`: every paired change 0.000. The change to the gate fixes a rule that was not doing what it says; no constant moved.
+
+| | Documents | Rungs up | Flags removed | Flags changed |
+|---|---|---|---|---|
+| AEC | 275 | 4,130 | 2,655 | 22 to overconfident |
+| Peer | 7 | 52 | 39 | 0 |
+
+| Paired change | Argument | Background | Old score |
+|---|---|---|---|
+| Part 3b → 3c-1 | +0.004 [−0.002, 0.014] | −0.002 [−0.004, 0.000] | −0.003 [−0.004, −0.001] |
+
+**It narrows the gap.** Unread superscripts are a grey-literature habit: footnoted reports whose notes the engine does not find. Counting them gives AEC documents citations they had, and the old score's separation falls, outside noise. A detection fix is judged by whether it reads the document correctly, not by whether it widens the gap.
+
+What no one has checked is how many of these superscripts point at a source rather than an aside ("all figures in 2023 dollars"). An aside counted as a citation overstates the evidence. That needs a person reading a sample of the notes (see "What needs a reader").
+
+On the benchmarks, the Pew report gains six unresolved-marker links (its own footnotes), four sentences go up a rung, and its context line goes from 49 to 47 of 193 not holding. Re-recorded on purpose: the evidence map, the evidence section, the benchmark sentences and the salience arguments.

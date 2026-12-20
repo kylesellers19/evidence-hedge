@@ -609,45 +609,43 @@ export default function MethodPage() {
           <SignalTable table={rubrics.length + 2} caption="Checks every document gets" ids={EVERY_DOCUMENT} />
 
           {/* ── 10 ────────────────────────────────────────────────────────── */}
-          <h2 id="argument">The argument and the background</h2>
+          <h2 id="argument">How much of it holds, and the argument</h2>
           <p>
-            A brief reads a document’s argument: the claims it rests on. It picks between three and twelve{' '}
-            <strong>key claims</strong> by where they sit and what they do, never by whether they hold:
+            A brief leads with how many of a document’s claims hold (“41 of 96 claims hold”). A claim said
+            several ways counts once: it takes the best evidence any of its wordings cites, and the firmest
+            wording any of them uses. A claim <strong>holds</strong> when it is stated no more firmly than its
+            evidence allows, and claims no more cause, or firmer advice, than the study behind it supports.
+            Advice is held to the second test only.
+          </p>
+          <p>
+            Underneath, the brief reads the document’s argument: the claims it rests on. It picks between three
+            and twelve <strong>key claims</strong> by where they sit, never by whether they hold:
           </p>
           <ul>
             <li><strong>Where a claim sits.</strong> In an abstract, an executive summary, highlights, key takeaways or findings, or a summary; in the conclusions, a section looking ahead, closing thoughts or a section on what the findings mean; in the title block or the opening pages; or as the first claim under a heading. A document with no such heading is read by position instead: its opening and closing paragraphs count, though for less than a heading.</li>
-            <li><strong>What a claim does.</strong> Reporting the document’s own result, reading meaning into it or giving advice counts toward being key. Describing a method counts against.</li>
-            <li><strong>A figure or term from the title.</strong> A claim that repeats one counts toward being key.</li>
             <li><strong>How often it is said.</strong> Saying the same thing again only breaks ties.</li>
           </ul>
           <p>
-            A claim said several ways counts once: it takes the best evidence any of its wordings cites, and the
-            firmest wording any of them uses. When fewer than three claims score high enough, the next in line
-            make up three, and the brief says so. A document with fewer than three claims has no argument to read.
-            The brief gives the reason for each key claim in words.
+            A sentence that only describes a method is never a key claim: a brief does not judge methods. When
+            fewer than three claims score high enough, the next in line make up three, and the brief says so. A
+            document with fewer than three claims has no argument to read, and no count either. The brief gives
+            the reason for each key claim in words.
           </p>
           <p>
-            A key claim <strong>holds</strong> as any claim does: it is stated no more firmly than its evidence
-            allows, and it claims no more cause, or firmer advice, than the study behind it supports. Advice is held
-            to the second test only. The brief counts the key claims that hold (“3 of 8 key claims hold”) and
-            names the weakest of them, the one stated furthest beyond its evidence, so a reader knows where to
-            look first.
-          </p>
-          <p>
-            Advice in a document that reports no study of its own, and cites no source for it, neither holds nor
-            fails. There is no study for it to go beyond, and nothing behind it either. The brief counts it on its
-            own (“2 more recommend action, citing nothing, in a document that reports no study of its own”), and the count of key claims
-            that hold is out of the ones that can hold or fail.
+            A key claim holds as any claim does. Under the count, the brief says how many of the key claims hold
+            (“2 of its 3 key claims hold”) and names the weakest of them, the one stated furthest beyond its
+            evidence, so a reader knows where to look first.
           </p>
           <p id={ANCHORS.background}>
-            The <strong>background</strong> is every other claim. The brief gives the share of them that do not
-            hold, as context: it shows how a document writes, not how strong its case is. Advice with no study and
-            no source is counted on its own here too.
+            Advice in a document that reports no study of its own, and cites no source for it, neither holds nor
+            fails. There is no study for it to go beyond, and nothing behind it either. The brief leaves it out of
+            the count and says so (“Not counted: 12 claims recommend action, citing nothing, in a document that reports
+            no study of its own”).
           </p>
           <p className="eh-note">
-            The brief shows no single score. The 0–10 score below is how the reports already on The List were
-            read, and it stays there until they are read again under the argument. Every rule in this section is
-            provisional, and none has yet been checked against people’s own picks of a document’s key claims.
+            The 0–10 score below is how the reports already on The List were read, and it stays there until they
+            are read again. Every rule in this section is provisional, and none has yet been checked against
+            people’s own picks of a document’s key claims.
           </p>
 
           <h2 id="score">From flags to a score</h2>

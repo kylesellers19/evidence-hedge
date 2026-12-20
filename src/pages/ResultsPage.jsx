@@ -12,7 +12,7 @@ import RubricProvenance from '../components/results/RubricProvenance.jsx'
 import VerdictMark from '../components/results/VerdictMark.jsx'
 import AddToList from '../components/results/AddToList.jsx'
 import EvidenceSection from '../components/results/EvidenceSection.jsx'
-import { briefTop, statsLabels, levelParts, backgroundParts, adviceText, METHOD, ANCHORS, standardAnchor } from '../components/results/briefTop.js'
+import { briefTop, statsLabels, levelParts, notCountedParts, adviceClaims, METHOD, ANCHORS, standardAnchor } from '../components/results/briefTop.js'
 
 // The one-page evidence brief — a standalone editorial report, three layers
 // top to bottom, serving three readers at once (with how it was judged — the
@@ -34,7 +34,7 @@ export default function ResultsPage() {
   // Every string at the top of the brief, from the confirmed rubric (briefTop.js).
   const top = briefTop(result, rubric)
   const st = top.stats
-  const bg = backgroundParts(result)
+  const notCounted = notCountedParts(result)
   const L = statsLabels(st)
   const lv = levelParts(st)
   const toMethod = (anchor) => `${METHOD}#${anchor}`
@@ -56,7 +56,7 @@ export default function ResultsPage() {
 
       {/* ── Verdict mark — the top layer: the quality-encoding sphere ────── */}
       {top.verdictBox && (
-        <VerdictMark argument={result.argument} box={top.verdictBox} rubricId={standard.id} />
+        <VerdictMark whole={result.argument?.eligible ? result.whole : null} box={top.verdictBox} rubricId={standard.id} />
       )}
 
       {/* ── Kicker, then the title block: what it was read as and the standard
@@ -113,12 +113,9 @@ export default function ResultsPage() {
             {st.twoFlags > 0 && <> ({st.twoFlags} {st.twoFlags === 1 ? 'claim has' : 'claims have'} two flags)</>}.
           </p>
         )}
-        {bg && (
+        {notCounted && (
           <p className="eh-stats-note">
-            <Link to={toMethod(ANCHORS.background)}>Context</Link>, not part of the argument:{' '}
-            {bg.claims > 0 && <>{bg.notClear} of the {bg.claims} other{' '}
-              {bg.claims === 1 ? 'claim' : 'claims'} ({bg.pct}%) {bg.notClear === 1 ? 'does' : 'do'} not hold.</>}
-            {bg.advice > 0 && (bg.claims > 0 ? <> {adviceText(bg.advice)}</> : <>the other {bg.advice === 1 ? 'claim' : `${bg.advice} claims`} {adviceText(bg.advice, false).replace(/^\d+ /, '')}</>)}
+            <Link to={toMethod(ANCHORS.background)}>Not counted</Link>: {adviceClaims(notCounted.advice)}
           </p>
         )}
       </div>

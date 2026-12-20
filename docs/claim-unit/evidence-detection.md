@@ -10,7 +10,7 @@ Dec. 20, 2026. Branch `evidence-detection`, off `claim-unit` at fde80ab. Nothing
 - **The detection fixes barely move the measures** (Part 3, five commits). Across the bundle, the argument +0.011, the background −0.001, the old score −0.001, all within noise. P16 is not resolved. The largest fix, unread superscripts, gives the reports citations they had and narrows the old score's gap.
 - **Salience by position alone** (Part 4) raises the argument to 0.669 once method sentences are kept out of it, and finds the authors' summary at least as well as before.
 - **The background still beats the argument**, by 0.29 after Part 3 (P17 supported); at the end, 0.926 against 0.669.
-- **Recommendation** (Part 5): lead with a whole-document rate of claims that hold, the argument underneath as the explanation, structure described and not scored. Before the argument ranks anyone, someone has to read whether the sort is right: it moves 27.8% of shares.
+- **Recommendation** (Part 5): lead with a whole-document rate of claims that hold, the argument underneath as the explanation, structure described and not scored. Kyle chose all claims over the background, and the brief now leads with it. Before the argument ranks anyone, someone has to read whether the sort is right: it moves 27.8% of shares.
 
 ## The instrument
 
@@ -383,6 +383,17 @@ Structure correlates with the background at −0.41 [−0.45, −0.37] pooled, a
 
 Nothing in the brief changed for this recommendation. Part 2's advice line is the only brief change in the run, and Part 4 changed which claims the argument box names.
 
+### Kyle's decision (Dec. 20): all claims
+
+Kyle chose all claims. The brief now leads with them:
+- **Engine.** `wholeOf` (`argument.js`) gives `result.whole`: held, of, adviceNoStudy, value. It is set only when there is an argument (three claims or more), the same rule the mark and the count had.
+- **Lead box.** The box under the mark reads "41 of 96 claims hold". The argument is the line beneath it ("2 of its 3 key claims hold.") with the weakest key claim named. The mark's size, color and coherence follow the all-claims share.
+- **Context line.** It is gone: all claims include the context claims. Advice with no study, which the count leaves out, gets its own line ("Not counted: 12 claims recommend action, citing nothing, in a document that reports no study of its own.").
+- **Method page.** The section is renamed "How much of it holds, and the argument". It no longer lists claim function and the title term among salience's signals; Part 4 removed both and had left the page behind. It also says method sentences are never key claims.
+- **The List and Compare firms are unchanged.** Part G is held, so The List still shows the 0–10 score.
+
+One thing is left for Kyle. The headline above the stats still counts sentences ("34 of 53 claims say more than their evidence shows"), while the lead box now counts claims ("10 of 40 claims hold"). Both say "claims" and give different totals, because a claim stated several times is one claim and one sentence each time, and advice is left out of the box. The headline belongs to the severity work and was outside this run.
+
 ## What needs a person reading, and when
 
 Every reading in this run is either a separation between genres or a consequence: what moves when a rule changes. None says whether a judgment is right. These questions cannot be answered from the corpus by any automated reading tried here.
@@ -428,6 +439,7 @@ Decisions taken in this run, in order. Each is provisional.
 8. Narrative reviews have no in-document route. Their evidence is the sources they cite, and their interpretations rarely cite in the sentence. The argument separates nothing among them.
 9. Structure is a measurement script, not part of `analyze`, and it depends on salience.
 10. The title term was removed with function weights in one commit, so it has no reading of its own.
+11. Position-only salience takes up page furniture that extraction leaves in a document's opening. On gba-news-2015 a newsletter sign-up line ("…in your inbox.") became a key claim after Part 4, and it is now the brief's weakest key claim; before, the weakest held. The fix belongs to the reader's site-chrome filter, not to salience.
 
 ## Ratification table
 

@@ -34,7 +34,7 @@ import { severityOf, levelCounts, bySeverity } from './severity.js'
 import { sortSentence, sortCounts } from './claims/sort.js'
 import { identifyClaims, IDENTITY, IDENTITY_CONFIG } from './claims/identity.js'
 import { rankClaims, salienceView } from './claims/salience.js'
-import { claimEvidence, consistencyOf, argumentOf, backgroundOf } from './claims/argument.js'
+import { claimEvidence, consistencyOf, argumentOf, backgroundOf, wholeOf } from './claims/argument.js'
 
 /** @typedef {import('./types.js').RubricConfig} RubricConfig */
 /** @typedef {import('./types.js').AnalysisResult} AnalysisResult */
@@ -250,6 +250,8 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
   const claimEv = claimEvidence(identity.units, claims, { tolerance: rubric.tolerance, posture: judgePosture, gate: !!gate, noStudy })
   const argument = { ...argumentOf(salience, claimEv), ceilings: rubric.tolerance.ceilings[judgePosture] ?? rubric.tolerance.ceilings.default, consistency: consistencyOf(identity.units, claims, claimEv) }
   const background = backgroundOf(salience, claimEv)
+  // The brief's lead: every claim that holds (Kyle, Dec. 20), when there is an argument to read.
+  const whole = argument.eligible ? wholeOf(salience, claimEv) : null
 
   // ── Severity: how much each overstatement matters (severity.js) ───────────
   // Read-only: nothing below that counts flags or scores reads it.
@@ -313,6 +315,7 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
     salience: { config: salience.config, version: salience.version, ranked: salience.ranked, sections: salience.sections, counts: salience.counts },
     argument,
     background,
+    whole,
     profile,
     patterns,
     signals,

@@ -11,9 +11,10 @@
 //      every gold-corpus document and Fixture C, and on every row of the latest
 //      corpus-audit ledger that records the new top (checks/data/audit/, when
 //      present; it is gitignored).
-//   2. The verdict mark shows the argument (claim-unit Part F), never a 0–10
-//      score, and links it to /method#argument, rendered to markup for every
-//      share of key claims that hold and for a document with no argument.
+//   2. The verdict mark leads with the share of all claims that hold (Kyle,
+//      Dec. 20, 2026), the argument underneath, never a 0–10 score, and links
+//      it to /method#argument, rendered to markup for every share of key
+//      claims that hold and for a document with no argument.
 //      Every score The List and the add-to-list panel still print links to
 //      /method#score-N for its N, read from source (until Part G).
 //   3. Every anchor a brief links to exists on the Method page, rendered to
@@ -133,21 +134,23 @@ const { renderMark, renderMethod } = await bundle(`
   import VerdictMark from './src/components/results/VerdictMark.jsx'
   import MethodPage from './src/pages/MethodPage.jsx'
   const wrap = (el) => renderToStaticMarkup(React.createElement(MemoryRouter, null, el))
-  export const renderMark = (argument, box) => wrap(React.createElement(VerdictMark, { argument, box, rubricId: 'corporate' }))
+  export const renderMark = (whole, box) => wrap(React.createElement(VerdictMark, { whole, box, rubricId: 'corporate' }))
   export const renderMethod = () => wrap(React.createElement(MethodPage))
 `, 'render')
 
-// ── 2. the verdict mark shows the argument and links it ─────────────────────
+// ── 2. the verdict mark leads with all claims, the argument underneath ──────
 const markBad = []
 for (let n = 3; n <= 12; n++) for (let k = 0; k <= n; k++) {
   const argument = { eligible: true, share: { supported: k, of: n, value: k / n }, weakest: { k: 0, rank: 1, steps: k === n ? 0 : 1 } }
-  const box = argumentBox({ argument, claims: [{ k: 0, text: 'A claim.' }] })
-  const html = renderMark(argument, box)
-  if (!html.includes('href="/method#argument"') || !html.includes(`${k} of ${n} key claims hold`) || /\/ 10|method#score-/.test(html)) markBad.push(`${k}/${n}`)
+  const whole = { held: k + 7, of: n + 20, adviceNoStudy: 0, value: (k + 7) / (n + 20) }
+  const box = argumentBox({ argument, whole, claims: [{ k: 0, text: 'A claim.' }] })
+  const html = renderMark(whole, box)
+  const keyLine = k === n ? `All ${n} of its key claims hold.` : k === 0 ? `None of its ${n} key claims holds.` : `${k} of its ${n} key claims ${k === 1 ? 'holds' : 'hold'}.`
+  if (!html.includes('href="/method#argument"') || !html.includes(`${k + 7} of ${n + 20} claims hold`) || !html.includes(keyLine) || /\/ 10|method#score-/.test(html)) markBad.push(`${k}/${n}`)
 }
-log('the verdict mark shows "k of n key claims hold" for every share, links it to /method#argument, and shows no score', markBad.length === 0, markBad.slice(0, 5).join(', '))
+log('the verdict mark shows "h of m claims hold" with the key claims underneath, for every share, links it to /method#argument, and shows no score', markBad.length === 0, markBad.slice(0, 5).join(', '))
 const none = { eligible: false, keyClaims: [] }
-const unscored = renderMark(none, argumentBox({ argument: none, claims: [] }))
+const unscored = renderMark(null, argumentBox({ argument: none, claims: [] }))
 log('no argument: says so, links to /method#argument, shows no score', unscored.includes('No argument') && unscored.includes('href="/method#argument"') && !/method#score-|\/ 10/.test(unscored))
 
 // The List and the add-to-list panel: every place a score is printed links.

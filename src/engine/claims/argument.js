@@ -148,6 +148,22 @@ export function argumentOf(salience, evidence) {
 }
 
 /** The background: how the claims outside the argument fare. Context, not a verdict. */
+/**
+ * Every claim, key and context together: the share that holds (Kyle, Dec. 20,
+ * 2026: the brief leads with it, the argument underneath as the explanation;
+ * evidence-detection Part 5). Advice with no study is counted apart, in
+ * neither the claims that hold nor those that can. Read with the argument's
+ * eligibility: a claim set under the floor has no reading.
+ * @returns {{ held:number, of:number, adviceNoStudy:number, value:?number }}
+ */
+export function wholeOf(salience, evidence) {
+  const all = salience.ranked.map((r) => evidence.get(r.id))
+  const advice = all.filter((c) => c.outcome === 'advice-no-study').length
+  const held = all.filter((c) => c.outcome === 'holds').length
+  const of = all.length - advice
+  return { held, of, adviceNoStudy: advice, value: of ? held / of : null }
+}
+
 export function backgroundOf(salience, evidence) {
   const rest = salience.ranked.filter((r) => !r.key).map((r) => evidence.get(r.id))
   const advice = rest.filter((c) => c.outcome === 'advice-no-study').length

@@ -145,52 +145,55 @@ export function scoreText(result) {
 }
 
 /**
- * The argument (claim-unit Part F): how many key claims hold, with the weakest
- * key claim named. Replaces the 0–10 score on the brief. PROVISIONAL — not
- * ratified (templates).
+ * The lead (Kyle, Dec. 20, 2026; evidence-detection Part 5): how many of the
+ * document's claims hold, key and context together. The argument sits
+ * underneath as the explanation: how many of the key claims hold, and the
+ * weakest of them named. PROVISIONAL — not ratified (templates).
  */
 // Advice with no study and no source, counted on its own (evidence-detection
-// Part 2). PROVISIONAL — not ratified (template).
-export const adviceText = (n, more = true) => `${n}${more ? ' more' : ''} ${n === 1 ? 'recommends' : 'recommend'} action, citing nothing, in a document that reports no study of its own.`
+// Part 2): "4 claims recommend action, …". PROVISIONAL — not ratified (template).
+export const adviceClaims = (n) => `${n} ${n === 1 ? 'claim recommends' : 'claims recommend'} action, citing nothing, in a document that reports no study of its own.`
+
+// The argument, as one sentence under the lead.
+function argumentLine(share) {
+  const { supported: s, of: n, adviceNoStudy: adv = 0 } = share
+  if (n === 0) return `Its ${adv === 1 ? 'key claim recommends' : `${adv} key claims recommend`} action, citing nothing, and the document reports no study of its own.`
+  if (n === 1) return `Its one key claim ${s ? 'holds' : 'does not hold'}.`
+  if (s === n) return n === 2 ? 'Both of its key claims hold.' : `All ${n} of its key claims hold.`
+  if (s === 0) return n === 2 ? 'Neither of its key claims holds.' : `None of its ${n} key claims holds.`
+  return `${s} of its ${n} key claims ${s === 1 ? 'holds' : 'hold'}.`
+}
 
 export function argumentBox(result) {
   const a = result.argument
   if (!a) return null
-  if (!a.eligible) return { score: 'No argument', summary: 'The document makes fewer than three claims, too few to read an argument from.', weakest: null, href: `${METHOD}#${ANCHORS.argument}` }
-  const { supported: s, of: n, adviceNoStudy: adv = 0 } = a.share
-  if (n === 0) {
-    return {
-      score: `${adv} of ${adv} key claims are advice`,
-      summary: 'Each recommends action, citing nothing, and the document reports no study of its own.',
-      weakest: null,
-      href: `${METHOD}#${ANCHORS.argument}`,
-    }
+  const href = `${METHOD}#${ANCHORS.argument}`
+  if (!a.eligible) return { score: 'No argument', summary: 'The document makes fewer than three claims, too few to read an argument from.', weakest: null, href }
+  const w = result.whole
+  if (!w || w.of === 0) {
+    return { score: 'Only advice', summary: 'Every claim recommends action, citing nothing, and the document reports no study of its own.', weakest: null, href }
   }
-  const weakest = s < n && a.weakest ? result.claims.find((c) => c.k === a.weakest.k) : null
-  const summary = s === n ? `${adv ? (n === 1 ? 'It is' : 'Each is') : 'Each key claim is'} stated no more strongly than its evidence supports.`
-    : s === 0 ? 'No key claim is stated within what its evidence supports.'
-      : `${s} of the ${n} key claims ${s === 1 ? 'is' : 'are'} stated within what ${s === 1 ? 'its' : 'their'} evidence supports.`
+  const weakest = a.share.of > a.share.supported && a.weakest ? result.claims.find((c) => c.k === a.weakest.k) : null
   return {
-    score: `${s} of ${n} key claims hold`,
-    summary: adv ? `${summary} ${adviceText(adv)}` : summary,
+    score: `${w.held} of ${w.of} claims hold`,
+    summary: argumentLine(a.share),
     weakest: weakest ? weakest.text : null,
-    href: `${METHOD}#${ANCHORS.argument}`,
+    href,
   }
 }
 
-/** The background: the claims outside the argument, as context. PROVISIONAL — not ratified (template). */
-export function backgroundParts(result) {
-  const b = result.background
-  const advice = b?.adviceNoStudy || 0
-  if (!b || !result.argument?.eligible || !(b.claims + advice)) return null
-  return { notClear: b.notClear, claims: b.claims, pct: b.claims ? Math.round((100 * b.notClear) / b.claims) : null, advice }
+/**
+ * Claims the lead leaves out: advice with no study and no source, which
+ * neither holds nor fails. PROVISIONAL — not ratified (template).
+ */
+export function notCountedParts(result) {
+  const n = result.argument?.eligible ? result.whole?.adviceNoStudy || 0 : 0
+  return n && result.whole.of ? { advice: n } : null
 }
-export function backgroundText(result) {
-  const p = backgroundParts(result)
+export function notCountedText(result) {
+  const p = notCountedParts(result)
   if (!p) return null
-  const held = p.claims ? `${p.notClear} of the ${p.claims} other ${plural(p.claims, 'claim', 'claims')} (${p.pct}%) ${plural(p.notClear, 'does', 'do')} not hold.` : null
-  const advice = p.advice ? (held ? ` ${adviceText(p.advice)}` : `the other ${p.advice === 1 ? 'claim' : `${p.advice} claims`} ${adviceText(p.advice, false).replace(/^\d+ /, '')}`) : ''
-  return `Context, not part of the argument: ${held || ''}${advice}`
+  return `Not counted: ${adviceClaims(p.advice)}`
 }
 
 /** Every string at the top of the brief, as the page shows it. */
@@ -204,12 +207,13 @@ export function briefTop(result, rubric) {
     heldTo: reading.heldTo,
     headline: result.summary.verdict,
     dek: s?.genreNote || null,
-    // The argument replaces the 0–10 score (claim-unit Part F); the score stays
-    // in the result, unread here, for The List's write path until Part G.
+    // The share of all claims that hold leads, the argument underneath (Kyle,
+    // Dec. 20); the 0–10 score stays in the result, unread here, for The
+    // List's write path until Part G.
     verdictBox: argumentBox(result),
     stats: st,
     levels: levelsText(st),
     breakdown: breakdownText(st),
-    scoreLine: backgroundText(result),
+    scoreLine: notCountedText(result),
   }
 }

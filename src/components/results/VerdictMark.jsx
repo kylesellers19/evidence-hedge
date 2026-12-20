@@ -5,10 +5,11 @@ import { accentFor } from '../../rubrics/accents.js'
 
 // The verdict mark — the landing sphere carried onto the results page as the
 // product's visual throughline. Its SIZE and COLOR INTENSITY (+ coherence)
-// encode how much of the document's argument holds (the share of its key
-// claims that hold, claim-unit Part F; it encoded the 0–10 score before),
-// annotated with a technical-drawing bracket, leader line, and a text box
-// carrying the argument: the count, and the weakest key claim named.
+// encode how much of the document holds: the share of all its claims that
+// hold (Kyle, Dec. 20, 2026; before, the share of its key claims, and before
+// that the 0–10 score), annotated with a technical-drawing bracket, leader
+// line, and a text box carrying the count, the argument underneath, and the
+// weakest key claim named.
 //
 // PROVISIONAL visual constants — surface in the completion report.
 const SIZE_MIN = 96
@@ -35,8 +36,8 @@ const markCoherence = (share) => share                                 // none �
 // and neither gathered nor scattered.
 const UNSCORED_COHERENCE = 0.5
 
-export default function VerdictMark({ argument, box, rubricId }) {
-  const s = argument?.eligible ? argument.share.value : null
+export default function VerdictMark({ whole, box, rubricId }) {
+  const s = whole?.value ?? null
   const scored = s != null
   const size = Math.round(scored ? markSize(s) : SIZE_MIN)
   const hue = accentFor(rubricId)
@@ -46,7 +47,7 @@ export default function VerdictMark({ argument, box, rubricId }) {
   const lift = Math.round(size * bracketLift(drawn))
 
   return (
-    <section className="flex flex-col items-center text-center mb-10" aria-label="The argument">
+    <section className="flex flex-col items-center text-center mb-10" aria-label="How much of it holds">
       <ParticleMark
         size={size}
         hue={hue}
@@ -82,7 +83,7 @@ export default function VerdictMark({ argument, box, rubricId }) {
         style={{ maxWidth: 320 }}
       >
         <div className="font-serif font-bold text-2xl text-gray-900 leading-tight tabular-nums">
-          {/* The count links to how the argument is read (Method, "The argument and the background"). */}
+          {/* The count links to how claims and the argument are read (Method). */}
           <Link className="eh-score-link" to={box.href}>{box.score}</Link>
         </div>
         <p className="font-sans text-[13px] text-muted leading-snug mt-2">

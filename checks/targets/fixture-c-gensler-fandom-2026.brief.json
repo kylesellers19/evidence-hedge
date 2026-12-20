@@ -1,7 +1,7 @@
 {
   "fixture": "fixture-c-gensler-fandom-2026",
   "recorded": "2026-12-20",
-  "engine_commit": "337f48b-dirty",
+  "engine_commit": "cbe96ee-dirty",
   "source": "The brief Kyle pasted on 2026-11-08 from the app at build e3fc8a7 (src unchanged since dc34856), recorded with --write and checked against the paste field by field: header, counts, judgment, profile, the 5 signals, the 3 patterns and their 8 example lines, the distribution and the 21 provenance entries.",
   "brief": {
     "header": {
@@ -12,6 +12,7 @@
       "score": "Two steps past",
       "scoreHref": "/method#gap",
       "verdictBox": "The median key claim stays within its evidence. 119 of 321 claims stay within what their evidence shows.",
+      "leftOut": null,
       "weakestKeyClaim": null
     },
     "verdict": "202 of 321 claims say more than their evidence shows, 1 of them seriously.",

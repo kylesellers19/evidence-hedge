@@ -37,7 +37,7 @@ import { routeDocument } from '../src/rubrics/route.js'
 import { judgmentFor } from '../src/rubrics/index.js'
 import { analyze } from '../src/engine/analyze.js'
 import { gapBox } from '../src/engine/gapCopy.js'
-import { briefTop, argumentBox, statsOf, ANCHORS, scoreAnchor, standardAnchor } from '../src/components/results/briefTop.js'
+import { briefTop, argumentBox, gapVerdictBox, statsOf, ANCHORS, scoreAnchor, standardAnchor, EXCLUDED_SHARE_PROMINENCE, excludedShare, notCountedParts } from '../src/components/results/briefTop.js'
 import { RUBRIC_ORDER, getRubric, HYBRIDS } from '../src/rubrics/index.js'
 import { FLAG_ORDER } from '../src/engine/patterns.js'
 import { LEVELS } from '../src/engine/severity.js'
@@ -94,14 +94,20 @@ function scoreFollows(result) {
   return Math.abs(expected - s.score) < 0.051
 }
 
-// The lead box and the "Not counted" line count the row's claims.
+// The lead box and the "Not counted" line count the row's claims. Above
+// EXCLUDED_SHARE_PROMINENCE the box names the advice itself and the line goes.
 function leadFollows(result, top) {
   const st = top.stats, n = result.summary.claimCounts
   // The box leads with the worst gap (gap-score Part E); the share of claims
   // that hold stays in it as a description, counting the row's claims.
   const g = gapBox(result.gap, result.argument.eligible ? result.whole : null)
   const box = top.verdictBox.score === g.score && (!result.argument.eligible || st.claims === 0 || top.verdictBox.summary.includes(`${st.claims - st.flagged} of ${st.claims} ${st.claims === 1 ? 'claim stays' : 'claims stay'} within what their evidence shows`))
-  const advice = n.adviceNoStudy && st.claims ? top.scoreLine === `Not counted: ${n.adviceNoStudy} ${n.adviceNoStudy === 1 ? 'claim recommends' : 'claims recommend'} action, citing nothing, in a document that reports no study of its own.` : top.scoreLine === null
+  const inBox = !!(result.argument.eligible && st.claims && n.adviceNoStudy && n.adviceNoStudy / (st.claims + n.adviceNoStudy) > EXCLUDED_SHARE_PROMINENCE)
+  const advice = inBox
+    ? top.scoreLine === null && top.verdictBox.leftOut?.rest === `${n.adviceNoStudy} of its ${st.claims + n.adviceNoStudy} claims, which recommend action, citing nothing, in a document that reports no study of its own.`
+    : n.adviceNoStudy && st.claims
+      ? top.scoreLine === `Not counted: ${n.adviceNoStudy} ${n.adviceNoStudy === 1 ? 'claim recommends' : 'claims recommend'} action, citing nothing, in a document that reports no study of its own.` && !top.verdictBox?.leftOut
+      : top.scoreLine === null && !top.verdictBox?.leftOut
   return box && advice
 }
 
@@ -171,6 +177,30 @@ for (let n = 3; n <= 12; n++) for (let k = 0; k <= n; k++) {
   if (!html.includes('href="/method#argument"') || !html.includes(`${k + 7} of ${n + 20} claims hold`) || !html.includes(keyLine) || /\/ 10|method#score-/.test(html)) markBad.push(`${k}/${n}`)
 }
 log('the verdict mark shows "h of m claims hold" with the key claims underneath, for every share, links it to /method#argument, and shows no score', markBad.length === 0, markBad.slice(0, 5).join(', '))
+// Above EXCLUDED_SHARE_PROMINENCE the box names the advice its count leaves
+// out, links it to /method#background, and the line under the row goes.
+{
+  const argument = { eligible: true, share: { supported: 1, of: 3, value: 1 / 3 }, weakest: { k: 0, rank: 1, steps: 1 } }
+  const at = (advice, claims) => {
+    const r = { argument, whole: { held: 5, of: claims, adviceNoStudy: advice, value: 5 / claims }, claims: [{ k: 0, text: 'A claim.' }],
+      summary: { claimCounts: { claims, adviceNoStudy: advice } } }
+    return { r, box: argumentBox(r), share: excludedShare(r).share }
+  }
+  const above = at(30, 40), edge = at(10, 40), below = at(4, 35)
+  const html = renderMark(above.r.whole, above.box)
+  log(`above ${EXCLUDED_SHARE_PROMINENCE} (30 of 70 left out) the box says so, links it, and the line under the row goes`,
+    above.share > EXCLUDED_SHARE_PROMINENCE && html.includes('href="/method#background"') && html.includes('30 of its 70 claims, which recommend action') && notCountedParts(above.r) === null)
+  log(`at ${EXCLUDED_SHARE_PROMINENCE} exactly (10 of 50) and below (4 of 39) the box does not, and the line stays`,
+    edge.share === EXCLUDED_SHARE_PROMINENCE && !edge.box.leftOut && !below.box.leftOut && notCountedParts(below.r)?.advice === 4 && notCountedParts(edge.r)?.advice === 10)
+  // The gap box (gap-score): the share sits in its description, so the line
+  // follows the description, and the same threshold decides it.
+  const gap = { status: 'scored', why: null, median: 1, worst: { gap: 2, max: 4, axis: 'claim', canonical: 0 } }
+  const g = (r) => gapVerdictBox({ ...r, gap })
+  const gHtml = renderMark(above.r.whole, g(above.r))
+  const order = gHtml.indexOf('5 of 40 claims stay within') < gHtml.indexOf('30 of its 70 claims, which recommend action')
+  log(`the gap box carries the same line under its description above ${EXCLUDED_SHARE_PROMINENCE}, and not at or below it`,
+    !!g(above.r).leftOut && order && gHtml.includes('href="/method#background"') && !g(edge.r).leftOut && !g(below.r).leftOut)
+}
 const none = { eligible: false, keyClaims: [] }
 const unscored = renderMark(null, argumentBox({ argument: none, claims: [] }))
 log('no argument: says so, links to /method#argument, shows no score', unscored.includes('No argument') && unscored.includes('href="/method#argument"') && !/method#score-|\/ 10/.test(unscored))

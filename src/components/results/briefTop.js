@@ -193,8 +193,11 @@ export function argumentBox(result) {
     return { score: 'Only advice', summary: 'Every claim recommends action, citing nothing, and the document reports no study of its own.', weakest: null, href }
   }
   const weakest = a.share.of > a.share.supported && a.weakest ? result.claims.find((c) => c.k === a.weakest.k) : null
+  const x = boxCarriesLeftOut(result) ? excludedShare(result) : null
   return {
     score: `${w.held} of ${w.of} claims hold`,
+    // Above EXCLUDED_SHARE_PROMINENCE the box says what its count leaves out.
+    leftOut: x ? { lead: 'Not counted', rest: leftOutRest(x.advice, x.total) } : null,
     summary: argumentLine(a.share),
     weakest: weakest ? weakest.text : null,
     href,
@@ -202,11 +205,43 @@ export function argumentBox(result) {
 }
 
 /**
+ * When the box must say what its count leaves out (brief-headline Part C).
+ * Advice with no study is left out of the count; above this share of the
+ * claims the box could count (those it counts and that advice), the box names
+ * it itself instead of leaving it to a line under the stats row, so a count of
+ * part of the document is not read as the whole of it. Set against the
+ * ed-lead ledger (1,850 reports with an argument): 0.20 sits near its 94th
+ * percentile, 118 reports above it; the 150 peer papers have 1.
+ * PROVISIONAL — not ratified.
+ */
+export const EXCLUDED_SHARE_PROMINENCE = 0.2
+
+/** Advice with no study, as a share of the claims the box could count. */
+export function excludedShare(result) {
+  const n = result.summary?.claimCounts
+  if (!n) return null
+  const total = n.claims + n.adviceNoStudy
+  return total ? { advice: n.adviceNoStudy, total, share: n.adviceNoStudy / total } : null
+}
+
+/** Whether the box itself names the advice its count leaves out. */
+export function boxCarriesLeftOut(result) {
+  const x = excludedShare(result)
+  return !!(result.argument?.eligible && result.whole?.of && x && x.advice > 0 && x.share > EXCLUDED_SHARE_PROMINENCE)
+}
+
+// The box's line, after "Not counted: ". PROVISIONAL — not ratified (template).
+const leftOutRest = (n, total) => `${n} of its ${total} claims, which recommend action, citing nothing, in a document that reports no study of its own.`
+export const leftOutText = (leftOut) => (leftOut ? `${leftOut.lead}: ${leftOut.rest}` : null)
+
+/**
  * Claims the lead leaves out: advice with no study and no source, which
  * neither holds nor fails. PROVISIONAL — not ratified (template).
  */
 export function notCountedParts(result) {
   const n = result.summary.claimCounts?.adviceNoStudy || 0
+  // When the box names it (EXCLUDED_SHARE_PROMINENCE), it is not said twice.
+  if (boxCarriesLeftOut(result)) return null
   return n && result.summary.claimCounts.claims ? { advice: n } : null
 }
 export function notCountedText(result) {
@@ -226,8 +261,15 @@ export function gapVerdictBox(result) {
   if (!b) return null
   // The furthest claim is quoted under the headline, so the box doesn't repeat it.
   const w = result.gap.worst
+  // Above EXCLUDED_SHARE_PROMINENCE the box says what the share in its
+  // description leaves out (brief-headline Part C, carried in consolidation
+  // Part A). The line follows the description, where the count is, so it is
+  // not read as something the gap leaves out.
+  const x = boxCarriesLeftOut(result) ? excludedShare(result) : null
   return {
     score: b.score, summary: b.summary, weakest: null, href: `${METHOD}#${ANCHORS.gap}`,
+    leftOut: x ? { lead: 'Not counted', rest: leftOutRest(x.advice, x.total) } : null,
+    leftOutAfter: true,
     ariaLabel: 'How far its claims go past their evidence',
     // The mark's value: how close the furthest key claim stays, 1 less its gap
     // over its scale's largest; none when the gap can't be read.

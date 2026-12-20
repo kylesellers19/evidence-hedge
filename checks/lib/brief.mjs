@@ -17,7 +17,7 @@ import { PATTERN_META } from '../../src/engine/patterns.js'
 import { GENRE_LABELS, PROVENANCE_LABELS, roleText } from '../../src/components/genre/labels.js'
 import { textHash } from './units.mjs'
 import { buildEvidenceSection, VERDICTS, LEVEL_LABELS } from '../../src/engine/evidenceSection.js'
-import { briefTop } from '../../src/components/results/briefTop.js'
+import { briefTop, leftOutText } from '../../src/components/results/briefTop.js'
 import { keyClaimLine, distributionOf, stepsWords } from '../../src/engine/gapCopy.js'
 
 // Copied from src/components/results/DocumentProfile.jsx (not exported there).
@@ -69,6 +69,8 @@ export function briefOf(run) {
       score: top.verdictBox?.score ?? null,
       scoreHref: top.verdictBox?.href ?? null,
       verdictBox: top.verdictBox?.summary ?? null,
+      // Above EXCLUDED_SHARE_PROMINENCE the box names the advice its count leaves out.
+      leftOut: leftOutText(top.verdictBox?.leftOut),
       weakestKeyClaim: top.verdictBox?.weakest ? textHash(top.verdictBox.weakest) : null,
     },
     verdict: summary.verdict,

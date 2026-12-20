@@ -2,6 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import ParticleMark from '../ParticleMark.jsx'
 import { accentFor } from '../../rubrics/accents.js'
+import { METHOD, ANCHORS } from './briefTop.js'
 
 // The verdict mark — the landing sphere carried onto the results page as the
 // product's visual throughline. Its SIZE and COLOR INTENSITY (+ coherence)
@@ -36,6 +37,12 @@ const markCoherence = (share) => share                                 // none �
 // A document with too few claims for an argument: the smallest mark, no hue,
 // and neither gathered nor scattered.
 const UNSCORED_COHERENCE = 0.5
+
+const leftOutLine = (leftOut) => (
+  <p className="font-sans text-[13px] text-gray-900 leading-snug mt-2">
+    <Link className="eh-score-link" to={`${METHOD}#${ANCHORS.background}`}>{leftOut.lead}</Link>: {leftOut.rest}
+  </p>
+)
 
 export default function VerdictMark({ whole, box, rubricId }) {
   const s = whole?.value ?? null
@@ -87,9 +94,13 @@ export default function VerdictMark({ whole, box, rubricId }) {
           {/* The count links to how claims and the argument are read (Method). */}
           <Link className="eh-score-link" to={box.href}>{box.score}</Link>
         </div>
+        {/* Above EXCLUDED_SHARE_PROMINENCE, what the count leaves out (briefTop.js):
+            under the count, or under the description when the count sits there. */}
+        {box.leftOut && !box.leftOutAfter && leftOutLine(box.leftOut)}
         <p className="font-sans text-[13px] text-muted leading-snug mt-2">
           {box.summary}
         </p>
+        {box.leftOut && box.leftOutAfter && leftOutLine(box.leftOut)}
         {box.weakest && (
           <p className="font-sans text-[13px] text-gray-900 leading-snug mt-2 text-left">
             <span className="text-muted">{box.weakestLabel || 'Weakest key claim'}: </span>“{box.weakest}”

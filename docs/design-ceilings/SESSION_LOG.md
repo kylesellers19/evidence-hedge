@@ -16,11 +16,28 @@ A parallel session today built, on branch `gap-score` off cc9b745 (commits 337f4
 
 ## Decisions
 
-(numbered as made)
+- **D1** (above): reuse gap-score's design modules for Parts D and E.
+- **D2. Part A's measures, defined before the run.** For each key claim (a salience key claim, the unit of the argument), over its member statements:
+  - *support attached*: any member statement's rung is above the rubric ladder's bottom rung (rank 0, "unsourced"), which is what severity's steps are counted from. Reported beside it: any link at all (evidence status not `unlinked`).
+  - *by how*: the link bases on any member (marker, hyperlink, footnote, caption, speaker, proximity, section-scope), with `own-study` meaning an own-study link target or an in-document rung (own result, or a reading tied to the study). A claim can have several; each basis's share is reported, and a primary basis by the order own-study, marker, footnote, hyperlink, caption, speaker, proximity.
+  - *numeral markers* on an unsupported key claim, by form: Unicode superscripts (what PDF ingest makes of a raised glyph), bracketed `[12]`, parenthesized `(12)`, and a 1–3 digit number glued to the end of a word or a stop (`buildings.12`), the form a superscript takes when ingest misses the rise.
+  - *a matching entry*: for each numeral, (a) the engine's parsed reference list has a numbered entry with that number; (b) generously, the document text after its last reference-list heading (References, Bibliography, Works cited, Literature cited, Notes, Endnotes) has a line or a run starting with that number. (b) can over-count; it is the generous reading in the linker's favour.
+  - Firm reports are the AEC corpus (documents with an argument); papers are the 150 peer papers.
+  - Intervals: Wilson 95% for shares; the paper–report difference by a document-level bootstrap (2,000 resamples, seed 20261220), since a document's key claims are not independent.
+- **D3. Part A's decision rule, fixed before the run.** The linker is the cause when both hold:
+  1. papers' key claims have no support attached more often than firm reports' by at least 10 percentage points, with the bootstrap interval of the difference above zero; and
+  2. papers' unsupported key claims carrying a numeral marker with a matching entry (reading b) are at least half of the excess, the difference times papers' key claims. That is: counting them as supported would close at least half the gap.
+  Otherwise the linker is not the cause, and the session continues through F and G. Severity's own legs are read beside it (D4) but do not enter the rule.
+- **D4. The severity finding read directly.** For each document's serious failing claims (the same roll-up as brief-headline), which leg made it large: steps of tier over the rung's ceiling, the design overreach distance, or a causal claim citing nothing; and whether the claim had support attached and a matchable numeral marker.
 
 ## Runs
 
-(predictions before each run, readings after)
+### Run dc-A (Part A), predictions written before it
+
+- **A-P1.** Papers' key claims have no support attached *less* often than firm reports', or within 5 points: a paper's key claims are mostly its own results and readings, which reach the in-document rung without a citation. The linker is not the cause by D3.
+- **A-P2.** Fewer than 20% of papers' unsupported key claims carry a numeral marker with a matching entry.
+- **A-P3.** Papers' serious claims are made serious mostly by the design overreach leg or a causal claim citing nothing, not by steps over an unsourced rung.
+- **A-P4.** The engine resolves numbered markers on most papers that have a numbered list: more than half of papers' marker links are resolved to an entry.
 
 ## Where I am
 

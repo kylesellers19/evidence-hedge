@@ -25,12 +25,12 @@ Halt a part, never the session; sweep a constant where a signal exists, else the
 ## Where I am
 
 - [x] A0 evidence union for every claim: invariant held (below)
-- [~] A clustering: sweep done, recall below 0.90 (case 3); stability running
-- [ ] B prevalence
-- [ ] C citation rate
-- [ ] D map
-- [ ] F restricted comparison
-- [ ] completion report
+- [x] A clustering: recall below 0.90 (case 3), CLUSTER_DISTANCE 0.48; 1,933 of 17,954 clusters kept
+- [x] B prevalence (stamped NOT INTERPRETABLE)
+- [x] C citation rate (stamped)
+- [x] D map (stamped)
+- [x] F restricted comparison (stamped; underpowered; no cluster has 10 documents on each side)
+- [x] completion report: `docs/given-claims/COMPLETION_REPORT.md`
 
 ## Decisions
 
@@ -51,7 +51,7 @@ Halt a part, never the session; sweep a constant where a signal exists, else the
 - **Only claims sorted `claim` are clustered** (358,929 ledger claims, 334,267 distinct texts). Prescriptive claims are exempt from the evidence ceiling (claim-unit Gate 1), so their citation rate means something else; they are out of Phase 1. Alternative: cluster both sorts and split at report time.
 - **A point is a distinct canonical text**, not a claim. Identical texts embed identically and would always share a cluster; as separate points, one firm's templated repeats would weigh every average linkage they touch. Members, documents and rates are counted over claims. Alternative: one point per claim.
 - **Exact average linkage over a candidate graph.** Mean cosine distance between clusters is computed from member-vector sums, exact over every member pair; candidate pairs are each text's 40 nearest neighbours within 0.50 (brute force, every pair scored). Checked against SciPy's exact average linkage on synthetic data: merge distances agree to 6e-8, clusters identical (ARI 1.0) at every cut, with the full graph and with 40 neighbours. Alternatives: scikit-learn's connectivity-constrained linkage (averages only the sampled edges, which lets clusters chain, and needs about 30 GB here); exact linkage on the full matrix (334,000² distances, infeasible).
-- **Population.** Primary: ledger plus the 7 announcements (204 texts; needed in the population to test the press pairs). Peer papers form a second population (ledger plus peer) used only for the peer validation set, never for a ledger figure.
+- **Population.** Primary: ledger plus the 7 announcements (204 texts; needed in the population to test the press pairs). Peer papers were planned as a second population (ledger plus peer) for the peer validation set only; in the end they were not clustered (see the sweep section).
 - **Validation sets** (`scripts/given-claims/validation.py`). A pair inside one claim is joined by identity already: counted apart, never a hit. abstract-aec: 100 P14 pairs in AEC documents, 97 matched to gc-A0 claims, 48 testable (36 inside one claim, 13 not both `claim`). press: P14's aligner run between each announcement and its report: 98 pairs, 88 testable (NBBJ 29, AECOM 27, Currie & Brown 16, Sweco 12, Jacobs 6, Mortenson 4 and 4). abstract-peer: 415 matched, 220 testable. neardup (pipeline check): 810 report pairs, 81,769 shared-sentence claim pairs, 81,740 of them with the same canonical text.
 - **Combined recall = abstract-aec and press pooled; abstract-peer is reported apart.** SPICED was trained on science findings, so the peer pairs would likely raise recall on a population that is not the ledger's (rule 4). Alternative: pool all three.
 - **Press recall, two readings** (rule 3): primary, over statement pairs (88); secondary, over the 7 announcements (an announcement counts when at least half its pairs co-cluster).
@@ -96,3 +96,22 @@ Candidate graph: 334,444 points, 5,437,263 edges within 0.50; 299,405 points hav
 - **Where the shortfall comes from** (diagnostic): pair by pair, SPICED puts 8 of the 48 abstract-aec pairs (17%) beyond 0.50 (median distance 0.338); at 0.48 the pairwise ceiling is 0.833 and clustering reaches 0.604, so average linkage loses about 23 points by absorbing the two statements into different clusters. Peer papers' pairs, pairwise only: median 0.314, 0.796 within 0.48 (SPICED's training domain does not help much).
 - **The peer population was not clustered** (a second 30-minute search and linkage). Its pairs are reported pairwise only, as a separate labelled set. Alternative: cluster ledger plus peer and read recall there.
 - **Press, second reading:** all 7 announcements have at least half their pairs joined at 0.48 (7 of 7, Wilson [0.646, 1.0]).
+
+### A: purity and stability (run Dec. 20)
+
+Ten reruns at 0.48: five tie-order seeds (20261221–25) and five document bootstraps; no inversions in any. Of the 17,954 clusters reaching 3 documents: 15,388 fail predicate agreement at 0.60, 2,279 fail stability at 0.70 (1,646 fail both); 16,021 (89.2%) excluded and counted, never merged; **1,933 kept**. Stability quartiles: overall 0.29 / 0.78 / 0.88 / 1.0 / 1.0; over the seeds the median is 1.0, over the bootstraps 0.70 (the resamples, not the tie order, move clusters). Purity median 0.33.
+
+- **Stability measure:** up to 300 member pairs per cluster (seeded), the share still joined in each rerun where both texts are present, averaged over reruns. Alternative: Jaccard of the best-matching cluster (penalises a cluster for growing in a rerun).
+
+### B, C, D, F (run Dec. 20)
+
+All four carry `RECALL BELOW THRESHOLD (0.76) — NOT INTERPRETABLE` in every output file and part.
+
+- **Publisher class, two columns:** primary `class` resolves the engine's 428 unknown rows from source host (295) and collection firm (7) where at least 3 classified rows agree 80%; 126 stay unknown. Secondary `classEngine` keeps the engine's labels. Alternative: engine labels only (claims less about class, but leaves 24% unknown).
+- **Year view:** dates from the ledger's `published` field (1,360 dated; every one `source_unknown`). White papers are dated in 20.2% of rows and leave the year view (their share printed); 1,307 documents remain.
+- **A rate over eleven documents or fewer is not printed as a rate** (counts are). Added by this run; alternative: print every rate.
+- **Part C columns:** reach (share of member claims with any rung through that link class), independent reach, median citations of that class, single-citation-only (exactly one citation of the class and no rung through any other class); resolved and proximity apart; own study, unresolved marker, speaker and keyword-only in their own columns. 100 of 1,933 kept clusters have any resolved reach, 182 any proximity reach, 224 any own-study reach.
+- **Part D:** x = share of the 1,813 documents, y = resolved reach (primary) or proximity reach (secondary). Regions split at the medians; the median citation rate is 0, so citation-high means any member reaches. Spearman ρ, resolved 0.084 [0.038, 0.129], proximity 0.032 [−0.014, 0.078] (Fisher–Fieller; bootstrap intervals beside). Secondary readings: within firm-or-vendor documents only; prevalence counted in firms. None negative.
+- **Single-firm clusters:** 869 of the 1,933 kept clusters draw every document from one firm; all 20 of the most prevalent draw at least 80% from one firm (11 entirely). Prevalence by document mostly ranks firms' repeated text. Reported, not corrected (no rule asks for it); the firm-frequency reading is the secondary.
+- **Part F:** 1,582 firm-or-vendor against 73 nonprofit (126 unknown, 7.07% of the comparison set, under the 10% line). Primary, per cluster with 10 documents a side: 0 of 1,933 clusters qualify, so nothing is compared. Secondary, pooled document-cluster incidences: descriptive only, interval too narrow (incidences within a document are not independent).
+- **Replay:** Parts B–F, the sweep, stability and the diagnostics each rerun byte-identical under a different PYTHONHASHSEED (the first Parts run was not: counter key order followed set order; sorted).

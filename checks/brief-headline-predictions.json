@@ -1,0 +1,35 @@
+{
+  "_comment": "Brief headline change set (Kyle, Dec. 20, 2026), Part D: the page-furniture measure and its threshold, committed before the corpus run. Readings go under 'reading' after the run; the committed text above them is not edited. Base: cc9b745 (tag brief-headline-baseline), Kyle's choice.",
+  "CHROME_LEAK_MAX": {
+    "value": 0.02,
+    "status": "PROVISIONAL — not ratified",
+    "decides": "When main-claim selection is measuring page cleanup instead. If the share of main claims that leak is above it, the salience constants that pick main claims are not offered for ratification in the completion report.",
+    "why": "82% of AEC arguments have exactly three key claims, so 2% of main claims puts furniture among the main claims of roughly one brief in sixteen. Chosen before the run, with no reading of the corpus."
+  },
+  "instrument": {
+    "population": "Every document scripts/sentence-baseline.mjs reads: the AEC corpus (read as PDF uploads), the benchmark corpus (reader pages as links, the rest as uploads or pastes) and, separately, the 150 peer papers. Documents with an argument (salience eligible) only.",
+    "main_claim": "A key claim (salience's key units, result.salience.ranked with key). A key claim leaks when any of its sentences passes either test.",
+    "test_a_pattern_below_threshold": {
+      "meaning": "The sentence matches a site-clutter pattern and was kept because it fell one test short of removal. The filters have no score: each removes a line or sentence only when every test passes. 'Below the removal threshold' is read as exactly one test failing.",
+      "rules": {
+        "reader-chrome-near": "Matches the reader's site-chrome lexicon (chromeLines.js: a whole line or every part in CHROME_LINES, or a CHROME_PHRASES phrase) and fails exactly one of its three other tests: 12 words or fewer, no terminal punctuation, no finite verb.",
+        "nav-near": "Matches the nav lexicon (NAV_CTA) and fails exactly one of the nav-chrome rule's tests: 4 words or fewer, no finite verb, no terminal punctuation, no advice guard.",
+        "cta-guarded": "A call to action (isCallToAction) kept only because the advice guard matched.",
+        "demoted-kept": "A figure caption or a title-case heading (classifyNonClaim: demote) that the likelihood demotion did not remove."
+      }
+    },
+    "test_b_beside_a_removed_span": {
+      "meaning": "The sentence sits immediately beside something a filter removed as page furniture.",
+      "rules": {
+        "sentence-neighbor": "Sentence k-1 or k+1 was dropped by extraction under a furniture rule: nav-chrome, call-to-action, boilerplate, copyright, byline-meta, contents-line, caption, title-line, self-description, affiliation, contributors, correspondence, or low-likelihood:<one of these>. Layout drops (short, label, data-row, signpost, bare low-likelihood, reference-entry) do not count: in PDFs nearly every sentence sits beside one.",
+        "reader-line-neighbor": "Reader pages only: the nearest non-blank raw line above or below the sentence's first line was removed by the reader's site-chrome stripper."
+      }
+    },
+    "rate": "Leaking key claims over all key claims, overall and by document type (the standard or hybrid scenario the document was held to), and separately for the peer papers. Also reported: the share of documents with any leaking key claim, the same tests over every claim (key or not) as a baseline, and the five documents with the highest share of leaking key claims (ties: more key claims leaking, then the id).",
+    "decision": "Above CHROME_LEAK_MAX, the completion report says the main-claim constants partly measure page cleanup and does not offer them for ratification. The tests over-count (a lexicon phrase inside a real sentence, any furniture neighbor) and under-count (furniture whose neighbors are furniture no filter knows, such as a related-articles rail: on gba-news-2015 the third key claim, a rail item, passes neither test). The rate is a screen, not a count of furniture read by a person."
+  },
+  "also_measured_in_the_same_run": {
+    "part_b": "Per document, the three candidate top lines' inputs: the most serious level present, the count at it, the furthest steps, whether breadth drops its number, whether breadth's number equals the box's count of claims that hold (a coincidence, not a restatement), and whether the worst claim is a key claim or itself leaks.",
+    "part_c": "Per document, advice with no study as a share of the claims the box could count, against EXCLUDED_SHARE_PROMINENCE 0.20."
+  }
+}

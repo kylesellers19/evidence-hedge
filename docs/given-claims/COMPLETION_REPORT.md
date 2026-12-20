@@ -132,7 +132,7 @@ Full outputs: `checks/reports/given-claims/parts-bcdf.json` (summary), `clusters
 - **1:** relaxed, as recorded under Pins.
 - **2, no generative model in the decision path:** SPICED is a bi-encoder and spaCy is a dependency parser; neither generates text.
 - **3, no hand-labeling:** none.
-- **4, deterministic replay with a recorded seed:** the sweep, stability, Parts B–F and the diagnostics each rerun byte-identical under a different `PYTHONHASHSEED`. The linkage replays to the same merges hash (checked separately; see the session log). The kNN rounds similarities to 6 decimals and breaks ties by index.
+- **4, deterministic replay with a recorded seed:** the sweep, stability, Parts B–F and the diagnostics each rerun byte-identical under a different `PYTHONHASHSEED`. A second full run of the linkage gave the same merges SHA-256 (`cef64dd8…`). The kNN rounds similarities to 6 decimals and breaks ties by index.
 - **5, excerpt policy EH-Conference-Pilot-0.2:** labels are capped at 12 words, with 25 words a source document in all, and stay in gitignored files.
 - **6, no new scoring:** `analyze.js` does not pass the ladder, so the engine's result is unchanged. `npm run check` passes all 35 checks on the branch. The scoring engine, `linkEvidence.js`, the rubric ceiling tables, the conference module and The List's read and write path are untouched.
 

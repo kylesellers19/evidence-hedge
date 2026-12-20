@@ -2,6 +2,8 @@
 
 Branch `gap-score`, from `cc9b745` (tag `gap-score-baseline`). Nothing is pushed. Every decision, with its reason, is in `SESSION_LOG.md` (D1 to D25). Every figure here is computed; none is hand-labeled. Reports hold counts only: `checks/reports/gap-score/partA-design.json` and `partD-gap.json`. Run gs-D froze the engine as `cc9b745-partD`, with bootstrap seed 20261220.
 
+**Withheld figures (consolidation, 2026-12-20).** A figure computed on the scored documents is now printed only when its bounds are narrow enough. The bounds put every unscoreable document at its worst, then at its best, and a figure spanning more than BOUND_WIDTH_UNREPORTABLE (0.20 of its scale) is withheld. Where a figure is withheld, its bounds stand in its place, marked *withheld*. Method and every bound: `CONSOLIDATION_REPORT.md`, Part C.
+
 ## What changed
 
 - **Part A.** The engine reads the document's own study design from its method sentences: the abstract, the methods section, and sentences that frame its own study (`src/engine/design/read.js`). There are eight classes, read per study.
@@ -112,47 +114,47 @@ The primary reading, worst key-claim gap, AEC documents deduplicated. Coverage: 
 | 2.5 | 23 | 7 |
 | 3 | 131 | 26 |
 | 4 | 237 | 17 |
-| median [p25, p75] | 2 [1, 3] | 2 [2, 3] |
+| median [p25, p75] | *withheld*: bounds [0.25, 2] | 2 [2, 3] |
 
-The median key claim's gap is 1 for AEC documents and 0 for peer papers.
+The median key claim's gap: AEC *withheld* (bounds [0, 1]); peer papers 0 (bounds [0, 0.75]).
 
 **By document type** (the standard each was held to):
 
 | Type | Documents | Scored | Median worst | Near maximum |
 |---|---|---|---|---|
-| firm research | 586 | 431 | 1 | 25.8% |
-| corporate | 565 | 186 | 2 | 44.1% |
-| research | 227 | 153 | 2 | 41.8% |
-| general | 208 | 96 | 2 | 49.0% |
+| firm research | 586 | 431 | *withheld* [1, 2] | 25.8% |
+| corporate | 565 | 186 | *withheld* [0, 2] | *withheld* [14.5%, 50.4%] |
+| research | 227 | 153 | *withheld* [1, 2] | *withheld* [28.2%, 49.3%] |
+| general | 208 | 96 | *withheld* [0, 2] | *withheld* [22.6%, 51.4%] |
 | firm research + vendor study | 75 | 75 | 4 | 65.3% |
-| journalism | 74 | 20 | 2 | 35.0% |
+| journalism | 74 | 20 | *withheld* [0, 3] | *withheld* [10.8%, 52.7%] |
 | vendor study | 57 | 57 | 4 | 56.1% |
-| science news | 23 | 18 | 2.25 | 44.4% |
-| peer papers, research standard | 142 | 120 | 2 | 31.7% |
+| science news | 23 | 18 | *withheld* [1, 2] | 44.4% |
+| peer papers, research standard | 142 | 120 | 2 | 31.7% (not bounded by row; the peer figures overall are within the width) |
 
 **By publisher class** (the manifest's segment):
 
 | Class | Documents | Scored | Median worst | Near maximum |
 |---|---|---|---|---|
-| Design | 1,118 | 655 | 2 | 44.4% |
-| Construction | 532 | 269 | 1 | 19.0% |
-| Architecture | 124 | 89 | 3 | 57.3% |
-| Engineering | 41 | 27 | 2 | 40.7% |
-| AEC technology | 29 | 21 | 2 | 23.8% |
-| Construction data | 10 | 5 | 2 | 20.0% |
+| Design | 1,118 | 655 | *withheld* [1, 2] | *withheld* [26.1%, 48.7%] |
+| Construction | 532 | 269 | *withheld* [0, 2] | *withheld* [9.6%, 37.4%] |
+| Architecture | 124 | 89 | *withheld* [2, 3] | 57.3% |
+| Engineering | 41 | 27 | *withheld* [1, 2] | 40.7% |
+| AEC technology | 29 | 21 | *withheld* [1, 2] | *withheld* [17.2%, 37.9%] |
+| Construction data | 10 | 5 | *withheld* [0.75, 2.75] | *withheld* [10%, 50%] |
 
 **The second readings** (rule 3: computed, never pooled; the primary decides):
 
 | Reading | AEC near maximum | AEC median | Peer near maximum | AUC |
 |---|---|---|---|---|
-| primary | 38.5% | 2 | 33.9% | 0.457 |
-| secondary design mapping | 38.6% | 2 | 34.1% | 0.468 |
+| primary | *withheld* [22.2%, 45.9%] | *withheld* [0.25, 2] | 33.9% | *withheld* [0.274, 0.579] |
+| secondary design mapping | *withheld* [22.3%, 46.0%] | *withheld* [1, 2] | 34.1% | *withheld* [0.280, 0.588] |
 | an unattributed statement rests on nothing | 53.2% | 2.5 | 62.2% | 0.408 |
-| a hedge takes a step off | 36.1% | 2 | 33.1% | 0.454 |
-| uncited claims at the literal maximum | 56.3% | 3 | 35.4% | 0.586 |
-| "research shows" as nothing | 38.6% | 2 | 37.0% | 0.450 |
-| discount 0 | 38.5% | 2 | 33.9% | 0.458 |
-| discount 1 | 40.8% | 2 | 39.4% | 0.457 |
+| a hedge takes a step off | *withheld* [20.8%, 44.6%] | *withheld* [0, 2] | 33.1% | *withheld* [0.272, 0.587] |
+| uncited claims at the literal maximum | *withheld* [32.4%, 56.1%] | *withheld* [0.25, 3] | 35.4% | *withheld* [0.347, 0.640] |
+| "research shows" as nothing | *withheld* [22.3%, 46.0%] | *withheld* [0.5, 2] | 37.0% | *withheld* [0.272, 0.570] |
+| discount 0 | *withheld* [22.2%, 46.0%] | *withheld* [0, 2] | 33.9% | *withheld* [0.275, 0.580] |
+| discount 1 | *withheld* [24.6%, 49.3%] | *withheld* [0.5, 2] | 39.4% | *withheld* [0.277, 0.580] |
 
 ## Predictions against outcomes
 
@@ -160,11 +162,11 @@ Each prediction was read as fixed in the log before run gs-D.
 
 | Prediction | Outcome |
 |---|---|
-| 1. Most AEC documents land at or near maximum gap | **Contradicted.** 38.5% [35.6, 41.4] of interpretable AEC documents (22.1% of all). Two second readings put it above half, but the primary decides. Not strong, so no banding is proposed. |
+| 1. Most AEC documents land at or near maximum gap | **Contradicted.** The share itself is *withheld* (bounds [22.2%, 45.9%]). Under any assignment at most 45.9% land near the maximum, so "most" fails either way. Under the scale reading (up to 64.6%) P1 cannot be decided. One second reading, an unattributed statement resting on nothing, puts it at 53.2% [48.8%, 54.4%], but the primary decides. Not strong, so no banding is proposed. |
 | 2a. cross_sectional_survey is the most common determinable design | **Contradicted.** case_single_site (213), then cohort_longitudinal (154), then cross_sectional_survey (98). On the secondary mapping, which reads repeated surveys as surveys, it is first (246). |
-| 2b. Causal claims on it are the largest single source of gap | **Contradicted.** Descriptions with nothing behind them give 24.1% of the steps, and causal claims with nothing behind them 22.2%. Causal claims on a survey give 2.7%. Among key claims, causal claims with nothing behind them lead (26.3%). |
+| 2b. Causal claims on it are the largest single source of gap | **Contradicted.** Descriptions with nothing behind them give 24.1% of the steps, and causal claims with nothing behind them 22.2%. Causal claims on a survey give 2.7%. Among key claims, causal claims with nothing behind them lead (26.3%). These shares were computed with unread claims at 0 steps. At the worst reading, causal claims with nothing behind them overtake descriptions (30.6% against 27.0%), and causal claims on a survey stay between 1.6% and 2.7% under any assignment. |
 | 3. design_undetermined above 40% | **Holds, narrowly.** 41.3% [39.0, 43.5]; the interval takes in 40%. Before D23's fix the code read 27.8%. |
-| 4. Peer papers separate from firm reports better on worst gap than the retired share did, in either version | **Contradicted.** Worst-gap AUC is 0.457 [0.413, 0.504]: no separation. The all-claims share as shipped reads 0.910 and the argument share 0.669. On the same documents the differences are −0.444 [−0.492, −0.395] and −0.230 [−0.295, −0.169]. No second reading reaches either share. |
+| 4. Peer papers separate from firm reports better on worst gap than the retired share did, in either version | **Contradicted with each share on its own documents; not shown on the same documents.** The worst-gap AUC is *withheld* (bounds [0.274, 0.579]). Read on every document where it exists, the all-claims share as shipped reads 0.910 and the argument share 0.669, and the worst gap's upper bound is below both. Bounded the same way on the same documents, the shares' AUCs are *withheld* too ([0.440, 0.952] and [0.360, 0.820]), so P4 cannot be shown there, and the paired differences are withheld with them. |
 
 My own expectations, stated before the run:
 - P1 holds: missed.
@@ -177,7 +179,7 @@ My own expectations, stated before the run:
 - causal wording on their own one-time survey (24);
 - an uncited causal sentence (12).
 
-The retired shares read every claim. The median key claim separates a little better than the worst, 0.568 [0.517, 0.620], but no prediction named it, and it is not chosen here.
+The retired shares read every claim. The median key claim's AUC is *withheld* (bounds [0.396, 0.692]). No prediction named it, and it is not chosen here. On length-matched papers and firm reports both gap measures separate at chance (CONSOLIDATION_REPORT.md, Part D).
 
 ## Gaps logged, not built
 
@@ -196,7 +198,10 @@ The retired shares read every claim. The median key claim separates a little bet
 
 ## Merging
 
-Branch `brief-headline`, from another session, also starts at `cc9b745` and also rewrites the brief's headline (`src/engine/analyze.js`, `src/components/results/briefTop.js`, Fixture C's target). The two branches will conflict there, and which headline the brief keeps is Kyle's decision. Nothing here merged or rebased either branch.
+Branch `brief-headline` is retired (consolidation Part A).
+- Its box rule and its page-furniture measure are carried onto gap-score.
+- Its candidate top lines are superseded by the gap headline.
+- The branch and worktree are deleted; tag `brief-headline-retired` keeps the commits.
 
 ## Checks
 

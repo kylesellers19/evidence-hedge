@@ -17,13 +17,13 @@ Second change set, "Selection, confound and consolidation" (2026-12-20, section 
 
 - [x] Step 0: inventory; tag `consolidation-baseline` on `cbe96ee`
 - [x] Part A: cherry-pick brief-headline's Parts C and D; retire the branch
-- [ ] Part B: who is missing from the comparison
-- [ ] Part C: bounds on every rate
-- [ ] Part D: is it length
-- [ ] Part E: the median beside the worst gap
-- [ ] Part F: the method-disclosure figure
-- [ ] Part G: why the retired share stays retired
-- [ ] Completion report (`CONSOLIDATION_REPORT.md`; `COMPLETION_REPORT.md` marked where a figure is withheld)
+- [x] Part B: who is missing from the comparison
+- [x] Part C: bounds on every rate
+- [x] Part D: is it length
+- [x] Part E: the median beside the worst gap
+- [x] Part F: the method-disclosure figure
+- [x] Part G: why the retired share stays retired
+- [x] Completion report (`CONSOLIDATION_REPORT.md`; `COMPLETION_REPORT.md` marked where a figure is withheld)
 
 ## Baseline
 
@@ -525,3 +525,133 @@ Under the moved reading, **gate 3 is tripped**. Per C1 the parts go on, and the 
   - The retired share correlates with length more than the gap measures do.
   - Length comes within NULL_MARGIN of the worst gap and the median (both near or below chance), not of the retired share. **Gate 2 does not trip.**
 - **F.** The 57.3% moves by under 2 points under Part C's bounds, since only the 24 documents with no readable text lack it.
+
+## Gates
+
+| Gate | Result |
+|---|---|
+| 1. The unscoreable are a particular kind, and more than half the headline figures are withheld | **TRIPPED.** A particular kind by C9 (document type), and 7 of 13 headline figures above 0.20. |
+| 2. Length alone within NULL_MARGIN of every candidate | Not tripped. Length is within it of the worst gap, the median and the argument share, not of the retired share. |
+| 3. The pre-run fix moves a figure other than the undetermined share | **TRIPPED** under the primary reading (moved); not under the secondary (carried). See Step 0. |
+| 4. Cherry-picking Part A conflicts in a file that computes a score | Not tripped. |
+
+Per C1, every part ran, and nothing was adjusted to clear a gate. Gates 1 and 3 are Kyle's to read.
+
+## Results (`scripts/consolidation-read.mjs`, report `checks/reports/gap-score/consolidation.json`)
+
+All from gs-D's rows. No corpus run, no constant from the first change set moved.
+
+**Part B.**
+- 788 of 1,854 AEC documents (42.5%) cannot be scored: 765 with an undetermined design and 23 with fewer than three claims. On the peer side it is 23 of 150 (15.3%).
+- They are **a particular kind** by C9, by document type:
+  - corporate pages 67.1% unscoreable (379 of 565);
+  - journalism 73.0% (54 of 74);
+  - general web 53.8%;
+  - firm research 26.5% (155 of 586);
+  - research 32.6%;
+  - vendor studies, alone or with firm research, 0% (132 documents).
+- Publisher class ranges from 28.2% (Architecture) to 49.4% (Construction); no class with 30 or more documents passes the 15-point rule.
+- By year, 33.1% (2024) to 53.4% (2022); 455 documents have no year, at 46.8%.
+- Unscoreable documents are shorter: median 108 statements against 127 (−15%) and 81 claims against 97.5 (−17%). Neither passes the 25% rule.
+- The upper tail differs most: 90th percentile 419 statements against 776.
+- Every row carries the same engine build (`cc9b745-partD`).
+- The 24 documents with no readable text are 17 Design, 4 Construction and 3 Architecture.
+
+**Part C.**
+- 7 of 13 headline figures are withheld at 0.20 (8 at 0.10, 4 at 0.30):
+  - AEC near maximum, AEC median worst gap, AEC median key-claim gap;
+  - all four AUCs.
+- The peer figures and P2b's step shares stay inside the width.
+- The straddle reading withholds 7 of the 9 it can judge, and leaves the 4 medians to the primary.
+- P2b's point figures were computed over every tally, with unread claims at 0 steps, which is the best reading. On the scored documents alone they are 24.7%, 22.7% and 2.8% against 24.1%, 22.2% and 2.7%.
+- At the worst reading, causal claims with nothing behind them overtake descriptions as the largest single source (30.6% against 27.0%).
+- P1's outcome survives its bounds: the AEC near-maximum share is at most 45.9% under the data reading, so "most" fails for every assignment. Under the scale reading it could reach 64.6%.
+- P4 (primary, same documents): the worst gap [0.274, 0.579] and the retired share [0.440, 0.952] overlap, so P4's "contradicted" cannot be shown.
+- Under C6's second reading, the retired share on every document where it exists needs no bound (0.910), and the worst gap's upper bound is below it, so P4 stays contradicted.
+- A point figure can sit outside its own bounds (science news: point 0.444, bounds [0.348, 0.435]). The point counts scored documents only, and the bounds count every document. Even at its worst, an unscoreable document asserts too little to sit near the maximum.
+
+**Part D.**
+- Length alone, on the same 127 papers and 1,066 firm reports:
+  - statements 0.700 [0.671, 0.730]; claims 0.690 [0.662, 0.720];
+  - shorter reads worse; on every document 0.747.
+- It is within NULL_MARGIN of:
+  - the worst gap (0.457);
+  - the median (0.568);
+  - the argument share (0.687; paired difference −0.013 [−0.069, 0.041], which takes in 0).
+- So by the rule those three have not been shown to measure anything else.
+- The retired share is 0.201 [0.161, 0.237] above length.
+- Length-matched (127 of 127 papers, statements; length AUC after 0.498):
+  - worst gap 0.500 [0.420, 0.579];
+  - median 0.518 [0.452, 0.582];
+  - argument share 0.722 [0.663, 0.782];
+  - retired share 0.923 [0.892, 0.950].
+  - Matched on claims: 0.439, 0.492, 0.710 and 0.920.
+- Correlation with length (Spearman, read as "worse", statements):
+  - within firm reports: worst gap 0.08, median −0.10, argument share −0.03, retired share −0.04;
+  - within papers: 0.04, 0.02, 0.17, 0.29.
+
+**Part E.**
+- The headline joins the median to the worst gap in one sentence: "Its furthest claim asserts a cause, two steps past what its one-time survey can show; the median key claim stays within its evidence."
+- The median left the box and the gap section (C11).
+- Four candidate wordings are in `gapCopy.js`; 'median' is shown, PROVISIONAL.
+- Rendered on Fixture C and gba-news-2015, in node and in the browser.
+
+**Part F.**
+- 1,062 of 1,854 AEC documents (57.3% [55.0, 59.5]) state no design in any sentence the reader finds; peer 18 of 150 (12.0% [7.7, 18.2]).
+- Bounds [56.5%, 57.8%]: only the 24 documents with no text lack a value.
+- By type: corporate 91.3%, general web 92.3%, journalism 94.6%, research 38.8%, firm research 28.0%, vendor studies 8.8% and 12.0%.
+- By class: Design 59.8%, Construction 60.5%, Architecture 33.1%, Engineering 41.5%.
+- By year: from 40.0% (2024) to 64.5% (2016–2017); 78.7% where no year is recorded.
+- The 7 papers whose abstract and methods disagree are in `partA-design.json` (`disagreements`) and in the report.
+
+**Gate 3, reconstructed** (the 249 documents before the fix, read as no_own_study):
+
+| Figure | Before | After |
+|---|---|---|
+| coverage AEC / peer | 1,315 / 131 | 1,066 / 127 |
+| P1 near maximum | 40.5% | 38.5% |
+| peer near maximum | 34.4% | 33.9% |
+| median worst / median key, AEC | 2 / 1 | 2 / 1 |
+| worst-gap AUC | 0.468 | 0.457 |
+| median AUC | 0.593 | 0.568 |
+| argument share, same documents | 0.694 | 0.687 |
+| retired share, same documents | 0.909 | 0.901 |
+| P2b describe / cause with nothing / cause on a survey (approximate) | 25.9 / 24.4 / 2.4% | 24.1 / 22.2 / 2.7% |
+
+No prediction's outcome changes across the fix except P3's (27.8% before, 41.3% after).
+
+## Predictions against outcomes
+
+- **B: a particular kind.** Held, by document type. Lengths are shorter but under the rule.
+- **C: every AEC-wide figure withheld.** Partly. P2b's AEC step shares are not withheld: their tallies include every document's read claims, and only uncited unread claims move.
+- **C: peer figures inside.** Held.
+- **C: gate 1 trips.** Held, 7 of 13.
+- **C: the retired share's lead does not survive.** Held under C6's primary reading. Under the second it survives.
+- **D: length AUC between 0.55 and 0.75.** Held, 0.700.
+- **D: the retired share correlates with length more than the gap measures.** Contradicted within firm reports (−0.04 against 0.08 and −0.10). Held within papers.
+- **D: length within the margin of the gap measures, not of the retired share.** Held, but the argument share is within it too, which I did not predict.
+- **D: gate 2 does not trip.** Held.
+- **F: moves under 2 points.** Held, 1.3 points.
+
+## Part G: why the retired all-claims share stays retired
+
+The retired share reads 0.901 on the scored documents and 0.910 on every document where it exists, against the worst gap's 0.457. This change set does not reinstate it. The reasons, so a later session with the separation table in front of it does not reopen this on that table alone:
+
+1. **Telling papers from firm reports is not what the verdict is for.** The verdict says how far a document's claims go past what their evidence could show. A measure that separates the two genres has shown that the genres differ, not that it reads evidence: being peer-reviewed is a fact about a document's route to print, not a measure of how well each claim is backed. Separation was P4's test, and the change set rules that winning it does not by itself bring a measure back.
+2. **It answers a different question.** It asks whether each claim passes the old flags (does it cite anything, is its wording firmer than its source), not how far what it asserts goes past what its study or its cited work could show. Two documents can tie on it while one asserts causes from a one-time survey and the other asserts findings.
+3. **On the same documents, its lead cannot be shown once the unscoreable are bounded**: [0.440, 0.952] against [0.274, 0.579] (C6, primary). On its own documents it needs no bound and does lead (C6, second reading). That reading is reported, and it is not the primary.
+
+**One reason given for retiring it does not hold.** The change set said the share detects writing style: length and restatement. The computed checks contradict that:
+- matched on length it reads 0.923 [0.892, 0.950];
+- matched on restatement (statements per claim, computed for this entry after Part D was read) it reads 0.914 [0.877, 0.947];
+- within firm reports its correlation with length is −0.04;
+- firm reports restate slightly less than papers (median 1.21 statements per claim against 1.27).
+
+Whatever separates the genres on it, it is not length or repetition. No later session should cite length or restatement as the reason it is retired.
+
+**What would change the decision** (computed; no labeling):
+- **Within a genre.** Within one document type, documents with a determined study of their own read better on the share than documents with no study of their own, by more than length accounts for. That would show it tracks evidence and not only genre.
+- **Citation habit.** Matched on how often statements cite anything at all, it still separates papers from firm reports. That would show it reads more than whether a sentence carries a citation.
+- **A ranking test that is not genre separation.** The gap measures fail such a test and the share passes it.
+
+None of these was run here.

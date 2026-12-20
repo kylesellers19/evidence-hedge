@@ -8,7 +8,7 @@ Unattended run, Dec. 20, 2026. Read this first after a context compaction.
 - **Relaxation of acceptance standard 1 (Kyle's decision, recorded):** the "shipped build" is this pinned, unmerged, unpushed commit. Allowed for this phase because nothing here is published or written to The List, and clustering reads canonical claim text, not tiers, rungs or weights.
 - **Model:** SPICED, `copenlu/spiced` at revision `c32c33ade11aea83eab9e69f0683840a885f28d7`, run from the research repo's `envs/spiced` (CPU, one thread, deterministic algorithms). Content hash: recorded in every output once computed.
 - **Seed:** 20261220, for every resample and permutation in this phase.
-- **Ledger tag:** set when Part A0 runs (below).
+- **Ledger tag:** `gc-A0` (harness commit `1fd02bf` = `f7298d9` plus A0's added fields). Corpus `union-gc-A0`, `sentences-gc-A0`, `argument-gc-A0`; announcements `gc-A0-press`; peer papers `gc-A0-peer`. All in gitignored `checks/data/audit/`.
 - **Untouched:** the claim-unit worktree carries another session's uncommitted brief edits (`analyze.js`, `claims/argument.js`, `types.js`, modified 13:39 Dec. 20). This run never reads or writes that worktree; it branches from the clean commit.
 
 ## Predictions (written before any Phase 1 computation)
@@ -24,7 +24,7 @@ Halt a part, never the session; sweep a constant where a signal exists, else the
 
 ## Where I am
 
-- [ ] A0 evidence union for every claim
+- [x] A0 evidence union for every claim: invariant held (below)
 - [ ] A clustering
 - [ ] B prevalence
 - [ ] C citation rate
@@ -35,3 +35,25 @@ Halt a part, never the session; sweep a constant where a signal exists, else the
 ## Decisions
 
 (Each with its alternative, appended as taken.)
+
+### A0
+
+- **Invariant: held, nothing discarded.** `--compare ed-P5,gc-A0`: 1,900 of 1,900 documents identical (455,806 sentences: tier, rung and flag). Argument rows (engine field aside): 1,873 of 1,873 identical to `argument-ed-P5`. Peer papers: 150 of 150 identical to `ed-P5-peer`, argument rows 150 of 150. Every key claim's union rung equals its argument row's rung (7,445 of 7,445). The new ledger tag `gc-A0` is used.
+- **The union is computed in the harness, not in analyze** (`claimEvidence` gains an optional `ladder`; analyze does not pass it, so the engine's result object is unchanged). Alternative: pass the ladder from analyze, which touches `analyze.js` and adds a field to every result.
+- **What produced a rung.** Reconstructed from each statement's links (type of token each link handed grading) against its rung's own match list; a rung reached by the rung's words with no link is `keyword`; a token with no link (an "et al." phrase, a rule citation) is `other` (1,325 of 394,511 claims). Alternative: record the token list inside `analyze.js` (touches the engine).
+- **Unresolved markers get their own column**, as do speakers and keyword-only rungs; none is counted as resolved or as proximity. Alternative (claims more): count an unresolved marker as resolved.
+- **Independent, the narrow reading** (rule 4): no link from a statement attributed to the document's own prior or current work, no own-site URL, no reference, note, caption or anchor naming the publisher, no first-person source caption, no speaker (claim-unit gap 3), never the own study. Alternative: independent unless the target names the publisher.
+- Producers over the 1,813 ledger rows' 394,511 claims: none 339,376; unresolved marker 12,522; proximity 11,889; own result 11,195; keyword 5,404; source caption 4,244; resolved reference 2,533; own-study link 2,282; speaker 1,656; other 1,325; note 511; in-document reference 499, figure 321, restatement 243; URL 286; DOI 181; own-site URL 44.
+
+### A
+
+- **Only claims sorted `claim` are clustered** (358,929 ledger claims, 334,267 distinct texts). Prescriptive claims are exempt from the evidence ceiling (claim-unit Gate 1), so their citation rate means something else; they are out of Phase 1. Alternative: cluster both sorts and split at report time.
+- **A point is a distinct canonical text**, not a claim. Identical texts embed identically and would always share a cluster; as separate points, one firm's templated repeats would weigh every average linkage they touch. Members, documents and rates are counted over claims. Alternative: one point per claim.
+- **Exact average linkage over a candidate graph.** Mean cosine distance between clusters is computed from member-vector sums, exact over every member pair; candidate pairs are each text's 40 nearest neighbours within 0.50 (brute force, every pair scored). Checked against SciPy's exact average linkage on synthetic data: merge distances agree to 6e-8, clusters identical (ARI 1.0) at every cut, with the full graph and with 40 neighbours. Alternatives: scikit-learn's connectivity-constrained linkage (averages only the sampled edges, which lets clusters chain, and needs about 30 GB here); exact linkage on the full matrix (334,000² distances, infeasible).
+- **Population.** Primary: ledger plus the 7 announcements (204 texts; needed in the population to test the press pairs). Peer papers form a second population (ledger plus peer) used only for the peer validation set, never for a ledger figure.
+- **Validation sets** (`scripts/given-claims/validation.py`). A pair inside one claim is joined by identity already: counted apart, never a hit. abstract-aec: 100 P14 pairs in AEC documents, 97 matched to gc-A0 claims, 48 testable (36 inside one claim, 13 not both `claim`). press: P14's aligner run between each announcement and its report: 98 pairs, 88 testable (NBBJ 29, AECOM 27, Currie & Brown 16, Sweco 12, Jacobs 6, Mortenson 4 and 4). abstract-peer: 415 matched, 220 testable. neardup (pipeline check): 810 report pairs, 81,769 shared-sentence claim pairs, 81,740 of them with the same canonical text.
+- **Combined recall = abstract-aec and press pooled; abstract-peer is reported apart.** SPICED was trained on science findings, so the peer pairs would likely raise recall on a population that is not the ledger's (rule 4). Alternative: pool all three.
+- **Press recall, two readings** (rule 3): primary, over statement pairs (88); secondary, over the 7 announcements (an announcement counts when at least half its pairs co-cluster).
+- **Predicate head** by spaCy 3.8.4 `en_core_web_lg` 3.8.0 (a statistical dependency parser, not generative; already installed in the research repo's `envs/unscientify`): the first sentence's ROOT lemma; a copula takes its complement (`be:problem`); a non-verb ROOT is `frag:<lemma>`. Agreement is the modal head's share of a cluster's **distinct texts** (stricter than counting claims, where templated repeats agree with themselves). Alternative: over claims.
+- **The selection rule's "pass rate"** read as the share of clusters reaching MIN_CLUSTER_SIZE that pass predicate agreement. If recall reaches 0.90 but no threshold also passes 0.60, the smallest threshold reaching recall is taken (it keeps the most purity) and outputs say so; impure clusters are excluded from B–F either way.
+- **Excerpt cap** for the extractive labels (EH-Conference-Pilot-0.2 as The Record applies it): 12 words a label, 25 words a source document in all; labels live only in gitignored `checks/data/given-claims/`.

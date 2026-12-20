@@ -37,7 +37,7 @@ import { STOPWORDS, NUMBER_WORDS, FRACTIONS, UNITS, QUALIFIERS } from '../lexico
 // Every threshold PROVISIONAL — not ratified. `version` is raised on any change
 // to the rules' code (checks/claim-identity.test.mjs holds the source to it).
 export const IDENTITY = {
-  version: 3,
+  version: 5,
   tiers: ['I1', 'I3'],
   sameSortOnly: true,
   linkDensity: 0.5,                      // share of cross pairs linked for two groups to join
@@ -112,9 +112,15 @@ function i3(a, b) {
  * Group the claim set into claims.
  * @param {Array<{ k:number, text:string, sort:string, tier:{key:string, weight:number} }>} claims  result.claims, in order
  * @param {Array<{ paragraph:number, offset:number }>} [where]  locateSentences' positions, by sentence index k
- * @returns {{ units: object[], idOf: Map<object,string>, counts: object }}
+ * @param {{ extraLinks?: Array<[number, number]>, linkDensity?: number }} [measure]
+ *   For measurement only, never passed by the app: extraLinks adds links (by
+ *   sentence index k, tier 'I4') from the research repo's semantic tier, so
+ *   I4's additional merges are counted under the same join rule; linkDensity
+ *   replaces the join threshold (near 0 is single linkage). Ids from a run
+ *   with either are not valid claim ids.
+ * @returns {{ units: object[], idOf: Map<object,string>, links: object[], counts: object }}
  */
-export function identifyClaims(claims, where = []) {
+export function identifyClaims(claims, where = [], measure = {}) {
   const set = claims.filter((c) => c.sort === 'claim' || c.sort === 'prescriptive').map((c) => {
     const stems = contentStems(c.text)
     return { c, anchors: anchorsIn(c.text), words: new Set(stems), grams: grams(c.text, IDENTITY.i3.ngram), hash: sentenceHash(c.text) }
@@ -153,6 +159,20 @@ export function identifyClaims(claims, where = []) {
     links.push({ x, y, tiers: [one && 'I1', three && 'I3'].filter(Boolean), i1: one, i3: three })
   }
 
+  if (measure.extraLinks?.length) {
+    const at = new Map(set.map((s, i) => [s.c.k, i]))
+    const known = new Map(links.map((l) => [`${l.x}|${l.y}`, l]))
+    for (const [ka, kb] of measure.extraLinks) {
+      const p = at.get(ka), q = at.get(kb)
+      if (p == null || q == null || p === q) continue
+      const [x, y] = p < q ? [p, q] : [q, p]
+      if (IDENTITY.sameSortOnly && set[x].c.sort !== set[y].c.sort) continue
+      const l = known.get(`${x}|${y}`)
+      if (l) { if (!l.tiers.includes('I4')) l.tiers.push('I4') } else { const n4 = { x, y, tiers: ['I4'], i1: null, i3: null }; links.push(n4); known.set(`${x}|${y}`, n4) }
+    }
+  }
+  const density = measure.linkDensity ?? IDENTITY.linkDensity
+
   // Claims: average linkage on the links. Repeated passes in a fixed order
   // (links made by both tiers first, then by position) until nothing joins.
   const parent = set.map((_, i) => i)
@@ -168,7 +188,7 @@ export function identifyClaims(claims, where = []) {
       const g = find(l.x), h = find(l.y)
       if (g === h) continue
       const count = between.get(g)?.get(h) || 0
-      if (count / (size[g] * size[h]) < IDENTITY.linkDensity) continue
+      if (count / (size[g] * size[h]) < density) continue
       // Join h into g: g takes h's links to every other group.
       parent[h] = g
       size[g] += size[h]
@@ -222,6 +242,8 @@ export function identifyClaims(claims, where = []) {
   const merged = units.filter((u) => u.statements > 1)
   return {
     units, idOf,
+    // Every direct link, joined or not, by sentence index: for measuring each tier on its own.
+    links: links.map((l) => ({ a: set[l.x].c.k, b: set[l.y].c.k, tiers: l.tiers })),
     counts: {
       sentences: n, claims: units.length, merged: merged.length,
       statementsInMerged: merged.reduce((s, u) => s + u.statements, 0),

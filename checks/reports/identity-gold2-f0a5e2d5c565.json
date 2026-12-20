@@ -1,0 +1,9 @@
+{
+ "config": "f0a5e2d5c565",
+ "version": 5,
+ "labelTier": "gold",
+ "coder": "Kyle",
+ "documents": {},
+ "status": "pending",
+ "reason": "no labeled files in checks/data/review/labeled/identity/"
+}

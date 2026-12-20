@@ -551,7 +551,8 @@ export default function MethodPage() {
             </dd>
           </dl>
           <p>
-            The levels order the brief. The headline says how many flagged claims are serious, the claims to
+            A claim said several ways takes the most serious level of any of its sentences. The levels order
+            the brief. The headline says how many flagged claims are serious, the claims to
             check first start with the serious ones, and each pattern’s examples lead with its most serious.
             The levels do not change the score: every claim that does not hold counts once. A level is only as
             good as the reading under it, so a word read as a cause when it is not one (“produces,”
@@ -615,7 +616,8 @@ export default function MethodPage() {
             several ways counts once: it takes the best evidence any of its wordings cites, and the firmest
             wording any of them uses. A claim <strong>holds</strong> when it is stated no more firmly than its
             evidence allows, and claims no more cause, or firmer advice, than the study behind it supports.
-            Advice is held to the second test only.
+            Advice is held to the second test only. The headline above the box counts the same claims, from
+            the other side: so many of them say more than their evidence shows.
           </p>
           <p>
             Underneath, the brief reads the document’s argument: the claims it rests on. It picks between three
@@ -1048,25 +1050,30 @@ function BriefNumbers({ rubrics }) {
         </dd>
         <dt id={ANCHORS.claims}>Claims weighed</dt>
         <dd>
-          Every sentence we kept as a claim (see <a href="#claims">Finding the claims</a>). Statements of
-          method are counted but never flagged.
+          Every claim we kept (see <a href="#claims">Finding the claims</a>), counted once however many
+          sentences say it (see <a href="#argument">How much of it holds</a>). A claim that only describes a
+          method is not weighed, and advice in a document that reports no study of its own, citing nothing, is
+          counted apart, on the line marked “Not counted.”
         </dd>
         <dt id={ANCHORS.strong}>Read as strong</dt>
         <dd>
           Claims stated with a booster or an absolute and no hedge, such as “clearly,” “shows that,” “always”
-          or “proves” (the {list(strongTiers)} levels of certainty). A plain statement is not strong, yet it
+          or “proves” (the {list(strongTiers)} levels of certainty); a claim said several ways is read by its
+          firmest wording. A plain statement is not strong, yet it
           is still flagged when it cites nothing, since every claim is judged at its standard’s strictest
           setting; so most flagged claims on a brief are plain statements.
         </dd>
         <dt id={ANCHORS.flagged}>Flagged</dt>
         <dd>
-          Claims with at least one flag: an unsupported assertion, an overconfident claim or a causal
-          overreach, each counted once. One claim can be both unsupported and an overreach, so the three counts
-          under the row can add up to more than the flagged total; the brief says how many claims have two. The
-          headline counts the same claims, as “so many of so many claims say more than their evidence shows,”
-          and the score is made from them: the claims that are not flagged are the claims that hold. The
-          headline also says how many of the flagged are <a href="#severity">serious</a>, and the line under
-          the row splits them into serious, moderate and minor.
+          Claims that do not hold, each counted once: stated more firmly than their evidence allows (an
+          unsupported assertion or an overconfident claim), or claiming more cause than the study behind them
+          shows (a causal overreach). One claim can fail both ways, so the three counts under the row can add
+          up to more than the flagged total; the brief says how many claims have two flags. The headline
+          counts the same claims, as “so many of so many claims say more than their evidence shows,” and the
+          claims that are not flagged are the claims that hold, the number the brief leads with. The headline
+          also says how many of the flagged are <a href="#severity">serious</a>, and the line under the row
+          splits them into serious, moderate and minor. The 0–10 score given to the reports on The List
+          counts sentences, not claims.
         </dd>
         <dt id={ANCHORS.strictest}>The strictest setting</dt>
         <dd>

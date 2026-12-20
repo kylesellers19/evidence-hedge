@@ -15,7 +15,10 @@
 //      lower level, and where a quotable serious claim exists, the list opens
 //      on one
 //   5. each pattern's examples lead with its most serious
-//   6. the headline's serious count is the summary's
+//   6. the headline's serious count is the claims' (summary.claimCounts:
+//      each claim counted once, at the most serious level of its sentences);
+//      the claims' levels add up to the claims flagged, and no failing claim
+//      lacks a flagged sentence
 // And the Method page's worked paragraph:
 //   7. the survey's causal finding is serious, its advice moderate, its scene-
 //      setting line minor, as the page's definitions say
@@ -72,7 +75,7 @@ for (const f of FIXTURES.filter((x) => !x.corpusId)) {
   runs.push({ id: f.id, rubric: run.rubric, result: run.analysis, pages: run.loaded.pages || null })
 }
 
-const bad = { levels: [], score: [], first: [], order: [], patterns: [], headline: [] }
+const bad = { levels: [], score: [], first: [], order: [], patterns: [], headline: [], claimLevels: [] }
 let flaggedTotal = 0
 const byLevel = { serious: 0, moderate: 0, minor: 0 }
 for (const { id, rubric, result, pages } of runs) {
@@ -104,9 +107,11 @@ for (const { id, rubric, result, pages } of runs) {
   }
   // 6
   const h = result.summary.verdict
-  const f = result.summary.flaggedClaims
-  const want = sc.serious === 0 ? (f === 1 ? 'though not seriously' : 'none of them seriously') : f === 1 ? ', seriously.' : `${sc.serious === f ? 'all' : sc.serious} of them seriously`
+  const cc = result.summary.claimCounts
+  const f = cc.flagged
+  const want = cc.serious === 0 ? (f === 1 ? 'though not seriously' : 'none of them seriously') : f === 1 ? ', seriously.' : `${cc.serious === f ? 'all' : cc.serious} of them seriously`
   if (f > 0 && !/speaks from experience/.test(h) && !h.includes(want)) bad.headline.push(id)
+  if (cc.serious + cc.moderate + cc.minor !== f || cc.unleveled) bad.claimLevels.push(`${id} (${cc.unleveled} unleveled)`)
 }
 check(`one level for each flagged claim, none for the rest; counts add up [${runs.length} documents]`, bad.levels.length === 0, bad.levels.slice(0, 3).join(', '))
 check(`the score never reads a level [${runs.length} documents]`, bad.score.length === 0, bad.score.slice(0, 3).join(', '))
@@ -114,6 +119,7 @@ check(`check these first: levels never rise along the quotable list [${runs.leng
 check(`check these first opens on a serious claim where a quotable one exists [${runs.length} documents]`, bad.first.length === 0, bad.first.slice(0, 3).join(', '))
 check(`each pattern's examples lead with its most serious [${runs.length} documents]`, bad.patterns.length === 0, bad.patterns.slice(0, 3).join(', '))
 check(`the headline names the serious count [${runs.length} documents]`, bad.headline.length === 0, bad.headline.slice(0, 3).join(', '))
+check(`each claim flagged has one level, from a flagged sentence; they add up [${runs.length} documents]`, bad.claimLevels.length === 0, bad.claimLevels.slice(0, 3).join(', '))
 console.log(`  ${flaggedTotal} flagged: ${byLevel.serious} serious, ${byLevel.moderate} moderate, ${byLevel.minor} minor`)
 
 // ── 7. the Method page's worked paragraph ────────────────────────────────────

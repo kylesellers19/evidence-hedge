@@ -10,7 +10,7 @@ Dec. 20, 2026. Branch `evidence-detection`, off `claim-unit` at fde80ab. Nothing
 - **The detection fixes barely move the measures** (Part 3, five commits). Across the bundle, the argument +0.011, the background −0.001, the old score −0.001, all within noise. P16 is not resolved. The largest fix, unread superscripts, gives the reports citations they had and narrows the old score's gap.
 - **Salience by position alone** (Part 4) raises the argument to 0.669 once method sentences are kept out of it, and finds the authors' summary at least as well as before.
 - **The background still beats the argument**, by 0.29 after Part 3 (P17 supported); at the end, 0.926 against 0.669.
-- **Recommendation** (Part 5): lead with a whole-document rate of claims that hold, the argument underneath as the explanation, structure described and not scored. Kyle chose all claims over the background, and the brief now leads with it. Before the argument ranks anyone, someone has to read whether the sort is right: it moves 27.8% of shares.
+- **Recommendation** (Part 5): lead with a whole-document rate of claims that hold, the argument underneath as the explanation, structure described and not scored. Kyle chose all claims over the background, and the brief now leads with it; the headline and the stats row count the same claims (Kyle's second decision). Before the argument ranks anyone, someone has to read whether the sort is right: it moves 27.8% of shares.
 
 ## The instrument
 
@@ -356,6 +356,7 @@ Run ed-P5, the engine at cfcf867 (after Parts 1 to 4) with structure measured ag
 | Structure composite (depth, narrowness, leaf ratio) | no | 0.953 [0.936, 0.967] | 0.957 |
 | Structure, shape only (depth, narrowness) | no | 0.884 [0.856, 0.909] | 0.890 |
 | All claims that hold, key and context (diagnostic, added here) | yes | 0.929 [0.913, 0.945] | not read |
+| All claims that hold, as the brief shows it from Dec. 20 (method-only claims left out; see the correction below) | yes | 0.910 [0.891, 0.929] | not read |
 | The background (context claims that hold) | yes | 0.926 [0.910, 0.942] | 0.932 |
 | The old score | yes, sentence by sentence | 0.922 [0.904, 0.939] | 0.920 |
 | The argument (key claims that hold) | yes | 0.669 [0.627, 0.712] | 0.584 |
@@ -392,7 +393,19 @@ Kyle chose all claims. The brief now leads with them:
 - **Method page.** The section is renamed "How much of it holds, and the argument". It no longer lists claim function and the title term among salience's signals; Part 4 removed both and had left the page behind. It also says method sentences are never key claims.
 - **The List and Compare firms are unchanged.** Part G is held, so The List still shows the 0–10 score.
 
-One thing is left for Kyle. The headline above the stats still counts sentences ("34 of 53 claims say more than their evidence shows"), while the lead box now counts claims ("10 of 40 claims hold"). Both say "claims" and give different totals, because a claim stated several times is one claim and one sentence each time, and advice is left out of the box. The headline belongs to the severity work and was outside this run.
+### Kyle's second decision (Dec. 20): the headline counts claims
+
+The headline counted sentences ("34 of 53 claims say more than their evidence shows") while the box counted claims ("10 of 40 claims hold"). Kyle chose claims. Now:
+- **Engine.** `claimCountsOf` (`argument.js`) counts every claim once, into `summary.claimCounts`: those judged, strong, flagged, by kind of flag, by level, advice with no study, and method-only claims. The headline is built from it, and `result.whole` is now read from the same counts, so the box, the headline and the row cannot disagree.
+- **Headline and row.** "30 of 35 claims say more than their evidence shows, none of them seriously." The row beneath it ("35 claims weighed · 1 read as strong · 30 flagged"), the line by level and the line by kind count the same claims. A failing claim takes the most serious level of any of its sentences; `check:severity` holds that every failing claim has a flagged sentence to take it from. When every claim is advice with no study, the headline says so ("Its 4 claims all recommend action and cite nothing, with no study behind them.").
+- **Method-only claims are left out.** In the first all-claims commit (b89601a) a claim whose every sentence describes a method counted as one that holds, since nothing judged it. The brief says elsewhere that such sentences "aren't judged", so they now count in neither the claims that hold nor the claims weighed. On gba-news-2015 the box went from "10 of 40" to "5 of 35".
+- **Advice fails one way, not two.** On Fixture C, 10 sentences carried two flags (an uncited advice sentence that also goes past the survey); as claims, none does, because advice is held to the design test only. That rule is the claim unit's, from Part D, and the Method page already states it.
+- **The List is unchanged.** The add form still sends the sentence counts (`statsOf`), as the 1,809 entries already on The List carry them, until Part G. The 0–10 score is made from the same sentence counts, and `check:brieftop` now holds it to them rather than to the row.
+- **Fixture C's brief, re-recorded:** "202 of 321 claims say more than their evidence shows, 1 of them seriously." (it was 230 of 416 sentences), and "119 of 321 claims hold" (it was 138 of 340).
+
+**A correction to Part 5.** The 0.929 that Part 5 read for all claims counted method-only claims as holding. Papers have many more of them (9.4% of their claims, against 1.5% in the reports), so they lifted the papers' shares. As the brief now counts, the all-claims share separates at 0.910 [0.891, 0.929] (run ed-lead, report `dec20-claim-counts.json`), 0.016 below the background on the same documents (paired, [−0.023, −0.010]) and 0.019 below Part 5's reading. So recommendation 3 ("the same measure for this purpose... within noise of each other") no longer holds: the background separates a little better. The reasons given there for leading with all claims are not about separation (it needs no split between key and context claims, and does not move with salience), and they stand. The argument, the background and the old score read the same as at Part 5 (0.669, 0.926, 0.922): this change judges nothing differently.
+
+One mismatch remains on the page. The evidence section ("What each claim stands on") still counts sentences: "34 of 53 claims are stated as fact with nothing cited", with "7 more sentences describe its methods and aren't judged" under it, and its map of the parts ("Part 2 of 12: 7 of 14 claims need checking") counts sentences too. The section follows its own design brief, held by `check:evidencesection` to Fixture A's recorded numbers, so it was left for Kyle.
 
 ## What needs a person reading, and when
 

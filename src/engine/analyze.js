@@ -34,7 +34,7 @@ import { severityOf, levelCounts, bySeverity } from './severity.js'
 import { sortSentence, sortCounts } from './claims/sort.js'
 import { identifyClaims, IDENTITY, IDENTITY_CONFIG } from './claims/identity.js'
 import { rankClaims, salienceView } from './claims/salience.js'
-import { claimEvidence, consistencyOf, argumentOf, backgroundOf, wholeOf } from './claims/argument.js'
+import { claimEvidence, consistencyOf, argumentOf, backgroundOf, wholeOf, claimCountsOf } from './claims/argument.js'
 
 /** @typedef {import('./types.js').RubricConfig} RubricConfig */
 /** @typedef {import('./types.js').AnalysisResult} AnalysisResult */
@@ -250,12 +250,15 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
   const claimEv = claimEvidence(identity.units, claims, { tolerance: rubric.tolerance, posture: judgePosture, gate: !!gate, noStudy })
   const argument = { ...argumentOf(salience, claimEv), ceilings: rubric.tolerance.ceilings[judgePosture] ?? rubric.tolerance.ceilings.default, consistency: consistencyOf(identity.units, claims, claimEv) }
   const background = backgroundOf(salience, claimEv)
-  // The brief's lead: every claim that holds (Kyle, Dec. 20), when there is an argument to read.
-  const whole = argument.eligible ? wholeOf(salience, claimEv) : null
 
   // ── Severity: how much each overstatement matters (severity.js) ───────────
   // Read-only: nothing below that counts flags or scores reads it.
   for (const c of claims) c.severity = severityOf(c)
+
+  // Every claim counted once, for the headline and the stats row (Kyle, Dec.
+  // 20); the lead is the share of them that holds, when there is an argument.
+  const claimCounts = claimCountsOf(identity.units, claimEv, claims, { strongWeight: STRONG_WEIGHT })
+  const whole = argument.eligible ? wholeOf(claimCounts) : null
 
   // ── Layer 2: named patterns with verbatim examples ────────────────────────
   // The examples lead with the most serious, then follow document order.
@@ -289,14 +292,16 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
   const strongClaims = claims.filter(c => c.tier.weight >= STRONG_WEIGHT).length
 
   // ── Layer 1: plain-language verdict ───────────────────────────────────────
-  // A claim is flagged when it carries any flag: unsupported, overconfident or
-  // causal overreach (one claim can carry two). The headline and the brief's
-  // stats row both count claims this way, so their numbers are the same.
+  // The headline counts claims, each once however it is said (claimCounts;
+  // Kyle, Dec. 20): those that do not hold of those judged, and how many of
+  // them are serious. The brief's stats row counts the same claims. The
+  // sentence counts below (a sentence is flagged when it carries any flag)
+  // stay in the summary for The List's write path and the corpus tools.
   const flaggedClaims = claims.filter(c => c.flag || c.overreach).length
   const severityCounts = levelCounts(claims)
   const verdict = gate
     ? GATE_HEADLINE(rubric.documentNoun || 'document')
-    : buildVerdict({ rubric, totalClaims: claims.length, strongClaims, flagCounts, flaggedClaims, seriousClaims: severityCounts.serious })
+    : buildVerdict({ rubric, totalClaims: claimCounts.claims, flaggedClaims: claimCounts.flagged, seriousClaims: claimCounts.serious, adviceNoStudy: claimCounts.adviceNoStudy })
 
   // ── Overall document score (computed last) ────────────────────────────────
   const documentScore = scoreDocument({ claims, signals, posture, rubric, profile })
@@ -328,6 +333,7 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
       flaggedClaims,
       flagCounts,
       severityCounts,
+      claimCounts,
       distribution,
       sortCounts: sortTally,
     },
@@ -352,8 +358,9 @@ export function unsupportableSignal(n) {
 // The headline: one sentence, 15 words or fewer, a non-expert can act on.
 //
 // Binding rule: EVERY number refers to the population it describes. The first
-// two are counts of claims over the whole document: flaggedClaims (a claim
-// with any flag, counted once however many it carries) of totalClaims. The
+// two are counts of claims over the whole document (claimCountsOf: a claim
+// said several ways counts once): flaggedClaims (a claim that does not hold,
+// counted once however many tests it fails) of totalClaims, the claims judged. The
 // third, after the comma, is how many OF THE FLAGGED are serious (severity.js),
 // and says "of them" so it binds there. The per-flag counts, the other levels
 // and the strong count go in the stats rows under it, where each is labeled.
@@ -361,11 +368,14 @@ export function unsupportableSignal(n) {
 // headline. PROVISIONAL — not ratified (templates).
 export const GATE_HEADLINE = (noun) => `This ${noun} speaks from experience, so no claim in it owes a source.`
 
-export function buildVerdict({ rubric, totalClaims, flaggedClaims, seriousClaims = 0 }) {
+export function buildVerdict({ rubric, totalClaims, flaggedClaims, seriousClaims = 0, adviceNoStudy = 0 }) {
   const noun = rubric.documentNoun || 'document'
   const n = totalClaims
   const f = flaggedClaims
   const s = Math.min(seriousClaims, f)
+  const a = adviceNoStudy
+  // Every claim is advice with no study and no source: nothing to hold or fail.
+  if (n === 0 && a > 0) return a === 1 ? 'Its one claim recommends action and cites nothing, with no study behind it.' : `Its ${a} claims all recommend action and cite nothing, with no study behind them.`
   if (n === 0) return `We found no claims in this ${noun} to weigh.`
   if (f === 0) return n === 1 ? 'Its one claim stays within what its evidence shows.' : `All ${n} claims stay within what their evidence shows.`
   // How many of the flagged are serious: "4 of them seriously", "none of them seriously".

@@ -240,7 +240,8 @@
  * @property {number}    summary.totalClaims
  * @property {number}    summary.strongClaims
  * @property {Object<FlagType, number>} summary.flagCounts
- * @property {{serious:number, moderate:number, minor:number}} summary.severityCounts  flagged claims by level
+ * @property {{serious:number, moderate:number, minor:number}} summary.severityCounts  flagged statements by level
+ * @property {object}    summary.claimCounts    claims counted once (claims/argument.js claimCountsOf): the headline's and the stats row's numbers
  * @property {{ rung: Rung, count: number }[]} summary.distribution
  */
 

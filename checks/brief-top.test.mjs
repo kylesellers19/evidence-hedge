@@ -2,7 +2,8 @@
 // The top of the evidence brief, and every number's link to its definition.
 //
 //   1. The headline's counts reconcile with the stats row: "F of N claims…"
-//      names the stats row's flagged and weighed counts, and unsupported +
+//      names the stats row's flagged and weighed counts, both in claims, each
+//      counted once (Kyle, Dec. 20, 2026), and unsupported +
 //      overconfident + overreach − (claims with two flags) = flagged. The
 //      levels (serious + moderate + minor) add up to flagged, the line by level
 //      opens on the flagged count, and the headline's "S of them seriously"
@@ -10,7 +11,10 @@
 //      the line by kind as it was). Run on
 //      every gold-corpus document and Fixture C, and on every row of the latest
 //      corpus-audit ledger that records the new top (checks/data/audit/, when
-//      present; it is gitignored).
+//      present; it is gitignored). The lead box's "h of m claims hold" is
+//      the row's claims less its flagged, of its claims; the "Not counted"
+//      line names the advice left out of both. The 0–10 score follows from
+//      the sentence counts The List keeps (statsOf), not from the row.
 //   2. The verdict mark leads with the share of all claims that hold (Kyle,
 //      Dec. 20, 2026), the argument underneath, never a 0–10 score, and links
 //      it to /method#argument, rendered to markup for every share of key
@@ -32,7 +36,7 @@ import { loadFixture, FIXTURES } from './lib/fixtures.mjs'
 import { routeDocument } from '../src/rubrics/route.js'
 import { judgmentFor } from '../src/rubrics/index.js'
 import { analyze } from '../src/engine/analyze.js'
-import { briefTop, argumentBox, ANCHORS, scoreAnchor, standardAnchor } from '../src/components/results/briefTop.js'
+import { briefTop, argumentBox, statsOf, ANCHORS, scoreAnchor, standardAnchor } from '../src/components/results/briefTop.js'
 import { RUBRIC_ORDER, getRubric, HYBRIDS } from '../src/rubrics/index.js'
 import { FLAG_ORDER } from '../src/engine/patterns.js'
 import { LEVELS } from '../src/engine/severity.js'
@@ -47,7 +51,7 @@ function reconciles(top) {
   const sum = st.unsupported + st.overconfident + st.overreach - st.twoFlags === st.flagged
   let head
   if (/no expert claims|speaks from experience/.test(h)) head = st.flagged === 0
-  else if (st.claims === 0) head = /no claims/.test(h)
+  else if (st.claims === 0) head = /no claims|recommends? action/.test(h)
   else if (st.flagged === 0) head = st.claims === 1 ? /^Its one claim stays/.test(h) : h.startsWith(`All ${st.claims} claims stay`)
   else if (st.flagged === st.claims) head = st.claims === 1 ? /^Its one claim says/.test(h) : h.startsWith(`All ${st.claims} claims say`)
   else head = h.startsWith(`${st.flagged} of ${st.claims} claims`)
@@ -76,28 +80,40 @@ for (const f of FIXTURES.filter((x) => !x.corpusId)) {
   if (loaded.status !== 'ok') { console.log(`SKIP ${f.id} — ${loaded.reason}`); continue }
   runs.push({ id: f.id, text: loaded.text, sourceUrl: loaded.sourceUrl || '' })
 }
-// The score follows from the headline's own counts: ten times the share of
-// claims that hold (claims − flagged), less the whole-document problems, at least 1.
-function scoreFollows(result, top) {
+// The score follows from the sentence counts The List keeps: ten times the
+// share of sentences that hold (claims − flagged), less the whole-document
+// problems, at least 1.
+function scoreFollows(result) {
   const s = result.documentScore
   if (s.score == null || s.breakdown.gate) return true
-  const st = top.stats
+  const st = statsOf(result)
   const expected = Math.max(1, Math.round((100 * (st.claims - st.flagged)) / st.claims) / 10 - (s.breakdown.problemPenalty || 0))
   return Math.abs(expected - s.score) < 0.051
 }
 
+// The lead box and the "Not counted" line count the row's claims.
+function leadFollows(result, top) {
+  const st = top.stats, n = result.summary.claimCounts
+  const box = !result.argument.eligible || st.claims === 0 || top.verdictBox.score === `${st.claims - st.flagged} of ${st.claims} claims hold`
+  const advice = n.adviceNoStudy && st.claims ? top.scoreLine === `Not counted: ${n.adviceNoStudy} ${n.adviceNoStudy === 1 ? 'claim recommends' : 'claims recommend'} action, citing nothing, in a document that reports no study of its own.` : top.scoreLine === null
+  return box && advice
+}
+
 let bad = []
 let unfollowed = []
+let unled = []
 for (const r of runs) {
   const route = routeDocument(r.text, { sourceUrl: r.sourceUrl })
   const { rubric } = judgmentFor(route.profile.genre.roles, route.judgment.genres)
   const result = analyze(r.text, rubric, route.posture, { sourceUrl: r.sourceUrl })
   const top = briefTop(result, rubric)
   if (!reconciles(top).all) bad.push(`${r.id}: ${top.headline} | ${JSON.stringify(top.stats)}`)
-  if (!scoreFollows(result, top)) unfollowed.push(`${r.id}: ${result.documentScore.score} from ${top.stats.flagged} of ${top.stats.claims}`)
+  if (!scoreFollows(result)) unfollowed.push(`${r.id}: ${result.documentScore.score} from ${statsOf(result).flagged} of ${statsOf(result).claims}`)
+  if (!leadFollows(result, top)) unled.push(`${r.id}: ${top.verdictBox.score} | ${top.scoreLine} | ${JSON.stringify(top.stats)}`)
 }
 log(`headline counts reconcile with the stats row on ${runs.length} corpus and fixture documents`, bad.length === 0, bad.slice(0, 3).join(' · '))
-log(`the score follows from the headline's counts on ${runs.length} corpus and fixture documents`, unfollowed.length === 0, unfollowed.slice(0, 3).join(' · '))
+log(`the score follows from the sentence counts The List keeps on ${runs.length} corpus and fixture documents`, unfollowed.length === 0, unfollowed.slice(0, 3).join(' · '))
+log(`the lead box and the "Not counted" line count the stats row's claims on ${runs.length} corpus and fixture documents`, unled.length === 0, unled.slice(0, 3).join(' · '))
 
 // The latest corpus-audit ledger that records the new top (gitignored).
 const AUDIT = join(ROOT, 'checks', 'data', 'audit')

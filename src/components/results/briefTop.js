@@ -50,11 +50,12 @@ export function readingOf(rubric, posture) {
 }
 
 /**
- * The stats row. `flagged` counts claims with any flag once; a claim can be
- * both unsupported (or overconfident) and an overreach, so
- * unsupported + overconfident + overreach − twoFlags = flagged. Every claim is
- * judged once, at the standard's strictest setting, so these are the counts
- * the score is made from.
+ * The sentence counts The List's entries carry (AddToList, scripts/list-load):
+ * `flagged` counts sentences with any flag once; a sentence can be both
+ * unsupported (or overconfident) and an overreach, so
+ * unsupported + overconfident + overreach − twoFlags = flagged. These are the
+ * counts the 0–10 score is made from. The brief's own row counts claims
+ * (claimStatsOf); The List keeps these until Part G.
  */
 export function statsOf(result) {
   const s = result.summary
@@ -70,6 +71,21 @@ export function statsOf(result) {
     serious: s.severityCounts?.serious || 0,
     moderate: s.severityCounts?.moderate || 0,
     minor: s.severityCounts?.minor || 0,
+  }
+}
+
+/**
+ * The brief's stats row, in claims, each counted once however it is said
+ * (Kyle, Dec. 20, 2026): the same claims as the headline. A claim that fails
+ * both tests counts under both, so the same sum holds as for sentences.
+ */
+export function claimStatsOf(result) {
+  const n = result.summary.claimCounts
+  if (!n) return statsOf(result)
+  return {
+    claims: n.claims, strong: n.strong, flagged: n.flagged,
+    unsupported: n.unsupported, overconfident: n.overconfident, overreach: n.overreach, twoFlags: n.twoFlags,
+    serious: n.serious, moderate: n.moderate, minor: n.minor,
   }
 }
 
@@ -187,8 +203,8 @@ export function argumentBox(result) {
  * neither holds nor fails. PROVISIONAL — not ratified (template).
  */
 export function notCountedParts(result) {
-  const n = result.argument?.eligible ? result.whole?.adviceNoStudy || 0 : 0
-  return n && result.whole.of ? { advice: n } : null
+  const n = result.summary.claimCounts?.adviceNoStudy || 0
+  return n && result.summary.claimCounts.claims ? { advice: n } : null
 }
 export function notCountedText(result) {
   const p = notCountedParts(result)
@@ -200,7 +216,7 @@ export function notCountedText(result) {
 export function briefTop(result, rubric) {
   const reading = readingOf(rubric, result.posture)
   const s = result.documentScore
-  const st = statsOf(result)
+  const st = claimStatsOf(result)
   return {
     kicker: 'Evidence brief',
     readAs: reading.readAs,

@@ -16,6 +16,16 @@ const log = (label, pass, extra = '') => { if (!pass) ok = false; console.log(`$
 const words = (s) => s.trim().split(/\s+/).length
 const numbers = (s) => (s.match(/\d+/g) || []).map(Number)
 
+// Case 0 — every claim is advice with no study: the headline says so and
+// counts the advice (the claims that can hold or fail number none).
+{
+  const one = buildVerdict({ rubric, totalClaims: 0, flaggedClaims: 0, adviceNoStudy: 1 })
+  log('c0 one claim, advice with no study', one === 'Its one claim recommends action and cites nothing, with no study behind it.', one)
+  const four = buildVerdict({ rubric, totalClaims: 0, flaggedClaims: 0, adviceNoStudy: 4 })
+  log('c0 four claims, advice with no study, 15 words or fewer', four === 'Its 4 claims all recommend action and cite nothing, with no study behind them.' && words(four) <= 15, four)
+  log('c0 no claims and no advice', buildVerdict({ rubric, totalClaims: 0, flaggedClaims: 0 }) === 'We found no claims in this report to weigh.')
+}
+
 // Case 1 — some flagged: "F of N claims say…, S of them seriously". F and N
 // are over the whole document; S is "of them", the flagged.
 {

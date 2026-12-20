@@ -38,6 +38,7 @@
 // shows it.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { LEVELS } from '../severity.js'
 import { detectMismatch } from '../detectMismatch.js'
 
 export const ARGUMENT = {
@@ -91,6 +92,8 @@ export function claimEvidence(units, claims, { tolerance, posture, gate = false,
     const outcome = adviceNoStudy ? 'advice-no-study' : evidenceClear && designClear ? 'holds' : 'fails'
     out.set(u.id, {
       id: u.id, sort: u.sort, statements: u.statements, canonical: u.canonical,
+      // A claim whose every statement describes a method is not judged (analyze.js).
+      judged: asserted.length > 0,
       tier: tier.key, tierWeight: tier.weight, tierSpread: u.tierSpread,
       rung: rung.key, rungRank: rung.rank, ceiling, steps,
       mismatch: evidenceClear ? null : mismatch.flag,
@@ -148,26 +151,56 @@ export function argumentOf(salience, evidence) {
 }
 
 /** The background: how the claims outside the argument fare. Context, not a verdict. */
-/**
- * Every claim, key and context together: the share that holds (Kyle, Dec. 20,
- * 2026: the brief leads with it, the argument underneath as the explanation;
- * evidence-detection Part 5). Advice with no study is counted apart, in
- * neither the claims that hold nor those that can. Read with the argument's
- * eligibility: a claim set under the floor has no reading.
- * @returns {{ held:number, of:number, adviceNoStudy:number, value:?number }}
- */
-export function wholeOf(salience, evidence) {
-  const all = salience.ranked.map((r) => evidence.get(r.id))
-  const advice = all.filter((c) => c.outcome === 'advice-no-study').length
-  const held = all.filter((c) => c.outcome === 'holds').length
-  const of = all.length - advice
-  return { held, of, adviceNoStudy: advice, value: of ? held / of : null }
-}
-
 export function backgroundOf(salience, evidence) {
   const rest = salience.ranked.filter((r) => !r.key).map((r) => evidence.get(r.id))
   const advice = rest.filter((c) => c.outcome === 'advice-no-study').length
   const judged = rest.length - advice
   const notClear = rest.filter((c) => c.outcome === 'fails').length
   return { label: 'context', claims: judged, notClear, adviceNoStudy: advice, rate: judged ? notClear / judged : null }
+}
+
+/**
+ * Every claim counted once (Kyle, Dec. 20, 2026), for the brief's headline,
+ * its stats row and its lead: a claim said several ways is one claim. A claim
+ * whose every statement describes a method is not judged and not counted;
+ * advice with no study is counted apart (adviceNoStudy). A claim that fails
+ * takes the most serious level of any of its statements (severity.js), and
+ * one that fails both tests counts under both, as a sentence with two flags
+ * does. unleveled counts failing claims with no flagged statement, which
+ * should not happen (check:severity holds it at zero). Read-only; The List's
+ * write path keeps the sentence counts in summary until Part G.
+ */
+export function claimCountsOf(units, evidence, claims, { strongWeight }) {
+  const byK = new Map(claims.map((c) => [c.k, c]))
+  const n = { claims: 0, strong: 0, flagged: 0, unsupported: 0, overconfident: 0, overreach: 0, twoFlags: 0, serious: 0, moderate: 0, minor: 0, unleveled: 0, adviceNoStudy: 0, methods: 0 }
+  for (const u of units) {
+    const e = evidence.get(u.id)
+    if (!e.judged) { n.methods++; continue }
+    if (e.outcome === 'advice-no-study') { n.adviceNoStudy++; continue }
+    n.claims++
+    if (e.tierWeight >= strongWeight) n.strong++
+    if (e.outcome !== 'fails') continue
+    n.flagged++
+    if (!e.evidenceClear) n[e.mismatch === 'overconfident' ? 'overconfident' : 'unsupported']++
+    if (!e.designClear) n.overreach++
+    if (!e.evidenceClear && !e.designClear) n.twoFlags++
+    const levels = u.members.map((m) => byK.get(m.k)?.severity?.level).filter(Boolean)
+    const level = LEVELS.find((l) => levels.includes(l))
+    if (level) n[level]++
+    else { n.unleveled++; n.minor++ }
+  }
+  return n
+}
+
+/**
+ * The share of every claim that holds (Kyle, Dec. 20, 2026: the brief leads
+ * with it, the argument underneath as the explanation; evidence-detection
+ * Part 5), from claimCountsOf: the headline's claims, less those that fail.
+ * Read with the argument's eligibility: a claim set under the floor has no
+ * reading.
+ * @returns {{ held:number, of:number, adviceNoStudy:number, value:?number }}
+ */
+export function wholeOf(counts) {
+  const held = counts.claims - counts.flagged
+  return { held, of: counts.claims, adviceNoStudy: counts.adviceNoStudy, value: counts.claims ? held / counts.claims : null }
 }

@@ -213,6 +213,8 @@ function argumentRow(doc, out, r, text, ladder) {
       return [c.rank, c.score, c.supported ? 1 : 0, c.tierWeight, c.rungRank, c.ceiling, c.overreach, c.exempt ? 1 : 0, c.filled ? 1 : 0, c.statements, u.parts.function, u.parts.positions.join('+'), c.evidenceClear ? 1 : 0, c.designClear ? 1 : 0, c.sort, u.parts.titleTerm ? 1 : 0, ...(c.outcome ? [c.outcome] : [])]
     }) : [],
     background: r.background,
+    // The brief's claim counts (headline, stats row and lead), from Dec. 20.
+    ...(r.summary.claimCounts ? { counts: r.summary.claimCounts } : {}),
     // From evidence-detection Part 1: the claim set's statements by the tie that gave them an in-document rung.
     ...(r.claims.some((c) => 'inDocumentBasis' in c) ? { inDocument: r.claims.filter((c) => c.claimId && c.inDocumentBasis).reduce((m, c) => ({ ...m, [c.inDocumentBasis]: (m[c.inDocumentBasis] || 0) + 1 }), {}) } : {}),
     consistency: { singletons: a.consistency.singletons, disagree: a.consistency.disagree },

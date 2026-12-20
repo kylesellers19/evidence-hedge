@@ -112,7 +112,10 @@ const MEASURES = {
 // Diagnostics, read only with --diagnostics (added at Part 5, deciding nothing):
 //   claims  the share of all claims, key and context together, that hold
 //           (advice with no study left out of both counts)
+//   lead    the same share as the brief shows it from Dec. 20 (the run's
+//           claim counts: method-only claims left out, as they are not judged)
 const DIAGNOSTICS = {
+  lead: (d) => (d.counts && d.counts.claims > 0 ? (d.counts.claims - d.counts.flagged) / d.counts.claims : null),
   claims: (d) => {
     const a = d.argument, b = d.background
     const judged = (a.n - (a.a || 0)) + (b.claims || 0)

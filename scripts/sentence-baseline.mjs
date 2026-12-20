@@ -3,7 +3,7 @@
 // build: the baseline the claim-unit change set holds itself to (acceptance
 // standard 1: no sentence's tier or rung moves; only aggregation changes).
 //
-//   node scripts/sentence-baseline.mjs --engine <root> --tag <tag> [--shard 1/4] [--only <id>,<id>] [--claimset <dir>]
+//   node scripts/sentence-baseline.mjs --engine <root> --tag <tag> [--shard 1/4] [--only <id>,<id>] [--claimset <dir>] [--evidence <dir>]
 //   node scripts/sentence-baseline.mjs --tag <tag> --merge
 //   node scripts/sentence-baseline.mjs --compare <tagA>,<tagB>
 //
@@ -71,6 +71,8 @@ async function run(tag) {
   const done = new Set(existsSync(file) ? readFileSync(file, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l).id) : [])
   const claimset = arg('claimset') ? resolve(arg('claimset')) : null
   if (claimset) mkdirSync(claimset, { recursive: true })
+  const evidenceDir = arg('evidence') ? resolve(arg('evidence')) : null
+  if (evidenceDir) mkdirSync(evidenceDir, { recursive: true })
   let lastResult = null
   let i = 0
   for (const doc of mine) {
@@ -115,6 +117,16 @@ async function run(tag) {
       appendFileSync(join(claimset, `claimset-${tag}.shard-${k}.jsonl`), JSON.stringify({
         id: doc.id, textSha: out.textSha, config: lastResult.identity.config,
         s: lastResult.claims.map((c, i) => [i, c.k, c.claimId ? ix.get(c.claimId) : -1, c.sort, c.text]).filter((x) => x[2] >= 0),
+      }) + '\n')
+    }
+    // --evidence <dir>: per claim-set sentence, by sentence index k, whether its
+    // evidence has an external citation (marker, footnote, hyperlink or source
+    // caption, linkEvidence's "external"), any link at all, and its flag. No text.
+    if (evidenceDir && out.status === 'ok' && lastResult?.units) {
+      const external = (c) => (c.evidence?.links || []).some((l) => ['marker', 'hyperlink', 'footnote'].includes(l.basis) || (l.basis === 'caption' && l.target?.kind === 'source'))
+      appendFileSync(join(evidenceDir, `claim-evidence-${tag}.shard-${k}.jsonl`), JSON.stringify({
+        id: doc.id, textSha: out.textSha,
+        e: lastResult.claims.filter((c) => c.claimId).map((c) => [c.k, external(c) ? 1 : 0, c.evidence?.status === 'unlinked' ? 0 : 1, c.flag || null]),
       }) + '\n')
     }
     lastResult = null

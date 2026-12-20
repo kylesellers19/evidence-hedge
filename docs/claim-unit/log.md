@@ -33,7 +33,7 @@ The measure and its decision rule are in `checks/claim-unit-predictions.json`, c
 
 What it decides (Kyle, not pre-committed): the Gate 1 decision (app and harness run I1 and I3; I4 is a research-repo upper bound) holds only if the gap is small or genre-neutral. If P6 confirms a material genre bias, the options are (a) a semantic tier in the browser (a pinned published model, but heavier and less client-only), (b) two labeled score definitions, corpus and live scan, never compared (against one score definition everywhere), or (c) The List ranks within report type only, and the known bias is published. Two effects are sized: the background rate (identity's 5.6% reduction against Part C's much larger cut) and salience (the missed restatements may be exactly the ones that would rank a claim).
 
-### P6: supported (I4 run, Dec. 19, 2026)
+### P6: supported, provisional until Gate 3 (I4 run, Dec. 19, 2026)
 
 I4 (SPICED, copenlu/spiced at c32c33a, CPU, one thread) scored every same-sort pair in each of the 1,873 claim sets (419,904 sentences); 75,973 pairs reach IMS 4.0, 38,141 of them not already linked by I1 or I3. Joined under the shipped rule, they add 10,033 merges. The run's record is in the research repo (`reports/claimunit/i4-run-claimunit-B.json`); the reading is `checks/reports/claim-unit-i4.json`.
 
@@ -47,14 +47,32 @@ I4 (SPICED, copenlu/spiced at c32c33a, CPU, one thread) scored every same-sort p
 | Marketing material (96) | 381 | 278 | 0.73 [0.52, 1.11] | 58% |
 | News article (58) | 1,144 | 330 | 0.29 [0.22, 0.38] | 78% |
 
-- **Result: supported** on the committed rule: both named genres above research reports, both intervals wholly above its point estimate. Opinion clears it by 0.02.
-- **Robustness** (not the committed measure): the order holds without each type's ten largest documents (research 0.43, marketing 0.85, opinion 0.52) and on per-document means (0.51, 1.05, 0.62); it holds at IMS 3.75 and 4.25 and reverses at 4.5, where I4 adds only 975 merges corpus-wide.
+- **Result: supported** on the committed rule: both named genres above research reports, both intervals wholly above its point estimate. Recorded by Kyle with three caveats:
+  - **Provisional until Gate 3.** It rests on I4 links whose precision is unmeasured.
+  - **Threshold dependency.** It holds at IMS 3.75, 4.0 and 4.25 and reverses at 4.5. The reversal sits where I4 adds only 975 merges corpus-wide: a small-base reversal, not a contradiction. The committed threshold is itself provisional and is in the ratification table below.
+  - **Opinion: unresolved for that type.** It passes by 0.02 at the bottom of its interval (0.4229 against 0.4018).
+- **Robustness** (not the committed measure): the order holds without each type's ten largest documents (research 0.43, marketing 0.85, opinion 0.52) and on per-document means (0.51, 1.05, 0.62).
 - **Size.** The bias is relative, not absolute. I4 adds 2.4% of the claim set's sentences as merges (identity's reduction 5.6% to 8.0%); in marketing 1.9% of its claim set, in research reports 2.6%. Marketing restates less in total even with I4 (4.6% of its claim set against 9.2%), and I1+I3 see a smaller part of what it does restate (58% against 71%). Both halves of the framing hold: a detection bias, and less restatement than assumed.
 - **Background rate.** Adding I4 changes each type's claim count by 1.1% (industry) to 3.8% (news): research reports 2.8%, white papers 2.1%, marketing 2.0%, opinion 1.7%. The genres differ by about a point, and the denominator would shrink more for research reports than for marketing. Minor for the background rate, as Kyle expected; its effect on a flag rate waits for Part D's claim-level rule.
 - **Salience.** Large, and in every genre. Of each document's three most restated claims with I4, I1+I3's top three hold 53% in marketing, 57% in research reports, 54% in opinion, 63% in industry, 64% in news, and 37% in white papers. Documents with no restated claim under I1+I3 but some with I4: white papers 85 of 263 (32%), marketing 18 of 96 (19%), industry 48 of 382, opinion 20 of 160, research reports 74 of 707 (10%), news 8 of 58. Ties among two-statement claims make the top three fragile, so the held shares overstate the instability somewhat.
-- **Unpredicted:** white papers have the highest ratio; news articles the lowest.
+- **Half wrong (Kyle).** The detector does miss proportionally more of marketing's restatement, but marketing restates less in total than research reports (4.6% of its claim set against 9.2%), so the premise behind the worry, that marketing inflates its own denominator through repetition, does not hold.
+- **Unpredicted, carried forward:** white papers have the highest ratio (0.99): I1+I3 see half their restatement, across 263 documents, a large share of the corpus. News articles have the lowest (0.29).
+- **Average linkage re-partitions.** Adding I4's links does not only join I1+I3 claims: 629 of them end up split across I4 claims (10,749 joins counted by parts against a net reduction of 10,033). Gold set 2's I4 comparison runs the same join, so it measures this as it is.
 - **Unmeasured:** I4's precision. An IMS of 4.0 is a cosine of 0.75, and topical sentences in one document can reach it without stating one claim; gold set 2 measures it (`identity-gold.mjs --score` reports I4's link precision and how many of Kyle's pairs left apart I4 joins). Until then the I4-only counts are an upper bound.
-- **Decision:** Kyle's (options a, b, c above). Nothing is pre-committed.
+- **Decision: at Gate 3, with I4's precision in hand (Kyle).** If I4's precision were 60%, 4,000 of the 10,033 merges would be wrong, and the salience churn would be partly I4 corrupting each document's top three. Option (a) ships a model in the browser, with its download weight and a change to what the product is: the class of decision the calibration principles ratify against measurement, not an upper bound.
+
+### The cost of a missed merge (Kyle's question, Dec. 19, 2026)
+
+> Of the I4-only merges, how many join a statement that has a citation to a statement that does not?
+
+A claim split in two, with the evidence on the half the engine did not look at, gets a false unsupported flag under Part D's union rule. Read from the engine's evidence links (`scripts/sentence-baseline.mjs --evidence`, run `claimunit-Bev`, 1,900 documents the same as 90fa8b3; `checks/reports/claim-unit-i4.json`, `corpus.citations`). Cited means an external citation link (marker, footnote, hyperlink or source caption).
+
+- **979 of I4's 10,749 joins (9.1%)** fall in claims that join a part with a citation to a part without. 898 uncited parts gain a citation; 679 of them carry the unsupported flag, on **803 statements: 0.26% of the 307,334 claim-set statements flagged unsupported.**
+- Counting any evidence link (own-study section scope, a speaker, proximity too): 1,638 statements, 0.53%.
+- By type, the statements at stake: research reports 633 of 196,696 flagged unsupported (0.32%), marketing 20 of 11,711 (0.17%), opinion 44 of 32,605, white papers 10 of 17,640, industry 23 of 28,178, news 26 of 7,368, other 5 of 7,634.
+- For scale: inside I1+I3's own claims the union rule already joins 875 unsupported statements to a citation.
+- **Why so few:** 4.4% of claim-set statements carry an external citation (18,449 of 419,904), and 809 of 1,873 documents have any. A missed merge rarely meets a citation.
+- **Reading.** Near zero: identity recall barely matters for correctness at today's citation linking. Upper bound, symmetric: if I4 is wrong on these joins, they are flags it would wrongly lift. To be re-read after Part E (Stage 4 citation resolution) and the Tracker B fix (gap 1), which raise the cited share.
 
 ### P1, P2, P3: expectation (Kyle, Dec. 19)
 
@@ -72,6 +90,20 @@ Part A alone should take roughly 9 to 10 points off the corpus flag rate once ag
 - **Re-code:** a seeded 137 rows (20%), packeted by `--recode` no sooner than seven days after the labeled file is saved; intra-coder agreement is Krippendorff's alpha (nominal).
 - **Gate 2 reads** `checks/reports/sort-gold1-60b46b7.json` (`--score`): precision and recall per class, the confusion matrix (labeled and estimated corpus counts), the leftover share per heuristic, and the disclosed-absence invariant (nothing labeled disclosed absence sorted unsupportable).
 
+## Part C: changed before it starts (Kyle, Dec. 19, 2026)
+
+**Salience does not lead on restatement count.** Position (executive summary, conclusion, opening paragraph, title block) and claim function are the primary signals; restatement count is a tiebreaker. The reasons hold whatever I4's precision turns out to be:
+
+- Identity merges 5.6% of the claim set without I4 and 8.0% with it; over 90% of claims are singletons, so a signal whose value is 1 for most of the population has almost no range.
+- Ties among two-statement claims make the top three fragile: when the top three is decided by tie-breaking, restatement is sorting noise, not ranking.
+- Position needs no identity stage and is available now.
+
+It also lowers what rides on the I4 decision, since the salience effect was the strongest argument for option (a). **Measured, not asserted:** against gold set 3, Part C reports salience accuracy with restatement as a primary signal and as a tiebreaker.
+
+## Labeling order (Kyle, Dec. 19, 2026)
+
+Gold set 2 first: it resolves an open design decision (the I4 option, and what Part C leans on), while gold set 1 confirms something already shipped and invariant-checked. The gates still report in order, 2 then 3.
+
 ## Part B: claim identity (Dec. 19, 2026)
 
 - **I1 anchor** (`claims/anchors.js`): figures with a unit (percent, "six in ten", fractions before "of", money, multiples, quantities with a unit word), each an interval from its written precision, widened by a bound or an approximation ("more than 60%"); years, figure and table numbers, reference markers, dates and list numbers masked. Two sentences link when a figure matches in value and unit, its referent agrees or is unread, and the sentences share enough words (Jaccard 0.15, or 0.25 with an unread referent). The transformation is recorded ("Six in ten ≈ 61%").
@@ -81,7 +113,7 @@ Part A alone should take roughly 9 to 10 points off the corpus flag rate once ag
 - **Claim object** (`result.units`): id (`c` + SHA-256 of the identity configuration and the canonical sentence), sort, statements, canonical, members (sentence index, sentence hash, paragraph, offset), direct links with their tiers, anchors, tier (strongest member's), tier spread. `result.identity` carries the configuration hash and version; every sentence carries `claimId`. Recommendations and findings never join.
 - **Corpus:** 1,900 documents, no tier, rung or flag moved. 59,760 links (I1 17,023; I3 48,626; both 5,889). Largest claim per document: median 2, 99th percentile 16, maximum 59. 131 claims in 104 documents have members more than one tier apart (listed in `checks/reports/claim-unit-partB.json`).
 - **Checks:** `check:identity` (anchor forms and masks; stated identity cases; average linkage against a chain; read-only and deterministic; the benchmark documents; the configuration held to the rules' source, `checks/targets/identity-config.json`).
-- **Gold set 2 (drawn Dec. 19):** 30 documents (`checks/claim-unit-gold-docs.json`), 2,396 claim-set sentences, one labeling CSV per document in `checks/data/review/identity/` (gitignored). Per type: research reports 6, industry or market 5, white papers 4, marketing 4, opinion 3, and 2 each of news, survey, press release and other; each type's places go round the three 90fa8b3 score terciles (cuts 1.6 and 2.6) from a seeded start. Claim sets of 10 to 300 sentences, so a document is labeled whole. At most one document per firm within a type and two per firm overall: the first pick held three of one contractor's quarterly look-aheads and four of one firm's white papers, templated near-copies that would weigh one firm's habits several times (`MAX_PER_FIRM`, provisional). Labels are matched by sentence hash. `--score` reports over- and under-merging under the shipped join (average linkage), the old single linkage and the shipped join with I4's links, link precision and recall per tier, and how many of Kyle's pairs left apart I4 links.
+- **Gold set 2 (drawn Dec. 19):** 30 documents (`checks/claim-unit-gold-docs.json`), 2,396 claim-set sentences, one labeling CSV per document in `checks/data/review/identity/` (gitignored). Per type: research reports 6, industry or market 5, white papers 4, marketing 4, opinion 3, and 2 each of news, survey, press release and other; each type's places go round the three 90fa8b3 score terciles (cuts 1.6 and 2.6) from a seeded start. Claim sets of 10 to 300 sentences, so a document is labeled whole. At most one document per firm within a type and two per firm overall: the first pick held three of one contractor's quarterly look-aheads and four of one firm's white papers, templated near-copies that would weigh one firm's habits several times (`MAX_PER_FIRM`, provisional). Approved by Kyle. The draw holds 30 documents under the rule: the 29 came from the first pick, before the place allocation was fixed (a band with no eligible document lost its place; duplicate texts were counted in the frame), and no constraint was relaxed to reach 30. That allocation was local to `scripts/identity-gold.mjs`: nothing live computes bands from data. The List's score filter (`src/list/filter.js`) and the brief use the fixed `BAND_THRESHOLDS` in `src/engine/scoreDocument.js`, and Compare selects by none. Gold set 1's frame (`scripts/sort-gold.mjs`, drawn over the whole corpus by design) includes the four duplicate copies, 936 judged sentences (about 0.1% of the frame); none was sampled, and the weights move by less than that. Three sentence texts appear twice in gold set 1's sample, each at a distinct position (two templated look-aheads, one sentence repeated in one document); each copy is its own unit. Labels are matched by sentence hash. `--score` reports over- and under-merging under the shipped join (average linkage), the old single linkage and the shipped join with I4's links, link precision and recall per tier, and how many of Kyle's pairs left apart I4 links.
 
 ## Gaps: logged, not fixed here
 
@@ -96,6 +128,22 @@ Each has its own change set after Gate 5, where the 90fa8b3 baseline exists and 
 7. **I2 (coined term) is deferred** until gold set 2 and I4 measure the merge gap I1 and I3 leave.
 8. **Identity's sentence pool includes the old filter's leftovers.** Repeated citation lines and product-listing lines join into claims (the largest claim in the WSP review is 13 copies of one conference citation). Same treatment as gap 4.
 9. **A recurring technical parameter is anchor identity misfiring.** The anchor rule should eventually require a claim-bearing figure rather than any figure. A refinement for after gold set 2's labels, not now (Kyle).
+
+## Ratification table: the claim unit's constants measured by its gold sets
+
+Every constant here is PROVISIONAL — not ratified. Part G's table takes them over.
+
+| Constant | Value | Where | Measured by |
+|---|---|---|---|
+| Join rule: link density | 0.5 (average linkage) | `claims/identity.js`, `IDENTITY.linkDensity` | Gold set 2 over-merging, against single linkage (Gate 3) |
+| I1: shared words | Jaccard 0.15; 0.25 with an unread referent | `IDENTITY.i1` | Gold set 2, I1 link precision and recall |
+| I3: lexical | 5-gram Jaccard 0.5; containment 0.8 (5 words, Jaccard 0.3) | `IDENTITY.i3` | Gold set 2, I3 link precision and recall |
+| I3: candidates | words in at most 5% of sentences; 2 shared | `IDENTITY.i3` | Gold set 2 recall |
+| I4: link threshold | IMS 4.0 (cosine 0.75) | research repo `claimunit/i4.py`, P6 | Gold set 2, I4 link precision; P6 reverses at 4.5 |
+| Gold set 2: firms | at most 1 per type, 2 overall | `scripts/identity-gold.mjs`, `MAX_PER_FIRM` | Approved (Kyle, Dec. 19); a sampling rule, not a threshold |
+| Gold set 2: claim-set size | 10 to 300 sentences | `MIN_SET`, `MAX_SET` | A sampling rule |
+| Sort: lexicons | consequence 52, possibility 9, admitted absence 7 | `lexicons/unsupportable.js` | Gold set 1 (Gate 2) |
+| Salience: restatement | tiebreaker, not primary | Part C | Gold set 3: accuracy with restatement as primary and as tiebreaker |
 
 ## For Part G: logged, not decided
 

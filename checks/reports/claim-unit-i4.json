@@ -15,6 +15,26 @@
  "corpus": {
   "documents": 1873,
   "rebuiltClaimsDifferFromEngine": 0,
+  "evidenceDiffersFromClaimSet": 0,
+  "citations": {
+   "documents": 1873,
+   "merges": 10749,
+   "i1i3ClaimsSplitByI4": 629,
+   "mixedMerges": 979,
+   "uncitedParts": 898,
+   "uncitedPartsUnsupported": 679,
+   "uncitedStatementsUnsupported": 803,
+   "unlinkedParts": 1784,
+   "unlinkedPartsUnsupported": 1417,
+   "unlinkedStatementsUnsupported": 1638,
+   "mixedLinkedMerges": 1933,
+   "unsupportedStatements": 307334,
+   "i1i3ClaimsMixed": 810,
+   "i1i3StatementsGainingCitationUnsupported": 875,
+   "mixedShareOfI4Merges": 0.0911,
+   "uncitedUnsupportedShareOfUnsupportedStatements": 0.0026,
+   "i1i3StatementsGainingCitationShareOfUnsupported": 0.0028
+  },
   "claimSetSentences": 419904,
   "claimsI1I3": 396204,
   "i1i3Merges": 23700,
@@ -104,6 +124,25 @@
     },
     "ratioOfDocumentMeans": 0.5118
    },
+   "citations": {
+    "documents": 707,
+    "merges": 7850,
+    "i1i3ClaimsSplitByI4": 505,
+    "mixedMerges": 794,
+    "uncitedParts": 730,
+    "uncitedPartsUnsupported": 539,
+    "uncitedStatementsUnsupported": 633,
+    "unlinkedParts": 1433,
+    "unlinkedPartsUnsupported": 1132,
+    "unlinkedStatementsUnsupported": 1308,
+    "mixedLinkedMerges": 1559,
+    "unsupportedStatements": 196696,
+    "i1i3ClaimsMixed": 564,
+    "i1i3StatementsGainingCitationUnsupported": 659,
+    "mixedShareOfI4Merges": 0.1011,
+    "uncitedUnsupportedShareOfUnsupportedStatements": 0.0032,
+    "i1i3StatementsGainingCitationShareOfUnsupported": 0.0034
+   },
    "eligible": true
   },
   "Industry or market report": {
@@ -166,6 +205,25 @@
      "i4Only": 0.0109
     },
     "ratioOfDocumentMeans": 0.4217
+   },
+   "citations": {
+    "documents": 382,
+    "merges": 443,
+    "i1i3ClaimsSplitByI4": 21,
+    "mixedMerges": 22,
+    "uncitedParts": 22,
+    "uncitedPartsUnsupported": 19,
+    "uncitedStatementsUnsupported": 23,
+    "unlinkedParts": 64,
+    "unlinkedPartsUnsupported": 52,
+    "unlinkedStatementsUnsupported": 63,
+    "mixedLinkedMerges": 64,
+    "unsupportedStatements": 28178,
+    "i1i3ClaimsMixed": 107,
+    "i1i3StatementsGainingCitationUnsupported": 85,
+    "mixedShareOfI4Merges": 0.0497,
+    "uncitedUnsupportedShareOfUnsupportedStatements": 0.0008,
+    "i1i3StatementsGainingCitationShareOfUnsupported": 0.003
    },
    "eligible": true
   },
@@ -230,6 +288,25 @@
     },
     "ratioOfDocumentMeans": 1.5502
    },
+   "citations": {
+    "documents": 263,
+    "merges": 470,
+    "i1i3ClaimsSplitByI4": 8,
+    "mixedMerges": 11,
+    "uncitedParts": 9,
+    "uncitedPartsUnsupported": 8,
+    "uncitedStatementsUnsupported": 10,
+    "unlinkedParts": 53,
+    "unlinkedPartsUnsupported": 43,
+    "unlinkedStatementsUnsupported": 47,
+    "mixedLinkedMerges": 57,
+    "unsupportedStatements": 17640,
+    "i1i3ClaimsMixed": 14,
+    "i1i3StatementsGainingCitationUnsupported": 12,
+    "mixedShareOfI4Merges": 0.0234,
+    "uncitedUnsupportedShareOfUnsupportedStatements": 0.0006,
+    "i1i3StatementsGainingCitationShareOfUnsupported": 0.0007
+   },
    "eligible": true
   },
   "Opinion or commentary": {
@@ -292,6 +369,25 @@
      "i4Only": 0.0139
     },
     "ratioOfDocumentMeans": 0.6152
+   },
+   "citations": {
+    "documents": 160,
+    "merges": 686,
+    "i1i3ClaimsSplitByI4": 20,
+    "mixedMerges": 50,
+    "uncitedParts": 50,
+    "uncitedPartsUnsupported": 41,
+    "uncitedStatementsUnsupported": 44,
+    "unlinkedParts": 82,
+    "unlinkedPartsUnsupported": 75,
+    "unlinkedStatementsUnsupported": 78,
+    "mixedLinkedMerges": 82,
+    "unsupportedStatements": 32605,
+    "i1i3ClaimsMixed": 57,
+    "i1i3StatementsGainingCitationUnsupported": 42,
+    "mixedShareOfI4Merges": 0.0729,
+    "uncitedUnsupportedShareOfUnsupportedStatements": 0.0013,
+    "i1i3StatementsGainingCitationShareOfUnsupported": 0.0013
    },
    "eligible": true
   },
@@ -356,6 +452,25 @@
     },
     "ratioOfDocumentMeans": 0.7802
    },
+   "citations": {
+    "documents": 113,
+    "merges": 318,
+    "i1i3ClaimsSplitByI4": 8,
+    "mixedMerges": 3,
+    "uncitedParts": 3,
+    "uncitedPartsUnsupported": 3,
+    "uncitedStatementsUnsupported": 5,
+    "unlinkedParts": 13,
+    "unlinkedPartsUnsupported": 12,
+    "unlinkedStatementsUnsupported": 15,
+    "mixedLinkedMerges": 13,
+    "unsupportedStatements": 7634,
+    "i1i3ClaimsMixed": 3,
+    "i1i3StatementsGainingCitationUnsupported": 3,
+    "mixedShareOfI4Merges": 0.0094,
+    "uncitedUnsupportedShareOfUnsupportedStatements": 0.0007,
+    "i1i3StatementsGainingCitationShareOfUnsupported": 0.0004
+   },
    "eligible": true
   },
   "Marketing material": {
@@ -418,6 +533,25 @@
      "i4Only": 0.0173
     },
     "ratioOfDocumentMeans": 1.046
+   },
+   "citations": {
+    "documents": 96,
+    "merges": 283,
+    "i1i3ClaimsSplitByI4": 5,
+    "mixedMerges": 24,
+    "uncitedParts": 23,
+    "uncitedPartsUnsupported": 19,
+    "uncitedStatementsUnsupported": 20,
+    "unlinkedParts": 40,
+    "unlinkedPartsUnsupported": 37,
+    "unlinkedStatementsUnsupported": 40,
+    "mixedLinkedMerges": 40,
+    "unsupportedStatements": 11711,
+    "i1i3ClaimsMixed": 8,
+    "i1i3StatementsGainingCitationUnsupported": 7,
+    "mixedShareOfI4Merges": 0.0848,
+    "uncitedUnsupportedShareOfUnsupportedStatements": 0.0017,
+    "i1i3StatementsGainingCitationShareOfUnsupported": 0.0006
    },
    "eligible": true
   },
@@ -482,6 +616,25 @@
     },
     "ratioOfDocumentMeans": 0.358
    },
+   "citations": {
+    "documents": 58,
+    "merges": 370,
+    "i1i3ClaimsSplitByI4": 34,
+    "mixedMerges": 17,
+    "uncitedParts": 14,
+    "uncitedPartsUnsupported": 11,
+    "uncitedStatementsUnsupported": 26,
+    "unlinkedParts": 26,
+    "unlinkedPartsUnsupported": 19,
+    "unlinkedStatementsUnsupported": 36,
+    "mixedLinkedMerges": 30,
+    "unsupportedStatements": 7368,
+    "i1i3ClaimsMixed": 25,
+    "i1i3StatementsGainingCitationUnsupported": 32,
+    "mixedShareOfI4Merges": 0.0459,
+    "uncitedUnsupportedShareOfUnsupportedStatements": 0.0035,
+    "i1i3StatementsGainingCitationShareOfUnsupported": 0.0043
+   },
    "eligible": true
   },
   "Survey report": {
@@ -544,6 +697,25 @@
      "i4Only": 0.0157
     },
     "ratioOfDocumentMeans": 0.2601
+   },
+   "citations": {
+    "documents": 19,
+    "merges": 45,
+    "i1i3ClaimsSplitByI4": 6,
+    "mixedMerges": 0,
+    "uncitedParts": 0,
+    "uncitedPartsUnsupported": 0,
+    "uncitedStatementsUnsupported": 0,
+    "unlinkedParts": 5,
+    "unlinkedPartsUnsupported": 2,
+    "unlinkedStatementsUnsupported": 2,
+    "mixedLinkedMerges": 5,
+    "unsupportedStatements": 1488,
+    "i1i3ClaimsMixed": 0,
+    "i1i3StatementsGainingCitationUnsupported": 0,
+    "mixedShareOfI4Merges": 0,
+    "uncitedUnsupportedShareOfUnsupportedStatements": 0,
+    "i1i3StatementsGainingCitationShareOfUnsupported": 0
    },
    "eligible": false
   },
@@ -608,6 +780,25 @@
     },
     "ratioOfDocumentMeans": 0.6616
    },
+   "citations": {
+    "documents": 10,
+    "merges": 153,
+    "i1i3ClaimsSplitByI4": 7,
+    "mixedMerges": 43,
+    "uncitedParts": 34,
+    "uncitedPartsUnsupported": 31,
+    "uncitedStatementsUnsupported": 34,
+    "unlinkedParts": 39,
+    "unlinkedPartsUnsupported": 35,
+    "unlinkedStatementsUnsupported": 39,
+    "mixedLinkedMerges": 48,
+    "unsupportedStatements": 2511,
+    "i1i3ClaimsMixed": 29,
+    "i1i3StatementsGainingCitationUnsupported": 34,
+    "mixedShareOfI4Merges": 0.281,
+    "uncitedUnsupportedShareOfUnsupportedStatements": 0.0135,
+    "i1i3StatementsGainingCitationShareOfUnsupported": 0.0135
+   },
    "eligible": false
   },
   "Annual or impact report": {
@@ -670,6 +861,25 @@
      "i4Only": 0.0065
     },
     "ratioOfDocumentMeans": 0.5
+   },
+   "citations": {
+    "documents": 1,
+    "merges": 1,
+    "i1i3ClaimsSplitByI4": 0,
+    "mixedMerges": 0,
+    "uncitedParts": 0,
+    "uncitedPartsUnsupported": 0,
+    "uncitedStatementsUnsupported": 0,
+    "unlinkedParts": 0,
+    "unlinkedPartsUnsupported": 0,
+    "unlinkedStatementsUnsupported": 0,
+    "mixedLinkedMerges": 0,
+    "unsupportedStatements": 136,
+    "i1i3ClaimsMixed": 0,
+    "i1i3StatementsGainingCitationUnsupported": 0,
+    "mixedShareOfI4Merges": 0,
+    "uncitedUnsupportedShareOfUnsupportedStatements": 0,
+    "i1i3StatementsGainingCitationShareOfUnsupported": 0
    },
    "eligible": false
   }

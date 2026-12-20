@@ -24,6 +24,7 @@ import { identifyClaims, IDENTITY } from '../src/engine/claims/identity.js'
 const has = (f) => process.argv.includes(`--${f}`)
 const arg = (f) => { const i = process.argv.indexOf(`--${f}`); return i > 0 ? process.argv[i + 1] : null }
 const TAG = arg('tag') || 'claimunit-B'
+const EV_TAG = arg('evidence-tag') || 'claimunit-Bev'   // sentence-baseline --evidence, same engine
 const DATA = join(researchRoot(), 'data', 'claimunit')
 
 const P6 = JSON.parse(readFileSync(join(ROOT, 'checks', 'claim-unit-predictions.json'), 'utf8')).predictions.P6
@@ -70,6 +71,60 @@ function topRestated(units) {
     .slice(0, TOP).map((x) => new Set(x.u.members.map((m) => m.k)))
 }
 
+// What a missed merge costs under Part D's union rule (a claim's evidence is its
+// statements' evidence together). A part is one claim under I1+I3; an I4 claim
+// with several parts is where I4 merges. A part is cited when one of its
+// statements has an external citation (linkEvidence: marker, footnote, hyperlink
+// or source caption); "linked" counts any evidence link (own-study section scope,
+// a speaker, proximity too). An uncited part that I4 joins to a cited one is a
+// claim I1+I3 judge without the citation on its other half: a false unsupported
+// flag if I4 is right, a wrongly lifted one if I4 is wrong. Descriptive; asked
+// for by Kyle after the I4 run, with no decision rule.
+function citationJoin(base, withI4, ev, claims) {
+  if (!ev) return null
+  if (ev.size !== claims.length || claims.some((c) => !ev.has(c.k))) return 'mismatch'
+  const partOf = new Map(base.units.flatMap((u, i) => u.members.map((m) => [m.k, i])))
+  const part = base.units.map((u) => {
+    const e = u.members.map((m) => ev.get(m.k))
+    return { cited: e.some((x) => x[0]), linked: e.some((x) => x[1]), unsupported: e.filter((x) => x[2] === 'unsupported-assertion').length, flagged: e.filter((x) => x[2]).length, n: e.length }
+  })
+  const out = { merges: 0, i1i3ClaimsSplitByI4: 0, mixedMerges: 0, uncitedParts: 0, uncitedPartsUnsupported: 0, uncitedStatementsUnsupported: 0,
+    unlinkedParts: 0, unlinkedPartsUnsupported: 0, unlinkedStatementsUnsupported: 0, mixedLinkedMerges: 0,
+    unsupportedStatements: [...ev.values()].filter((x) => x[2] === 'unsupported-assertion').length,
+    // Already inside I1+I3 claims: parts the union rule will join to a citation without I4.
+    i1i3ClaimsMixed: base.units.filter((u, i) => u.members.length > 1 && part[i].cited && u.members.some((m) => !ev.get(m.k)[0])).length,
+    i1i3StatementsGainingCitationUnsupported: base.units.reduce((s, u, i) => s + (u.members.length > 1 && part[i].cited ? u.members.filter((m) => !ev.get(m.k)[0] && ev.get(m.k)[2] === 'unsupported-assertion').length : 0), 0),
+  }
+  // Average linkage with I4's links re-partitions rather than only coarsening:
+  // an I1+I3 claim can end up split across I4 claims. A part is therefore the
+  // overlap of one I1+I3 claim with one I4 claim. A part is uncited when its
+  // whole I1+I3 claim is (what the union rule sees under I1+I3); it gains a
+  // citation when a statement of its I4 claim outside its I1+I3 claim is cited.
+  const i4Of = new Map(withI4.units.flatMap((u, i) => u.members.map((m) => [m.k, i])))
+  out.i1i3ClaimsSplitByI4 = base.units.filter((u) => u.members.length > 1 && new Set(u.members.map((m) => i4Of.get(m.k))).size > 1).length
+  for (const u of withI4.units) {
+    const byPart = new Map()
+    for (const m of u.members) { const i = partOf.get(m.k); if (!byPart.has(i)) byPart.set(i, []); byPart.get(i).push(m.k) }
+    if (byPart.size < 2) continue
+    out.merges += byPart.size - 1
+    const cut = [...byPart].map(([i, ks]) => ({ whole: part[i], ks, cited: ks.some((k) => ev.get(k)[0]), linked: ks.some((k) => ev.get(k)[1]) }))
+    let mixed = false, mixedLinked = false
+    for (const p of cut) {
+      const others = cut.filter((q) => q !== p)
+      const unsupported = p.ks.filter((k) => ev.get(k)[2] === 'unsupported-assertion').length
+      if (!p.whole.cited && others.some((q) => q.cited)) {
+        mixed = true; out.uncitedParts++; out.uncitedStatementsUnsupported += unsupported; if (unsupported) out.uncitedPartsUnsupported++
+      }
+      if (!p.whole.linked && others.some((q) => q.linked)) {
+        mixedLinked = true; out.unlinkedParts++; out.unlinkedStatementsUnsupported += unsupported; if (unsupported) out.unlinkedPartsUnsupported++
+      }
+    }
+    if (mixed) out.mixedMerges += byPart.size - 1
+    if (mixedLinked) out.mixedLinkedMerges += byPart.size - 1
+  }
+  return out
+}
+
 function main() {
   const sets = jsonl(`claimset-${TAG}.shard-`)
   const i4 = new Map(jsonl(`i4-${TAG}.shard-`).map((r) => [r.id, r]))
@@ -77,6 +132,15 @@ function main() {
   const types = JSON.parse(readFileSync(join(ROOT, 'checks', 'data', 'audit', typesFile), 'utf8')).types
   const missing = sets.filter((d) => !i4.has(d.id)).map((d) => d.id)
   if (missing.length) { console.log(`I4 has not scored ${missing.length} of ${sets.length} documents yet (first: ${missing[0]})`); if (!has('partial')) process.exit(1) }
+
+  // Per claim-set sentence, by k: [external citation, any evidence link, flag]
+  // (sentence-baseline --evidence; gitignored, no text).
+  const evidence = new Map()
+  const AUDIT = join(ROOT, 'checks', 'data', 'audit')
+  for (const f of readdirSync(AUDIT).filter((x) => x.startsWith(`claim-evidence-${EV_TAG}.shard-`))) {
+    for (const l of readFileSync(join(AUDIT, f), 'utf8').split('\n')) if (l.trim()) { const r = JSON.parse(l); evidence.set(r.id, new Map(r.e.map(([k, c, ln, fl]) => [k, [c, ln, fl]]))) }
+  }
+  let evidenceMismatch = 0
 
   const docs = []
   let mismatched = 0
@@ -105,6 +169,9 @@ function main() {
     // Ranking: are the top restated claims under I1+I3+I4 among I1+I3's top restated claims?
     const topI4 = topRestated(withI4.units), top13 = topRestated(base.units)
     const held = topI4.filter((s) => top13.some((t) => [...s].some((k) => t.has(k)))).length
+    // Citations across the merge: does I4 join a part that has a citation to one that does not?
+    const cite = citationJoin(base, withI4, evidence.get(d.id), claims)
+    if (cite === 'mismatch') evidenceMismatch++
     docs.push({
       id: d.id, type: types[d.textSha] || null, textSha: d.textSha, n: claims.length,
       c13: base.units.length,
@@ -115,6 +182,7 @@ function main() {
       restated13: base.units.filter((u) => u.statements >= 2).length,
       restatedI4: withI4.units.filter((u) => u.statements >= 2).length,
       topI4: topI4.length, topHeld: held,
+      cite: cite && cite !== 'mismatch' ? cite : null,
     })
   }
 
@@ -125,6 +193,18 @@ function main() {
   for (const d of listed) { if (!byType.has(d.type)) byType.set(d.type, []); byType.get(d.type).push(d) }
   const sum = (xs, f) => xs.reduce((s, d) => s + f(d), 0)
 
+  // Sums of citationJoin over documents, with the shares that answer Kyle's question.
+  const citeTotals = (xs) => {
+    const ys = xs.filter((d) => d.cite)
+    const t = {}
+    for (const d of ys) for (const [key, v] of Object.entries(d.cite)) t[key] = (t[key] || 0) + v
+    return {
+      documents: ys.length, ...t,
+      mixedShareOfI4Merges: r4(t.mixedMerges / t.merges),
+      uncitedUnsupportedShareOfUnsupportedStatements: r4(t.uncitedStatementsUnsupported / t.unsupportedStatements),
+      i1i3StatementsGainingCitationShareOfUnsupported: r4(t.i1i3StatementsGainingCitationUnsupported / t.unsupportedStatements),
+    }
+  }
   const perType = {}
   for (const [type, xs] of [...byType].sort((a, b) => b[1].length - a[1].length)) {
     const rand = rng(SEED)   // the same stream for every type: results do not depend on the order of types
@@ -164,6 +244,7 @@ function main() {
           ratioOfDocumentMeans: r4(mean((d) => d.i4only[LINK] / d.n) / mean((d) => d.m13 / d.n)),
         }
       })(),
+      citations: citeTotals(xs),
       eligible: xs.length >= MIN_DOCS,
     }
     perType[type] = entry
@@ -179,7 +260,8 @@ function main() {
   else if (num(M.lo) > num(R.p) && num(O.lo) > num(R.p)) result = 'supported'
 
   const corpus = {
-    documents: docs.length, rebuiltClaimsDifferFromEngine: mismatched,
+    documents: docs.length, rebuiltClaimsDifferFromEngine: mismatched, evidenceDiffersFromClaimSet: evidenceMismatch,
+    citations: citeTotals(docs),
     claimSetSentences: sum(docs, (d) => d.n), claimsI1I3: sum(docs, (d) => d.c13),
     i1i3Merges: sum(docs, (d) => d.m13), i4OnlyMerges: sum(docs, (d) => d.i4only[LINK]),
     reductionI1I3: r4(sum(docs, (d) => d.m13) / sum(docs, (d) => d.n)),
@@ -207,6 +289,11 @@ function main() {
     console.log(`  ${t.padEnd(26)} ${String(e.documents).padStart(4)}  I1+I3 ${String(e.i1i3Merges).padStart(5)}  I4-only ${String(e.i4OnlyMerges).padStart(5)}  ratio ${e.ratio.p} [${e.ratio.lo}, ${e.ratio.hi}]  top-${TOP} held ${e.ranking.alsoTopUnderI1I3.p}`)
   }
   console.log(`P6: ${result}`)
+  const ct = corpus.citations
+  console.log(`citations: ${ct.documents} documents (${evidenceMismatch} evidence/claim-set mismatches); I4-only merges ${ct.merges}, of them in claims joining cited and uncited parts ${ct.mixedMerges} (${ct.mixedShareOfI4Merges}); uncited parts joined to a citation ${ct.uncitedParts}, with an unsupported flag ${ct.uncitedPartsUnsupported} (${ct.uncitedStatementsUnsupported} statements of ${ct.unsupportedStatements} flagged unsupported, ${ct.uncitedUnsupportedShareOfUnsupportedStatements})`)
+  console.log(`  any evidence link: mixed merges ${ct.mixedLinkedMerges}; unlinked parts joined ${ct.unlinkedParts}, with an unsupported flag ${ct.unlinkedPartsUnsupported} (${ct.unlinkedStatementsUnsupported} statements)`)
+  console.log(`  I1+I3 claims split across I4 claims: ${ct.i1i3ClaimsSplitByI4}; joins counted by parts ${ct.merges} against a net I4-only reduction of ${corpus.i4OnlyMerges}`)
+  console.log(`  already inside I1+I3 claims: ${ct.i1i3ClaimsMixed} claims mix cited and uncited statements; ${ct.i1i3StatementsGainingCitationUnsupported} unsupported statements gain a citation by the union rule`)
 }
 
 main()

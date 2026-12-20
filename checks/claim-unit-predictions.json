@@ -96,12 +96,14 @@
       0.6388
      ]
     },
-    "result": "supported",
+    "result": "supported, provisional until Gate 3",
     "margin": "Opinion's interval clears the research point estimate by 0.02 (0.4229 against 0.4018).",
     "robustness": "Without each type's ten largest documents: research 0.43, marketing 0.85, opinion 0.52. Ratio of per-document mean shares: research 0.51, marketing 1.05, opinion 0.62. At IMS 3.75 and 4.25 the order holds; at 4.5 it reverses (marketing 0.024, opinion 0.027, research 0.039), where I4 adds 975 merges corpus-wide.",
     "size": "I4 adds 10,033 merges, 2.4% of the claim set (identity's reduction 5.6% to 8.0%). In absolute terms I4 adds no more in marketing (1.9% of its claim set) than in research reports (2.6%); the bias is relative: I1+I3 see 58% of marketing's restatement found with I4 and 71% of research reports'. Marketing restates less in total, with I4 (4.6% of its claim set against 9.2%).",
     "unpredicted": "White papers have the highest ratio (0.99; I1+I3 see half of their restatement); news articles the lowest (0.29).",
-    "report": "checks/reports/claim-unit-i4.json"
+    "report": "checks/reports/claim-unit-i4.json",
+    "recordedBy": "Kyle, Dec. 19, 2026: provisional until Gate 3 (I4 precision unmeasured); threshold dependency recorded (holds at 3.75, 4.0, 4.25; reverses at 4.5, a small-base reversal, not a contradiction; the threshold is in the ratification table); opinion unresolved for that type (passes by 0.02).",
+    "halfWrong": "The detector misses proportionally more of marketing's restatement, but marketing restates less in total (4.6% against 9.2%): the premise that marketing inflates its own denominator through repetition does not hold (Kyle)."
    }
   }
  },

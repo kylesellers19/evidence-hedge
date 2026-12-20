@@ -26,7 +26,8 @@ Hard stop 1 is replaced. Sentence tiers, rungs and flags move on purpose now, on
 | Part 1: own study supports interpretations, one rung below | 4b5c70c | 0.634 [0.592, 0.676] | 0.933 [0.918, 0.949] | 0.923 [0.905, 0.940] |
 | Part 1, same-rung variant (not shipped) | run ed-P1s0 | 0.632 [0.590, 0.674] | 0.924 [0.908, 0.941] | 0.914 [0.896, 0.932] |
 | Part 2: advice with no study, its own outcome | 7027129 | 0.630 [0.593, 0.668] | 0.931 [0.915, 0.947] | 0.923 [0.905, 0.940] |
-| Part 3a: "Abstract" opens a results section | this commit | 0.637 [0.601, 0.675] | 0.931 [0.915, 0.947] | 0.923 [0.905, 0.940] |
+| Part 3a: "Abstract" opens a results section | 6836938 | 0.637 [0.601, 0.675] | 0.931 [0.915, 0.947] | 0.923 [0.905, 0.940] |
+| Part 3b: a hedge is not a disclosure | this commit | 0.637 [0.601, 0.674] | 0.932 [0.917, 0.948] | 0.924 [0.907, 0.942] |
 
 ## Part 0: the shape of the claim structure
 
@@ -181,3 +182,26 @@ Re-recorded: the salience check's arguments, where four news benchmarks carry th
 | Part 2 → 3a | +0.007 [0.000, 0.017] | 0.000 [−0.000, 0.000] | +0.000 [0.000, 0.001] |
 
 The peer papers' key claims that hold go from 35.6% to 36.4%, all among "other" and background claims. The argument's rise is barely outside noise. The fix is right but small: most papers have no "Abstract" heading the segmenter can see. Their abstract runs into the title block or the first section.
+
+## Part 3b: a hedge is not a disclosure
+
+**The change** (`src/engine/disclosure.js`). `isDisclosedAbsence` used to return true for any sentence with a Hyland hedge cue, as well as for an explicit statement of absence ("declined to comment", "we did not verify", "in my experience", "no data were available"). A disclosed absence lowers the severity of an uncited sentence, and below "flag" the unsupported flag comes off. Now only the explicit statement counts.
+
+A hedge already lowers a sentence's certainty tier. Counting it again as a disclosure excused the sentence twice for one word, and a hedge says how sure the writer is, not that the evidence is missing.
+
+**What it moved.** Only flags were added; no rung or tier moved, and nothing was removed.
+
+| | Documents changed | Unsupported flags added | Flags before → after |
+|---|---|---|---|
+| AEC | 860 | 2,628 | 322,982 → 325,610 (+0.8%) |
+| Peer | 89 | 198 | 21,274 → 21,472 (+0.9%) |
+
+Every added flag is on a sentence at the "measured" certainty tier with nothing cited. A hedge cue in a sentence the certainty measure still reads as measured (a hedge outweighed by a booster, or a cue the tiering does not weigh) used to pass. Hedged-tier sentences were never flagged as uncited by any rubric's table, so the old rule changed nothing for them.
+
+| Paired change | Argument | Background | Old score |
+|---|---|---|---|
+| Part 3a → 3b | +0.000 [−0.006, 0.005] | +0.001 [0.000, 0.002] | +0.001 [0.000, 0.003] |
+
+The added flags fall almost equally on both groups (+0.8% against +0.9%), so they barely separate them. On the brief, Fixture C gains two uncited flags (228 to 230 of 416), and the context line goes from 191 to 192 of 328.
+
+Re-recorded on purpose: Fixture C's brief, the evidence map (Allen 2016, the BDC blog, CO2Meter, the JCU pilot), the evidence section (the same four) and the salience arguments' background counts.

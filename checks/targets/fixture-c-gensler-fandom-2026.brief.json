@@ -1,7 +1,7 @@
 {
   "fixture": "fixture-c-gensler-fandom-2026",
   "recorded": "2026-12-20",
-  "engine_commit": "1ee8ad1-dirty",
+  "engine_commit": "6836938-dirty",
   "source": "The brief Kyle pasted on 2026-11-08 from the app at build e3fc8a7 (src unchanged since dc34856), recorded with --write and checked against the paste field by field: header, counts, judgment, profile, the 5 signals, the 3 patterns and their 8 example lines, the distribution and the 21 provenance entries.",
   "brief": {
     "header": {
@@ -14,26 +14,26 @@
       "verdictBox": "2 of the 12 key claims are stated within what their evidence supports.",
       "weakestKeyClaim": "c1bf2df0db2d"
     },
-    "verdict": "228 of 416 claims say more than their evidence shows, 1 of them seriously.",
+    "verdict": "230 of 416 claims say more than their evidence shows, 1 of them seriously.",
     "counts": {
       "claimsWeighed": 416,
       "readAsStrong": 11,
-      "flagged": 228,
-      "unsupported": 217,
+      "flagged": 230,
+      "unsupported": 219,
       "overconfident": 5,
       "overreach": 16,
       "twoFlags": 10,
       "serious": 1,
       "moderate": 31,
-      "minor": 196
+      "minor": 198
     },
     "countsNotes": {
-      "levels": "Of the 228 flagged, 1 is serious, 31 moderate and 196 minor.",
-      "breakdown": "217 cite nothing, 5 cite too little and 16 claim more cause than the study shows (10 claims have two flags).",
-      "scoreLine": "Context, not part of the argument: 191 of the 328 other claims (58%) do not hold."
+      "levels": "Of the 230 flagged, 1 is serious, 31 moderate and 198 minor.",
+      "breakdown": "219 cite nothing, 5 cite too little and 16 claim more cause than the study shows (10 claims have two flags).",
+      "scoreLine": "Context, not part of the argument: 192 of the 328 other claims (59%) do not hold."
     },
     "evidenceSection": {
-      "dek": "217 of 416 claims are stated as fact with nothing cited. Another 11 say more than the source they cite.",
+      "dek": "219 of 416 claims are stated as fact with nothing cited. Another 11 say more than the source they cite.",
       "bar": [
         {
           "verdict": "Backed by a source",
@@ -45,15 +45,15 @@
         },
         {
           "verdict": "Stated as fact, nothing cited",
-          "count": 217
+          "count": 219
         },
         {
           "verdict": "Said cautiously, nothing cited",
-          "count": 41
+          "count": 39
         }
       ],
       "methods": "24 more sentences describe its methods and aren’t judged.",
-      "needChecking": 228,
+      "needChecking": 230,
       "checkFirst": [
         {
           "claim": 103,
@@ -211,7 +211,7 @@
           {
             "label": "Page 9",
             "claims": 6,
-            "needChecking": 3,
+            "needChecking": 4,
             "serious": 0
           },
           {
@@ -457,7 +457,7 @@
           {
             "label": "Page 50",
             "claims": 13,
-            "needChecking": 11,
+            "needChecking": 12,
             "serious": 0
           },
           {
@@ -698,14 +698,14 @@
         "opensOn": {
           "label": "Page 50",
           "example": {
-            "claim": 229,
+            "claim": 225,
             "text": {
-              "sha": "9bc354325be8",
-              "chars": 97
+              "sha": "e38a7cad1356",
+              "chars": 216
             },
             "verdict": "Stated as fact, nothing cited",
             "level": "Minor",
-            "reason": "Stated as fact. Nothing is cited.",
+            "reason": "Stated as proven. Nothing is cited.",
             "where": "Page 50"
           }
         }
@@ -768,9 +768,9 @@
             "claims": 230,
             "backed": 0,
             "overstates": 3,
-            "fact": 199,
-            "cautious": 28,
-            "needChecking": 202
+            "fact": 201,
+            "cautious": 26,
+            "needChecking": 204
           }
         ],
         "opensOn": {
@@ -799,15 +799,15 @@
               "where": "Page 54"
             },
             {
-              "claim": 34,
+              "claim": 185,
               "text": {
-                "sha": "e38a7cad1356",
-                "chars": 216
+                "sha": "37975fe6e94c",
+                "chars": 77
               },
               "verdict": "Said cautiously, nothing cited",
               "level": null,
-              "reason": "Said cautiously (“often”), so it stands without a source.",
-              "where": "Page 9"
+              "reason": "Said cautiously (“appeared”), so it stands without a source.",
+              "where": "Page 41"
             }
           ]
         }
@@ -982,11 +982,11 @@
       {
         "key": "unsupported-assertion",
         "name": "Unsupported assertion",
-        "count": 217,
+        "count": 219,
         "levels": {
           "serious": 1,
           "moderate": 24,
-          "minor": 192
+          "minor": 194
         },
         "description": "A polished, quotable sentence that reads like a settled conclusion but cites little or nothing. The confidence is rhetorical, not evidential — the line carries no backing a reader could check.",
         "examples": [

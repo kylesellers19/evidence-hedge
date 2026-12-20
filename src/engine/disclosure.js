@@ -5,11 +5,16 @@
 // "we did not verify", "in my experience") is honest hedging, not a hidden gap.
 // When a claim's absence is disclosed, its nullSeverity is lowered (Part A), and
 // analyze.js suppresses the unsupported-assertion penalty on that claim when the
-// disclosed severity falls below 'flag'. Reuses the shared Hyland hedge cues
-// (the same for every rubric) plus the explicit-absence phrases below.
+// disclosed severity falls below 'flag'.
+//
+// Only an explicit statement of absence counts (evidence-detection Part 3b,
+// Dec. 20, 2026). Until then any Hyland hedge cue counted as well, so a
+// sentence that said "may" was treated as disclosing that it had no evidence.
+// A hedge already lowers a sentence's certainty tier (measure/certainty.js);
+// counting it a second time, as a disclosure, excused the sentence twice for
+// one word. A hedge says how sure the writer is, not that the evidence is
+// missing.
 // ─────────────────────────────────────────────────────────────────────────────
-
-import { measureCertainty } from './measure/certainty.js'
 
 // Right-of-reply / explicit-absence phrasing (shared with the journalism
 // right-of-reply signal).
@@ -25,6 +30,5 @@ export const EXPLICIT_ABSENCE =
  * @returns {boolean}
  */
 export function isDisclosedAbsence(text, rubric) { // eslint-disable-line no-unused-vars
-  if (EXPLICIT_ABSENCE.test(text)) return true
-  return measureCertainty(text).hedges.length > 0
+  return EXPLICIT_ABSENCE.test(text)
 }

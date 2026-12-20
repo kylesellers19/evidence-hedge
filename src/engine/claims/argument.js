@@ -133,7 +133,8 @@ export function claimEvidence(units, claims, { tolerance, posture, gate = false,
 //                      link, such as an "et al." phrase, or a rule citation)
 //   types              every link type across the statements, sorted
 //   citations          distinct citation links (marker, footnote, hyperlink,
-//                      source caption); proximity links counted apart
+//                      source caption); proximity links counted apart; cites
+//                      splits them: resolved, unresolved markers, own-site URLs
 //   independent        any independent link that reaches a rung above the floor
 //   reach              the best rank each link class reaches on its own, read
 //                      on the ladder by token type only (never pooled): resolved
@@ -260,12 +261,16 @@ export function evidenceUnion(units, claims, { ladder, publisher = [] }) {
     const types = new Set()
     const cites = new Set()
     const near = new Set()
+    const byClass = { resolved: new Set(), unresolved: new Set(), ownSite: new Set() }
     for (const c of members) {
       const s = per.get(c.k)
       for (const r of s.recs) {
         types.add(r.type)
         if (CITATION_BASES.has(r.type.split(':')[0]) || r.type === 'caption:source') cites.add(r.key)
         if (r.type.startsWith('proximity:')) near.add(r.key)
+        if (RESOLVED.has(r.type)) byClass.resolved.add(r.key)
+        else if (r.type === 'marker:unresolved') byClass.unresolved.add(r.key)
+        else if (r.type === 'hyperlink:url-own') byClass.ownSite.add(r.key)
       }
       if (c.inDocument) types.add(`in-document:${c.inDocumentBasis || 'unknown'}`)
     }
@@ -277,6 +282,7 @@ export function evidenceUnion(units, claims, { ladder, publisher = [] }) {
       producer: per.get(best.k).producer,
       types: [...types].sort(),
       citations: cites.size, proximity: near.size,
+      cites: { resolved: byClass.resolved.size, unresolved: byClass.unresolved.size, ownSite: byClass.ownSite.size },
       independent: reachIndependent.resolved > 0 || reachIndependent.proximity > 0,
       reach, reachIndependent,
     })

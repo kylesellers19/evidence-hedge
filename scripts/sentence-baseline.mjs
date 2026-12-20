@@ -258,13 +258,13 @@ function unionRow(doc, out, r, { evidenceUnion, UNION }) {
       const tierWeight = Math.max(...u.members.map((m) => byK.get(m.k)?.tier?.weight ?? -1))
       return [i, u.sort, u.statements, u.canonical, sha(byK.get(u.canonical)?.text || '').slice(0, 16), e.rungRank, e.producer, e.types.join('|'), e.citations, e.proximity, e.independent ? 1 : 0,
         e.reach.resolved, e.reach.unresolved, e.reach.proximity, e.reach.speaker, e.reach.ownStudy, e.reach.keyword, e.reachIndependent.resolved, e.reachIndependent.proximity,
-        rank, score, key, fn, tierWeight]
+        rank, score, key, fn, tierWeight, e.cites.resolved, e.cites.unresolved, e.cites.ownSite]
     }),
   }
 }
 const UNION_FIELDS = ['unit', 'sort', 'statements', 'canonicalK', 'canonicalHash', 'rungRank', 'producer', 'types', 'citations', 'proximity', 'independent',
   'reachResolved', 'reachUnresolved', 'reachProximity', 'reachSpeaker', 'reachOwnStudy', 'reachKeyword', 'reachIndependentResolved', 'reachIndependentProximity',
-  'salienceRank', 'salienceScore', 'key', 'function', 'tierWeight']
+  'salienceRank', 'salienceScore', 'key', 'function', 'tierWeight', 'citesResolved', 'citesUnresolved', 'citesOwnSite']
 export { UNION_FIELDS }
 
 const KEY_FIELDS = ['rank', 'score', 'supported', 'tierWeight', 'rungRank', 'ceiling', 'overreach', 'exempt', 'filled', 'statements', 'function', 'positions', 'evidenceClear', 'designClear', 'sort', 'titleTerm', 'outcome']

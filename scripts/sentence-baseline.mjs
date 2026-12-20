@@ -28,6 +28,10 @@
 // No text: claims are named by rank and sentence index. The disclosed-method
 // ladder only with --ladder (closed by Kyle, Dec. 19).
 //
+// --structure (evidence-detection Part 0) adds each document's claim-structure
+// shape (src/engine/claims/structure.js, read from the engine root) to its
+// argument row: depth, branching and leaf ratio. Measurement only.
+//
 // --corpus peer runs the peer-reviewed partition (scripts/peer-fetch.mjs);
 // --sort-off runs with every judged sentence in the claim set as a claim
 // (analyze's options.sortOff, the sort's consequence test). Neither is the app.
@@ -95,6 +99,7 @@ async function run(tag) {
   if (evidenceDir) mkdirSync(evidenceDir, { recursive: true })
   const wantArgument = process.argv.includes('--argument')
   const ladder = wantArgument && process.argv.includes('--ladder') ? await import(pathToFileURL(join(root, 'checks/lib/disclosed-ladder.mjs')).href) : null
+  const structure = wantArgument && process.argv.includes('--structure') ? await structureAt(root) : null
   let lastResult = null
   let lastText = null
   let i = 0
@@ -154,13 +159,28 @@ async function run(tag) {
       }) + '\n')
     }
     if (wantArgument && out.status === 'ok' && lastResult?.argument) {
-      appendFileSync(join(OUT, `argument-${tag}.shard-${k}.jsonl`), JSON.stringify(argumentRow(doc, out, lastResult, lastText, ladder)) + '\n')
+      const row = argumentRow(doc, out, lastResult, lastText, ladder)
+      if (structure) row.structure = structure(lastResult, lastText)
+      appendFileSync(join(OUT, `argument-${tag}.shard-${k}.jsonl`), JSON.stringify(row) + '\n')
     }
     lastResult = null
     lastText = null
     if (i % 100 === 0 || out.status === 'error') console.log(`[${k}/${n}] ${i}/${mine.length} ${doc.id} ${out.status}`)
   }
   console.log(`[${k}/${n}] done: ${mine.length}`)
+}
+
+// The claim structure's shape (Part 0), at the engine root: the body as analyze
+// segments it, its layout, and the result's claim set and key claims.
+async function structureAt(root) {
+  const at = (p) => import(pathToFileURL(join(root, p)).href)
+  const [{ segmentDocument }, { documentLayout }, { documentStructure }] = await Promise.all([
+    at('src/engine/measure/segment.js'), at('src/engine/attribution.js'), at('src/engine/claims/structure.js'),
+  ])
+  return (r, text) => {
+    const { body } = segmentDocument(text)
+    return documentStructure({ claims: r.claims, units: r.units, salience: r.salience, layout: documentLayout(body) })
+  }
 }
 
 // One document's argument, compactly, with no text (see --argument above).

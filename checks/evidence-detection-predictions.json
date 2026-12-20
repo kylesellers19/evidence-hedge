@@ -1,0 +1,65 @@
+{
+ "_comment": "Evidence-detection change set (Kyle, Dec. 20, 2026): predictions P15 to P19, committed before any part was built or run. Continues checks/claim-unit-predictions.json (P1 to P14). Each prediction carries its measure and decision rule; readings are added under 'reading' after the runs and the committed text above them is not edited.",
+ "baseline": {
+  "engine": "fde80ab (branch claim-unit's head; its engine is a288401's, unchanged since)",
+  "runs": "claimunit-C2 (AEC, 1,900 documents) and claimunit-C2-peer (150 papers), salience config 05ec563a67e1",
+  "auc": { "argument": 0.5842, "background": 0.9322, "legacy": 0.9201 },
+  "note": "The claim-unit run is the baseline, not 90fa8b3. The claim-unit invariant is lifted: this change set moves sentence tiers, rungs and flags on purpose."
+ },
+ "instrument": {
+  "population": "The peer-reviewed partition (150 open-access papers fetched by DOI, read as PDF uploads, never on The List; checks/peer-set.json) with an argument, against the AEC texts with an argument, deduplicated by text.",
+  "measures": {
+   "argument": "The share of key claims that hold, per document. From Part 2 on, the share is over the key claims that can hold or fail; advice with no study is its own count, and a document whose key claims are all such advice has no share and leaves the argument's AUC (counted and reported).",
+   "background": "The share of the other claims (outside the argument) not holding; lower reads better.",
+   "legacy": "The legacy 0–10 documentScore."
+  },
+  "auc": "The probability that a random paper reads better than a random AEC document (ties count half), with a 95% percentile bootstrap interval (2,000 resamples within each group, seed 20261219). The change between two engine states is paired: the same documents resampled in both runs.",
+  "caveat": "63 of the 150 papers are narrative reviews and 77 are MDPI papers; the fetch took the most cited first. The peer set is weaker than ideal, which makes the background's 0.93 more notable and the argument's 0.58 no better.",
+  "reader": "scripts/detection-read.mjs, one report per part in checks/reports/evidence-detection/"
+ },
+ "hardStopReplacement": "Hard stop 1 (no sentence moves) is replaced: one commit per part, each with its own before-and-after AUC and distribution table, so any movement is attributable to one change. Hard stops 2 to 4 and the never-rule stand: no constant adjusted to rescue a prediction, no labels generated.",
+ "predictions": {
+  "P15": {
+   "stated": "Part 1 raises the argument AUC above 0.80 and leaves the background unchanged within noise (Kyle, Dec. 20).",
+   "set": "2026-12-20, before Part 1 was built or run",
+   "population": "The instrument's population, at the Part 1 commit, against the baseline (claimunit-C2).",
+   "variant": "Part 1 ships with an interpretation of the document's own results one rung below the own-result rung (the inferential step). Decided now, before either variant runs; the same-rung variant is run and reported beside it and does not decide P15.",
+   "measure": "The argument AUC at the Part 1 commit, with its interval. The background AUC's paired change from the baseline, with its paired interval.",
+   "decision": "Supported if the argument AUC is above 0.80 and the background is unchanged: its AUC moves by less than 0.02, or its paired interval includes zero. Contradicted if the argument AUC is 0.80 or below, or the background changes (moves by 0.02 or more with a paired interval that excludes zero); the reading says which half."
+  },
+  "P16": {
+   "stated": "The detection bundle raises all three AUCs (Kyle, Dec. 20).",
+   "set": "2026-12-20, before Part 3 was built or run",
+   "population": "The instrument's population, from the commit before Part 3 (after Part 2) to the commit after Part 3's last change; each of Part 3's three commits is also read on its own.",
+   "measure": "The paired change in each of the three AUCs (argument, background, old score) across the bundle.",
+   "decision": "Supported if all three rise, each with a paired interval above zero. Contradicted if any of the three falls with a paired interval below zero. Otherwise not resolved."
+  },
+  "P17": {
+   "stated": "After Parts 1 to 3, the background still beats the argument. Expected true; if it holds, the product leads with the background rate and the argument verdict becomes the explanation underneath it (Kyle, Dec. 20).",
+   "set": "2026-12-20, before Part 1 was built or run",
+   "population": "The instrument's population at the commit after Part 3 (before Part 4), the documents with both a share and a background rate.",
+   "measure": "The background AUC minus the argument AUC on the same documents, with a bootstrap interval of the difference.",
+   "decision": "Supported if the difference is above zero with its interval above zero. Contradicted if it is below zero with its interval below zero (the argument separates better). Not resolved if the interval includes zero."
+  },
+  "P18": {
+   "stated": "Structure (depth, branching, leaf ratio) separates peer from grey at AUC above 0.70 with no evidence detection involved (Kyle, Dec. 20).",
+   "set": "2026-12-20, before Part 0 was run; the structure measure is src/engine/claims/structure.js as committed with this file",
+   "population": "The instrument's population at the baseline engine (fde80ab), documents whose claim set has at least one statement placed in the tree.",
+   "measure": "Per document: depth (the most levels between the top level, the key claims, and the deepest statement beneath it), branching (statements directly under the top level, as a share of the statements outside it; narrowness is one minus that share), and the leaf ratio (the share of statements with a citation token, a figure or table reference, or a reference to the document's own data at or beneath them). The composite is the mean of the three measures' percentile ranks in the pooled population, directions fixed now: deeper, narrower and more grounded reads as a paper. AUC of the composite, paper above, with a bootstrap interval that re-ranks within each resample. Each measure's own AUC is reported. The leaf ratio's markers are read from text by pattern, sharing the citation token patterns extraction uses but nothing from linkEvidence, grading or flags; a shape-only composite (depth and narrowness) is reported beside it and does not decide P18.",
+   "decision": "Supported if the three-measure composite's AUC is above 0.70 and its interval's lower end is above 0.65. Contradicted if the AUC is 0.70 or below. Otherwise not resolved."
+  },
+  "P19": {
+   "stated": "Structure is not merely a restatement of the background rate: correlation below 0.7 between them (Kyle, Dec. 20).",
+   "set": "2026-12-20, before Part 0 was run",
+   "population": "P18's population, the documents with a background rate, pooled across the two corpora.",
+   "measure": "The absolute Spearman correlation between P18's three-measure composite and the background rate (share not holding), pooled, with a bootstrap interval (2,000 resamples of documents, seed 20261219). Within-corpus correlations, each measure's correlation and the AUC of an unfitted rank average of the composite and the background are reported and do not decide P19.",
+   "decision": "Supported if the absolute correlation is below 0.7 and the interval's far end (from zero) is below 0.7. Contradicted if the absolute correlation is 0.7 or above. Otherwise not resolved."
+  }
+ },
+ "settled": [
+  "I4: option (c). I1 and I3 everywhere, the gap published at Part G.",
+  "Part G held until the argument verdict discriminates. The List is not restamped.",
+  "Gold sets stay cancelled. Turning the sort off moves 28% of documents' shares, so its correctness is unmeasured and material.",
+  "The AACODS counterfactual is refuted. GRADE's weakest-key-claim rule is dropped."
+ ]
+}

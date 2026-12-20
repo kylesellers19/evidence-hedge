@@ -274,8 +274,44 @@
     "why": "741 of 1,831 documents (40.5% [38.2, 42.7]) have no key claim that holds: many, not most. By the GRADE rule 97.0% fall short (1,776 of 1,831).",
     "diagnosis": "The share at zero is close to what independent key claims would give: with three key claims each holding about 26% of the time, (1 - 0.26)^3 = 0.41; three-claim documents show 43.3%. Most documents would need a per-claim rate under 21% for P9 to hold. The premise that the corporate ladder binds is not borne out: on the disclosed-method ladder the share at zero moves to 40.4% (narrow) and 38.8% (wide). Key claims fail mainly on design (2,882 of 5,045 failures, 2,595 of them advice judged against a study design the document lacks) and on unsourced statements in measured terms (1,483 'other' and 501 interpretations failing on evidence alone). Own results, the claims the corporate discount touches, hold 72.6% of the time."
    }
+  },
+  "P10": {
+   "stated": "With the section reader widened, over half of key claims are chosen by position rather than as fill-ins (Kyle, Dec. 19).",
+   "set": "2026-12-19, before the Part C repair or any validation was built or run (Kyle, Part C repair brief)",
+   "population": "The AEC texts with an argument (one row per text), on the first corpus run of the repaired build. A later revision of any constant does not re-read P10.",
+   "measure": "Pooled over their key claims, the share that score at or above the salience threshold and carry at least one position signal (a heading-found section, a positional fallback, the title block, a section lead or the opening). Reported split by heading-found against fallback.",
+   "decision": "Supported if the share is above 0.5 and its Wilson interval lies above 0.5. Contradicted if it is at or below 0.5. Otherwise not resolved."
+  },
+  "P11": {
+   "stated": "Key-claim count separates report types more cleanly than supported share does (Kyle, Dec. 19).",
+   "set": "2026-12-19, before the Part C repair or any validation was built or run (Kyle, Part C repair brief)",
+   "population": "The AEC texts with an argument whose List report type has at least 19 documents (the types read in the Parts C, D and F report), on the repaired build.",
+   "measure": "Epsilon-squared of the Kruskal-Wallis test across report types (H / (n - 1)), for key claims per document and for the share of key claims that hold; the difference, with a 95% bootstrap interval (2,000 resamples of documents within type, seed 20261219). Marketing material against research report AUC reported for both, not decided.",
+   "decision": "Supported if epsilon-squared for the count exceeds that for the share and the interval of the difference lies above 0. Contradicted if it is at or below the share's. Otherwise not resolved."
+  },
+  "P12": {
+   "stated": "Peer-reviewed documents score above firm grey literature with little overlap (Kyle, Dec. 19).",
+   "set": "2026-12-19, before the Part C repair or any validation was built or run (Kyle, Part C repair brief)",
+   "population": "The peer-reviewed partition (open-access papers fetched by DOI, read as PDF uploads, never on The List) with an argument, against the AEC texts with an argument, on the repaired build.",
+   "measure": "Share of key claims that hold per document. AUC: the probability that a random peer-reviewed document's share exceeds a random AEC document's (ties count half), with a 95% bootstrap interval (2,000 resamples within each group, seed 20261219); the medians of both groups.",
+   "decision": "Supported if the peer-reviewed median is above the AEC median and the AUC is at least 0.80. Contradicted if the peer-reviewed median is not above the AEC median, or the AUC is below 0.70. Otherwise not resolved (they overlap substantially but are ordered)."
+  },
+  "P13": {
+   "stated": "Salience's key claims appear in the held-out abstract or executive summary more often than claims drawn at random from the same document, by a wide margin (Kyle, Dec. 19). The one that matters: if salience cannot beat random selection, Part C does not work.",
+   "set": "2026-12-19, before the Part C repair or any validation was built or run (Kyle, Part C repair brief)",
+   "population": "Every document (AEC and peer-reviewed) in which the section reader finds an abstract or an executive summary by its heading (not a positional fallback), on the repaired build. A document with both is read once for each source.",
+   "measure": "The held-out summary's sentences are taken out of the claim set and out of salience entirely (no member, no section, no restatement count from it); key claims are chosen from the rest. A body claim appears in the summary when any of its statements links directly, by I1 or I3, to a held-out sentence. Lift = key claims' hit rate over the hit rate expected from drawing the same number of claims at random from the same document's remaining claim set (pooled: sum of key hits over sum of k times each document's claim-set hit rate). 95% bootstrap interval over documents (2,000 resamples, seed 20261219). Reported per source (abstract, executive summary, press release) and per report type; content-word containment reported as a second matching rule, not decided.",
+   "decision": "Supported if the lift is at least 2.0 and the interval's lower bound is above 1.5. Contradicted if the lift is below 1.25 or the interval includes 1.0. Otherwise not resolved."
+  },
+  "P14": {
+   "stated": "I4 adds materially to abstract-to-body pair recovery over I1+I3 (Kyle, Dec. 19).",
+   "set": "2026-12-19, before the Part C repair or any validation was built or run (Kyle, Part C repair brief)",
+   "population": "Abstract-to-body pairs from every document with a heading-found abstract: each abstract sentence paired with its body sentence by an aligner none of I1, I3 or I4 uses (character 3-gram TF-IDF cosine, mutual best match, cosine at least 0.35, a margin of 0.05 over the next best).",
+   "measure": "Pair recall: the share of pairs I1 or I3 link directly, and the share I1, I3 or I4 (SPICED IMS at least 4.0) link; the difference in points with a 95% bootstrap interval over documents (2,000 resamples, seed 20261219). Reported by aligner-cosine band, since a lexical aligner favors the lexical tiers.",
+   "decision": "Supported if I4 adds at least 10 points and the interval's lower bound is above 5. Contradicted if it adds under 5 points. Otherwise not resolved."
   }
  },
  "stopRule": "Any contradiction stops the session and is reported. Measures above are this session's reading of the stated predictions; Kyle may correct a measure before the Part G run, never after.",
- "stopRuleAutonomousRun": "For the Parts C, D and F run (Dec. 19): a contradicted prediction is recorded and diagnosed, and the run continues, unless it makes the parts after it uninterpretable (Kyle)."
+ "stopRuleAutonomousRun": "For the Parts C, D and F run (Dec. 19): a contradicted prediction is recorded and diagnosed, and the run continues, unless it makes the parts after it uninterpretable (Kyle).",
+ "stopRulePartCRepair": "Same decision rights and four hard stops as the Parts C, D and F run (Kyle, Dec. 19). Gold sets 1 to 4 are cancelled; validation comes from signals the documents contain. GRADE's weakest-key-claim rule is dropped; the argument is reported as share supported only."
 }

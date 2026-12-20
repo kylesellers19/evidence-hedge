@@ -304,7 +304,12 @@ function score() {
     if (!LABELS.includes(gold)) { bad++; continue }
     items.push({ row: r.row_id, gold, pred: k.sort, w: k.weight, stratum: k.stratum, disclosed: /^y/i.test(r.disclosed_absence || '') })
   }
-  report.status = 'ok'
+  // Never score partway (Kyle): a score seen before the labeling ends can lean on the rest.
+  if (blank > 0 && !has('partial')) {
+    console.log(`NOT SCORED: ${blank} of ${labeled.length} rows have no label yet. Finish labeling, or pass --partial to score what is there.`)
+    return
+  }
+  report.status = blank ? 'partial' : 'ok'
   report.labeled = items.length
   report.unsure = unsure
   report.blank = blank

@@ -1,49 +1,82 @@
 {
-  "_comment": "Claim-unit change set: the unit of analysis moves from the sentence to the claim. The Part I predictions as Kyle stated them, with the starting values and the measure each will be read on, committed before any claim-unit code entered src/ and before any run. A contradicted prediction stops the session and is reported; no constant is adjusted to rescue one.",
-  "baseline": {
-    "engine": "90fa8b3 (main at 5b9750f carries 90fa8b3 plus 69ed0d6, severity levels, which change no tier, rung, flag or score)",
-    "corpus": "checks/data/audit/ledger-prop-base-90fa8b3.jsonl and ledger-run15w-90fa8b3.jsonl; every one of the 1,809 live List rows matches a row there on score, claims and flagged",
-    "listRows": 1809,
-    "scoreVsFlagRate": -0.919,
-    "scoreVsLogClaims": -0.177,
-    "flagRate": { "min": 0.2, "median": 0.766 },
-    "flagRateMedianByType": { "Marketing material": 0.816, "Research report": 0.761, "gapPoints": 5.5 },
-    "atFloor": "285 rows score exactly 1.0",
-    "longestDocument": { "id": "aec:engineering/wsp/wind-turbine-noise-guidance-review-2023", "claims": 3561, "flagged": 1918, "score": 3.6 },
-    "fixtures": { "fixture-a-cadre": 2.3, "allen-ehp-2016": 8.3, "fixture-b-pew-html": 8.7 },
-    "measuredOn": "2026-12-19: list rows from the live table; fixture scores from analyze() at 5b9750f"
+ "_comment": "Claim-unit change set: the unit of analysis moves from the sentence to the claim. The Part I predictions as Kyle stated them, with the starting values and the measure each will be read on, committed before any claim-unit code entered src/ and before any run. A contradicted prediction stops the session and is reported; no constant is adjusted to rescue one.",
+ "baseline": {
+  "engine": "90fa8b3 (main at 5b9750f carries 90fa8b3 plus 69ed0d6, severity levels, which change no tier, rung, flag or score)",
+  "corpus": "checks/data/audit/ledger-prop-base-90fa8b3.jsonl and ledger-run15w-90fa8b3.jsonl; every one of the 1,809 live List rows matches a row there on score, claims and flagged",
+  "listRows": 1809,
+  "scoreVsFlagRate": -0.919,
+  "scoreVsLogClaims": -0.177,
+  "flagRate": {
+   "min": 0.2,
+   "median": 0.766
   },
-  "gate1": {
-    "approved": "2026-12-19",
-    "sort": "four outcomes: claim, not_a_claim, prescriptive (recommendations: in the claim set, eligible for salience, judged against the design for overreach, exempt from the evidence ceiling), unsupportable",
-    "sections": "a third, read-only section reader for salience alone; trackers A (segment.js) and B (lexicons/attribution.js) untouched",
-    "claimTier": "the strongest member's tier; ceiling through the existing detectMismatch; overreach the largest of the members'; tier spread recorded per claim",
-    "identity": "I1 anchor and I3 lexical only; I2 deferred pending the measured merge gap; I4 research-only",
-    "platitudes": "platitudes.js matches become one input rule to the unsupportable sort; the platitude-density signal retires",
-    "claimIds": "stable only within one identity configuration, whose hash the ledger records beside every claim id; gold set 2 is anchored to sentence hashes",
-    "compare": "taken down before the version 4 SQL block runs; it returns inside the report-page change set"
+  "flagRateMedianByType": {
+   "Marketing material": 0.816,
+   "Research report": 0.761,
+   "gapPoints": 5.5
   },
-  "predictions": {
-    "P1": {
-      "stated": "Collapsing restatements reduces claim counts most in marketing material and least in research reports, and the flag-rate gap between those two genres widens beyond its current 5.5 points.",
-      "measure": "Per report type (The List's report_type), the median reduction from sentences judged as claims at 90fa8b3 to claim units (sort claim or prescriptive) after identity; marketing material highest, research report lowest of the types with at least 50 rows. Flag-rate gap: median share of claim units that do not hold, marketing material minus research report, in points; wider than 5.5."
-    },
-    "P2": {
-      "stated": "The corpus flag-rate distribution grows a left tail; the minimum falls well below 0.20.",
-      "measure": "Per document, the share of claim units that do not hold. The minimum across the corpus, against 0.20. The statement gives no number for 'well below'; the value is reported and judged at Gate 6."
-    },
-    "P3": {
-      "stated": "The correlation between score and log(claim count), currently -0.177, moves toward zero once the denominator is key claims.",
-      "measure": "Pearson r between the supported share of key claims and log(claim units), across the corpus; |r| below 0.177."
-    },
-    "P4": {
-      "stated": "The 3,561-claim document loses most of its claims to not_a_claim and unsupportable.",
-      "measure": "Of the 3,561 sentences judged as claims at 90fa8b3 in aec:engineering/wsp/wind-turbine-noise-guidance-review-2023, more than half sorted not_a_claim or unsupportable. Readable after Part A."
-    },
-    "P5": {
-      "stated": "Fixture A, Allen et al. and Pew keep their current relative order (2.3 < 8.3 < 8.7 on the old scale, whatever the new scale renders them as).",
-      "measure": "fixture-a-cadre < allen-ehp-2016 < fixture-b-pew-html on the supported share of key claims."
+  "atFloor": "285 rows score exactly 1.0",
+  "longestDocument": {
+   "id": "aec:engineering/wsp/wind-turbine-noise-guidance-review-2023",
+   "claims": 3561,
+   "flagged": 1918,
+   "score": 3.6
+  },
+  "fixtures": {
+   "fixture-a-cadre": 2.3,
+   "allen-ehp-2016": 8.3,
+   "fixture-b-pew-html": 8.7
+  },
+  "measuredOn": "2026-12-19: list rows from the live table; fixture scores from analyze() at 5b9750f"
+ },
+ "gate1": {
+  "approved": "2026-12-19",
+  "sort": "four outcomes: claim, not_a_claim, prescriptive (recommendations: in the claim set, eligible for salience, judged against the design for overreach, exempt from the evidence ceiling), unsupportable",
+  "sections": "a third, read-only section reader for salience alone; trackers A (segment.js) and B (lexicons/attribution.js) untouched",
+  "claimTier": "the strongest member's tier; ceiling through the existing detectMismatch; overreach the largest of the members'; tier spread recorded per claim",
+  "identity": "I1 anchor and I3 lexical only; I2 deferred pending the measured merge gap; I4 research-only",
+  "platitudes": "platitudes.js matches become one input rule to the unsupportable sort; the platitude-density signal retires",
+  "claimIds": "stable only within one identity configuration, whose hash the ledger records beside every claim id; gold set 2 is anchored to sentence hashes",
+  "compare": "taken down before the version 4 SQL block runs; it returns inside the report-page change set"
+ },
+ "predictions": {
+  "P1": {
+   "stated": "Collapsing restatements reduces claim counts most in marketing material and least in research reports, and the flag-rate gap between those two genres widens beyond its current 5.5 points.",
+   "measure": "Per report type (The List's report_type), the median reduction from sentences judged as claims at 90fa8b3 to claim units (sort claim or prescriptive) after identity; marketing material highest, research report lowest of the types with at least 50 rows. Flag-rate gap: median share of claim units that do not hold, marketing material minus research report, in points; wider than 5.5."
+  },
+  "P2": {
+   "stated": "The corpus flag-rate distribution grows a left tail; the minimum falls well below 0.20.",
+   "measure": "Per document, the share of claim units that do not hold. The minimum across the corpus, against 0.20. The statement gives no number for 'well below'; the value is reported and judged at Gate 6."
+  },
+  "P3": {
+   "stated": "The correlation between score and log(claim count), currently -0.177, moves toward zero once the denominator is key claims.",
+   "measure": "Pearson r between the supported share of key claims and log(claim units), across the corpus; |r| below 0.177."
+  },
+  "P4": {
+   "stated": "The 3,561-claim document loses most of its claims to not_a_claim and unsupportable.",
+   "measure": "Of the 3,561 sentences judged as claims at 90fa8b3 in aec:engineering/wsp/wind-turbine-noise-guidance-review-2023, more than half sorted not_a_claim or unsupportable. Readable after Part A."
+  },
+  "P5": {
+   "stated": "Fixture A, Allen et al. and Pew keep their current relative order (2.3 < 8.3 < 8.7 on the old scale, whatever the new scale renders them as).",
+   "measure": "fixture-a-cadre < allen-ehp-2016 < fixture-b-pew-html on the supported share of key claims."
+  },
+  "P6": {
+   "stated": "I4's additional merges are proportionally greater in marketing material and opinion or commentary than in research reports.",
+   "added": "2026-12-19, after Part B (f5d4165) and before any I4 score existed (Kyle, Part B acceptance)",
+   "measure": "An I4 link joins two claim-set sentences of one document with the same sort whose SPICED information-matching score (1 + 4 x max(0, cosine); copenlu/spiced at revision c32c33a, CPU, one thread) is at least 4.0. Claims under I1+I3 are the Part B engine's; claims under I1+I3+I4 add the I4 links to the I1 and I3 links under the same join rule (average linkage, link density 0.5). Per document: I1+I3 merges = claim-set sentences minus claims under I1+I3; I4-only merges = claims under I1+I3 minus claims under I1+I3+I4. Per report type (The List's report_type, documents on the List matched by text hash), on types with 50 or more documents: the ratio of the type's summed I4-only merges to its summed I1+I3 merges, with a 95% interval from 2,000 document-level bootstrap resamples (seed 20261219).",
+   "decision": "Supported if the marketing-material and the opinion-or-commentary ratios each exceed the research-report ratio and each one's 95% interval lies wholly above the research-report point estimate. Contradicted if either point estimate is at or below the research-report point estimate (I4's additional merges roughly uniform, or lower, in those genres: marketing simply restates less than assumed). Otherwise not resolved: the sample cannot tell a genre bias from uniformity, and that is reported as such.",
+   "alsoReported": "Total I4-only merge volume, corpus-wide and per type, as a count and as a share of claim-set sentences. I4's own precision on gold set 2 once labeled, since the measure counts I4's merges as I4 makes them.",
+   "fixedBeforeTheRun": {
+    "imsThreshold": 4.0,
+    "sameSortOnly": true,
+    "linkDensity": 0.5,
+    "minDocumentsPerType": 50,
+    "bootstrap": {
+     "resamples": 2000,
+     "seed": 20261219
     }
-  },
-  "stopRule": "Any contradiction stops the session and is reported. Measures above are this session's reading of the stated predictions; Kyle may correct a measure before the Part G run, never after."
+   }
+  }
+ },
+ "stopRule": "Any contradiction stops the session and is reported. Measures above are this session's reading of the stated predictions; Kyle may correct a measure before the Part G run, never after."
 }

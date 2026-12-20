@@ -124,6 +124,10 @@ const report = {
   sweep: { primary: primarySweep, secondary: sweep('secondary') },
   atChosen: { primary: matrix('primary', chosen), secondary: matrix('secondary', chosen) },
   atStart: START === chosen ? 'same as chosen' : { primary: matrix('primary', START) },
+  // The papers whose two passages disagree at the chosen threshold, by
+  // identifier (consolidation Part F names them; peer papers are published).
+  disagreements: papers.filter((p) => !p.missing).map((p) => ({ id: p.id, abstract: classAt(p.abstract, 'primary', chosen), methods: classAt(p.methods, 'primary', chosen) }))
+    .filter((p) => CLASSES.includes(p.abstract) && CLASSES.includes(p.methods) && p.abstract !== p.methods),
 }
 
 // The whole-document readings a corpus run recorded.

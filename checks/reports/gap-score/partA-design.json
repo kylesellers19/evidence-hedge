@@ -744,6 +744,43 @@
    }
   }
  },
+ "disagreements": [
+  {
+   "id": "peer:10.3390/ijerph111212204",
+   "abstract": "cohort_longitudinal",
+   "methods": "case_single_site"
+  },
+  {
+   "id": "peer:10.3390/ijerph16081449",
+   "abstract": "rct",
+   "methods": "case_single_site"
+  },
+  {
+   "id": "peer:10.3390/su13168816",
+   "abstract": "simulation_model",
+   "methods": "cross_sectional_survey"
+  },
+  {
+   "id": "peer:10.3390/su12093834",
+   "abstract": "case_single_site",
+   "methods": "cross_sectional_survey"
+  },
+  {
+   "id": "peer:10.1016/j.jclepro.2017.02.006",
+   "abstract": "review_synthesis",
+   "methods": "case_single_site"
+  },
+  {
+   "id": "peer:10.3390/su12062436",
+   "abstract": "case_single_site",
+   "methods": "simulation_model"
+  },
+  {
+   "id": "peer:10.3390/buildings14072115",
+   "abstract": "review_synthesis",
+   "methods": "cross_sectional_survey"
+  }
+ ],
  "documents": {
   "tag": "gs-D",
   "aec": {

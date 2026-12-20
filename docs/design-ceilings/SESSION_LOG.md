@@ -41,6 +41,35 @@ A parallel session today built, on branch `gap-score` off cc9b745 (commits 337f4
 - **A-P3.** Papers' serious claims are made serious mostly by the design overreach leg or a causal claim citing nothing, not by steps over an unsourced rung.
 - **A-P4.** The engine resolves numbered markers on most papers that have a numbered list: more than half of papers' marker links are resolved to an entry.
 
+### Run dc-A: reading (engine 9302438, clean; 1,857 AEC documents read, 150 papers; report `checks/reports/design-ceilings/partA-support.json`)
+
+| | Firm reports (AEC) | Peer papers |
+|---|---|---|
+| Documents with an argument | 1,834 | 150 |
+| Key claims | 7,499 | 1,002 |
+| Support attached (a rung above unsourced) | 13.8% [13.1, 14.6] | 32.4% [29.6, 35.4] |
+| Any link at all | 9.5% [8.9, 10.2] | 12.8% [10.9, 15.0] |
+| No support attached | 86.2% [85.4, 86.9] | 67.6% [64.6, 70.4] |
+| By how: own study | 6.7% | 24.7% |
+| marker | 2.0% | 3.4% |
+| proximity | 3.8% | 4.8% |
+| caption | 1.7% | 1.8% |
+| speaker / footnote / hyperlink | 0.5% / 0.2% / 0.1% | 0 / 0 / 0.4% |
+| Unsupported key claims with any numeral marker | 94 of 6,462 (1.5%) | 8 of 677 (1.2%) [0.6, 2.3] |
+| …with a matching entry in the text (generous) | 9 (0.1%) | 2 (0.3%) [0.1, 1.1] |
+| Marker links resolved to an entry | 37 of 289 (12.8%) | 61 of 74 (82.4%) |
+| Documents with a serious claim | 44.3% [42.1, 46.6] | 87.3% [81.1, 91.7] |
+| Serious claims' legs (a claim can have several) | design overreach 3,651, causal citing nothing 2,309, steps over unsourced 795, over a rung 91 (of 5,113) | design overreach 802, causal citing nothing 277, steps over unsourced 97, over a rung 3 (of 939) |
+| Serious claims unsupported and matchable | 14 (0.3%) | 3 (0.3%) |
+
+Paper minus firm-report share with no support attached: **−18.6 points [−23.5, −13.7]** (document bootstrap, 2,000 resamples, seed 20261220). Papers' key claims have support attached *more* often, not less.
+
+- **Decision (D3): the linker is not the cause.** Condition 1 fails (the difference runs the other way); condition 2 fails (2 matchable claims against no excess). The session continues through Parts F and G.
+- **What the severity finding is.** It is not the linker: almost every serious claim in a paper is serious by the design-overreach leg (802 of 939), a claim asserting more than the document's own design, as the engine reads that design, allows. So the finding is about the old design reading (`profile/design.js`) as much as about papers. Part D replaces that reading; the finding should not be used for ranking until it is re-read on Part D's designs. It is used for nothing now (none of brief-headline's severity lines ships, Part H).
+- **The engine does parse reference lists** (`src/engine/references.js`, change set 4): numbered entries, first author and year, DOI and URL; it resolves bracketed numbers, Unicode superscripts (PDF ingest raises small glyphs into them), parenthesized numbers against a numbered list, and author-year pairs, to an entry; a marker no entry matches is an unresolved-marker link that still lifts the rung. On papers whose list loses its numbers in extraction, markers stay unresolved but still count as citing.
+- Predictions: **A-P1 holds** (papers less often unsupported, beyond 5 points); **A-P2 holds** (0.3%); **A-P3 holds** (design overreach); **A-P4 holds** (82.4%).
+- Read after the run, deciding nothing: most unsupported key claims in both groups have function "other" (papers 528 of 677, firm reports 5,384 of 6,462): neither the document's own result nor a reading of it, so the in-document rung never reaches them.
+
 ## Where I am
 
-- Setup done. Part A next.
+- Setup, Part A (linker not the cause), Part C done. Part B next, then D, E, F, G, H.

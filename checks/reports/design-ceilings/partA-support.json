@@ -1,0 +1,482 @@
+{
+ "run": {
+  "aec": "dc-A",
+  "peer": "dc-A-peer",
+  "engine": [
+   "9302438"
+  ],
+  "status": {
+   "aec": {
+    "ok": 1857
+   },
+   "peer": {
+    "ok": 150
+   }
+  }
+ },
+ "firmReports": {
+  "documents": 1834,
+  "keyClaims": 7499,
+  "supported": {
+   "k": 1037,
+   "n": 7499,
+   "share": 0.1383,
+   "ci": [
+    0.1307,
+    0.1463
+   ]
+  },
+  "linked": {
+   "k": 714,
+   "n": 7499,
+   "share": 0.0952,
+   "ci": [
+    0.0888,
+    0.1021
+   ]
+  },
+  "unsupported": {
+   "k": 6462,
+   "n": 7499,
+   "share": 0.8617,
+   "ci": [
+    0.8537,
+    0.8693
+   ]
+  },
+  "byBasis": {
+   "own-study": {
+    "k": 503,
+    "n": 7499,
+    "share": 0.0671,
+    "ci": [
+     0.0616,
+     0.073
+    ]
+   },
+   "marker": {
+    "k": 153,
+    "n": 7499,
+    "share": 0.0204,
+    "ci": [
+     0.0174,
+     0.0239
+    ]
+   },
+   "footnote": {
+    "k": 11,
+    "n": 7499,
+    "share": 0.0015,
+    "ci": [
+     0.0008,
+     0.0026
+    ]
+   },
+   "hyperlink": {
+    "k": 4,
+    "n": 7499,
+    "share": 0.0005,
+    "ci": [
+     0.0002,
+     0.0014
+    ]
+   },
+   "caption": {
+    "k": 126,
+    "n": 7499,
+    "share": 0.0168,
+    "ci": [
+     0.0141,
+     0.02
+    ]
+   },
+   "speaker": {
+    "k": 37,
+    "n": 7499,
+    "share": 0.0049,
+    "ci": [
+     0.0036,
+     0.0068
+    ]
+   },
+   "proximity": {
+    "k": 281,
+    "n": 7499,
+    "share": 0.0375,
+    "ci": [
+     0.0334,
+     0.042
+    ]
+   }
+  },
+  "byPrimary": {
+   "own-study": 503,
+   "marker": 144,
+   "footnote": 4,
+   "hyperlink": 0,
+   "caption": 63,
+   "speaker": 36,
+   "proximity": 226,
+   "none": 6523
+  },
+  "unsupportedKey": {
+   "count": 6462,
+   "withNumeral": {
+    "k": 94,
+    "n": 6462,
+    "share": 0.0145,
+    "ci": [
+     0.0119,
+     0.0178
+    ]
+   },
+   "byForm": {
+    "unicode": 9,
+    "bracket": 0,
+    "paren": 1,
+    "glued": 85
+   },
+   "numeralWithEngineEntry": {
+    "k": 4,
+    "n": 6462,
+    "share": 0.0006,
+    "ci": [
+     0.0002,
+     0.0016
+    ]
+   },
+   "numeralWithTextEntry": {
+    "k": 9,
+    "n": 6462,
+    "share": 0.0014,
+    "ci": [
+     0.0007,
+     0.0026
+    ]
+   },
+   "numeralWithTextEntryStrict": {
+    "k": 9,
+    "n": 6462,
+    "share": 0.0014,
+    "ci": [
+     0.0007,
+     0.0026
+    ]
+   },
+   "byFunction": {
+    "other": 5384,
+    "recommendation": 589,
+    "interpretation": 244,
+    "background": 232,
+    "method": 13
+   },
+   "byAttribution": {
+    "unattributed": 6110,
+    "own-current": 310,
+    "cited-other": 38,
+    "own-prior": 3,
+    "undetermined": 1
+   }
+  },
+  "markerLinks": {
+   "resolved": 37,
+   "unresolved": 252,
+   "resolvedShare": 0.128
+  },
+  "referenceLists": {
+   "engineNumbered": 255,
+   "engineAny": 350,
+   "textHeading": 362,
+   "statementsWithForm": {
+    "unicode": 576,
+    "bracket": 75,
+    "paren": 45,
+    "glued": 1175
+   }
+  },
+  "allClaims": {
+   "claims": 384115,
+   "supported": 53735,
+   "unsupMarked": 6445,
+   "unsupMatched": 1379
+  },
+  "severity": {
+   "documentsWithSerious": {
+    "k": 813,
+    "n": 1834,
+    "share": 0.4433,
+    "ci": [
+     0.4207,
+     0.4661
+    ]
+   },
+   "seriousClaims": 5113,
+   "legs": {
+    "design-overreach": 3651,
+    "causal-citing-nothing": 2309,
+    "steps-over-unsourced": 795,
+    "steps-over-a-rung": 91
+   },
+   "seriousUnsupported": {
+    "k": 3181,
+    "n": 5113,
+    "share": 0.6221,
+    "ci": [
+     0.6088,
+     0.6353
+    ]
+   },
+   "seriousUnsupportedMatchable": {
+    "k": 14,
+    "n": 5113,
+    "share": 0.0027,
+    "ci": [
+     0.0016,
+     0.0046
+    ]
+   },
+   "documentsSeriousOnlyByMatchable": 0
+  }
+ },
+ "papers": {
+  "documents": 150,
+  "keyClaims": 1002,
+  "supported": {
+   "k": 325,
+   "n": 1002,
+   "share": 0.3244,
+   "ci": [
+    0.2961,
+    0.354
+   ]
+  },
+  "linked": {
+   "k": 128,
+   "n": 1002,
+   "share": 0.1277,
+   "ci": [
+    0.1085,
+    0.1498
+   ]
+  },
+  "unsupported": {
+   "k": 677,
+   "n": 1002,
+   "share": 0.6756,
+   "ci": [
+    0.646,
+    0.7039
+   ]
+  },
+  "byBasis": {
+   "own-study": {
+    "k": 247,
+    "n": 1002,
+    "share": 0.2465,
+    "ci": [
+     0.2208,
+     0.2741
+    ]
+   },
+   "marker": {
+    "k": 34,
+    "n": 1002,
+    "share": 0.0339,
+    "ci": [
+     0.0244,
+     0.047
+    ]
+   },
+   "footnote": {
+    "k": 0,
+    "n": 1002,
+    "share": 0,
+    "ci": [
+     0,
+     0.0038
+    ]
+   },
+   "hyperlink": {
+    "k": 4,
+    "n": 1002,
+    "share": 0.004,
+    "ci": [
+     0.0016,
+     0.0102
+    ]
+   },
+   "caption": {
+    "k": 18,
+    "n": 1002,
+    "share": 0.018,
+    "ci": [
+     0.0114,
+     0.0282
+    ]
+   },
+   "speaker": {
+    "k": 0,
+    "n": 1002,
+    "share": 0,
+    "ci": [
+     0,
+     0.0038
+    ]
+   },
+   "proximity": {
+    "k": 48,
+    "n": 1002,
+    "share": 0.0479,
+    "ci": [
+     0.0363,
+     0.0629
+    ]
+   }
+  },
+  "byPrimary": {
+   "own-study": 247,
+   "marker": 26,
+   "footnote": 0,
+   "hyperlink": 3,
+   "caption": 8,
+   "speaker": 0,
+   "proximity": 26,
+   "none": 692
+  },
+  "unsupportedKey": {
+   "count": 677,
+   "withNumeral": {
+    "k": 8,
+    "n": 677,
+    "share": 0.0118,
+    "ci": [
+     0.006,
+     0.0231
+    ]
+   },
+   "byForm": {
+    "unicode": 0,
+    "bracket": 0,
+    "paren": 0,
+    "glued": 8
+   },
+   "numeralWithEngineEntry": {
+    "k": 1,
+    "n": 677,
+    "share": 0.0015,
+    "ci": [
+     0.0003,
+     0.0083
+    ]
+   },
+   "numeralWithTextEntry": {
+    "k": 2,
+    "n": 677,
+    "share": 0.003,
+    "ci": [
+     0.0008,
+     0.0107
+    ]
+   },
+   "numeralWithTextEntryStrict": {
+    "k": 1,
+    "n": 677,
+    "share": 0.0015,
+    "ci": [
+     0.0003,
+     0.0083
+    ]
+   },
+   "byFunction": {
+    "recommendation": 65,
+    "other": 528,
+    "interpretation": 38,
+    "background": 36,
+    "method": 10
+   },
+   "byAttribution": {
+    "unattributed": 567,
+    "own-current": 93,
+    "cited-other": 17
+   }
+  },
+  "markerLinks": {
+   "resolved": 61,
+   "unresolved": 13,
+   "resolvedShare": 0.8243
+  },
+  "referenceLists": {
+   "engineNumbered": 87,
+   "engineAny": 127,
+   "textHeading": 136,
+   "statementsWithForm": {
+    "unicode": 39,
+    "bracket": 110,
+    "paren": 29,
+    "glued": 133
+   }
+  },
+  "allClaims": {
+   "claims": 36864,
+   "supported": 15175,
+   "unsupMarked": 702,
+   "unsupMatched": 435
+  },
+  "severity": {
+   "documentsWithSerious": {
+    "k": 131,
+    "n": 150,
+    "share": 0.8733,
+    "ci": [
+     0.8106,
+     0.9174
+    ]
+   },
+   "seriousClaims": 939,
+   "legs": {
+    "design-overreach": 802,
+    "steps-over-unsourced": 97,
+    "causal-citing-nothing": 277,
+    "steps-over-a-rung": 3
+   },
+   "seriousUnsupported": {
+    "k": 398,
+    "n": 939,
+    "share": 0.4239,
+    "ci": [
+     0.3926,
+     0.4557
+    ]
+   },
+   "seriousUnsupportedMatchable": {
+    "k": 3,
+    "n": 939,
+    "share": 0.0032,
+    "ci": [
+     0.0011,
+     0.0094
+    ]
+   },
+   "documentsSeriousOnlyByMatchable": 0
+  }
+ },
+ "difference": {
+  "unsupportedShare": {
+   "point": -0.1861,
+   "ci": [
+    -0.2347,
+    -0.1369
+   ],
+   "reps": 2000,
+   "seed": 20261220
+  },
+  "excessKeyClaims": -186.4722,
+  "papersUnsupportedMatchable": 2
+ },
+ "decision": {
+  "cond1": false,
+  "cond2": false,
+  "linkerIsTheCause": false,
+  "rule": "D3: papers unsupported more often by >= 10 points with the bootstrap interval above zero, and matchable numeral claims at least half the excess"
+ }
+}

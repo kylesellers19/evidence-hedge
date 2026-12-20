@@ -114,36 +114,25 @@ export function gapHeadline(gap, { noun = 'document', gateHeadline = null } = {}
 /**
  * The median beside the worst, on the headline's line (consolidation Part E):
  * whether the furthest claim is the exception or the pattern is answered where
- * the furthest is named, or not at all. Four wordings are offered for Kyle to
- * choose from; MEDIAN_WORDING is the one shown until he does. "count" is not
- * the median: it says how many key claims go as far as the furthest.
- * PROVISIONAL — not ratified, not chosen.
+ * the furthest is named, or not at all. Null when there is nothing beside the
+ * worst to say. The wording "the median key claim" was chosen on Kyle's
+ * instruction to decide (Dec. 20, 2026) over "half its key claims" (read as
+ * exactly half), "a typical key claim" (vague) and a count of the key claims
+ * that go as far (not the median); the four, rendered, are in
+ * docs/gap-score/CONSOLIDATION_REPORT.md.
  */
-const medianWith = (subject, verb) => (g) => {
-  const m = g.median
-  return m === 0 ? `${subject} stays within its evidence` : m === g.worst.gap ? `${subject} goes as far` : `${subject} ${verb} ${stepsWords(m)} past`
-}
-export const MEDIAN_WORDINGS = {
-  median: medianWith('the median key claim', 'goes'),
-  half: (g) => (g.median === 0 ? 'half its key claims stay within their evidence' : g.median === g.worst.gap ? 'half its key claims go as far' : `half its key claims go no more than ${stepsWords(g.median)} past`),
-  typical: medianWith('a typical key claim', 'goes'),
-  count: (g) => {
-    const n = g.keyGaps.filter((k) => k.gap === g.worst.gap).length
-    return n === 1 ? `it is the only one of its ${g.keyGaps.length} key claims to go that far` : `${n} of its ${g.keyGaps.length} key claims go that far`
-  },
-}
-export const MEDIAN_WORDING = 'median'
-
-/** The median's clause, or null when there is nothing beside the worst to say. */
-export function medianClause(gap, wording = MEDIAN_WORDING) {
+export function medianClause(gap) {
   if (!gap || gap.status !== 'scored' || !gap.worst || gap.worst.gap === 0 || gap.median == null) return null
-  return MEDIAN_WORDINGS[wording](gap)
+  const m = gap.median
+  if (m === 0) return 'the median key claim stays within its evidence'
+  if (m === gap.worst.gap) return 'the median key claim goes as far'
+  return `the median key claim goes ${stepsWords(m)} past`
 }
 
 /** The headline with the median joined to it: one sentence. */
-export function gapHeadlineWithMedian(gap, opts = {}, wording = MEDIAN_WORDING) {
+export function gapHeadlineWithMedian(gap, opts = {}) {
   const h = gapHeadline(gap, opts)
-  const c = medianClause(gap, wording)
+  const c = medianClause(gap)
   return h && c ? `${h.replace(/\.$/, '')}; ${c}.` : h
 }
 

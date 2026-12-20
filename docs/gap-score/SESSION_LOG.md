@@ -655,3 +655,14 @@ Whatever separates the genres on it, it is not length or repetition. No later se
 - **A ranking test that is not genre separation.** The gap measures fail such a test and the share passes it.
 
 None of these was run here.
+
+## C12. The median's wording, decided
+
+Kyle, asked which of the four wordings the headline should use: "make an executive decision". Chosen: **"the median key claim"**, which was the one already shown. The headline reads "…two steps past what its one-time survey can show; the median key claim stays within its evidence."
+
+- **"half its key claims"** reads as exactly half: on Fixture C, 9 of 12 key claims are within their evidence.
+- **"a typical key claim"** is vague about what "typical" means.
+- **The count** ("it is the only one of its 12 key claims to go that far") answers exception or pattern most directly, but Part E asked for the median, and a count is not a median.
+- "Median" is a common word, and it says exactly what is measured.
+
+The other three wordings are removed from `gapCopy.js`; their renders stay in `CONSOLIDATION_REPORT.md`. No brief target moved.

@@ -21,7 +21,7 @@ Kyle asked for every step to run while he was away (C1). Two stop gates tripped.
 |---|---|---|---|
 | BOUND_WIDTH_UNREPORTABLE | 0.20 of the figure's scale | When a figure is withheld rather than caveated | Set before the bounds were computed (C2). There is no validation signal, so nothing was swept. The withheld count at 0.10 (8) and 0.30 (4) is information only. |
 | NULL_MARGIN | 0.05 AUC | When a candidate cannot be told from length | About the half-width of the worst-gap AUC's bootstrap interval, set before length was read (C3). The paired bootstrap is the second reading. |
-| Headline wording with the median | Candidates only: `median` (shown), `half`, `typical`, `count` (not the median) | How the median key claim reads on the headline's line | Not chosen. `median` is shown until Kyle chooses (C11). |
+| Headline wording with the median | "the median key claim" | How the median key claim reads on the headline's line | **Chosen** on Kyle's instruction to decide (C12), over `half`, `typical` and `count`; renders below |
 | "A particular kind" (Part B's call) | Any category with 30 or more documents more than 15 points from the corpus's unscoreable share, or medians of either length more than a quarter apart | Part B's one-line answer, and so gate 1 | Set before the comparison (C9) |
 | Length-match caliper | 0.10 log length (about 10%) | Which firm report a paper is matched to | Stated default (C8) |
 | The worst a document could read | Each unread key claim at its asserted level less its best limit apart from its own study (primary); the scale's maximum (secondary) | Part C's bounds | C4, rule 3 |
@@ -210,14 +210,17 @@ The median key claim now sits on the headline's line, in one sentence. It left t
 | Wording | Fixture C (key gaps 0,0,0,0,0,0,0,1,1,0,2,0) | gba-news-2015, the news article (0.5, 1, 1) |
 |---|---|---|
 | before | Its furthest claim asserts a cause, two steps past what its one-time survey can show. | Its furthest claim states a finding with nothing behind it, one step past its evidence. |
-| **median** (shown) | …can show; the median key claim stays within its evidence. | …past its evidence; the median key claim goes as far. |
+| **median** (chosen) | …can show; the median key claim stays within its evidence. | …past its evidence; the median key claim goes as far. |
 | half | …can show; half its key claims stay within their evidence. | …past its evidence; half its key claims go as far. |
 | typical | …can show; a typical key claim stays within its evidence. | …past its evidence; a typical key claim goes as far. |
 | count (not the median) | …can show; it is the only one of its 12 key claims to go that far. | …past its evidence; 2 of its 3 key claims go that far. |
 
-- **Why "half" isn't the one shown.** On Fixture C, 9 of the 12 key claims stay within their evidence, and "half" reads as exactly half.
-- **The count.** "count" answers exception-or-pattern most directly, but it is not the median, which is what this part asked for.
-- **Checks.** `check:gap` holds all four wordings against the truth words and the words kept from readers. It also holds that the median appears on the headline's line and nowhere else. The Method page says so, and Fixture C's brief target is re-recorded.
+- **Chosen: "median"** (C12, on Kyle's instruction to decide).
+  - "half" reads as exactly half: on Fixture C, 9 of the 12 key claims stay within their evidence.
+  - "typical" is vague.
+  - "count" answers exception-or-pattern most directly, but it is not the median, which is what this part asked for.
+  - The other three are removed from the code.
+- **Checks.** `check:gap` holds the headline with its median against the truth words and the words kept from readers, and that the median appears on the headline's line and nowhere else. The Method page says so, and Fixture C's brief target is re-recorded.
 - **Page furniture.** In the news article, the "furthest claim" the headline quotes is a newsletter sign-up line. That is the problem brief-headline's Part D measured (5.8% of key claims sit in or beside page furniture, above CHROME_LEAK_MAX), not something Part E introduced.
 
 ## Part F: the method-disclosure figure
@@ -333,7 +336,6 @@ Stated in the log before any figure was computed.
 ## What a person still has to read
 
 - **Gates 1 and 3.** Both tripped. The change set said to stop at either, and Kyle said to run every step. The descriptive results are here; whether they stand is Kyle's call.
-- **The headline's median wording.** Four candidates are above; nothing is chosen.
 - **The argument share.** The length rule says length does as well as it across the corpus. The matched runs say it separates at 0.72 with length held equal. Neither decides a ranking.
 - **The undetermined 765.** Whether they never say how their work was done, or say it in words the reader lacks, still takes reading a sample. Everything withheld in Part C turns on them.
 - **Page furniture as the furthest claim.** It happens on the news article. brief-headline's Part D measured it at 5.8% of key claims, and the main-claim constants are still unratified.

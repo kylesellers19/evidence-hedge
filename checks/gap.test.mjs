@@ -33,7 +33,7 @@ import { routeDocument } from '../src/rubrics/route.js'
 import { judgmentFor } from '../src/rubrics/index.js'
 import { analyze } from '../src/engine/analyze.js'
 import { briefTop } from '../src/components/results/briefTop.js'
-import { DISCLAIMER, TRUTH_WORDS, gapHeadline, gapBox, designLine, keyClaimLine, distributionOf, sourcePhrase, MEDIAN_WORDINGS, medianClause, gapHeadlineWithMedian } from '../src/engine/gapCopy.js'
+import { DISCLAIMER, TRUTH_WORDS, gapHeadline, gapBox, designLine, keyClaimLine, distributionOf, sourcePhrase, medianClause, gapHeadlineWithMedian } from '../src/engine/gapCopy.js'
 import { CLAIM_LEVELS, ADVICE_LEVELS, CLAIM_MAX_GAP, ADVICE_MAX_GAP } from '../src/engine/design/ceilings.js'
 
 let ok = true
@@ -101,8 +101,8 @@ for (const r of runs) {
     gapHeadline(g, { noun: rubric.documentNoun, gateHeadline: result.summary.verdict }), designLine(g),
     gapBox(g, result.whole)?.score, gapBox(g, result.whole)?.summary, top.headline, top.design, top.verdictBox?.score, top.verdictBox?.summary,
     ...g.keyGaps.map(keyClaimLine), ...distributionOf(g).map((d) => d.label),
-    // The median's three candidate wordings (consolidation Part E), each joined to the headline.
-    ...Object.keys(MEDIAN_WORDINGS).map((w) => gapHeadlineWithMedian(g, { noun: rubric.documentNoun, gateHeadline: result.summary.verdict }, w)),
+    // The headline with the median joined to it (consolidation Part E).
+    gapHeadlineWithMedian(g, { noun: rubric.documentNoun, gateHeadline: result.summary.verdict }),
   ]
   for (const s of strings) { const w = badWords(s); if (w) worded.push(`${r.id}: "${w}" in ${s}`) }
   const html = renderGap(result)

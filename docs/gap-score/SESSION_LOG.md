@@ -31,6 +31,7 @@ Dec. 21, 2026 (section F below):
 - [x] Runs gs-H0 (head, unchanged: the control) and gs-F1 (with the fix); the reports re-read on gs-F1
 - [x] Recommendations on every open item (R1–R8)
 - [x] F2: the citation-habit test (Part G's), rule and predictions stated before computing (a4421a4); run gs-F1c; **R1 withdrawn by the rule**
+- [x] F3: Kyle's decision, the gap leads the brief
 
 ## Baseline
 
@@ -750,7 +751,7 @@ P2b's outcome does not change: it stays contradicted, and the same cell leads at
 **R3. Fixture A.** Done (F1).
 
 **R4. Part G** (the one corpus re-run at the build to be deployed, a new ledger tag, The List restamped).
-- Wait for Kyle's call on the lead (R1 is withdrawn), since the restamp writes whatever leads, and The List should lead with the same measure as the brief.
+- Kyle decided the lead on Dec. 21 (F3: the gap). Part G waits only for his go, since the restamp writes whatever leads, and The List should lead with the same measure as the brief.
 - Then: re-run at that build, tag the ledger, and write the restamp. Kyle runs the v4 SQL in Supabase. Then merge gap-score into main and push.
 - Merging takes Compare firms down (claim-unit `2f32b19`) until it is rebuilt on the new measure.
 - Each of the restamp, the SQL, the merge and the push writes live data or publishes, so each waits for Kyle's go. The report pages (`/list/<firm>/<report>`) follow Part G.
@@ -827,3 +828,11 @@ At the information calipers (primary), 0.01 gives 138 pairs and 0.745, and 0.05 
 - the share does no better than counting citations, and once matched on whether statements carry any source it reads 0.60.
 
 The brief stays as built on gap-score: the gap leads, with the count of claims within their evidence beneath it. What leads, and what The List shows at Part G, is Kyle's call with these limits stated. Part G's third test (a ranking test that is not genre separation) was not run.
+
+### F3. Kyle's decision: the gap leads the brief (Dec. 21, 2026)
+
+Asked whether to keep the brief leading with the gap as built, after F2 withdrew R1, Kyle said: "Keep the gap lead".
+- The brief stays as built on gap-score. The gap box leads, and the headline names the furthest claim and its limit, with the median key claim. The count of claims within their evidence sits beneath. No code changes.
+- Documents whose design can't be read (42.7% of firm documents) get no gap reading. That is a known cost of this choice, stated to Kyle before he decided.
+- What it decides for Part G (R4): The List should show the same measure the brief leads with, so its column becomes the gap, not the 0–10 number. How a List row shows a document the gap can't read is still open. It is decided when Part G is built, before any restamp. Each live step (the restamp, the v4 SQL, the merge, the push) still waits for Kyle's go.
+- Not changed: none of the constants is ratified, and the withheld figures stay withheld (R2).

@@ -30,6 +30,7 @@ Dec. 21, 2026 (section F below):
 - [x] F1: Fixture A's misread fixed in the design reader; validation re-run
 - [x] Runs gs-H0 (head, unchanged: the control) and gs-F1 (with the fix); the reports re-read on gs-F1
 - [x] Recommendations on every open item (R1–R8)
+- [ ] F2: the citation-habit test (Part G's), rule and predictions stated before computing
 
 ## Baseline
 
@@ -763,3 +764,34 @@ P2b's outcome does not change: it stays contradicted, and the same cell leads at
 **R7. Salience constants and the 5.8% page-furniture leak.** Leave them unratified. Design-ceilings' furniture filter didn't move the leak. Under R1 the key claims feed only the explanation line and the median. Revisit only if a title line or caption shows as the quoted furthest claim on a brief people see.
 
 **R8. Housekeeping.** Fast-forward the main checkout's `main` to GitHub (one commit behind: the privacy page, `72a50ec`). Leave the untracked check-run reports as they are.
+
+### F2. The citation-habit test (stated before any figure was computed)
+
+Kyle: "Run the test". This is the computed test Part G names, and the one R1 said to run first. Does the retired share (the share of all claims that hold, as shipped at `cc9b745`, run ed-lead) still separate peer-reviewed papers from firm reports once the two are matched on how often their statements cite anything at all? If not, it mostly reads citation habit.
+
+Seen before this was written: pooled over statements, 61% of peer-paper statements and 86% of firm-report statements sit at the unsourced rung (run gs-F1's sentence rows). No per-document citation rate, and no figure below, had been computed.
+
+**The measure.** A document's citation rate is the share of its judged statements that cite outside evidence, by the engine's own test, `citesExternal` (`src/engine/claims/argument.js`): a marker, footnote or hyperlink, a "Source:" caption naming someone else, or a citation token in the sentence. It is recorded per document by `scripts/sentence-baseline.mjs` as `cites` (run gs-F1c: the gs-F1 engine, `0d04b7d`, with the field added). The share is `lead(d)` as in Parts D and G.
+
+**Readings** (rule 3: both computed, never pooled):
+- **Primary:** citation = `citesExternal`, on the share's own documents (every document with both the share and a citation rate).
+- **Second, the citation:** any source = a rung above the floor. This includes the document's own data and named sources, the input the old unsupported flag reads.
+- **Second, the documents:** Part D's same documents (those every candidate scores).
+
+**Constants** (PROVISIONAL, stated defaults; nothing swept):
+- CITE_CALIPER = 0.02, absolute, on the citation rate. Each paper takes the nearest unused firm report within it, papers in a seeded random order, as Part D's length match does. Pairs at 0.01 and 0.05 are printed for information; nothing is chosen from them.
+- MIN_PAIRS = 30. With fewer matched pairs the matched reading is NOT INTERPRETABLE (rule 1).
+- NULL_MARGIN = 0.05 (C3, unchanged). Seed 20261220, 2,000 bootstrap draws (pairs resampled).
+
+**What decides R1** (primary reading). R1 stands only if all three hold:
+1. At least 30 matched pairs.
+2. Matched on citation rate, the share's AUC is at least 0.70, and its 95% interval lies above 0.5. 0.70 is what length alone reaches (0.699), so below it the share separates no better than one document trait does.
+3. The citation rate alone is more than NULL_MARGIN below the share's AUC on the same documents.
+
+If 1 fails, the test decides nothing and R1 rests on its other grounds. If 2 or 3 fails, R1 is withdrawn: the share mostly reads citation habit, and the lead goes back to Kyle with both measures' limits stated. The second readings are reported beside it and decide nothing.
+
+**Predictions** (mine, before computing):
+- PH1: the citation rate alone separates at 0.75 or more.
+- PH2: at least 30 pairs match at 0.02.
+- PH3: matched, the share falls from about 0.90 and stays at 0.70 or more, so R1 stands.
+- PH4: on the any-source reading, the share falls further than on the primary, because the old unsupported flag reads that very rung.

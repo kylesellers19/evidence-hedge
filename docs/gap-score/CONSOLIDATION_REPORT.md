@@ -2,7 +2,7 @@
 
 Branch `gap-score`, from `cbe96ee` (tag `consolidation-baseline`). Nothing is pushed. This is the second change set on the gap score. Its decisions (C1 to C11), predictions and Part G are in `SESSION_LOG.md`, section C.
 
-Every figure here is computed from run gs-D's recorded rows by `scripts/consolidation-read.mjs`, with bootstrap seed 20261220. Nothing re-ran the corpus, nothing is modeled, weighted or imputed, and no constant from the first change set moved. The report file, `checks/reports/gap-score/consolidation.json`, holds counts only and no document ids.
+**Dec. 21 update:** the report files now read run gs-F1 (Fixture A's fix). No headline figure moved, but three of P2b's step shares are lower on today's labels; the section at the end has both. Every figure here is computed from run gs-D's recorded rows by `scripts/consolidation-read.mjs`, with bootstrap seed 20261220. Nothing re-ran the corpus, nothing is modeled, weighted or imputed, and no constant from the first change set moved. The report file, `checks/reports/gap-score/consolidation.json`, holds counts only and no document ids.
 
 Kyle asked for every step to run while he was away (C1). Two stop gates tripped. Each is recorded below, and nothing was adjusted to clear either.
 
@@ -343,3 +343,13 @@ Stated in the log before any figure was computed.
 ## Checks
 
 `npm run check` passes (36 scripts) at `85d79ce`, and the commits after it touch only scripts, reports and docs. `check:brieftop` gains the gap box case, and `check:gap` gains the median's line. Fixture C's brief target was re-recorded twice: once for the box rule (`46257e4`) and once for the median (`85d79ce`).
+
+## Run gs-F1 (Dec. 21, 2026)
+
+The design reader now passes over sentences carrying a web address, and a design named as the subject of what such a method can do (`SESSION_LOG.md`, section F, F1). That fixes Fixture A's misread: it reads as a review, "two steps past what its review of other studies can show", where it read "four steps past what its model can show". The report files in `checks/reports/gap-score/` now read gs-F1.
+- **No headline figure moved** at three decimals. The unscoreable share is 42.7% (was 42.5%), and design_undetermined is 768 (was 765). Gates 1 and 3 still trip, and 7 of 13 figures are still withheld.
+- **H7 to H9 above are on gs-D's labels.** D24 and D25 relabeled ties after gs-D (labels only), so today's values are:
+  - H7: 16.0% [16.0%, 22.3%];
+  - H8: 14.9% [14.9%, 26.5%];
+  - H9: 2.8% [1.6%, 2.8%].
+- P2b's outcome and the cell that leads at each reading are unchanged.

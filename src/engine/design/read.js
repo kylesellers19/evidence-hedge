@@ -29,7 +29,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { CUES, FRAME, OTHER_WORK, NEGATED_BEFORE, BY_NAME_DESIGNS } from '../profile/design.js'
-import { RANDOMIZATION, IDENTIFYING_ASSUMPTION, CONTROLS_STATED, REVIEWED_DESIGNS, REVIEW_CONTEXT, READER_CUES } from '../lexicons/design.js'
+import { RANDOMIZATION, IDENTIFYING_ASSUMPTION, CONTROLS_STATED, REVIEWED_DESIGNS, REVIEW_CONTEXT, READER_CUES, LISTING, CAPABILITY_AFTER, CAPABILITY_LEAD_WORDS } from '../lexicons/design.js'
 import { attributeSentence, documentLayout } from '../attribution.js'
 import { readSalienceSections } from '../claims/sections.js'
 import { PRIMARY_MAP, SECONDARY_MAP, CLASS_PRECEDENCE, DESIGN_CONFIDENCE_MIN, DESIGN_PSEUDO_COUNT, DESIGN_READER_VERSION, UNDETERMINED } from './classes.js'
@@ -39,6 +39,8 @@ const ASSUMPTION_RES = Object.entries(IDENTIFYING_ASSUMPTION).map(([kind, src]) 
 const CONTROLS_RE = new RegExp(CONTROLS_STATED, 'i')
 const REVIEWED_RES = Object.entries(REVIEWED_DESIGNS).map(([cls, src]) => [cls, new RegExp(src, 'i')])
 const REVIEW_CONTEXT_RE = new RegExp(REVIEW_CONTEXT, 'i')
+const LISTING_RE = new RegExp(LISTING, 'i')
+const CAPABILITY_RE = new RegExp(CAPABILITY_AFTER, 'i')
 const PLURAL_DESIGN = /(?:trials|studies|RCTs|surveys|cohorts|experiments)\b/i
 const REVIEWED_ORDER = ['rct', 'quasi_experimental', 'cohort_longitudinal', 'cross_sectional_survey']
 const SPAN = 200
@@ -55,6 +57,9 @@ export const namesDesign = (text) => Object.values(READ_CUES).some((res) => res.
 
 const negatedAt = (text, index) => NEGATED_BEFORE.test(text.slice(0, index))
 const firstHit = (re, text) => { const m = text.match(re); return m && !negatedAt(text, m.index) ? m : null }
+// A cue that opens its sentence and is the subject of what such a method can
+// do states a capability, not a design the work used (lexicons/design.js).
+const capabilityAt = (text, m) => text.slice(0, m.index).trim().split(/\s+/).filter(Boolean).length <= CAPABILITY_LEAD_WORDS && CAPABILITY_RE.test(text.slice(m.index + m[0].length))
 
 function sentencesOf(norm) {
   const out = []
@@ -90,6 +95,8 @@ export function readDesign(body, { publisher = [], ownWork = true, inherited = f
     const a = attributeSentence(s.text, { publisher })
     const ownCurrent = a.label === 'own-current' && a.strength === 'strong'
     if (!ownCurrent && OTHER_WORK.test(s.text)) continue
+    // A web address lists another organization's work, as a citation does.
+    if (!ownCurrent && LISTING_RE.test(s.text)) continue
     const framed = scope === 'section' || ownCurrent || FRAME.test(s.text) || inAbstract || inMethods
     const byName = !framed && s.text.split(/\s+/).length <= 60 && names.some((re) => re.test(s.text))
     if (!framed && !byName) continue
@@ -106,6 +113,7 @@ export function readDesign(body, { publisher = [], ownWork = true, inherited = f
       if (byName && !BY_NAME_DESIGNS.has(design)) continue
       const m = res.filter((re) => !AMBIGUOUS.has(re.source)).map((re) => s.text.match(re)).find((x) => x && !negatedAt(s.text, x.index))
       if (!m) continue
+      if (capabilityAt(s.text, m)) continue
       // A review's own search or selection sentence names, in the plural, the
       // designs it took in; it did not run them.
       if (reviewCtx && design !== 'systematic-review' && design !== 'narrative-review' && PLURAL_DESIGN.test(m[0])) continue

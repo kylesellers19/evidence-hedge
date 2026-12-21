@@ -47,4 +47,6 @@ export const DESIGN_CONFIDENCE_MIN = 0.5
 // PROVISIONAL — not ratified (stated default; nothing sets it apart from the threshold).
 export const DESIGN_PSEUDO_COUNT = 0.5
 
-export const DESIGN_READER_VERSION = 1
+// 2: sentences carrying a web address, and a design as the subject of what
+// such a method can do, are passed over (Fixture A, design-ceilings D13).
+export const DESIGN_READER_VERSION = 2

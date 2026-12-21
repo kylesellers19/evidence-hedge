@@ -25,6 +25,12 @@ Second change set, "Selection, confound and consolidation" (2026-12-20, section 
 - [x] Part G: why the retired share stays retired
 - [x] Completion report (`CONSOLIDATION_REPORT.md`; `COMPLETION_REPORT.md` marked where a figure is withheld)
 
+Dec. 21, 2026 (section F below):
+
+- [x] F1: Fixture A's misread fixed in the design reader; validation re-run
+- [x] Runs gs-H0 (head, unchanged: the control) and gs-F1 (with the fix); the reports re-read on gs-F1
+- [x] Recommendations on every open item (R1–R8)
+
 ## Baseline
 
 - Tag `gap-score-baseline` (annotated, local, not pushed) on `cc9b745`, the head of `evidence-detection`.
@@ -666,3 +672,94 @@ Kyle, asked which of the four wordings the headline should use: "make an executi
 - "Median" is a common word, and it says exactly what is measured.
 
 The other three wordings are removed from `gapCopy.js`; their renders stay in `CONSOLIDATION_REPORT.md`. No brief target moved.
+
+## F. Dec. 21, 2026: Fixture A's misread fixed, and recommendations on the open items
+
+Kyle: "make recommendations on all and continue". Same standing rules. Nothing pushed; The List and the live site untouched.
+
+### F1. Two sentences the design reader passes over (DESIGN_READER_VERSION 2)
+
+design-ceilings D13 found Fixture A (CADRE's state-of-the-field review) read as a **model** from three sentences under the heading the layout reads as "Methods & Measures":
+- "Agent-based modeling and computational simulation enable the prediction of environmental effects before construction…": what a method can do, not what this document did;
+- two entries in its directory of research centers, each carrying a web address ("…computational modeling of human-environment interactions").
+
+Its own sentence, "This state of the field review… synthesizes emerging evidence…", already cued a review, one sentence against three.
+
+The fix, in `src/engine/design/read.js` with the patterns in `src/engine/lexicons/design.js` (the design reader only: the profile does not read them, so no flag, tier or rung moves):
+- **LISTING.** A sentence carrying a web address is passed over unless it is strongly attributed to the document's own current work, as a sentence citing other work already is. A web address points at another organization's work the way a citation points at another study.
+- **CAPABILITY_AFTER.** A design cue that opens its sentence (at most CAPABILITY_LEAD_WORDS = 3 words before it) and is the subject of *can, could, may, might, enables, allows, permits, offers, provides, helps* or *makes it possible* is not counted. Rule 4: the reading that claims less.
+
+Both are PROVISIONAL, stated defaults; nothing was swept.
+
+**Fixture A** now reads review_synthesis (0.667, from its own abstract sentence). Its headline: "Its furthest claim asserts a cause, two steps past what its review of other studies can show; the median key claim goes one step past." It was "four steps past what its model can show".
+
+**Validation** (`scripts/design-validate.mjs`): unchanged at the chosen 0.50, 45 of 52 papers agree (0.865), the same confusion matrix. At 0.70 the papers determined from both fall from 7 to 6, all agreeing.
+
+**Runs** (frozen engines, as before; tooling in the session scratchpad):
+- **gs-H0**: head `75cb864`, unchanged, as the control. It matches gs-D on every sentence and every gap value. It differs only in the limit labels D24 and D25 changed after gs-D (see the correction below).
+- **gs-F1**: with the fix. Against gs-H0: no sentence's tier, rung or flag moved (1,900 AEC and 150 peer documents the same), and every peer row is identical. In AEC, 49 design readings changed, 30 gap rows and 23 claim counts. Eight documents changed class:
+
+| Document | Before | After |
+|---|---|---|
+| Fixture A (CADRE) | simulation_model | review_synthesis |
+| Perkins&Will research journal vol. 2.02 | simulation_model | review_synthesis |
+| Dodge, safety management SmartMarket 2026 | design_undetermined | cross_sectional_survey |
+| Dodge, prefabrication and modular SmartMarket 2020 | case_single_site | cross_sectional_survey |
+| Arup, hydrogen production from thermal constraint management | simulation_model | design_undetermined |
+| Arup, tomorrow's living station | case_single_site | design_undetermined |
+| Arup, it's alive (tall buildings) | case_single_site | design_undetermined |
+| Jensen Hughes, the case for universal design | case_single_site | design_undetermined |
+
+The Arup hydrogen report's model reading came from "CfD" (Contract for Difference) in a footnote and glossary carrying a web address, which the profile's `\bCFD\b` cue reads case-insensitively as computational fluid dynamics. The listing rule drops those sentences. **Gap logged, not fixed:** the cue itself is in the profile's lexicon, which feeds rungs, so changing it is outside a read-only fix.
+
+**Figures, gs-D (as reported) → gs-F1** (`scripts/consolidation-read.mjs`, `scripts/gap-read.mjs`; the three report files in `checks/reports/gap-score/` now read gs-F1):
+
+| Figure | gs-D | gs-F1 |
+|---|---|---|
+| Unscoreable AEC share | 42.5% | 42.7% |
+| design_undetermined / scored AEC | 765 / 1,066 | 768 / 1,063 |
+| P1, near the maximum (withheld) | 38.5% | 38.5% |
+| Worst-gap AUC (withheld) | 0.457 | 0.457 |
+| Median key-claim AUC (withheld) | 0.568 | 0.568 |
+| Argument share AUC (withheld) | 0.687 | 0.687 |
+| Retired share AUC, same documents (withheld) | 0.901 | 0.901 |
+| Length alone | 0.700 | 0.699 |
+| Withheld at 0.20 | 7 of 13 | 7 of 13 |
+| Gates 1, 2, 3 | tripped, not, tripped | the same |
+
+**A correction found on the re-read (labels, not the fix).** The step shares by cell (P2b; H7 to H9) were computed on gs-D's labels. D24 and D25, both after gs-D, changed only labels: a tie between "nothing" and a determined own study now names the study. The steps are the same, but steps that gs-D filed under "nothing behind them" now sit under the document's own design. On today's labels:
+- descriptions with nothing behind them: 16.0% [16.0%, 22.3%] (reported 24.1% [24.1%, 27.0%]);
+- causal claims with nothing behind them: 14.9% [14.9%, 26.5%] (reported 22.2% [22.2%, 30.6%]);
+- causal claims on a one-time survey: 2.8% [1.6%, 2.8%] (reported 2.7%).
+
+P2b's outcome does not change: it stays contradicted, and the same cell leads at each reading (descriptions as reported, causal claims at the worst). Only the levels fall.
+
+### Recommendations on the open items
+
+**R1. What the brief leads with.** Lead with the share of all claims that hold (Kyle's Dec. 20 lead, `result.whole`). Keep the gap headline beneath it as the explanation, and show it only where the design is determined. Rank nothing by the worst gap.
+- The share exists on every document. The gap can't be read on 42.7% of AEC documents, and those are a particular kind (gate 1: corporate pages 67%, journalism 73%). A gap-led List would drop most of them.
+- The objection to the share does not hold. It does not track length or restatement: 0.923 matched on length, 0.914 matched on restatement (Part G).
+- The gap measures fall to chance once length is matched. 7 of the 13 headline figures are withheld, all four AUCs among them.
+- Part G's first point stands, so this is not "the share separates the genres, so it wins". The case is that it can be read on every document, it is not a proxy for length, and it is what the brief already says in words. The gap answers the sharper question, how far the worst claim goes, and that is the line a reader checks first.
+- Before Part G, run the computed test Part G names that needs no labeling: whether the share still separates papers from firm reports once matched on how often statements cite anything at all. If it doesn't, the share is mostly reading citation habit, and R1 should be revisited.
+- This reverses the direction of the gap-score change set ("the score stops being a count"), so it is Kyle's to approve. Not built here.
+
+**R2. The results past the tripped gates.** Let them stand as description. Keep the 7 withheld figures withheld. Put none of them on the Method page or the brief, and ratify no constant from runs gs-D or gs-F1. D23's fix stays: it is a bug fix, and both sides are recorded.
+
+**R3. Fixture A.** Done (F1).
+
+**R4. Part G** (the one corpus re-run at the build to be deployed, a new ledger tag, The List restamped).
+- Wait for R1, since the restamp writes whatever leads, and The List should lead with the same measure as the brief.
+- Then: re-run at that build, tag the ledger, and write the restamp. Kyle runs the v4 SQL in Supabase. Then merge gap-score into main and push.
+- Merging takes Compare firms down (claim-unit `2f32b19`) until it is rebuilt on the new measure.
+- Each of the restamp, the SQL, the merge and the push writes live data or publishes, so each waits for Kyle's go. The report pages (`/list/<firm>/<report>`) follow Part G.
+
+**R5. The undetermined 768.** Settling them needs a person reading a sample. Under R1 they stop blocking anything: they keep the verdict and lose only the gap line. Defer.
+
+**R6. Taken-as-given claims** (branch `given-claims`). Park it unmerged; every B–F result is stamped not interpretable. If it is reopened:
+- Count prevalence by firm, not by document. All 20 of the most prevalent clusters are at least 80% one firm, so a document count measures house boilerplate.
+- Read the 32 validation pairs it failed to join first: they decide whether the model can reach 0.90 at all.
+
+**R7. Salience constants and the 5.8% page-furniture leak.** Leave them unratified. Design-ceilings' furniture filter didn't move the leak. Under R1 the key claims feed only the explanation line and the median. Revisit only if a title line or caption shows as the quoted furthest claim on a brief people see.
+
+**R8. Housekeeping.** Fast-forward the main checkout's `main` to GitHub (one commit behind: the privacy page, `72a50ec`). Leave the untracked check-run reports as they are.

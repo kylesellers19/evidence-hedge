@@ -202,6 +202,8 @@ Not carried:
 
 Still open, on gap-score: Fixture A's misread (D13) applies there too (0.857, above both thresholds), and fixing it needs a corpus re-run.
 
+**Fixed on gap-score, Dec. 21, 2026** (gap-score log, F1): the design reader passes over sentences carrying a web address, and a design named as the subject of what such a method can do. Fixture A now reads as a review; run gs-F1 moved no headline figure.
+
 ## Where I am
 
 - **Done.** Setup; Part A (linker not the cause); Part B (furniture out first; 5.8%, unmoved, the floor); Part C (statements); Part D (reader at 0.70, validation); Part E (ceiling table); Part F (citation targets); Part G (run dc-G read against predictions); Part H (the brief, check:gap). `npm run check` (39 scripts) and `npm run build` pass; browser checked. Completion report: `COMPLETION_REPORT.md`. Nothing pushed. **Retired (D14): gap-score carries forward.**

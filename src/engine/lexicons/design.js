@@ -96,3 +96,20 @@ export const READER_CUES = {
   modeling: ['\\bsimulation\\s+(?:study|software|tools?|results|was|were|program|engine)\\b', '\\b(?:Radiance|EnergyPlus|DesignBuilder|TRNSYS|DIALux|Daysim|OpenStudio|ANSYS|Fluent|ClimateStudio|Ladybug|Honeybee)\\b', '\\bsimulated\\s+(?:using|with|in)\\b', '\\bparametric\\s+(?:study|analysis|simulation)\\b', '\\bnumerical\\s+(?:model|simulation|study|analysis)\\b', '\\bcomputational\\s+fluid\\s+dynamics\\b', '\\blife[- ]cycle\\s+assessment\\b|\\bLCA\\b', '\\b(?:building|energy)\\s+performance\\s+simulation\\b'],
   'narrative-review': ['\\b(?:this|the\\s+present)\\s+(?:study|paper|article|work|chapter)\\s+(?:presents|provides|offers|conducts|undertakes)\\s+(?:a\\s+|an\\s+)?(?:comprehensive\\s+|critical\\s+|scoping\\s+|narrative\\s+|systematic\\s+)?(?:literature\\s+)?review\\b', '\\bwe\\s+review(?:ed)?\\b', '\\bthis\\s+(?:review|paper|article)\\s+(?:examines|discusses|explores|presents|provides|offers|outlines|highlights|summari[sz]es)\\b', '\\bbibliometric\\b', '\\b(?:review|overview)\\s+of\\s+(?:the\\s+)?(?:recent\\s+|current\\s+|existing\\s+|published\\s+)?(?:studies|research|literature|evidence)\\b', '\\bstate[- ]of[- ]the[- ]art\\s+review\\b'],
 }
+
+// Sentences the design reader passes over (gap-score design reader only; the
+// profile does not read these, so no flag, tier or rung moves). Fixture A's
+// misread (design-ceilings D13): a review read as a model from three sentences
+// that were not its own method.
+//   LISTING: a sentence carrying a web address lists another organization's
+//   work (a directory of research centers, a contributor's lab), the way a
+//   citation points at another study.
+//   CAPABILITY_AFTER, read just after a design cue that opens its sentence: the
+//   design is the subject of what such a method can do ("Agent-based modeling
+//   and computational simulation enable the prediction of…"), a capability of
+//   the method, not a design the work used. Rule 4: the reading that claims less.
+// PROVISIONAL — not ratified.
+export const LISTING = '\\bhttps?:\\/\\/|\\bwww\\.[a-z0-9-]+\\.[a-z]{2,}'
+export const CAPABILITY_AFTER = '^(?:\\s*(?:,|and|or)\\s+[^.;,]{0,60}?)?\\s+(?:can|could|may|might|enables?|allows?|permits?|offers?|provides?|helps?|makes?\\s+it\\s+possible)\\b'
+// Words before the cue, at most, for the cue to open its sentence.
+export const CAPABILITY_LEAD_WORDS = 3

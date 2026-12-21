@@ -1,11 +1,11 @@
 {
  "_comment": "Consolidation Parts B, C, D and F, and gate 3 (scripts/consolidation-read.mjs). Counts only, no text, no document ids.",
- "tag": "gs-D",
+ "tag": "gs-F1",
  "shipped": "ed-lead",
  "before": "gs-A",
  "seed": 20261220,
  "bootstrap": 2000,
- "engine": "cc9b745-partD",
+ "engine": "75cb864-fixA",
  "constants": {
   "BOUND_WIDTH_UNREPORTABLE": 0.2,
   "NULL_MARGIN": 0.05,
@@ -24,24 +24,24 @@
  "partB": {
   "aec": {
    "documents": 1854,
-   "scored": 1066,
-   "unscoreable": 788,
-   "unscoreableShare": 0.425,
+   "scored": 1063,
+   "unscoreable": 791,
+   "unscoreableShare": 0.427,
    "categories": {
     "documentType": {
      "hybrid:firm-research": {
-      "scored": 431,
-      "unscoreable": 155,
+      "scored": 428,
+      "unscoreable": 158,
       "short": 0,
       "documents": 586,
-      "unscoreableShare": 0.265
+      "unscoreableShare": 0.27
      },
      "corporate": {
-      "scored": 186,
-      "unscoreable": 379,
+      "scored": 185,
+      "unscoreable": 380,
       "short": 3,
       "documents": 565,
-      "unscoreableShare": 0.671
+      "unscoreableShare": 0.673
      },
      "research": {
       "scored": 153,
@@ -79,11 +79,11 @@
       "unscoreableShare": 0
      },
      "hybrid:science-news": {
-      "scored": 18,
-      "unscoreable": 5,
+      "scored": 19,
+      "unscoreable": 4,
       "short": 0,
       "documents": 23,
-      "unscoreableShare": 0.217
+      "unscoreableShare": 0.174
      },
      "hybrid:mixed": {
       "scored": 16,
@@ -137,11 +137,11 @@
     },
     "publisherClass": {
      "Design": {
-      "scored": 655,
-      "unscoreable": 463,
+      "scored": 651,
+      "unscoreable": 467,
       "short": 9,
       "documents": 1118,
-      "unscoreableShare": 0.414
+      "unscoreableShare": 0.418
      },
      "Construction": {
       "scored": 269,
@@ -172,11 +172,11 @@
       "unscoreableShare": 0.276
      },
      "Construction data": {
-      "scored": 5,
-      "unscoreable": 5,
+      "scored": 6,
+      "unscoreable": 4,
       "short": 0,
       "documents": 10,
-      "unscoreableShare": 0.5
+      "unscoreableShare": 0.4
      }
     },
     "year": {
@@ -188,11 +188,11 @@
       "unscoreableShare": 0.46
      },
      "2021": {
-      "scored": 63,
-      "unscoreable": 50,
+      "scored": 62,
+      "unscoreable": 51,
       "short": 1,
       "documents": 113,
-      "unscoreableShare": 0.442
+      "unscoreableShare": 0.451
      },
      "2022": {
       "scored": 102,
@@ -209,11 +209,11 @@
       "unscoreableShare": 0.406
      },
      "2024": {
-      "scored": 107,
-      "unscoreable": 53,
+      "scored": 106,
+      "unscoreable": 54,
       "short": 2,
       "documents": 160,
-      "unscoreableShare": 0.331
+      "unscoreableShare": 0.338
      },
      "2025": {
       "scored": 96,
@@ -223,11 +223,11 @@
       "unscoreableShare": 0.356
      },
      "2026": {
-      "scored": 74,
-      "unscoreable": 44,
+      "scored": 75,
+      "unscoreable": 43,
       "short": 0,
       "documents": 118,
-      "unscoreableShare": 0.373
+      "unscoreableShare": 0.364
      },
      "≤2015": {
       "scored": 52,
@@ -244,79 +244,79 @@
       "unscoreableShare": 0.474
      },
      "2018–2019": {
-      "scored": 90,
-      "unscoreable": 49,
+      "scored": 89,
+      "unscoreable": 50,
       "short": 1,
       "documents": 139,
-      "unscoreableShare": 0.353
+      "unscoreableShare": 0.36
      },
      "none": {
-      "scored": 242,
-      "unscoreable": 213,
+      "scored": 241,
+      "unscoreable": 214,
       "short": 3,
       "documents": 455,
-      "unscoreableShare": 0.468
+      "unscoreableShare": 0.47
      }
     },
     "engine": {
-     "cc9b745-partD": {
-      "scored": 1066,
-      "unscoreable": 788,
+     "75cb864-fixA": {
+      "scored": 1063,
+      "unscoreable": 791,
       "short": 23,
       "documents": 1854,
-      "unscoreableShare": 0.425
+      "unscoreableShare": 0.427
      }
     }
    },
    "lengths": {
     "statements": {
      "scored": {
-      "n": 1066,
+      "n": 1063,
       "p10": 26,
       "p25": 45,
       "median": 127,
-      "p75": 367.5,
-      "p90": 775.5,
-      "mean": 285.015
+      "p75": 368,
+      "p90": 773.2000000000006,
+      "mean": 284.916
      },
      "unscoreable": {
-      "n": 788,
+      "n": 791,
       "p10": 28,
-      "p25": 56,
+      "p25": 56.5,
       "median": 108,
       "p75": 197,
-      "p90": 418.50000000000034,
-      "mean": 189.412
+      "p90": 417,
+      "mean": 189.908
      },
      "undeterminedOnly": {
-      "n": 765,
+      "n": 768,
       "p10": 34,
       "p25": 62,
       "median": 111,
-      "p75": 199,
-      "p90": 434.6,
-      "mean": 195.092
+      "p75": 199.25,
+      "p90": 434.30000000000007,
+      "mean": 195.579
      },
      "bins": {
       "100–199": {
-       "scored": 178,
-       "unscoreable": 218
+       "scored": 177,
+       "unscoreable": 219
       },
       "400–799": {
-       "scored": 148,
-       "unscoreable": 57
+       "scored": 149,
+       "unscoreable": 56
       },
       "800+": {
-       "scored": 100,
-       "unscoreable": 29
+       "scored": 99,
+       "unscoreable": 30
       },
       "50–99": {
-       "scored": 186,
-       "unscoreable": 209
+       "scored": 185,
+       "unscoreable": 210
       },
       "200–399": {
-       "scored": 165,
-       "unscoreable": 105
+       "scored": 164,
+       "unscoreable": 106
       },
       "0–49": {
        "scored": 289,
@@ -326,48 +326,48 @@
     },
     "claims": {
      "scored": {
-      "n": 1066,
-      "p10": 22.5,
+      "n": 1063,
+      "p10": 22.200000000000003,
       "p25": 37,
-      "median": 97.5,
+      "median": 97,
       "p75": 288,
-      "p90": 641.5,
-      "mean": 229.485
+      "p90": 638.6000000000001,
+      "mean": 229.425
      },
      "unscoreable": {
-      "n": 788,
+      "n": 791,
       "p10": 24,
       "p25": 44,
       "median": 81,
-      "p75": 154.25,
-      "p90": 340.50000000000034,
-      "mean": 152.363
+      "p75": 154.5,
+      "p90": 339,
+      "mean": 152.764
      },
      "undeterminedOnly": {
-      "n": 765,
+      "n": 768,
       "p10": 28,
-      "p25": 47,
+      "p25": 47.75,
       "median": 84,
-      "p75": 157,
-      "p90": 346.20000000000005,
-      "mean": 156.931
+      "p75": 157.25,
+      "p90": 345.60000000000014,
+      "mean": 157.326
      },
      "bins": {
       "100–199": {
-       "scored": 178,
-       "unscoreable": 198
+       "scored": 177,
+       "unscoreable": 199
       },
       "200–399": {
        "scored": 148,
        "unscoreable": 77
       },
       "400+": {
-       "scored": 205,
-       "unscoreable": 61
+       "scored": 204,
+       "unscoreable": 62
       },
       "50–99": {
-       "scored": 200,
-       "unscoreable": 229
+       "scored": 199,
+       "unscoreable": 230
       },
       "25–49": {
        "scored": 208,
@@ -450,7 +450,7 @@
      }
     },
     "engine": {
-     "cc9b745-partD": {
+     "75cb864-fixA": {
       "scored": 127,
       "unscoreable": 23,
       "short": 0,
@@ -594,13 +594,13 @@
      "field": "documentType",
      "category": "hybrid:firm-research",
      "documents": 586,
-     "unscoreableShare": 0.265
+     "unscoreableShare": 0.27
     },
     {
      "field": "documentType",
      "category": "corporate",
      "documents": 565,
-     "unscoreableShare": 0.671
+     "unscoreableShare": 0.673
     },
     {
      "field": "documentType",
@@ -631,9 +631,9 @@
     },
     {
      "length": "claims",
-     "scoredMedian": 97.5,
+     "scoredMedian": 97,
      "unscoreableMedian": 81,
-     "relative": -0.169,
+     "relative": -0.165,
      "differs": false
     }
    ],
@@ -647,12 +647,12 @@
      "id": "H1",
      "label": "AEC: share near the maximum gap (P1)",
      "point": 0.385,
-     "lower": 0.222,
+     "lower": 0.221,
      "upper": 0.459,
-     "scored": 1066,
-     "unscoreable": 788,
+     "scored": 1063,
+     "unscoreable": 791,
      "scale": 1,
-     "width": 0.237,
+     "width": 0.238,
      "withheld": true,
      "landmark": 0.5,
      "straddles": false
@@ -675,10 +675,10 @@
      "id": "H3",
      "label": "AEC: median worst gap",
      "point": 2,
-     "lower": 0.25,
+     "lower": 0,
      "upper": 2,
      "scale": 4,
-     "width": 0.438,
+     "width": 0.5,
      "withheld": true,
      "landmark": null,
      "straddles": null
@@ -722,12 +722,12 @@
     {
      "id": "H7",
      "label": "P2b: share of steps, descriptions with nothing behind them",
-     "point": 0.241,
-     "scoredOnly": 0.247,
-     "lower": 0.241,
-     "upper": 0.27,
+     "point": 0.16,
+     "scoredOnly": 0.163,
+     "lower": 0.16,
+     "upper": 0.223,
      "scale": 1,
-     "width": 0.029,
+     "width": 0.063,
      "withheld": false,
      "landmark": "largest",
      "straddles": true
@@ -735,12 +735,12 @@
     {
      "id": "H8",
      "label": "P2b: share of steps, causal claims with nothing behind them",
-     "point": 0.222,
-     "scoredOnly": 0.227,
-     "lower": 0.222,
-     "upper": 0.306,
+     "point": 0.149,
+     "scoredOnly": 0.153,
+     "lower": 0.149,
+     "upper": 0.265,
      "scale": 1,
-     "width": 0.084,
+     "width": 0.116,
      "withheld": false,
      "landmark": "largest",
      "straddles": true
@@ -748,12 +748,12 @@
     {
      "id": "H9",
      "label": "P2b: share of steps, causal claims on a one-time survey",
-     "point": 0.027,
-     "scoredOnly": 0.028,
+     "point": 0.028,
+     "scoredOnly": 0.029,
      "lower": 0.016,
-     "upper": 0.027,
+     "upper": 0.028,
      "scale": 1,
-     "width": 0.011,
+     "width": 0.012,
      "withheld": false,
      "landmark": "largest",
      "straddles": true
@@ -761,15 +761,15 @@
     {
      "id": "H10",
      "label": "P4: worst-gap AUC",
-     "point": 0.4568,
-     "lower": 0.2744,
-     "upper": 0.5794,
+     "point": 0.4573,
+     "lower": 0.2738,
+     "upper": 0.5795,
      "literal": {
-      "allWorst": 0.4909,
-      "allBest": 0.356
+      "allWorst": 0.491,
+      "allBest": 0.3552
      },
      "scale": 1,
-     "width": 0.305,
+     "width": 0.306,
      "withheld": true,
      "landmark": 0.5,
      "straddles": true
@@ -777,15 +777,15 @@
     {
      "id": "H11",
      "label": "Median key-claim gap AUC",
-     "point": 0.5675,
-     "lower": 0.3959,
-     "upper": 0.6923,
+     "point": 0.5676,
+     "lower": 0.3955,
+     "upper": 0.6927,
      "literal": {
-      "allWorst": 0.6091,
-      "allBest": 0.4765
+      "allWorst": 0.6096,
+      "allBest": 0.476
      },
      "scale": 1,
-     "width": 0.296,
+     "width": 0.297,
      "withheld": true,
      "landmark": 0.5,
      "straddles": true
@@ -793,15 +793,15 @@
     {
      "id": "H12",
      "label": "Argument share AUC, on the scored documents",
-     "point": 0.687,
-     "lower": 0.3599,
-     "upper": 0.8202,
+     "point": 0.6866,
+     "lower": 0.3588,
+     "upper": 0.8203,
      "literal": {
-      "allWorst": 0.7212,
-      "allBest": 0.4589
+      "allWorst": 0.7214,
+      "allBest": 0.4577
      },
      "scale": 1,
-     "width": 0.46,
+     "width": 0.462,
      "withheld": true,
      "landmark": 0.5,
      "straddles": true
@@ -809,15 +809,15 @@
     {
      "id": "H13",
      "label": "Retired all-claims share AUC, on the scored documents",
-     "point": 0.901,
-     "lower": 0.4396,
+     "point": 0.9006,
+     "lower": 0.4382,
      "upper": 0.9518,
      "literal": {
-      "allWorst": 0.8321,
-      "allBest": 0.5593
+      "allWorst": 0.8322,
+      "allBest": 0.5578
      },
      "scale": 1,
-     "width": 0.512,
+     "width": 0.514,
      "withheld": true,
      "landmark": 0.5,
      "straddles": true
@@ -827,7 +827,7 @@
    "of": 13,
    "moreThanHalf": true,
    "atOtherWidths": {
-    "0.1": 8,
+    "0.1": 9,
     "0.3": 4
    },
    "straddleReading": {
@@ -838,22 +838,22 @@
     "note": "The report computed these over every tally, unread claims at 0 steps: that is the best reading. The scored documents alone are shown beside it.",
     "cells": {
      "describe | none": {
-      "point": 0.241,
-      "scoredOnly": 0.247,
-      "lower": 0.241,
-      "upper": 0.27
+      "point": 0.16,
+      "scoredOnly": 0.163,
+      "lower": 0.16,
+      "upper": 0.223
      },
      "cause | none": {
-      "point": 0.222,
-      "scoredOnly": 0.227,
-      "lower": 0.222,
-      "upper": 0.306
+      "point": 0.149,
+      "scoredOnly": 0.153,
+      "lower": 0.149,
+      "upper": 0.265
      },
      "cause | cross_sectional_survey": {
-      "point": 0.027,
-      "scoredOnly": 0.028,
+      "point": 0.028,
+      "scoredOnly": 0.029,
       "lower": 0.016,
-      "upper": 0.027
+      "upper": 0.028
      }
     },
     "largest": {
@@ -866,10 +866,10 @@
     "note": "C4 secondary: every unscoreable document at the scale maximum, whatever it asserts.",
     "H1": {
      "point": 0.385,
-     "lower": 0.222,
-     "upper": 0.646,
-     "scored": 1066,
-     "unscoreable": 788
+     "lower": 0.221,
+     "upper": 0.647,
+     "scored": 1063,
+     "unscoreable": 791
     },
     "H2": {
      "point": 0.339,
@@ -880,7 +880,7 @@
     },
     "H3": {
      "point": 2,
-     "lower": 0.25,
+     "lower": 0,
      "upper": 4
     },
     "H5": {
@@ -889,21 +889,21 @@
      "upper": 2
     },
     "H10": {
-     "point": 0.4568,
-     "lower": 0.2602,
-     "upper": 0.6989,
+     "point": 0.4573,
+     "lower": 0.2596,
+     "upper": 0.6999,
      "literal": {
-      "allWorst": 0.6006,
-      "allBest": 0.356
+      "allWorst": 0.6015,
+      "allBest": 0.3552
      }
     },
     "H11": {
-     "point": 0.5675,
-     "lower": 0.3747,
-     "upper": 0.769,
+     "point": 0.5676,
+     "lower": 0.3744,
+     "upper": 0.7697,
      "literal": {
-      "allWorst": 0.6674,
-      "allBest": 0.4765
+      "allWorst": 0.6681,
+      "allBest": 0.476
      }
     }
    }
@@ -912,18 +912,18 @@
    "primary": {
     "aecNearMax": {
      "point": 0.385,
-     "lower": 0.222,
+     "lower": 0.221,
      "upper": 0.459,
-     "scored": 1066,
-     "unscoreable": 788,
-     "width": 0.237,
+     "scored": 1063,
+     "unscoreable": 791,
+     "width": 0.238,
      "withheld": true
     },
     "aecMedianWorst": {
      "point": 2,
-     "lower": 0.25,
+     "lower": 0,
      "upper": 2,
-     "width": 0.438,
+     "width": 0.5,
      "withheld": true
     },
     "peerNearMax": {
@@ -936,21 +936,21 @@
      "withheld": false
     },
     "auc": {
-     "point": 0.4568,
-     "lower": 0.2744,
-     "upper": 0.5794,
-     "width": 0.305,
+     "point": 0.4573,
+     "lower": 0.2738,
+     "upper": 0.5795,
+     "width": 0.306,
      "withheld": true
     }
    },
    "secondaryDesign": {
     "aecNearMax": {
      "point": 0.386,
-     "lower": 0.223,
+     "lower": 0.222,
      "upper": 0.46,
-     "scored": 1067,
-     "unscoreable": 787,
-     "width": 0.237,
+     "scored": 1064,
+     "unscoreable": 790,
+     "width": 0.238,
      "withheld": true
     },
     "aecMedianWorst": {
@@ -970,20 +970,20 @@
      "withheld": false
     },
     "auc": {
-     "point": 0.468,
-     "lower": 0.2796,
-     "upper": 0.5877,
-     "width": 0.308,
+     "point": 0.4686,
+     "lower": 0.2789,
+     "upper": 0.5878,
+     "width": 0.309,
      "withheld": true
     }
    },
    "unattributedNone": {
     "aecNearMax": {
-     "point": 0.532,
+     "point": 0.533,
      "lower": 0.488,
      "upper": 0.544,
-     "scored": 1066,
-     "unscoreable": 788,
+     "scored": 1063,
+     "unscoreable": 791,
      "width": 0.056,
      "withheld": false
     },
@@ -1004,10 +1004,10 @@
      "withheld": false
     },
     "auc": {
-     "point": 0.4081,
-     "lower": 0.3911,
-     "upper": 0.4124,
-     "width": 0.021,
+     "point": 0.4088,
+     "lower": 0.3909,
+     "upper": 0.4125,
+     "width": 0.022,
      "withheld": false
     }
    },
@@ -1016,8 +1016,8 @@
      "point": 0.361,
      "lower": 0.208,
      "upper": 0.446,
-     "scored": 1066,
-     "unscoreable": 788,
+     "scored": 1063,
+     "unscoreable": 791,
      "width": 0.238,
      "withheld": true
     },
@@ -1038,10 +1038,10 @@
      "withheld": false
     },
     "auc": {
-     "point": 0.4542,
-     "lower": 0.2716,
-     "upper": 0.587,
-     "width": 0.315,
+     "point": 0.4546,
+     "lower": 0.2709,
+     "upper": 0.5871,
+     "width": 0.316,
      "withheld": true
     }
    },
@@ -1050,16 +1050,16 @@
      "point": 0.563,
      "lower": 0.324,
      "upper": 0.561,
-     "scored": 1066,
-     "unscoreable": 788,
+     "scored": 1063,
+     "unscoreable": 791,
      "width": 0.237,
      "withheld": true
     },
     "aecMedianWorst": {
      "point": 3,
-     "lower": 0.25,
+     "lower": 0,
      "upper": 3,
-     "width": 0.688,
+     "width": 0.75,
      "withheld": true
     },
     "peerNearMax": {
@@ -1072,10 +1072,10 @@
      "withheld": false
     },
     "auc": {
-     "point": 0.5856,
-     "lower": 0.3472,
-     "upper": 0.6402,
-     "width": 0.293,
+     "point": 0.5865,
+     "lower": 0.3466,
+     "upper": 0.6403,
+     "width": 0.294,
      "withheld": true
     }
    },
@@ -1084,16 +1084,16 @@
      "point": 0.386,
      "lower": 0.223,
      "upper": 0.46,
-     "scored": 1066,
-     "unscoreable": 788,
+     "scored": 1063,
+     "unscoreable": 791,
      "width": 0.237,
      "withheld": true
     },
     "aecMedianWorst": {
      "point": 2,
-     "lower": 0.5,
+     "lower": 0,
      "upper": 2,
-     "width": 0.375,
+     "width": 0.5,
      "withheld": true
     },
     "peerNearMax": {
@@ -1106,21 +1106,21 @@
      "withheld": false
     },
     "auc": {
-     "point": 0.4499,
-     "lower": 0.2717,
-     "upper": 0.5701,
-     "width": 0.298,
+     "point": 0.4504,
+     "lower": 0.271,
+     "upper": 0.5702,
+     "width": 0.299,
      "withheld": true
     }
    },
    "discount0": {
     "aecNearMax": {
      "point": 0.385,
-     "lower": 0.222,
+     "lower": 0.221,
      "upper": 0.46,
-     "scored": 1066,
-     "unscoreable": 788,
-     "width": 0.238,
+     "scored": 1063,
+     "unscoreable": 791,
+     "width": 0.239,
      "withheld": true
     },
     "aecMedianWorst": {
@@ -1140,28 +1140,28 @@
      "withheld": false
     },
     "auc": {
-     "point": 0.4583,
-     "lower": 0.275,
+     "point": 0.4586,
+     "lower": 0.2744,
      "upper": 0.5804,
-     "width": 0.305,
+     "width": 0.306,
      "withheld": true
     }
    },
    "discount1": {
     "aecNearMax": {
-     "point": 0.408,
+     "point": 0.409,
      "lower": 0.246,
-     "upper": 0.493,
-     "scored": 1066,
-     "unscoreable": 788,
-     "width": 0.247,
+     "upper": 0.494,
+     "scored": 1063,
+     "unscoreable": 791,
+     "width": 0.248,
      "withheld": true
     },
     "aecMedianWorst": {
      "point": 2,
-     "lower": 0.5,
+     "lower": 0,
      "upper": 2,
-     "width": 0.375,
+     "width": 0.5,
      "withheld": true
     },
     "peerNearMax": {
@@ -1174,10 +1174,10 @@
      "withheld": false
     },
     "auc": {
-     "point": 0.4571,
-     "lower": 0.2765,
-     "upper": 0.5802,
-     "width": 0.304,
+     "point": 0.4577,
+     "lower": 0.2758,
+     "upper": 0.5803,
+     "width": 0.305,
      "withheld": true
     }
    }
@@ -1185,14 +1185,14 @@
   "byDocumentType": {
    "hybrid:firm-research": {
     "documents": 586,
-    "scored": 431,
+    "scored": 428,
     "nearMax": {
-     "point": 0.258,
-     "lower": 0.189,
-     "upper": 0.345,
-     "scored": 431,
-     "unscoreable": 155,
-     "width": 0.156,
+     "point": 0.257,
+     "lower": 0.188,
+     "upper": 0.346,
+     "scored": 428,
+     "unscoreable": 158,
+     "width": 0.158,
      "withheld": false
     },
     "medianWorst": {
@@ -1205,13 +1205,13 @@
    },
    "corporate": {
     "documents": 565,
-    "scored": 186,
+    "scored": 185,
     "nearMax": {
-     "point": 0.441,
+     "point": 0.443,
      "lower": 0.145,
      "upper": 0.504,
-     "scored": 186,
-     "unscoreable": 379,
+     "scored": 185,
+     "unscoreable": 380,
      "width": 0.359,
      "withheld": true
     },
@@ -1325,18 +1325,18 @@
    },
    "hybrid:science-news": {
     "documents": 23,
-    "scored": 18,
+    "scored": 19,
     "nearMax": {
-     "point": 0.444,
+     "point": 0.421,
      "lower": 0.348,
-     "upper": 0.435,
-     "scored": 18,
-     "unscoreable": 5,
-     "width": 0.087,
+     "upper": 0.391,
+     "scored": 19,
+     "unscoreable": 4,
+     "width": 0.043,
      "withheld": false
     },
     "medianWorst": {
-     "point": 2.25,
+     "point": 2.5,
      "lower": 1,
      "upper": 2,
      "width": 0.25,
@@ -1487,14 +1487,14 @@
   "byPublisherClass": {
    "Design": {
     "documents": 1118,
-    "scored": 655,
+    "scored": 651,
     "nearMax": {
-     "point": 0.444,
-     "lower": 0.261,
-     "upper": 0.487,
-     "scored": 655,
-     "unscoreable": 463,
-     "width": 0.226,
+     "point": 0.445,
+     "lower": 0.26,
+     "upper": 0.488,
+     "scored": 651,
+     "unscoreable": 467,
+     "width": 0.228,
      "withheld": true
     },
     "medianWorst": {
@@ -1587,21 +1587,21 @@
    },
    "Construction data": {
     "documents": 10,
-    "scored": 5,
+    "scored": 6,
     "nearMax": {
-     "point": 0.2,
+     "point": 0.167,
      "lower": 0.1,
-     "upper": 0.5,
-     "scored": 5,
-     "unscoreable": 5,
-     "width": 0.4,
+     "upper": 0.4,
+     "scored": 6,
+     "unscoreable": 4,
+     "width": 0.3,
      "withheld": true
     },
     "medianWorst": {
      "point": 2,
      "lower": 0.75,
-     "upper": 2.75,
-     "width": 0.5,
+     "upper": 2.5,
+     "width": 0.438,
      "withheld": true
     }
    }
@@ -1614,94 +1614,94 @@
  "partD": {
   "documents": {
    "peer": 127,
-   "aec": 1066
+   "aec": 1063
   },
   "length": {
    "statements": {
-    "shorterReadsWorse": 0.6995,
-    "best": 0.6995,
+    "shorterReadsWorse": 0.6993,
+    "best": 0.6993,
     "direction": "shorter reads worse",
     "interval": [
-     0.6714,
-     0.7295
+     0.6704,
+     0.7268
     ],
     "allDocuments": 0.7473
    },
    "claims": {
-    "shorterReadsWorse": 0.6901,
-    "best": 0.6901,
+    "shorterReadsWorse": 0.69,
+    "best": 0.69,
     "direction": "shorter reads worse",
     "interval": [
-     0.6618,
-     0.7201
+     0.6609,
+     0.7187
     ],
     "allDocuments": 0.7418
    }
   },
   "candidates": {
    "worstGap": {
-    "auc": 0.4568,
+    "auc": 0.4573,
     "interval": [
-     0.4112,
-     0.5052
+     0.4136,
+     0.5024
     ]
    },
    "medianKeyGap": {
-    "auc": 0.5675,
+    "auc": 0.5676,
     "interval": [
-     0.5189,
-     0.617
+     0.5164,
+     0.6164
     ]
    },
    "argumentShare": {
-    "auc": 0.687,
+    "auc": 0.6866,
     "interval": [
-     0.6426,
-     0.7319
+     0.6412,
+     0.7325
     ]
    },
    "retiredShare": {
-    "auc": 0.901,
+    "auc": 0.9006,
     "interval": [
-     0.8766,
-     0.9226
+     0.8772,
+     0.9233
     ]
    }
   },
   "versusLength": {
    "statements": {
     "worstGap": {
-     "difference": -0.2427,
+     "difference": -0.242,
      "interval": [
-      -0.299,
-      -0.1831
+      -0.295,
+      -0.1858
      ],
      "withinMargin": true,
      "pairedIncludesZero": false
     },
     "medianKeyGap": {
-     "difference": -0.132,
+     "difference": -0.1317,
      "interval": [
-      -0.1885,
-      -0.0725
+      -0.1873,
+      -0.0747
      ],
      "withinMargin": true,
      "pairedIncludesZero": false
     },
     "argumentShare": {
-     "difference": -0.0125,
+     "difference": -0.0127,
      "interval": [
-      -0.0687,
-      0.0408
+      -0.0663,
+      0.0437
      ],
      "withinMargin": true,
      "pairedIncludesZero": true
     },
     "retiredShare": {
-     "difference": 0.2015,
+     "difference": 0.2013,
      "interval": [
-      0.1614,
-      0.2373
+      0.1623,
+      0.2386
      ],
      "withinMargin": false,
      "pairedIncludesZero": false
@@ -1709,37 +1709,37 @@
    },
    "claims": {
     "worstGap": {
-     "difference": -0.2332,
+     "difference": -0.2327,
      "interval": [
-      -0.2901,
-      -0.1768
+      -0.2858,
+      -0.1774
      ],
      "withinMargin": true,
      "pairedIncludesZero": false
     },
     "medianKeyGap": {
-     "difference": -0.1226,
+     "difference": -0.1224,
      "interval": [
-      -0.1796,
-      -0.0625
+      -0.1777,
+      -0.0651
      ],
      "withinMargin": true,
      "pairedIncludesZero": false
     },
     "argumentShare": {
-     "difference": -0.0031,
+     "difference": -0.0034,
      "interval": [
-      -0.0607,
-      0.0513
+      -0.059,
+      0.0527
      ],
      "withinMargin": true,
      "pairedIncludesZero": true
     },
     "retiredShare": {
-     "difference": 0.2109,
+     "difference": 0.2106,
      "interval": [
-      0.1693,
-      0.2482
+      0.1703,
+      0.2504
      ],
      "withinMargin": false,
      "pairedIncludesZero": false
@@ -1754,27 +1754,27 @@
    "statements": {
     "pairs": 127,
     "ofPapers": 127,
-    "lengthAfter": 0.498,
+    "lengthAfter": 0.4979,
     "sameDocuments": {
      "worstGap": {
-      "auc": 0.5001,
+      "auc": 0.5047,
       "interval": [
-       0.4203,
-       0.5792
+       0.4219,
+       0.5864
       ]
      },
      "medianKeyGap": {
-      "auc": 0.5183,
+      "auc": 0.5148,
       "interval": [
-       0.4519,
-       0.582
+       0.4495,
+       0.5784
       ]
      },
      "argumentShare": {
-      "auc": 0.7223,
+      "auc": 0.7176,
       "interval": [
-       0.6633,
-       0.7822
+       0.6554,
+       0.7788
       ]
      },
      "retiredShare": {
@@ -1788,18 +1788,18 @@
     "ownDocuments": {
      "worstGap": {
       "pairs": 127,
-      "auc": 0.5001,
+      "auc": 0.5047,
       "interval": [
-       0.4203,
-       0.5792
+       0.4219,
+       0.5864
       ]
      },
      "medianKeyGap": {
       "pairs": 127,
-      "auc": 0.5183,
+      "auc": 0.5148,
       "interval": [
-       0.4519,
-       0.582
+       0.4495,
+       0.5784
       ]
      },
      "argumentShare": {
@@ -1823,68 +1823,68 @@
    "claims": {
     "pairs": 127,
     "ofPapers": 127,
-    "lengthAfter": 0.4986,
+    "lengthAfter": 0.4987,
     "sameDocuments": {
      "worstGap": {
-      "auc": 0.4393,
+      "auc": 0.4366,
       "interval": [
-       0.3651,
-       0.5117
+       0.3622,
+       0.5105
       ]
      },
      "medianKeyGap": {
-      "auc": 0.4916,
+      "auc": 0.4882,
       "interval": [
-       0.4262,
-       0.5561
+       0.4231,
+       0.5538
       ]
      },
      "argumentShare": {
-      "auc": 0.7099,
+      "auc": 0.7125,
       "interval": [
-       0.6435,
-       0.7756
+       0.6451,
+       0.7773
       ]
      },
      "retiredShare": {
-      "auc": 0.9202,
+      "auc": 0.9204,
       "interval": [
-       0.8883,
-       0.9485
+       0.8889,
+       0.949
       ]
      }
     },
     "ownDocuments": {
      "worstGap": {
       "pairs": 127,
-      "auc": 0.4393,
+      "auc": 0.4366,
       "interval": [
-       0.3651,
-       0.5117
+       0.3622,
+       0.5105
       ]
      },
      "medianKeyGap": {
       "pairs": 127,
-      "auc": 0.4916,
+      "auc": 0.4882,
       "interval": [
-       0.4262,
-       0.5561
+       0.4231,
+       0.5538
       ]
      },
      "argumentShare": {
       "pairs": 150,
-      "auc": 0.7039,
+      "auc": 0.705,
       "interval": [
-       0.6436,
-       0.7609
+       0.6438,
+       0.7633
       ]
      },
      "retiredShare": {
       "pairs": 150,
-      "auc": 0.9137,
+      "auc": 0.9133,
       "interval": [
-       0.8813,
-       0.9421
+       0.8801,
+       0.9418
       ]
      }
     }
@@ -1893,8 +1893,8 @@
   "restatement": {
    "note": "computed for Part G after Part D was read; decides nothing",
    "alone": {
-    "moreRestatementReadsWorse": 0.3828,
-    "best": 0.6172
+    "moreRestatementReadsWorse": 0.3822,
+    "best": 0.6178
    },
    "medians": {
     "peer": 1.266,
@@ -1904,31 +1904,31 @@
     "pairs": 127,
     "restatementAfter": 0.5002,
     "worstGap": {
-     "auc": 0.4437,
+     "auc": 0.4486,
      "interval": [
-      0.3723,
-      0.512
+      0.379,
+      0.517
      ]
     },
     "medianKeyGap": {
-     "auc": 0.547,
+     "auc": 0.5549,
      "interval": [
-      0.4857,
-      0.6095
+      0.4926,
+      0.6171
      ]
     },
     "argumentShare": {
-     "auc": 0.6777,
+     "auc": 0.6825,
      "interval": [
-      0.614,
-      0.7391
+      0.6189,
+      0.7451
      ]
     },
     "retiredShare": {
-     "auc": 0.9141,
+     "auc": 0.9088,
      "interval": [
-      0.8773,
-      0.9466
+      0.871,
+      0.9423
      ]
     }
    }
@@ -1937,11 +1937,11 @@
    "worstGap": {
     "statements": {
      "aec": {
-      "rho": 0.081,
-      "n": 1066,
+      "rho": 0.079,
+      "n": 1063,
       "interval": [
-       0.026,
-       0.142
+       0.023,
+       0.14
       ]
      },
      "peer": {
@@ -1953,17 +1953,17 @@
       ]
      },
      "pooled": {
-      "rho": 0.095,
-      "n": 1193
+      "rho": 0.093,
+      "n": 1190
      }
     },
     "claims": {
      "aec": {
-      "rho": 0.065,
-      "n": 1066,
+      "rho": 0.063,
+      "n": 1063,
       "interval": [
-       0.01,
-       0.126
+       0.008,
+       0.125
       ]
      },
      "peer": {
@@ -1975,18 +1975,18 @@
       ]
      },
      "pooled": {
-      "rho": 0.08,
-      "n": 1193
+      "rho": 0.078,
+      "n": 1190
      }
     }
    },
    "medianKeyGap": {
     "statements": {
      "aec": {
-      "rho": -0.103,
-      "n": 1066,
+      "rho": -0.104,
+      "n": 1063,
       "interval": [
-       -0.157,
+       -0.159,
        -0.043
       ]
      },
@@ -2000,16 +2000,16 @@
      },
      "pooled": {
       "rho": -0.105,
-      "n": 1193
+      "n": 1190
      }
     },
     "claims": {
      "aec": {
-      "rho": -0.121,
-      "n": 1066,
+      "rho": -0.122,
+      "n": 1063,
       "interval": [
        -0.176,
-       -0.061
+       -0.062
       ]
      },
      "peer": {
@@ -2021,8 +2021,8 @@
       ]
      },
      "pooled": {
-      "rho": -0.121,
-      "n": 1193
+      "rho": -0.122,
+      "n": 1190
      }
     }
    },
@@ -2055,7 +2055,7 @@
       "n": 1826,
       "interval": [
        -0.078,
-       0.013
+       0.014
       ]
      },
      "peer": {
@@ -2122,12 +2122,12 @@
  },
  "partF": {
   "aec": {
-   "k": 1062,
+   "k": 1065,
    "n": 1854,
-   "share": 0.573,
+   "share": 0.574,
    "interval": [
-    0.55,
-    0.595
+    0.552,
+    0.597
    ]
   },
   "peer": {
@@ -2141,21 +2141,21 @@
   },
   "byDocumentType": {
    "hybrid:firm-research": {
-    "k": 164,
+    "k": 166,
     "n": 586,
-    "share": 0.28,
+    "share": 0.283,
     "interval": [
-     0.245,
-     0.318
+     0.248,
+     0.321
     ]
    },
    "corporate": {
-    "k": 516,
+    "k": 517,
     "n": 565,
-    "share": 0.913,
+    "share": 0.915,
     "interval": [
-     0.887,
-     0.934
+     0.889,
+     0.935
     ]
    },
    "research": {
@@ -2278,12 +2278,12 @@
   },
   "byPublisherClass": {
    "Design": {
-    "k": 669,
+    "k": 672,
     "n": 1118,
-    "share": 0.598,
+    "share": 0.601,
     "interval": [
-     0.569,
-     0.627
+     0.572,
+     0.629
     ]
    },
    "Construction": {
@@ -2343,12 +2343,12 @@
     ]
    },
    "2021": {
-    "k": 65,
+    "k": 66,
     "n": 113,
-    "share": 0.575,
+    "share": 0.584,
     "interval": [
-     0.483,
-     0.662
+     0.492,
+     0.671
     ]
    },
    "2022": {
@@ -2415,21 +2415,21 @@
     ]
    },
    "2018–2019": {
-    "k": 70,
+    "k": 71,
     "n": 139,
-    "share": 0.504,
+    "share": 0.511,
     "interval": [
-     0.422,
-     0.585
+     0.429,
+     0.592
     ]
    },
    "none": {
-    "k": 358,
+    "k": 359,
     "n": 455,
-    "share": 0.787,
+    "share": 0.789,
     "interval": [
-     0.747,
-     0.822
+     0.749,
+     0.824
     ]
    }
   },
@@ -2492,16 +2492,16 @@
   "bySet": {
    "scored": {
     "k": 309,
-    "n": 1066,
-    "share": 0.29,
+    "n": 1063,
+    "share": 0.291,
     "interval": [
-     0.263,
-     0.318
+     0.264,
+     0.319
     ]
    },
    "unscoreable": {
-    "k": 753,
-    "n": 788,
+    "k": 756,
+    "n": 791,
     "share": 0.956,
     "interval": [
      0.939,
@@ -2511,8 +2511,8 @@
   },
   "bounds": {
    "missing": 24,
-   "lower": 0.565,
-   "upper": 0.578,
+   "lower": 0.567,
+   "upper": 0.58,
    "width": 0.013,
    "withheld": false
   }
@@ -2528,14 +2528,14 @@
     "after": 461
    },
    "undetermined": {
-    "before": 516,
-    "after": 765,
+    "before": 519,
+    "after": 768,
     "n": 1854
    },
    "coverage": {
     "aec": {
-     "before": 1315,
-     "after": 1066
+     "before": 1312,
+     "after": 1063
     },
     "peer": {
      "before": 131,
@@ -2544,8 +2544,8 @@
    },
    "nearMaxAEC": {
     "before": {
-     "k": 533,
-     "n": 1315,
+     "k": 532,
+     "n": 1312,
      "share": 0.405
     },
     "after": 0.385
@@ -2571,32 +2571,32 @@
     "after": 0
    },
    "aucWorst": {
-    "before": 0.4684,
-    "after": 0.4568
+    "before": 0.4688,
+    "after": 0.4573
    },
    "aucMedian": {
-    "before": 0.5926,
-    "after": 0.5675
+    "before": 0.5928,
+    "after": 0.5676
    },
    "aucArgumentSameDocs": {
-    "before": 0.6941,
-    "after": 0.687
+    "before": 0.6938,
+    "after": 0.6866
    },
    "aucRetiredSameDocs": {
-    "before": 0.9094,
-    "after": 0.901
+    "before": 0.9092,
+    "after": 0.9006
    },
    "p2b": {
     "note": "approximate: unread claims cited to works of unknown design stay at 0 steps",
     "before": {
-     "describe | none": 0.259,
-     "cause | none": 0.244,
-     "cause | cross_sectional_survey": 0.024
+     "describe | none": 0.185,
+     "cause | none": 0.179,
+     "cause | cross_sectional_survey": 0.025
     },
     "after": {
-     "describe | none": 0.241,
-     "cause | none": 0.222,
-     "cause | cross_sectional_survey": 0.027
+     "describe | none": 0.16,
+     "cause | none": 0.149,
+     "cause | cross_sectional_survey": 0.028
     }
    }
   }

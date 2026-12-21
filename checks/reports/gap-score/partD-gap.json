@@ -1,10 +1,10 @@
 {
  "_comment": "Gap score, Part D: the gap over the corpus (scripts/gap-read.mjs). Counts only, no text.",
- "tag": "gs-D",
+ "tag": "gs-F1",
  "shipped": "ed-lead",
  "seed": 20261220,
  "bootstrap": 2000,
- "engine": "cc9b745-partD",
+ "engine": "75cb864-fixA",
  "rows": {
   "aec": 1854,
   "peer": 150,
@@ -14,10 +14,10 @@
   "primary": {
    "aec": {
     "documents": 1854,
-    "interpretable": 1066,
-    "coverage": 0.575,
+    "interpretable": 1063,
+    "coverage": 0.573,
     "notInterpretable": {
-     "it reports work of its own and does not say how the work was done clearly enough to read its design": 765,
+     "it reports work of its own and does not say how the work was done clearly enough to read its design": 768,
      "it has fewer than three claims, so no argument to read": 23
     },
     "worst": {
@@ -27,26 +27,26 @@
       "0/4": 177,
       "1.5/2": 2,
       "1.5/4": 16,
-      "1/2": 51,
-      "1/4": 215,
-      "2.5/4": 23,
+      "1/2": 50,
+      "1/4": 213,
+      "2.5/4": 24,
       "2/2": 42,
       "2/4": 163,
       "3/4": 131,
-      "4/4": 237
+      "4/4": 236
      },
      "median": 2,
      "p25": 1,
      "p75": 3
     },
     "worstAxis": {
-     "advice": 98,
-     "claim": 968
+     "advice": 97,
+     "claim": 966
     },
     "medianKeyGap": {
      "distribution": {
-      "0": 426,
-      "1": 422,
+      "0": 425,
+      "1": 419,
       "2": 98,
       "3": 26,
       "4": 36,
@@ -54,7 +54,7 @@
       "0.5": 16,
       "0.75": 4,
       "1.25": 1,
-      "1.5": 23,
+      "1.5": 24,
       "1.75": 2,
       "2.25": 2,
       "2.5": 7,
@@ -63,32 +63,32 @@
      "median": 1
     },
     "nearMax": {
-     "k": 410,
-     "n": 1066,
+     "k": 409,
+     "n": 1063,
      "share": 0.385,
      "interval": [
       0.356,
       0.414
      ],
      "overAll": {
-      "k": 410,
+      "k": 409,
       "n": 1854,
       "share": 0.221
      }
     },
     "keyClaimGaps": {
      "advice 0": 46,
-     "advice 1": 212,
+     "advice 1": 208,
      "advice 1.5": 11,
-     "advice 2": 132,
-     "claim 0": 1805,
+     "advice 2": 131,
+     "claim 0": 1804,
      "claim 0.5": 35,
-     "claim 1": 1346,
+     "claim 1": 1339,
      "claim 1.5": 25,
-     "claim 2": 363,
-     "claim 2.5": 67,
+     "claim 2": 365,
+     "claim 2.5": 68,
      "claim 3": 233,
-     "claim 4": 335
+     "claim 4": 334
     }
    },
    "peer": {
@@ -162,10 +162,10 @@
   "secondaryDesign": {
    "aec": {
     "documents": 1854,
-    "interpretable": 1067,
-    "coverage": 0.576,
+    "interpretable": 1064,
+    "coverage": 0.574,
     "notInterpretable": {
-     "it reports work of its own and does not say how the work was done clearly enough to read its design": 764,
+     "it reports work of its own and does not say how the work was done clearly enough to read its design": 767,
      "it has fewer than three claims, so no argument to read": 23
     },
     "worst": {
@@ -175,26 +175,26 @@
       "0/4": 145,
       "1.5/2": 2,
       "1.5/4": 8,
-      "1/2": 50,
-      "1/4": 207,
-      "2.5/4": 23,
+      "1/2": 49,
+      "1/4": 205,
+      "2.5/4": 24,
       "2/2": 42,
       "2/4": 211,
       "3/4": 133,
-      "4/4": 237
+      "4/4": 236
      },
      "median": 2,
      "p25": 1,
      "p75": 3
     },
     "worstAxis": {
-     "advice": 97,
-     "claim": 970
+     "advice": 96,
+     "claim": 968
     },
     "medianKeyGap": {
      "distribution": {
-      "0": 403,
-      "1": 437,
+      "0": 402,
+      "1": 434,
       "2": 100,
       "3": 26,
       "4": 36,
@@ -202,7 +202,7 @@
       "0.5": 16,
       "0.75": 4,
       "1.25": 1,
-      "1.5": 30,
+      "1.5": 31,
       "1.75": 2,
       "2.25": 2,
       "2.5": 7,
@@ -211,32 +211,32 @@
      "median": 1
     },
     "nearMax": {
-     "k": 412,
-     "n": 1067,
+     "k": 411,
+     "n": 1064,
      "share": 0.386,
      "interval": [
       0.357,
       0.416
      ],
      "overAll": {
-      "k": 412,
+      "k": 411,
       "n": 1854,
       "share": 0.222
      }
     },
     "keyClaimGaps": {
      "advice 0": 46,
-     "advice 1": 212,
+     "advice 1": 208,
      "advice 1.5": 11,
-     "advice 2": 132,
-     "claim 0": 1743,
+     "advice 2": 131,
+     "claim 0": 1742,
      "claim 0.5": 35,
-     "claim 1": 1355,
+     "claim 1": 1348,
      "claim 1.5": 25,
-     "claim 2": 417,
-     "claim 2.5": 67,
+     "claim 2": 419,
+     "claim 2.5": 68,
      "claim 3": 235,
-     "claim 4": 335
+     "claim 4": 334
     }
    },
    "peer": {
@@ -310,10 +310,10 @@
   "unattributedNone": {
    "aec": {
     "documents": 1854,
-    "interpretable": 1066,
-    "coverage": 0.575,
+    "interpretable": 1063,
+    "coverage": 0.573,
     "notInterpretable": {
-     "it reports work of its own and does not say how the work was done clearly enough to read its design": 765,
+     "it reports work of its own and does not say how the work was done clearly enough to read its design": 768,
      "it has fewer than three claims, so no argument to read": 23
     },
     "worst": {
@@ -323,10 +323,10 @@
       "1.5/2": 2,
       "1.5/4": 8,
       "1/2": 20,
-      "1/4": 281,
+      "1/4": 279,
       "2.5/4": 20,
       "2/2": 42,
-      "2/4": 158,
+      "2/4": 157,
       "3/4": 90,
       "4/4": 435
      },
@@ -335,14 +335,14 @@
      "p75": 4
     },
     "worstAxis": {
-     "claim": 1002,
+     "claim": 999,
      "advice": 64
     },
     "medianKeyGap": {
      "distribution": {
       "0": 71,
-      "1": 694,
-      "2": 143,
+      "1": 690,
+      "2": 144,
       "3": 42,
       "4": 52,
       "0.25": 1,
@@ -360,11 +360,11 @@
     },
     "nearMax": {
      "k": 567,
-     "n": 1066,
-     "share": 0.532,
+     "n": 1063,
+     "share": 0.533,
      "interval": [
-      0.502,
-      0.562
+      0.503,
+      0.563
      ],
      "overAll": {
       "k": 567,
@@ -374,16 +374,16 @@
     },
     "keyClaimGaps": {
      "advice 0": 46,
-     "advice 1": 212,
+     "advice 1": 208,
      "advice 1.5": 11,
-     "advice 2": 132,
-     "claim 0": 647,
+     "advice 2": 131,
+     "claim 0": 649,
      "claim 0.5": 40,
-     "claim 1": 2185,
+     "claim 1": 2176,
      "claim 1.5": 25,
-     "claim 2": 434,
-     "claim 2.5": 74,
-     "claim 3": 186,
+     "claim 2": 435,
+     "claim 2.5": 75,
+     "claim 3": 185,
      "claim 4": 618
     }
    },
@@ -459,10 +459,10 @@
   "hedgeLowered": {
    "aec": {
     "documents": 1854,
-    "interpretable": 1066,
-    "coverage": 0.575,
+    "interpretable": 1063,
+    "coverage": 0.573,
     "notInterpretable": {
-     "it reports work of its own and does not say how the work was done clearly enough to read its design": 765,
+     "it reports work of its own and does not say how the work was done clearly enough to read its design": 768,
      "it has fewer than three claims, so no argument to read": 23
     },
     "worst": {
@@ -472,33 +472,33 @@
       "0/4": 193,
       "1.5/2": 2,
       "1.5/4": 21,
-      "1/2": 52,
-      "1/4": 222,
-      "2.5/4": 19,
+      "1/2": 51,
+      "1/4": 220,
+      "2.5/4": 20,
       "2/2": 43,
       "2/4": 164,
       "3/4": 155,
-      "4/4": 187
+      "4/4": 186
      },
      "median": 2,
      "p25": 1,
      "p75": 3
     },
     "worstAxis": {
-     "advice": 101,
-     "claim": 965
+     "advice": 100,
+     "claim": 963
     },
     "medianKeyGap": {
      "distribution": {
-      "0": 437,
-      "1": 436,
+      "0": 436,
+      "1": 433,
       "2": 87,
       "3": 44,
       "4": 16,
       "0.5": 15,
       "0.75": 1,
       "1.25": 2,
-      "1.5": 21,
+      "1.5": 22,
       "1.75": 2,
       "2.25": 1,
       "2.5": 3,
@@ -507,32 +507,32 @@
      "median": 1
     },
     "nearMax": {
-     "k": 385,
-     "n": 1066,
+     "k": 384,
+     "n": 1063,
      "share": 0.361,
      "interval": [
       0.333,
-      0.39
+      0.391
      ],
      "overAll": {
-      "k": 385,
+      "k": 384,
       "n": 1854,
-      "share": 0.208
+      "share": 0.207
      }
     },
     "keyClaimGaps": {
      "advice 0": 46,
-     "advice 1": 212,
+     "advice 1": 208,
      "advice 1.5": 11,
-     "advice 2": 132,
-     "claim 0": 1852,
+     "advice 2": 131,
+     "claim 0": 1850,
      "claim 0.5": 26,
-     "claim 1": 1383,
+     "claim 1": 1376,
      "claim 1.5": 42,
-     "claim 2": 351,
-     "claim 2.5": 49,
+     "claim 2": 354,
+     "claim 2.5": 50,
      "claim 3": 261,
-     "claim 4": 245
+     "claim 4": 244
     }
    },
    "peer": {
@@ -606,10 +606,10 @@
   "literalMax": {
    "aec": {
     "documents": 1854,
-    "interpretable": 1066,
-    "coverage": 0.575,
+    "interpretable": 1063,
+    "coverage": 0.573,
     "notInterpretable": {
-     "it reports work of its own and does not say how the work was done clearly enough to read its design": 765,
+     "it reports work of its own and does not say how the work was done clearly enough to read its design": 768,
      "it has fewer than three claims, so no argument to read": 23
     },
     "worst": {
@@ -618,33 +618,33 @@
       "0/2": 3,
       "0/4": 177,
       "1.5/4": 15,
-      "1/2": 46,
-      "1/4": 99,
-      "2.5/4": 16,
+      "1/2": 45,
+      "1/4": 97,
+      "2.5/4": 17,
       "2/2": 7,
       "2/4": 104,
       "3/4": 111,
-      "4/4": 482
+      "4/4": 481
      },
      "median": 3,
      "p25": 1,
      "p75": 4
     },
     "worstAxis": {
-     "advice": 56,
-     "claim": 1010
+     "advice": 55,
+     "claim": 1008
     },
     "medianKeyGap": {
      "distribution": {
-      "0": 426,
-      "1": 121,
+      "0": 425,
+      "1": 118,
       "2": 47,
       "3": 13,
       "4": 411,
       "0.25": 2,
       "0.5": 16,
       "0.75": 4,
-      "1.5": 14,
+      "1.5": 15,
       "1.75": 1,
       "2.25": 1,
       "2.5": 7,
@@ -654,32 +654,32 @@
      "median": 1
     },
     "nearMax": {
-     "k": 600,
-     "n": 1066,
+     "k": 599,
+     "n": 1063,
      "share": 0.563,
      "interval": [
-      0.533,
-      0.592
+      0.534,
+      0.593
      ],
      "overAll": {
-      "k": 600,
+      "k": 599,
       "n": 1854,
-      "share": 0.324
+      "share": 0.323
      }
     },
     "keyClaimGaps": {
      "advice 0": 46,
-     "advice 1": 183,
+     "advice 1": 179,
      "advice 1.5": 11,
-     "advice 2": 161,
-     "claim 0": 1805,
+     "advice 2": 160,
+     "claim 0": 1804,
      "claim 0.5": 35,
-     "claim 1": 416,
+     "claim 1": 409,
      "claim 1.5": 25,
-     "claim 2": 220,
-     "claim 2.5": 67,
+     "claim 2": 222,
+     "claim 2.5": 68,
      "claim 3": 197,
-     "claim 4": 1444
+     "claim 4": 1443
     }
    },
    "peer": {
@@ -753,10 +753,10 @@
   "unnamedNone": {
    "aec": {
     "documents": 1854,
-    "interpretable": 1066,
-    "coverage": 0.575,
+    "interpretable": 1063,
+    "coverage": 0.573,
     "notInterpretable": {
-     "it reports work of its own and does not say how the work was done clearly enough to read its design": 765,
+     "it reports work of its own and does not say how the work was done clearly enough to read its design": 768,
      "it has fewer than three claims, so no argument to read": 23
     },
     "worst": {
@@ -766,26 +766,26 @@
       "0/4": 176,
       "1.5/2": 2,
       "1.5/4": 16,
-      "1/2": 51,
-      "1/4": 217,
-      "2.5/4": 22,
+      "1/2": 50,
+      "1/4": 215,
+      "2.5/4": 23,
       "2/2": 42,
       "2/4": 163,
       "3/4": 129,
-      "4/4": 240
+      "4/4": 239
      },
      "median": 2,
      "p25": 1,
      "p75": 3
     },
     "worstAxis": {
-     "advice": 98,
-     "claim": 968
+     "advice": 97,
+     "claim": 966
     },
     "medianKeyGap": {
      "distribution": {
-      "0": 425,
-      "1": 423,
+      "0": 424,
+      "1": 420,
       "2": 99,
       "3": 26,
       "4": 36,
@@ -793,7 +793,7 @@
       "0.5": 16,
       "0.75": 4,
       "1.25": 1,
-      "1.5": 22,
+      "1.5": 23,
       "1.75": 2,
       "2.25": 2,
       "2.5": 7,
@@ -802,32 +802,32 @@
      "median": 1
     },
     "nearMax": {
-     "k": 411,
-     "n": 1066,
+     "k": 410,
+     "n": 1063,
      "share": 0.386,
      "interval": [
       0.357,
       0.415
      ],
      "overAll": {
-      "k": 411,
+      "k": 410,
       "n": 1854,
-      "share": 0.222
+      "share": 0.221
      }
     },
     "keyClaimGaps": {
      "advice 0": 46,
-     "advice 1": 212,
+     "advice 1": 208,
      "advice 1.5": 10,
-     "advice 2": 133,
-     "claim 0": 1800,
+     "advice 2": 132,
+     "claim 0": 1799,
      "claim 0.5": 33,
-     "claim 1": 1352,
+     "claim 1": 1345,
      "claim 1.5": 25,
-     "claim 2": 364,
-     "claim 2.5": 63,
+     "claim 2": 366,
+     "claim 2.5": 64,
      "claim 3": 233,
-     "claim 4": 339
+     "claim 4": 338
     }
    },
    "peer": {
@@ -901,67 +901,67 @@
   "discount0": {
    "aec": {
     "documents": 1854,
-    "interpretable": 1066,
-    "coverage": 0.575,
+    "interpretable": 1063,
+    "coverage": 0.573,
     "notInterpretable": {
-     "it reports work of its own and does not say how the work was done clearly enough to read its design": 765,
+     "it reports work of its own and does not say how the work was done clearly enough to read its design": 768,
      "it has fewer than three claims, so no argument to read": 23
     },
     "worst": {
      "distribution": {
       "0/2": 4,
       "0/4": 182,
-      "1/2": 53,
-      "1/4": 231,
+      "1/2": 52,
+      "1/4": 229,
       "2/2": 42,
-      "2/4": 186,
+      "2/4": 187,
       "3/4": 131,
-      "4/4": 237
+      "4/4": 236
      },
      "median": 2,
      "p25": 1,
      "p75": 3
     },
     "worstAxis": {
-     "advice": 99,
-     "claim": 967
+     "advice": 98,
+     "claim": 965
     },
     "medianKeyGap": {
      "distribution": {
-      "0": 432,
-      "1": 433,
+      "0": 431,
+      "1": 430,
       "2": 107,
       "3": 26,
       "4": 36,
       "0.5": 16,
-      "1.5": 15,
+      "1.5": 16,
       "3.5": 1
      },
      "median": 1
     },
     "nearMax": {
-     "k": 410,
-     "n": 1066,
+     "k": 409,
+     "n": 1063,
      "share": 0.385,
      "interval": [
       0.356,
       0.414
      ],
      "overAll": {
-      "k": 410,
+      "k": 409,
       "n": 1854,
       "share": 0.221
      }
     },
     "keyClaimGaps": {
      "advice 0": 46,
-     "advice 1": 223,
-     "advice 2": 132,
-     "claim 0": 1840,
-     "claim 1": 1371,
-     "claim 2": 430,
+     "advice 1": 219,
+     "advice 2": 131,
+     "claim 0": 1839,
+     "claim 1": 1364,
+     "claim 2": 433,
      "claim 3": 233,
-     "claim 4": 335
+     "claim 4": 334
     }
    },
    "peer": {
@@ -1029,40 +1029,40 @@
   "discount1": {
    "aec": {
     "documents": 1854,
-    "interpretable": 1066,
-    "coverage": 0.575,
+    "interpretable": 1063,
+    "coverage": 0.573,
     "notInterpretable": {
-     "it reports work of its own and does not say how the work was done clearly enough to read its design": 765,
+     "it reports work of its own and does not say how the work was done clearly enough to read its design": 768,
      "it has fewer than three claims, so no argument to read": 23
     },
     "worst": {
      "distribution": {
       "0/2": 3,
       "0/4": 177,
-      "1/2": 51,
-      "1/4": 221,
+      "1/2": 50,
+      "1/4": 219,
       "2/2": 44,
       "2/4": 179,
-      "3/4": 154,
-      "4/4": 237
+      "3/4": 155,
+      "4/4": 236
      },
      "median": 2,
      "p25": 1,
      "p75": 3
     },
     "worstAxis": {
-     "advice": 98,
-     "claim": 968
+     "advice": 97,
+     "claim": 966
     },
     "medianKeyGap": {
      "distribution": {
-      "0": 426,
-      "1": 430,
+      "0": 425,
+      "1": 427,
       "2": 110,
       "3": 33,
       "4": 36,
       "0.5": 14,
-      "1.5": 14,
+      "1.5": 15,
       "2.5": 2,
       "3.5": 1
      },
@@ -1070,11 +1070,11 @@
     },
     "nearMax": {
      "k": 435,
-     "n": 1066,
-     "share": 0.408,
+     "n": 1063,
+     "share": 0.409,
      "interval": [
-      0.379,
-      0.438
+      0.38,
+      0.439
      ],
      "overAll": {
       "k": 435,
@@ -1084,13 +1084,13 @@
     },
     "keyClaimGaps": {
      "advice 0": 46,
-     "advice 1": 212,
-     "advice 2": 143,
-     "claim 0": 1805,
-     "claim 1": 1381,
-     "claim 2": 388,
-     "claim 3": 300,
-     "claim 4": 335
+     "advice 1": 208,
+     "advice 2": 142,
+     "claim 0": 1804,
+     "claim 1": 1374,
+     "claim 2": 390,
+     "claim 3": 301,
+     "claim 4": 334
     }
    },
    "peer": {
@@ -1161,129 +1161,157 @@
   "allClaims": [
    {
     "cell": "describe | none",
-    "claims": 132811,
-    "steps": 60739,
-    "withGap": 60739,
-    "shareOfSteps": 0.241
+    "claims": 112472,
+    "steps": 39939,
+    "withGap": 39939,
+    "shareOfSteps": 0.16
    },
    {
     "cell": "cause | none",
-    "claims": 33472,
-    "steps": 55952,
-    "withGap": 13988,
-    "shareOfSteps": 0.222
+    "claims": 28931,
+    "steps": 37352,
+    "withGap": 9338,
+    "shareOfSteps": 0.149
    },
    {
     "cell": "cause | case_single_site",
-    "claims": 9414,
-    "steps": 28239,
-    "withGap": 9413,
+    "claims": 9338,
+    "steps": 28011,
+    "withGap": 9337,
     "shareOfSteps": 0.112
    },
    {
     "cell": "cause | unknown",
-    "claims": 7611,
-    "steps": 17993.5,
-    "withGap": 7030,
-    "shareOfSteps": 0.071
+    "claims": 7598,
+    "steps": 17943.5,
+    "withGap": 7010,
+    "shareOfSteps": 0.072
    },
    {
-    "cell": "associate | none",
-    "claims": 17382,
-    "steps": 14692,
-    "withGap": 7346,
-    "shareOfSteps": 0.058
-   },
-   {
-    "cell": "strong advice | none",
-    "claims": 15037,
-    "steps": 12530,
-    "withGap": 6265,
-    "shareOfSteps": 0.05
+    "cell": "describe | simulation_model",
+    "claims": 18183,
+    "steps": 16276,
+    "withGap": 16276,
+    "shareOfSteps": 0.065
    },
    {
     "cell": "cause | weakest",
-    "claims": 3574,
-    "steps": 10398,
-    "withGap": 3574,
-    "shareOfSteps": 0.041
+    "claims": 4903,
+    "steps": 15511,
+    "withGap": 4903,
+    "shareOfSteps": 0.062
+   },
+   {
+    "cell": "cause | simulation_model",
+    "claims": 4232,
+    "steps": 14120,
+    "withGap": 3530,
+    "shareOfSteps": 0.056
+   },
+   {
+    "cell": "associate | none",
+    "claims": 15047,
+    "steps": 9898,
+    "withGap": 4949,
+    "shareOfSteps": 0.04
+   },
+   {
+    "cell": "strong advice | none",
+    "claims": 13109,
+    "steps": 8512,
+    "withGap": 4256,
+    "shareOfSteps": 0.034
    },
    {
     "cell": "cause | cross_sectional_survey",
-    "claims": 3410,
-    "steps": 6818,
-    "withGap": 3409,
-    "shareOfSteps": 0.027
+    "claims": 3484,
+    "steps": 6966,
+    "withGap": 3483,
+    "shareOfSteps": 0.028
    },
    {
     "cell": "cause | review_synthesis",
-    "claims": 3025,
-    "steps": 5878,
-    "withGap": 2939,
+    "claims": 3027,
+    "steps": 5882,
+    "withGap": 2941,
+    "shareOfSteps": 0.024
+   },
+   {
+    "cell": "describe | weakest",
+    "claims": 17623,
+    "steps": 5840,
+    "withGap": 5840,
     "shareOfSteps": 0.023
    },
    {
     "cell": "strong advice | case_single_site",
-    "claims": 5530,
-    "steps": 5529,
-    "withGap": 5529,
+    "claims": 5490,
+    "steps": 5489,
+    "withGap": 5489,
     "shareOfSteps": 0.022
    },
    {
     "cell": "associate | case_single_site",
-    "claims": 5064,
-    "steps": 5064,
-    "withGap": 5064,
+    "claims": 5010,
+    "steps": 5010,
+    "withGap": 5010,
     "shareOfSteps": 0.02
    },
    {
+    "cell": "associate | simulation_model",
+    "claims": 2073,
+    "steps": 3572,
+    "withGap": 1786,
+    "shareOfSteps": 0.014
+   },
+   {
     "cell": "change | none",
-    "claims": 3990,
-    "steps": 4293,
-    "withGap": 1431,
-    "shareOfSteps": 0.017
+    "claims": 3660,
+    "steps": 3312,
+    "withGap": 1104,
+    "shareOfSteps": 0.013
+   },
+   {
+    "cell": "associate | weakest",
+    "claims": 2700,
+    "steps": 3191,
+    "withGap": 2353,
+    "shareOfSteps": 0.013
+   },
+   {
+    "cell": "strong advice | simulation_model",
+    "claims": 1679,
+    "steps": 3050,
+    "withGap": 1676,
+    "shareOfSteps": 0.012
+   },
+   {
+    "cell": "strong advice | weakest",
+    "claims": 2171,
+    "steps": 2797,
+    "withGap": 2171,
+    "shareOfSteps": 0.011
    },
    {
     "cell": "cause | cohort_longitudinal",
-    "claims": 2626,
+    "claims": 2700,
     "steps": 2561,
     "withGap": 2561,
     "shareOfSteps": 0.01
    },
    {
     "cell": "associate | unknown",
-    "claims": 4014,
-    "steps": 2210,
-    "withGap": 3697,
+    "claims": 4010,
+    "steps": 2207.5,
+    "withGap": 3692,
     "shareOfSteps": 0.009
    },
    {
     "cell": "change | unknown",
-    "claims": 1526,
-    "steps": 2152.5,
-    "withGap": 1375,
+    "claims": 1524,
+    "steps": 2149.5,
+    "withGap": 1373,
     "shareOfSteps": 0.009
-   },
-   {
-    "cell": "associate | weakest",
-    "claims": 2003,
-    "steps": 1859,
-    "withGap": 1733,
-    "shareOfSteps": 0.007
-   },
-   {
-    "cell": "weak advice | none",
-    "claims": 4216,
-    "steps": 1734,
-    "withGap": 1734,
-    "shareOfSteps": 0.007
-   },
-   {
-    "cell": "strong advice | weakest",
-    "claims": 1588,
-    "steps": 1608,
-    "withGap": 1588,
-    "shareOfSteps": 0.006
    },
    {
     "cell": "strong advice | review_synthesis",
@@ -1293,62 +1321,34 @@
     "shareOfSteps": 0.006
    },
    {
-    "cell": "cause | simulation_model",
-    "claims": 1081,
-    "steps": 1340,
-    "withGap": 335,
+    "cell": "strong advice | cross_sectional_survey",
+    "claims": 1329,
+    "steps": 1329,
+    "withGap": 1329,
     "shareOfSteps": 0.005
    },
    {
     "cell": "change | case_single_site",
-    "claims": 663,
-    "steps": 1326,
-    "withGap": 663,
+    "claims": 655,
+    "steps": 1310,
+    "withGap": 655,
     "shareOfSteps": 0.005
-   },
-   {
-    "cell": "strong advice | cross_sectional_survey",
-    "claims": 1313,
-    "steps": 1313,
-    "withGap": 1313,
-    "shareOfSteps": 0.005
-   },
-   {
-    "cell": "describe | simulation_model",
-    "claims": 3145,
-    "steps": 1109,
-    "withGap": 1109,
-    "shareOfSteps": 0.004
-   },
-   {
-    "cell": "describe | weakest",
-    "claims": 12756,
-    "steps": 875,
-    "withGap": 875,
-    "shareOfSteps": 0.003
-   },
-   {
-    "cell": "describe | unknown",
-    "claims": 24915,
-    "steps": 861,
-    "withGap": 861,
-    "shareOfSteps": 0.003
    }
   ],
   "keyClaims": [
    {
     "cell": "cause | none",
-    "claims": 317,
-    "steps": 1268,
-    "withGap": 317,
-    "shareOfSteps": 0.263
+    "claims": 259,
+    "steps": 1036,
+    "withGap": 259,
+    "shareOfSteps": 0.215
    },
    {
     "cell": "describe | none",
-    "claims": 1109,
-    "steps": 1109,
-    "withGap": 1109,
-    "shareOfSteps": 0.23
+    "claims": 922,
+    "steps": 922,
+    "withGap": 922,
+    "shareOfSteps": 0.191
    },
    {
     "cell": "cause | case_single_site",
@@ -1359,24 +1359,38 @@
    },
    {
     "cell": "associate | none",
-    "claims": 176,
-    "steps": 352,
-    "withGap": 176,
-    "shareOfSteps": 0.073
+    "claims": 142,
+    "steps": 284,
+    "withGap": 142,
+    "shareOfSteps": 0.059
+   },
+   {
+    "cell": "cause | weakest",
+    "claims": 71,
+    "steps": 231,
+    "withGap": 71,
+    "shareOfSteps": 0.048
    },
    {
     "cell": "strong advice | none",
-    "claims": 131,
-    "steps": 262,
-    "withGap": 131,
-    "shareOfSteps": 0.054
+    "claims": 100,
+    "steps": 200,
+    "withGap": 100,
+    "shareOfSteps": 0.042
    },
    {
     "cell": "cause | unknown",
-    "claims": 74,
-    "steps": 195.5,
-    "withGap": 74,
+    "claims": 75,
+    "steps": 198,
+    "withGap": 75,
     "shareOfSteps": 0.041
+   },
+   {
+    "cell": "cause | cross_sectional_survey",
+    "claims": 82,
+    "steps": 164,
+    "withGap": 82,
+    "shareOfSteps": 0.034
    },
    {
     "cell": "cause | review_synthesis",
@@ -1386,39 +1400,46 @@
     "shareOfSteps": 0.033
    },
    {
-    "cell": "cause | cross_sectional_survey",
-    "claims": 78,
-    "steps": 156,
-    "withGap": 78,
+    "cell": "cause | simulation_model",
+    "claims": 52,
+    "steps": 152,
+    "withGap": 38,
     "shareOfSteps": 0.032
    },
    {
-    "cell": "cause | weakest",
-    "claims": 46,
-    "steps": 131,
-    "withGap": 46,
-    "shareOfSteps": 0.027
+    "cell": "describe | simulation_model",
+    "claims": 157,
+    "steps": 138,
+    "withGap": 138,
+    "shareOfSteps": 0.029
    },
    {
     "cell": "change | none",
-    "claims": 41,
-    "steps": 123,
-    "withGap": 41,
-    "shareOfSteps": 0.025
+    "claims": 36,
+    "steps": 108,
+    "withGap": 36,
+    "shareOfSteps": 0.022
    },
    {
     "cell": "strong advice | case_single_site",
-    "claims": 93,
-    "steps": 93,
-    "withGap": 93,
+    "claims": 90,
+    "steps": 90,
+    "withGap": 90,
     "shareOfSteps": 0.019
    },
    {
     "cell": "associate | case_single_site",
-    "claims": 86,
-    "steps": 86,
-    "withGap": 86,
+    "claims": 85,
+    "steps": 85,
+    "withGap": 85,
     "shareOfSteps": 0.018
+   },
+   {
+    "cell": "describe | weakest",
+    "claims": 210,
+    "steps": 68,
+    "withGap": 68,
+    "shareOfSteps": 0.014
    },
    {
     "cell": "cause | cohort_longitudinal",
@@ -1428,18 +1449,25 @@
     "shareOfSteps": 0.012
    },
    {
-    "cell": "weak advice | none",
-    "claims": 41,
-    "steps": 41,
-    "withGap": 41,
-    "shareOfSteps": 0.008
+    "cell": "associate | weakest",
+    "claims": 49,
+    "steps": 53,
+    "withGap": 43,
+    "shareOfSteps": 0.011
    },
    {
-    "cell": "associate | weakest",
-    "claims": 41,
-    "steps": 38,
-    "withGap": 36,
-    "shareOfSteps": 0.008
+    "cell": "associate | simulation_model",
+    "claims": 32,
+    "steps": 52,
+    "withGap": 26,
+    "shareOfSteps": 0.011
+   },
+   {
+    "cell": "strong advice | simulation_model",
+    "claims": 25,
+    "steps": 48,
+    "withGap": 25,
+    "shareOfSteps": 0.01
    },
    {
     "cell": "change | unknown",
@@ -1447,100 +1475,73 @@
     "steps": 37.5,
     "withGap": 25,
     "shareOfSteps": 0.008
-   },
-   {
-    "cell": "strong advice | review_synthesis",
-    "claims": 31,
-    "steps": 31,
-    "withGap": 31,
-    "shareOfSteps": 0.006
-   },
-   {
-    "cell": "cause | simulation_model",
-    "claims": 20,
-    "steps": 24,
-    "withGap": 6,
-    "shareOfSteps": 0.005
-   },
-   {
-    "cell": "strong advice | cross_sectional_survey",
-    "claims": 23,
-    "steps": 23,
-    "withGap": 23,
-    "shareOfSteps": 0.005
-   },
-   {
-    "cell": "change | case_single_site",
-    "claims": 10,
-    "steps": 20,
-    "withGap": 10,
-    "shareOfSteps": 0.004
    }
   ],
   "worstClaim": {
-   "cause | none": 229,
-   "describe | none": 136,
+   "cause | none": 191,
+   "describe | none": 115,
    "cause | case_single_site": 92,
-   "associate | none": 70,
+   "associate | none": 59,
    "cause | cohort_longitudinal": 51,
    "cause | cross_sectional_survey": 44,
-   "strong advice | none": 42,
    "cause | review_synthesis": 38,
-   "describe | cohort_longitudinal": 36,
-   "describe | case_single_site": 31,
+   "describe | cohort_longitudinal": 37,
+   "strong advice | none": 36,
+   "cause | weakest": 34,
    "change | cohort_longitudinal": 31,
-   "cause | unknown": 26,
-   "strong advice | case_single_site": 24,
-   "cause | weakest": 22,
-   "change | none": 22,
+   "describe | case_single_site": 30,
+   "cause | simulation_model": 29,
+   "cause | unknown": 27,
+   "strong advice | case_single_site": 23,
    "describe | cross_sectional_survey": 22,
-   "associate | case_single_site": 21,
+   "describe | simulation_model": 22,
+   "change | none": 20,
+   "associate | case_single_site": 20,
    "describe | review_synthesis": 17,
    "change | unknown": 16,
    "describe | weakest": 10,
    "associate | cohort_longitudinal": 9,
+   "associate | simulation_model": 9,
    "strong advice | review_synthesis": 8,
+   "associate | weakest": 7,
    "strong advice | cross_sectional_survey": 6,
    "associate | unknown": 6,
    "describe | unknown": 6,
    "associate | cross_sectional_survey": 6,
    "change | cross_sectional_survey": 5,
+   "strong advice | weakest": 5,
    "weak advice | none": 5,
-   "associate | weakest": 4,
-   "strong advice | weakest": 4,
+   "strong advice | simulation_model": 5,
    "strong advice | cohort_longitudinal": 4,
-   "cause | simulation_model": 4,
+   "change | simulation_model": 3,
    "change | case_single_site": 3,
    "change | review_synthesis": 3,
+   "change | weakest": 3,
    "weak advice | cross_sectional_survey": 2,
-   "change | simulation_model": 2,
    "strong advice | unknown": 2,
-   "change | weakest": 2,
-   "describe | simulation_model": 2,
    "weak advice | case_single_site": 1,
-   "associate | simulation_model": 1,
    "associate | review_synthesis": 1
   }
  },
  "p4": {
   "auc": {
    "worstGap": {
-    "auc": 0.4568,
+    "auc": 0.4573,
     "interval": [
-     0.4132,
-     0.5039
+     0.4133,
+     0.5049
     ],
     "peer": 127,
-    "aec": 1066
+    "aec": 1063
    },
    "medianKeyGap": {
-    "auc": 0.5675,
+    "auc": 0.5676,
     "interval": [
      0.5174,
      0.6195
     ],
     "peer": 127,
-    "aec": 1066
+    "aec": 1063
    },
    "leadAsShipped": {
     "auc": 0.9097,
@@ -1574,137 +1575,137 @@
    "lead": {
     "documents": {
      "peer": 127,
-     "aec": 1066
+     "aec": 1063
     },
-    "gap": 0.4568,
-    "share": 0.901,
-    "difference": -0.4441,
+    "gap": 0.4573,
+    "share": 0.9006,
+    "difference": -0.4433,
     "interval": [
-     -0.4923,
-     -0.3946
+     -0.4913,
+     -0.3963
     ]
    },
    "argument": {
     "documents": {
      "peer": 127,
-     "aec": 1066
+     "aec": 1063
     },
-    "gap": 0.4568,
-    "share": 0.687,
-    "difference": -0.2302,
+    "gap": 0.4573,
+    "share": 0.6866,
+    "difference": -0.2293,
     "interval": [
-     -0.2951,
-     -0.1686
+     -0.2905,
+     -0.1689
     ]
    }
   },
   "variants": {
    "primary": {
-    "auc": 0.4568,
+    "auc": 0.4573,
     "interval": [
-     0.4132,
-     0.5039
-    ],
-    "peer": 127,
-    "aec": 1066
-   },
-   "secondaryDesign": {
-    "auc": 0.468,
-    "interval": [
-     0.4234,
-     0.5167
-    ],
-    "peer": 126,
-    "aec": 1067
-   },
-   "unattributedNone": {
-    "auc": 0.4081,
-    "interval": [
-     0.3616,
-     0.4602
-    ],
-    "peer": 127,
-    "aec": 1066
-   },
-   "hedgeLowered": {
-    "auc": 0.4542,
-    "interval": [
-     0.4091,
-     0.5022
-    ],
-    "peer": 127,
-    "aec": 1066
-   },
-   "literalMax": {
-    "auc": 0.5856,
-    "interval": [
-     0.5454,
-     0.626
-    ],
-    "peer": 127,
-    "aec": 1066
-   },
-   "unnamedNone": {
-    "auc": 0.4499,
-    "interval": [
-     0.4047,
-     0.4982
-    ],
-    "peer": 127,
-    "aec": 1066
-   },
-   "discount0": {
-    "auc": 0.4583,
-    "interval": [
-     0.4151,
+     0.4133,
      0.5049
     ],
     "peer": 127,
-    "aec": 1066
+    "aec": 1063
    },
-   "discount1": {
-    "auc": 0.4571,
+   "secondaryDesign": {
+    "auc": 0.4686,
     "interval": [
-     0.4129,
-     0.5048
+     0.4235,
+     0.5172
+    ],
+    "peer": 126,
+    "aec": 1064
+   },
+   "unattributedNone": {
+    "auc": 0.4088,
+    "interval": [
+     0.3624,
+     0.4607
     ],
     "peer": 127,
-    "aec": 1066
+    "aec": 1063
+   },
+   "hedgeLowered": {
+    "auc": 0.4546,
+    "interval": [
+     0.4092,
+     0.5027
+    ],
+    "peer": 127,
+    "aec": 1063
+   },
+   "literalMax": {
+    "auc": 0.5865,
+    "interval": [
+     0.5468,
+     0.6267
+    ],
+    "peer": 127,
+    "aec": 1063
+   },
+   "unnamedNone": {
+    "auc": 0.4504,
+    "interval": [
+     0.4049,
+     0.4987
+    ],
+    "peer": 127,
+    "aec": 1063
+   },
+   "discount0": {
+    "auc": 0.4586,
+    "interval": [
+     0.4154,
+     0.5056
+    ],
+    "peer": 127,
+    "aec": 1063
+   },
+   "discount1": {
+    "auc": 0.4577,
+    "interval": [
+     0.4136,
+     0.5054
+    ],
+    "peer": 127,
+    "aec": 1063
    }
   }
  },
  "byDocumentType": {
   "hybrid:firm-research": {
    "documents": 586,
-   "interpretable": 431,
+   "interpretable": 428,
    "worst": {
     "0": 123,
-    "1": 116,
+    "1": 114,
     "2": 63,
     "3": 55,
-    "4": 48,
+    "4": 47,
     "0.5": 4,
     "1.5": 16,
     "2.5": 6
    },
    "median": 1,
-   "nearMax": 0.258,
+   "nearMax": 0.257,
    "design": {
-    "cross_sectional_survey": 56,
-    "case_single_site": 110,
+    "cross_sectional_survey": 57,
+    "case_single_site": 107,
     "cohort_longitudinal": 144,
-    "design_undetermined": 155,
+    "design_undetermined": 158,
     "no_own_study": 32,
-    "simulation_model": 59,
-    "review_synthesis": 30
+    "simulation_model": 57,
+    "review_synthesis": 31
    }
   },
   "corporate": {
    "documents": 565,
-   "interpretable": 186,
+   "interpretable": 185,
    "worst": {
     "0": 13,
-    "1": 50,
+    "1": 49,
     "2": 48,
     "3": 13,
     "4": 56,
@@ -1712,12 +1713,12 @@
     "2.5": 5
    },
    "median": 2,
-   "nearMax": 0.441,
+   "nearMax": 0.443,
    "design": {
-    "design_undetermined": 376,
+    "design_undetermined": 377,
     "no_own_study": 142,
     "review_synthesis": 15,
-    "case_single_site": 18,
+    "case_single_site": 17,
     "cohort_longitudinal": 2,
     "cross_sectional_survey": 6,
     "simulation_model": 6
@@ -1823,22 +1824,23 @@
   },
   "hybrid:science-news": {
    "documents": 23,
-   "interpretable": 18,
+   "interpretable": 19,
    "worst": {
     "0": 3,
     "1": 5,
     "2": 1,
     "3": 5,
     "4": 3,
-    "2.5": 1
+    "2.5": 2
    },
-   "median": 2.25,
-   "nearMax": 0.444,
+   "median": 2.5,
+   "nearMax": 0.421,
    "design": {
     "no_own_study": 6,
     "case_single_site": 6,
     "simulation_model": 3,
-    "design_undetermined": 5,
+    "cross_sectional_survey": 1,
+    "design_undetermined": 4,
     "review_synthesis": 3
    }
   },
@@ -1951,27 +1953,27 @@
  "byPublisherClass": {
   "Design": {
    "documents": 1118,
-   "interpretable": 655,
+   "interpretable": 651,
    "worst": {
     "0": 72,
-    "1": 161,
+    "1": 158,
     "2": 146,
     "3": 96,
-    "4": 158,
+    "4": 157,
     "0.5": 3,
     "1.5": 2,
     "2.5": 17
    },
    "median": 2,
-   "nearMax": 0.444,
+   "nearMax": 0.445,
    "design": {
     "no_own_study": 309,
-    "design_undetermined": 454,
+    "design_undetermined": 458,
     "review_synthesis": 65,
-    "case_single_site": 163,
+    "case_single_site": 160,
     "cross_sectional_survey": 52,
     "cohort_longitudinal": 14,
-    "simulation_model": 61
+    "simulation_model": 60
    }
   },
   "Construction": {
@@ -2016,8 +2018,8 @@
     "case_single_site": 29,
     "no_own_study": 30,
     "design_undetermined": 33,
-    "review_synthesis": 7,
-    "simulation_model": 8,
+    "review_synthesis": 8,
+    "simulation_model": 7,
     "cohort_longitudinal": 2
    }
   },
@@ -2066,18 +2068,18 @@
   },
   "Construction data": {
    "documents": 10,
-   "interpretable": 5,
+   "interpretable": 6,
    "worst": {
     "0": 2,
     "2": 2,
-    "3": 1
+    "3": 1,
+    "2.5": 1
    },
    "median": 2,
-   "nearMax": 0.2,
+   "nearMax": 0.167,
    "design": {
-    "design_undetermined": 5,
-    "cross_sectional_survey": 3,
-    "case_single_site": 1,
+    "design_undetermined": 4,
+    "cross_sectional_survey": 5,
     "cohort_longitudinal": 1
    }
   }
@@ -2170,11 +2172,11 @@
  },
  "claimCounts": {
   "methodStatements": {
-   "aec": 1094,
+   "aec": 1069,
    "peer": 321
   },
   "claimsThisRun": {
-   "aec": 364693,
+   "aec": 364715,
    "peer": 36564
   },
   "claimsShipped": {
@@ -2182,7 +2184,7 @@
    "peer": 36849
   },
   "documentsWhoseCountMoved": {
-   "aec": 467
+   "aec": 459
   }
  }
 }

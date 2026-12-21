@@ -96,14 +96,14 @@
    },
    {
     "threshold": 0.8,
-    "both": 7,
-    "agree": 7,
+    "both": 6,
+    "agree": 6,
     "agreement": 1,
     "interval": [
-     0.646,
+     0.61,
      1
     ],
-    "coverage": 0.047
+    "coverage": 0.04
    },
    {
     "threshold": 0.85,
@@ -208,14 +208,14 @@
    },
    {
     "threshold": 0.8,
-    "both": 7,
-    "agree": 7,
+    "both": 6,
+    "agree": 6,
     "agreement": 1,
     "interval": [
-     0.646,
+     0.61,
      1
     ],
-    "coverage": 0.047
+    "coverage": 0.04
    },
    {
     "threshold": 0.85,
@@ -782,25 +782,25 @@
   }
  ],
  "documents": {
-  "tag": "gs-D",
+  "tag": "gs-F1",
   "aec": {
    "n": 1854,
    "noDesignSentence": {
-    "k": 1062,
+    "k": 1065,
     "n": 1854,
-    "share": 0.573,
+    "share": 0.574,
     "interval": [
-     0.55,
-     0.595
+     0.552,
+     0.597
     ]
    },
    "undetermined": {
-    "k": 765,
+    "k": 768,
     "n": 1854,
-    "share": 0.413,
+    "share": 0.414,
     "interval": [
-     0.39,
-     0.435
+     0.392,
+     0.437
     ]
    },
    "noOwnStudy": {
@@ -813,24 +813,24 @@
     ]
    },
    "byClass": {
-    "cross_sectional_survey": 98,
-    "case_single_site": 213,
+    "cross_sectional_survey": 100,
+    "case_single_site": 209,
     "no_own_study": 461,
-    "design_undetermined": 765,
-    "review_synthesis": 83,
+    "design_undetermined": 768,
+    "review_synthesis": 84,
     "cohort_longitudinal": 154,
-    "simulation_model": 80
+    "simulation_model": 78
    },
    "bySecondary": {
-    "cross_sectional_survey": 246,
-    "case_single_site": 217,
+    "cross_sectional_survey": 248,
+    "case_single_site": 213,
     "no_own_study": 461,
-    "design_undetermined": 764,
-    "review_synthesis": 83,
-    "simulation_model": 80,
+    "design_undetermined": 767,
+    "review_synthesis": 84,
+    "simulation_model": 78,
     "cohort_longitudinal": 3
    },
-   "multiStudy": 68,
+   "multiStudy": 67,
    "withMethodsSection": 220
   },
   "peer": {

@@ -159,6 +159,9 @@ export function buildGap(result, { reading = 'primary', unattributed = 'own', he
       ceiling: ceiling === -Infinity ? null : ceiling, gap, max: axisMax(axis),
       source: best ? best.source : null, sourceDesign: best ? best.designClass || null : null, weakest: !!best?.weakest, sourceBasis: best ? best.basis : null,
       assumption: best?.assumption || null,
+      // A support rested on the document's own study and its design could not
+      // be read (claim-lanes Part D reads it; nothing here changes).
+      ownUndetermined: undetermined,
     })
   }
 

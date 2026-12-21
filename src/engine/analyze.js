@@ -27,6 +27,7 @@ import { gradeEvidence } from './gradeEvidence.js'
 import { ownStudyContext, inDocumentSupport } from './inDocument.js'
 import { readDesign, namesDesign } from './design/read.js'
 import { buildGap } from './gap.js'
+import { buildLanes } from './lanes/resolve.js'
 import { detectMismatch } from './detectMismatch.js'
 import { PATTERN_META, FLAG_ORDER } from './patterns.js'
 import { runSignals } from './signals/index.js'
@@ -365,6 +366,15 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
   // evidence design could show, read last from the result, changing nothing in
   // it. It never says whether a claim is true (gap.js, gapCopy.js).
   result.gap = buildGap(result)
+  // ── Claim lanes (claim-lanes Parts B to E): each claim's lane, what sets
+  // its limit there, the distance and the reason; its scope features. Read
+  // last, changing nothing above. It never says whether a claim is true.
+  result.lanes = buildLanes(result, { rubric, body, sentences, where: at })
+  claims.forEach((c, i) => {
+    const s = result.lanes.statements[i]
+    c.lane = { lane: s.lane, by: s.by, confidence: s.confidence }
+    records[i].lane = { value: s.lane, tier: 'predicted', span: s.spans[0]?.span || null, status: 'resolved', by: s.by, confidence: s.confidence }
+  })
   return result
 }
 

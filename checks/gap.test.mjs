@@ -27,6 +27,10 @@
 //      word, and every reason the engine gives over the corpus and the
 //      fixtures has a code; The List's labels, short reasons and gap bands
 //      hold no truth word and no word kept from readers.
+//   7. The claim lanes (claim-lanes): every claim's lane reason holds no
+//      truth word and no word kept from readers, and the lanes' resolver,
+//      requirement table and copy say they never say whether a claim is
+//      true (check:lanes holds the rest).
 // ─────────────────────────────────────────────────────────────────────────────
 import { readFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
@@ -89,6 +93,8 @@ const text = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&#x27;|&#39;/g, '�
 
 const worded = []
 const sectionBad = []
+const laneWorded = []
+let lanesRead = 0
 const arith = []
 const named = []
 const medianOff = [], medianTwice = []
@@ -112,6 +118,8 @@ for (const r of runs) {
     gapHeadlineWithMedian(g, { noun: rubric.documentNoun, gateHeadline: result.summary.verdict }),
   ]
   for (const s of strings) { const w = badWords(s); if (w) worded.push(`${r.id}: "${w}" in ${s}`) }
+  // 7. The claim lanes' reasons (claim-lanes Part D), one per claim, not shown yet.
+  for (const c of result.lanes?.claims || []) { const w = badWords(c.reason); if (w) laneWorded.push(`${r.id}: "${w}" in ${c.reason}`); lanesRead++ }
   // 6. The List's label is the box's; a reason the brief gives has a code.
   if (gapLabel(g) !== gapBox(g, result.whole)?.score) labelOff.push(r.id)
   if (g.status !== 'scored' && !gapReasonCode(g.why)) uncoded.push(`${r.id}: ${g.why}`)
@@ -153,12 +161,14 @@ log('a gap that can’t be read says why and shows no worst or median', unread.l
 log('the headline names the furthest claim’s limit, and the brief quotes the claim', named.length === 0, named.join(', '))
 log('the median key claim is on the headline’s line, and not repeated in the box or the section below', medianOff.length === 0 && medianTwice.length === 0, [...medianOff, ...medianTwice].join(', '))
 
+log(`no claim lane's reason holds a truth word or a word kept from readers [${lanesRead} claims]`, laneWorded.length === 0 && lanesRead > 0, laneWorded.slice(0, 3).join(' · '))
+
 // 2. The Method page and the code comments.
 const method = text(renderMethod())
 log('the Method page carries the disclaimer, and its gap section no word kept from readers or truth word',
   method.includes(DISCLAIMER) && !badWords(method.slice(method.indexOf('How far each claim goes past its evidence'), method.indexOf('How much of it holds, and the argument'))))
 const COMMENT = /never (?:says|challenges|judges) whether (?:a|the) claim is true|NEVER says whether a claim is true|never says whether a claim is true/
-for (const p of ['src/engine/gap.js', 'src/engine/gapCopy.js', 'src/components/results/GapSection.jsx']) {
+for (const p of ['src/engine/gap.js', 'src/engine/gapCopy.js', 'src/components/results/GapSection.jsx', 'src/engine/lanes/resolve.js', 'src/engine/lanes/requirements.js', 'src/engine/lanes/copy.js']) {
   log(`${p}: a comment says the gap never says whether a claim is true`, COMMENT.test(readFileSync(join(ROOT, p), 'utf8')))
 }
 

@@ -226,7 +226,11 @@ function argumentRow(doc, out, r, text, ladder) {
       studies: r.designRead.studies.map((s) => [s.class, s.confidence, s.sentences, s.identifyingAssumption?.kind ?? null, s.controls ? 1 : 0, s.strongestReviewed ?? null]),
       candidates: r.designRead.candidates.length, secondary: r.designRead.secondary.class, methodsSection: r.designRead.methodsSection, ownWork: r.designRead.ownWork, inherited: r.designRead.inherited,
       methodStatements: r.designRead.methodStatements ?? null,
+      // claim-lanes Part A: design-bearing sentences passed over as other work's.
+      ...(r.designRead.othersWork != null ? { othersWork: r.designRead.othersWork } : {}),
     } } : {}),
+    // claim-lanes Parts B to E: every gap-scored claim's lane and limit, no text.
+    ...(r.lanes ? { lanes: lanesRow(r) } : {}),
     // The gap (gap-score Part D): the primary reading and each second reading
     // on its own (session log D15 to D21), no text.
     ...(r.designRead && buildGap ? { gap: gapRow(r) } : {}),
@@ -245,6 +249,32 @@ function argumentRow(doc, out, r, text, ladder) {
   }
 }
 const ASSERT_CODE = { describe: 'D', associate: 'A', change: 'G', cause: 'C', weak: 'w', strong: 's' }
+const ST_CODE = { scored: 's', undetermined: 'u', exempt: 'x' }
+// The lanes (claim-lanes), compactly. Per claim: lane, how it was assigned
+// (s signal, p prior), its confidence, the strongest signal's lane and
+// confidence even below the threshold, the resolution (status, required,
+// supplied, gap, ceilingSource, marketing row, journalism attribution), the
+// academic reading beside it, whether it moved, the resolution under every
+// lane and each second reading, the scope features, the flags, the signals.
+function lanesRow(r) {
+  const L = r.lanes
+  const keys = new Set((r.gap?.keyGaps || []).map((k) => k.id))
+  return {
+    v: L.version, prior: L.prior.lane, promotional: L.prior.promotional ? 1 : 0, aacods: L.aacods, counts: L.counts,
+    statements: L.statements.reduce((m, s) => { const k = `${s.lane}:${s.by}`; m[k] = (m[k] || 0) + 1; return m }, {}),
+    claims: L.claims.map((c) => ({
+      l: c.lane, by: c.by === 'signal' ? 's' : 'p', c: c.confidence, bl: c.best?.lane ?? null, bc: c.best?.confidence ?? 0, ll: c.literalLane,
+      st: ST_CODE[c.status], rq: c.required ?? null, sp: c.supplied ?? null, g: c.gap ?? null, cs: c.ceilingSource ?? null,
+      ...(c.row ? { row: c.row } : {}), ...(c.attribution ? { att: c.attribution } : {}), ...(c.named ? { nm: c.named.level } : {}), ...(c.general ? { gen: 1 } : {}),
+      ax: c.axis === 'advice' ? 'a' : 'c', as: ASSERT_CODE[c.asserted], n: c.statements, key: keys.has(c.id) ? 1 : 0, sort: c.sort,
+      a: [ST_CODE[c.academic.status], c.academic.required ?? null, c.academic.supplied ?? null, c.academic.gap ?? null, c.academic.source ?? null, c.academic.sourceDesign ?? null],
+      ch: c.changed ? 1 : 0, cg: c.changedGap ? 1 : 0, cp: c.changedVsPrior ? 1 : 0,
+      u: c.under, rd: c.readings,
+      sc: [c.scope.generic ? 1 : 0, c.scope.presentPast ? 1 : 0, c.scope.actionGuiding ? 1 : 0],
+      f: c.flag, tf: c.todayFlag, sig: c.spans.map((x) => x.signal),
+    })),
+  }
+}
 const GAP_VARIANTS = {
   primary: {},
   secondaryDesign: { reading: 'secondary' },

@@ -780,5 +780,91 @@
    "abstract": "review_synthesis",
    "methods": "cross_sectional_survey"
   }
- ]
+ ],
+ "documents": {
+  "tag": "cl-A",
+  "aec": {
+   "n": 1854,
+   "noDesignSentence": {
+    "k": 1067,
+    "n": 1854,
+    "share": 0.576,
+    "interval": [
+     0.553,
+     0.598
+    ]
+   },
+   "undetermined": {
+    "k": 769,
+    "n": 1854,
+    "share": 0.415,
+    "interval": [
+     0.393,
+     0.437
+    ]
+   },
+   "noOwnStudy": {
+    "k": 461,
+    "n": 1854,
+    "share": 0.249,
+    "interval": [
+     0.23,
+     0.269
+    ]
+   },
+   "byClass": {
+    "cross_sectional_survey": 100,
+    "case_single_site": 208,
+    "no_own_study": 461,
+    "design_undetermined": 769,
+    "review_synthesis": 84,
+    "cohort_longitudinal": 154,
+    "simulation_model": 78
+   },
+   "bySecondary": {
+    "cross_sectional_survey": 248,
+    "case_single_site": 212,
+    "no_own_study": 461,
+    "design_undetermined": 768,
+    "review_synthesis": 84,
+    "simulation_model": 78,
+    "cohort_longitudinal": 3
+   },
+   "multiStudy": 67,
+   "withMethodsSection": 220
+  },
+  "peer": {
+   "n": 150,
+   "noDesignSentence": {
+    "k": 18,
+    "n": 150,
+    "share": 0.12,
+    "interval": [
+     0.077,
+     0.182
+    ]
+   },
+   "undetermined": {
+    "k": 23,
+    "n": 150,
+    "share": 0.153,
+    "interval": [
+     0.104,
+     0.22
+    ]
+   },
+   "byClass": {
+    "cross_sectional_survey": 51,
+    "quasi_experimental": 6,
+    "review_synthesis": 18,
+    "case_single_site": 22,
+    "rct": 6,
+    "design_undetermined": 23,
+    "simulation_model": 14,
+    "no_own_study": 4,
+    "cohort_longitudinal": 6
+   },
+   "multiStudy": 47
+  }
+ }
 }

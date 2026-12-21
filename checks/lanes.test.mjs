@@ -24,7 +24,8 @@
 //      study, action-guiding language, each with its span.
 //   8. Copy: no reason, requirement label or disclosure line, for any claim
 //      under any lane over the gold corpus, the fixtures and the cases here,
-//      holds a truth word or a word kept from readers; every lanes module
+//      holds a truth word or a word kept from readers, nor does any line
+//      Part H drafted (docs/claim-lanes/COPY_CANDIDATES.md); every lanes module
 //      says in a comment that it never says whether a claim is true; every
 //      lexicon constant is marked PROVISIONAL.
 //   9. Read-only: the gap the brief reads is the gap buildGap computes,
@@ -246,6 +247,10 @@ for (const [id, text] of Object.entries(CASES)) { runs.push({ id: `case:${id}`, 
   for (const authority of flags) for (const method of flags) for (const coverage of flags) for (const date of flags) for (const objectivity of flags) table.push(disclosureWords({ authority, method, coverage, date, objectivity }))
   const tableBad = table.filter((s) => badWords(s))
   log(`no requirement label, need or disclosure line holds such a word [${table.length}]`, tableBad.length === 0, tableBad.join(' · '))
+  // Part H's drafts (docs/claim-lanes/COPY_CANDIDATES.md): every quoted candidate line.
+  const drafts = readFileSync(join(ROOT, 'docs/claim-lanes/COPY_CANDIDATES.md'), 'utf8').split('\n').filter((l) => l.startsWith('> '))
+  const draftBad = drafts.filter((l) => badWords(l))
+  log(`no drafted report-page line holds such a word [${drafts.length}]`, drafts.length > 0 && draftBad.length === 0, draftBad.join(' · '))
   const COMMENT = /never says whether a claim is true/
   const files = ['src/engine/lanes/resolve.js', 'src/engine/lanes/assign.js', 'src/engine/lanes/requirements.js', 'src/engine/lanes/scope.js', 'src/engine/lanes/copy.js', 'src/engine/lexicons/lanes.js']
   const silent = files.filter((p) => !COMMENT.test(readFileSync(join(ROOT, p), 'utf8')))

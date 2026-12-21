@@ -47,7 +47,8 @@
     "check:identity": "node checks/claim-identity.test.mjs",
     "check:salience": "node checks/claim-salience.test.mjs",
     "check:gap": "node checks/gap.test.mjs",
-    "check:lanes": "node checks/lanes.test.mjs"
+    "check:lanes": "node checks/lanes.test.mjs",
+    "check:lane-rewrites": "node checks/lane-rewrites.mjs"
   },
   "dependencies": {
     "@fontsource-variable/libre-franklin": "^5.3.0",

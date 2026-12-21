@@ -37,7 +37,7 @@ export default function SiteLayout() {
   const home = pathname === '/'
 
   // A new page starts at its top, as a page load would. A link to an anchor
-  // (/method#score-3, from a score on a brief or The List) lands on that
+  // (/method#gap, from the gap on a brief or The List) lands on that
   // heading instead, on a click as on a direct load: the page renders after
   // the browser's own jump, so wait for the element.
   useEffect(() => {
@@ -90,8 +90,8 @@ export default function SiteLayout() {
               text is the legal page (src/pages/LegalPage.jsx); keep the two
               saying the same thing. */}
           <p className="eh-fine">
-            {COPYRIGHT}. A score is an automated measure of how well a document’s claims are supported
-            by the evidence it shows, reached by the rules on the <Link to="/method">Method</Link> page.
+            {COPYRIGHT}. The gap is an automated measure of how far a document’s claims go past what its
+            evidence could show, reached by the rules on the <Link to="/method">Method</Link> page.
             It is not a finding that any claim is true or false, and it is not medical, financial or
             legal advice. <Link to="/conferences">Conference reviews</Link> are separate, provisional
             AI-assisted assessments of selected claims, with their own sources and limitations.

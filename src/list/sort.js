@@ -4,7 +4,9 @@
 // A sort is an ordered array of { key, dir }, at most MAX_SORTS long: the first
 // decides, the second breaks its ties, the third breaks theirs. With no sort,
 // entries keep the order they arrive in (newest additions first). Blank values
-// sort last in either direction, so a missing date never heads the list.
+// sort last in either direction, so a missing date never heads the list, and
+// an entry with no gap (not measured, or from before the gap) never heads a
+// sort by it.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { MAX_SORTS, DEFAULT_DIR, fieldByKey } from './fields.js'
@@ -13,7 +15,7 @@ const collator = new Intl.Collator('en', { sensitivity: 'base', numeric: true })
 const blank = (v) => v === null || v === undefined || v === ''
 
 function compareValues(a, b, type) {
-  if (type === 'number') return Number(a) - Number(b)
+  if (type === 'number' || type === 'gap') return Number(a) - Number(b)
   if (type === 'date') return a < b ? -1 : a > b ? 1 : 0 // ISO dates compare as strings
   return collator.compare(String(a), String(b))
 }

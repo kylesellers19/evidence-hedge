@@ -15,17 +15,22 @@ export const LIST_FIELDS = [
   { key: 'reportType', label: 'Report type', type: 'text' },
   { key: 'reportName', label: 'Report name', type: 'text' },
   { key: 'publishedOn', label: 'Publication date', type: 'date' },
-  { key: 'score', label: 'Score', type: 'number' },
+  // The gap (src/engine/gapCopy.js): the furthest key claim's steps past its
+  // evidence. Entries that weren't measured, and entries from before the gap,
+  // have none and sort last either way.
+  { key: 'gapWorst', label: 'Gap', type: 'gap' },
 ]
 
 export const fieldByKey = Object.fromEntries(LIST_FIELDS.map((f) => [f.key, f]))
 
-// The direction a column takes when first chosen, and the words for each.
-export const DEFAULT_DIR = { text: 'asc', date: 'desc', number: 'desc' }
+// The direction a column takes when first chosen, and the words for each. A
+// gap sorts smallest first: within its evidence, then a step past and on.
+export const DEFAULT_DIR = { text: 'asc', date: 'desc', number: 'desc', gap: 'asc' }
 export const DIR_WORDS = {
   text: { asc: 'A to Z', desc: 'Z to A' },
   date: { desc: 'Newest first', asc: 'Oldest first' },
   number: { desc: 'High to low', asc: 'Low to high' },
+  gap: { asc: 'Smallest first', desc: 'Largest first' },
 }
 
 export const INDUSTRIES = [

@@ -140,7 +140,7 @@ const STEPS = [
   ['Find and grade the evidence', 'Link each claim to what backs it and place that evidence on the standard’s ladder.', 'evidence linkage and grading', 'evidence'],
   ['Measure how strongly each claim is stated', 'Read its certainty, how much cause it claims and how firmly it advises.', 'certainty, causal register and recommendation strength', 'strength'],
   ['Flag claims that outrun their evidence', 'Compare each claim’s strength with what its evidence and the study design can carry.', 'mismatch detection', 'flags'],
-  ['Check the document as a whole, then score it', 'Look for what a sentence-by-sentence reading misses, then score the share of claims that hold, less a point for each problem with the whole document.', 'document signals and scoring', 'score'],
+  ['Check the document as a whole, then measure its gap', 'Look for what a sentence-by-sentence reading misses, then find the key claims and count how many steps each goes past what its evidence could show.', 'document signals and the gap', 'signals'],
 ]
 
 // The paragraph worked through below. The engine reads it as this page renders.
@@ -163,9 +163,9 @@ export default function MethodPage() {
           <h1 className="eh-hed">How Evidence Hedge weighs a document</h1>
           <p className="eh-dek">
             It finds every statement that makes a claim, measures how strongly the claim is stated and checks
-            whether the evidence beside it can carry that much. The score counts the places where the two
-            come apart, so a report earns a high score by stating its findings as firmly as its evidence
-            allows, and no more.
+            whether the evidence beside it can carry that much. The brief leads with the gap: how far the
+            document’s key claims go past what their evidence could show. A report that states its findings as
+            firmly as its evidence allows, and no more, stays within its evidence.
           </p>
         </header>
 
@@ -179,15 +179,15 @@ export default function MethodPage() {
           </p>
           <p>
             It does not check facts, rate a publisher’s reputation or decide whether a conclusion is right. A
-            careful report built on thin evidence can score well, because it says so; a confident report built
-            on strong evidence can score well too. What scores badly is confidence the evidence does not carry.
-            Everything runs in your browser, by fixed rules, so the same text always gets the same score.
+            careful report built on thin evidence can stay within it, because it says so; a confident report
+            built on strong evidence can too. What goes past is confidence the evidence does not carry.
+            Everything runs in your browser, by fixed rules, so the same text always gets the same reading.
           </p>
           <p className="eh-note">
             The <Link to="/conferences">conference reviews</Link> are a separate research collection.
             They trace selected claims to external evidence and compare two AI reviews, using
             a <Link to="/conferences/method">separate method and six provisional verdicts</Link>.
-            They do not change or become the document analyzer’s score.
+            They do not change the document analyzer’s reading.
           </p>
 
           <nav className="eh-toc" aria-label="On this page">
@@ -208,7 +208,7 @@ export default function MethodPage() {
               <li><a href="#numbers">The numbers on a brief</a></li>
               <li><a href="#scale">What makes a 1 through a 10</a></li>
               <li><a href="#example">One paragraph, worked through</a></li>
-              <li><a href="#limits">What the score does not show</a></li>
+              <li><a href="#limits">What the brief does not show</a></li>
               <li><a href="#testing">How we test it</a></li>
               <li><a href="#compare">How the comparison works</a></li>
               <li><a href="#privacy">Your document</a></li>
@@ -704,8 +704,9 @@ export default function MethodPage() {
             claims”), so a count of part of the document is not read as all of it.
           </p>
           <p className="eh-note">
-            The 0–10 score below is how the reports already on The List were read, and it stays there until they
-            are read again. Every rule in this section is provisional, and none has yet been checked against
+            The 0–10 score below is how reports were read before the brief led with the gap. The List now shows
+            each report’s gap; a report added before then is marked as from an earlier build, and its score is
+            no longer shown. Every rule in this section is provisional, and none has yet been checked against
             people’s own picks of a document’s key claims.
           </p>
 
@@ -783,14 +784,15 @@ export default function MethodPage() {
 
         <div className="eh-col">
           {/* ── 12 ────────────────────────────────────────────────────────── */}
-          <h2 id="limits">What the score does not show</h2>
+          <h2 id="limits">What the brief does not show</h2>
           <ul>
-            <li><strong>Whether a claim is true.</strong> A well-sourced claim can be wrong and an unsourced one right. The score measures support, not truth.</li>
+            <li><strong>Whether a claim is true.</strong> A well-sourced claim can be wrong and an unsourced one right. The brief measures support, not truth.</li>
             <li><strong>Whether a source says what the claim says.</strong> Citations are graded by their kind, not read. A claim that misstates the study it cites is graded as if it did not.</li>
             <li><strong>The quality of a cited study.</strong> A DOI earns the same rung whether it points to a strong trial or a weak one.</li>
             <li><strong>Numbers, tables and charts.</strong> Statistics are not recomputed, and figures are read only through their captions and “Source:” lines.</li>
             <li><strong>Links on pages read through the reader service.</strong> Text returned by r.jina.ai carries no links, so a web page’s hyperlinks cannot count as evidence there.</li>
             <li><strong>The echo of someone else’s overreach.</strong> A quoted, attributed sentence is the speaker’s claim, so a story that quotes an overreaching source is not flagged for it.</li>
+            <li><strong>Every restatement.</strong> A claim said twice in different words counts once only when the wording is close. Against a looser reading, we join about seven in ten of the restatements it joins, and fewer in marketing and opinion pieces, so a claim restated in very different words can count twice.</li>
             <li><strong>Every misreading.</strong> Word lists miss things. A sentence can be mistaken for a method statement and escape a flag, and a causal verb can be read as a noun.</li>
             <li><strong>Drafts.</strong> The {list(rubrics.filter((r) => r.stub).map((r) => r.label.toLowerCase()))} standards are drafts, still being tuned.</li>
           </ul>
@@ -866,10 +868,11 @@ export default function MethodPage() {
           </p>
           <p>
             A report reaches <Link to="/list">The List</Link> only if you add it from the bottom of its evidence
-            brief. Then we send the details you confirm, the score, the engine build, how many claims were
-            weighed and how many each flag marks, and a one-way fingerprint of the text that keeps the same
-            report from being listed twice. The text itself is never sent. Comparing firms reads The List and
-            sends nothing.
+            brief. Then we send the details you confirm, the gap, the counts, the engine build and a one-way
+            fingerprint of the text that keeps the same report from being listed twice. The gap goes with its
+            scale and the median key claim, or with why it wasn’t measured. The counts are how many claims stay
+            within their evidence, how many statements were weighed and how many each flag marks. The text
+            itself is never sent. Comparing firms reads The List and sends nothing.
           </p>
 
           {/* ── 15 ────────────────────────────────────────────────────────── */}
@@ -1091,7 +1094,8 @@ function BriefNumbers({ rubrics }) {
       <h2 id="numbers">The numbers on a brief</h2>
       <p>
         The top of every brief says what we read the document as and the standard we held it to, then
-        gives a score and four counts. Each is defined here, and each links here from the brief.
+        leads with the gap, with four counts beneath it. The gap has <a href={`#${ANCHORS.gap}`}>its own section</a>;
+        the counts are defined here, and each links here from the brief.
       </p>
       <dl className="eh-defs">
         <dt id={ANCHORS.readAs}>Read as</dt>
@@ -1132,17 +1136,17 @@ function BriefNumbers({ rubrics }) {
           shows (a causal overreach). One claim can fail both ways, so the three counts under the row can add
           up to more than the flagged total; the brief says how many claims have two flags. The headline
           counts the same claims, as “so many of so many claims say more than their evidence shows,” and the
-          claims that are not flagged are the claims that hold, the number the brief leads with. The headline
+          claims that are not flagged are the claims that hold, the number beneath the gap. The headline
           also says how many of the flagged are <a href="#severity">serious</a>, and the line under the row
-          splits them into serious, moderate and minor. The 0–10 score given to the reports on The List
-          counts statements, not claims.
+          splits them into serious, moderate and minor. The 0–10 score, which The List showed before the
+          gap, counts statements, not claims.
         </dd>
         <dt id={ANCHORS.strictest}>The strictest setting</dt>
         <dd>
           Every claim on a brief is judged at the strictest setting of its standard ({list(strictest)}),
           whatever the document was read as, and a firm’s or a press office’s own data count one step lower
           on the ladder. So a marketing page is held to the same limits as a firm’s research report, and the
-          counts at the top of a brief are the ones the score is made from.
+          gap and every count at the top of a brief are read at that setting.
         </dd>
       </dl>
     </>

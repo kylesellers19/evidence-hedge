@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Corpus audit: every document through the product, one ledger row each.
 //
-//   node --max-old-space-size=6144 scripts/audit-corpus.mjs --tag run1 [--shard 1/4] [--only <id>,<id>]
+//   node --max-old-space-size=6144 scripts/audit-corpus.mjs --tag run1 [--shard 1/4] [--only <id>,<id>] [--pages]
 //   node scripts/audit-corpus.mjs --tag run1 --merge
 //
 // The documents: the AEC corpus (checks/data/aec, every manifest PDF), the gold
@@ -31,6 +31,15 @@
 //   ledger-<tag>.jsonl           one row per document (strings as rendered)
 //   details-<tag>/<key>.json     the first 2,000 characters and every flagged or
 //                                strong claim, for the one-by-one review
+//
+// From Part G (Dec. 2026; docs/gap-score/SESSION_LOG.md, section G) the row also
+// carries the gap the brief leads with, the brief's claim counts, the run's
+// date and each judged statement (as sentence-baseline writes them), and the details file carries what a report page needs (report-page
+// Option B): each picked statement's severity level, its claim's gap and
+// ceiling, its offset in the text and, for a PDF, its page; and the key
+// claims. --pages reads each PDF's page texts for that, kept beside the text
+// cache and used only when they rebuild the cached text exactly. The engine
+// is not touched: every new field is read from the result the site computes.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { readFileSync, writeFileSync, appendFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs'
@@ -41,6 +50,8 @@ import { execSync } from 'node:child_process'
 import { ROOT, loadCorpus, CACHE, COMMITTED } from '../checks/lib/corpus.mjs'
 import { reconstructPage } from '../src/ingest/extractPdf.js'
 import { normalizeText, normalizeDocument } from '../src/ingest/normalizer.js'
+import { pageLocator } from '../src/engine/pages.js'
+import { sentenceRow } from '../checks/lib/sentences.mjs'
 import { readerBodyToText } from '../src/ingest/fetchLink.js'
 import { validateText } from '../src/ingest/validateText.js'
 import { routeDocument } from '../src/rubrics/route.js'
@@ -54,6 +65,7 @@ const arg = (name, dflt = null) => {
   return i < 0 ? dflt : process.argv[i + 1]
 }
 const TAG = arg('tag', 'run')
+const WANT_PAGES = process.argv.includes('--pages')
 const OUT = join(ROOT, 'checks', 'data', 'audit')
 const AEC = join(ROOT, 'checks', 'data', 'aec')
 mkdirSync(OUT, { recursive: true })
@@ -101,6 +113,26 @@ const lib = pdfjs.default || pdfjs
 // Same key as scripts/weigh-folder.mjs, so its AEC text cache is reused.
 const ingestKey = sha(['../src/ingest/extractPdf.js', '../src/ingest/normalizer.js'].map((p) => readFileSync(new URL(p, import.meta.url), 'utf8')).join('\0')).slice(0, 12)
 const cacheDir = join(AEC, 'text-cache')
+
+// The page texts the site keeps for an upload (extractFile: extractPdf's pages,
+// before the header strip), beside the text cache. Null when they don't
+// rebuild the cached text exactly, so a page never comes from other text.
+async function readPdfPages(path) {
+  const bytes = readFileSync(path)
+  const base = `${sha(bytes).slice(0, 24)}-${ingestKey}`
+  const side = join(cacheDir, `${base}.pages.json`)
+  if (existsSync(side)) return JSON.parse(readFileSync(side, 'utf8'))
+  const task = lib.getDocument({ data: new Uint8Array(bytes), useWorkerFetch: false, isEvalSupported: false, useSystemFonts: false, verbosity: 0 })
+  const pdf = await task.promise
+  const pages = []
+  for (let i = 1; i <= pdf.numPages; i++) pages.push(reconstructPage((await (await pdf.getPage(i)).getTextContent()).items))
+  await task.destroy()
+  const cached = join(cacheDir, `${base}.json`)
+  const same = existsSync(cached) && JSON.parse(readFileSync(cached, 'utf8')).text === normalizeDocument(pages)
+  const out = same ? pages : null
+  writeFileSync(side, JSON.stringify(out))
+  return out
+}
 
 async function readPdf(path) {
   const bytes = readFileSync(path)
@@ -164,6 +196,23 @@ const compact = ({ rubric, cls, result }) => ({
   flags: result.summary.flagCounts, score: result.documentScore.score,
 })
 
+// The gap the brief leads with (src/engine/gap.js), as The List stores it
+// (docs/the-list.sql, version 4): scored or not measured, and why not.
+const GAP_REASONS = [[/experience/, 'experience'], [/fewer than three/, 'few-claims'], [/does not say how/, 'design-unread'], [/no key claim/, 'no-key-claim'], [/design could not be read/, 'study-unread']]
+function gapOf(result) {
+  const g = result.gap
+  if (!g) return null
+  const scored = g.status === 'scored'
+  return {
+    status: scored ? 'scored' : 'not-measured',
+    reason: scored ? null : (GAP_REASONS.find(([re]) => re.test(g.why || ''))?.[1] ?? 'unknown'),
+    why: g.why || null,
+    worst: scored ? g.worst?.gap ?? null : null, axis: scored ? g.worst?.axis ?? null : null, max: scored ? g.worst?.max ?? null : null,
+    median: scored ? g.median ?? null : null,
+    design: g.design?.class ?? null, version: g.version ?? null,
+  }
+}
+
 function row(doc, text, run, again, note) {
   const { route, rubric, cls, result } = run
   const s = result.documentScore
@@ -192,21 +241,72 @@ function row(doc, text, run, again, note) {
     deterministic: engineSig(again) === engineSig(run),
     byRubric,
     claimCountVariesByRubric: new Set(claimCounts).size > 1,
+    // Part G: the gap, the brief's claim counts, and when this row was read.
+    gap: gapOf(result),
+    claimCounts: result.summary.claimCounts ?? null,
+    whole: result.whole ? { held: result.whole.held, of: result.whole.of, adviceNoStudy: result.whole.adviceNoStudy ?? 0 } : null,
+    ranAt: new Date().toISOString(),
+    // Each judged statement as scripts/sentence-baseline.mjs writes it
+    // (checks/lib/sentences.mjs), so Part G reconciles on statements, not scores.
+    s: sentenceRow(result),
   }
 }
 
 // The review's reading material: the head of the text and every flagged or
 // strong claim, with what the engine read in it. Gitignored.
-function details(doc, text, { result }) {
+// From Part G, also what a report page needs (Option B): each picked
+// statement's severity, its claim's gap and ceiling, its offset in the text
+// (found in order, null when not found as written) and its page; the key
+// claims, by statement index; and when it was read. Key claims' statements are
+// picked too.
+function details(doc, text, { result }, pages = null) {
+  const gap = result.gap
+  const unitOf = new Map((gap?.claims || []).map((u) => [u.id, u]))
+  const keyIds = new Set((gap?.keyGaps || []).map((k) => k.id))
+  // Statements are substrings of the text with each whitespace run as one
+  // space (attribution.js documentLayout), so they are found in that form, in
+  // order, and mapped back to where they start and end in the text as read.
+  const flat = []
+  const back = []
+  for (let i = 0; i < text.length;) {
+    if (/\s/.test(text[i])) { let j = i; while (j < text.length && /\s/.test(text[j])) j++; flat.push(' '); back.push(i); i = j }
+    else { flat.push(text[i]); back.push(i); i++ }
+  }
+  back.push(text.length)
+  const flatText = flat.join('')
+  let cursor = 0
+  const spans = result.claims.map((c) => {
+    const probe = c.text.replace(/\s+/g, ' ')
+    let at = flatText.indexOf(probe, cursor)
+    if (at < 0) at = flatText.indexOf(probe)
+    if (at < 0) return null
+    cursor = at + probe.length
+    return [back[at], back[at + probe.length - 1] + 1]
+  })
+  const locate = pages && pages.length ? pageLocator(pages) : null
+  let lastPage = 1
+  const pageOf = result.claims.map((c) => { if (!locate) return null; const p = locate(c.text).page ?? null; if (p) lastPage = p; return p ?? lastPage })
   const pick = result.claims
     .map((c, i) => ({ c, i }))
-    .filter(({ c }) => c.flag || c.overreach || c.tier.weight >= 3)
-    .map(({ c, i }) => ({
-      i, text: c.text, tier: c.tier.key, rung: c.rung.key, flag: c.flag, overreach: c.overreach ? c.overreach.distance : 0,
-      fn: c.function, attribution: c.attribution?.label || c.attribution?.kind || null, citations: (c.citations || []).map((x) => x.type),
-      link: c.evidence?.status || null, disclosed: !!c.disclosed,
-    }))
-  return { id: doc.id, url: doc.url, chars: text.length, head: text.slice(0, 2000), tail: text.slice(-600), claims: result.claims.length, picked: pick }
+    .filter(({ c }) => c.flag || c.overreach || c.tier.weight >= 3 || keyIds.has(c.claimId))
+    .map(({ c, i }) => {
+      const u = unitOf.get(c.claimId)
+      return {
+        i, text: c.text, tier: c.tier.key, rung: c.rung.key, flag: c.flag, overreach: c.overreach ? c.overreach.distance : 0,
+        fn: c.function, attribution: c.attribution?.label || c.attribution?.kind || null, citations: (c.citations || []).map((x) => x.type),
+        link: c.evidence?.status || null, disclosed: !!c.disclosed,
+        severity: c.severity?.level ?? null,
+        claim: u ? { id: u.id, key: keyIds.has(u.id), canonical: u.canonical === c.k, gap: u.gap, axis: u.axis, asserted: u.asserted, ceiling: u.ceiling, source: u.source, sourceDesign: u.sourceDesign } : null,
+        offset: spans[i] ? spans[i][0] : null, end: spans[i] ? spans[i][1] : null, page: pageOf[i],
+      }
+    })
+  return {
+    id: doc.id, url: doc.url, chars: text.length, head: text.slice(0, 2000), tail: text.slice(-600), claims: result.claims.length, picked: pick,
+    pages: pages ? pages.length : null,
+    keyClaims: (gap?.keyGaps || []).map((k) => ({ id: k.id, rank: k.rank, canonical: k.canonical, gap: k.gap, max: k.max, axis: k.axis, asserted: k.asserted, ceiling: k.ceiling, source: k.source, sourceDesign: k.sourceDesign, weakest: !!k.weakest })),
+    gap: gapOf(result),
+    ranAt: new Date().toISOString(),
+  }
 }
 
 // ── run ──────────────────────────────────────────────────────────────────────
@@ -247,7 +347,8 @@ async function main() {
               out.link = { status: 'ok', judgedAs: lr.rubric.label, ...compact(lr), sig: engineSig(lr) }
             }
           }
-          writeFileSync(join(detailDir, `${out.key}.json`), JSON.stringify(details(doc, text, run)))
+          const pages = WANT_PAGES && doc.mode === 'upload' && doc.pdf && existsSync(doc.pdf) ? await readPdfPages(doc.pdf) : null
+          writeFileSync(join(detailDir, `${out.key}.json`), JSON.stringify(details(doc, text, run, pages)))
         }
       }
     } catch (e) {

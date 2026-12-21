@@ -142,7 +142,7 @@ export default function RubricBranch({ route, text = "", onConfirm, onBack }) {
               )}
               {classification.zeroSignal && ` · ${classification.note}`}
               {postureOverride && postureOverride !== classification.posture && " · overridden"}
-              {" · sets the verdict wording, never the score"}
+              {" · sets the verdict wording, never the gap"}
             </span>
           </div>
 

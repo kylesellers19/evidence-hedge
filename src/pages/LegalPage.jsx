@@ -11,18 +11,19 @@ import {
 
 /**
  * Terms and privacy — the full text behind the fine print in the footer
- * (SiteLayout.jsx): what a score is and is not, what The List does with a
+ * (SiteLayout.jsx): what the gap is and is not, what The List does with a
  * firm's name, where a document and a visitor's details go, what adding an
  * entry commits a reader to, and the warranty and copyright lines.
  *
  * Every statement about data matches what the code does: the Method page's
  * "Your document" section, src/ingest/fetchLink.js (the reader service),
- * src/list/store.js and docs/the-list.sql (what an entry holds). Change one of
+ * src/list/entry.js rowOf, src/list/store.js and docs/the-list.sql (what an
+ * entry holds). Change one of
  * those and change this page with it, and move UPDATED.
  */
 
 // Associated Press style, as every date on the site.
-export const UPDATED = 'Dec. 17, 2026'
+export const UPDATED = 'Dec. 21, 2026'
 
 export const POLICIES = {
   github: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',
@@ -47,10 +48,12 @@ export function PrivacyDetails() {
       </li>
       <li>
         <strong>The List.</strong> Opening The List asks a database hosted by Supabase for its entries.
-        Adding a report sends the details you confirm, the score, the engine build, how many claims
-        were weighed and how many each flag marks, and a one-way fingerprint of the text, which keeps
-        the same report from being listed twice. The text itself is never sent, and an entry records
-        nothing about the person who added it. Comparing firms reads the same entries and sends nothing.
+        Adding a report sends the details you confirm, the gap, the counts, the engine build and a
+        one-way fingerprint of the text, which keeps the same report from being listed twice. The gap
+        goes with its scale and the median key claim, or with why it wasn’t measured. The counts are how
+        many claims stay within their evidence, how many statements were weighed and how many each flag
+        marks. The text itself is never sent, and an entry records nothing about the person who added
+        it. Comparing firms reads the same entries and sends nothing.
       </li>
       <li>
         <strong>Conference research.</strong> The public research files are served with the site by
@@ -96,29 +99,29 @@ export default function LegalPage() {
         <p className="eh-kicker">Legal</p>
         <h1 className="eh-hed">Terms and privacy</h1>
         <p className="eh-dek">
-          What a score is and is not, where your document goes and what you agree to when you use Evidence
+          What the gap is and is not, where your document goes and what you agree to when you use Evidence
           Hedge or add a report to The List.
         </p>
         <p className="eh-small">Last updated {UPDATED}.</p>
 
-        <h2 id="scores">What a score is</h2>
+        <h2 id="scores">What the gap is</h2>
         <p>
-          A score, a flag and every line of an evidence brief come from software that applies published
-          rules to the text of a document. Each one measures how well the document’s claims are supported
-          by the evidence it shows, following the steps on the <Link to="/method">Method</Link> page. None of them says that a claim is true or false, that a document is accurate or misleading,
+          The gap, a flag and every line of an evidence brief come from software that applies published
+          rules to the text of a document. Each one measures how the document’s claims stand against the
+          evidence it shows, following the steps on the <Link to="/method">Method</Link> page. None of them says that a claim is true or false, that a document is accurate or misleading,
           or that its authors or publisher acted in bad faith.
         </p>
         <p>
           The engine makes mistakes. It can miss a source, misread a sentence or hold a document to the
           wrong standard, and the Method page lists{' '}
-          <Link to="/method#limits">what the score does not show</Link>. Treat a flag as a place to look,
-          and read the document yourself before you rely on a score.
+          <Link to="/method#limits">what the brief does not show</Link>. Treat a flag as a place to look,
+          and read the document yourself before you rely on a brief.
         </p>
 
         <h2 id="advice">Not medical, financial or legal advice</h2>
         <p>
-          A score judges the evidence a report shows, not its subject. When a report is about health,
-          money or law, the score is not medical, financial or legal advice.
+          The gap judges the evidence a report shows, not its subject. When a report is about health,
+          money or law, the gap is not medical, financial or legal advice.
           The same applies to conference reviews and their discussion of research.
         </p>
 
@@ -142,9 +145,10 @@ export default function LegalPage() {
         <p>
           <Link to="/list">The List</Link> is public. It holds reports we weighed in our own audit and
           reports that readers added, each with its publisher’s name, the report’s name, type and date, and
-          its score. A score there describes one document as one build of the engine read it. It is not a
+          its gap. A gap there describes one document as one build of the engine read it. It is not a
           rating of the firm that published the report, of the people who wrote it or of the firm’s other
-          work. A comparison of firms describes their reports on The List in the same way, not the firms.
+          work. A report added before the gap keeps the 0–10 score it was given then, which The List no
+          longer shows. A comparison of firms describes their reports on The List in the same way, not the firms.
         </p>
         <p>
           Company names, report titles and trademarks belong to their owners, and we use them only to say
@@ -177,7 +181,7 @@ export default function LegalPage() {
           Evidence Hedge is offered as it is, without warranties of any kind, including that it is
           accurate, complete, always available or fit for a particular purpose. To the extent the law
           allows, we are not liable for loss or damage that comes from using the site, from relying on a
-          score or an evidence brief, or from an entry on The List.
+          gap or an evidence brief, or from an entry on The List.
           This also applies to conference reviews and their research data.
         </p>
 

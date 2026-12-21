@@ -19,8 +19,8 @@
 //      Dec. 20, 2026), the argument underneath, never a 0–10 score, and links
 //      it to /method#argument, rendered to markup for every share of key
 //      claims that hold and for a document with no argument.
-//      Every score The List and the add-to-list panel still print links to
-//      /method#score-N for its N, read from source (until Part G).
+//      The List and the add-to-list panel print the gap, not a score (Part
+//      G): every gap they print links to /method#gap, read from source.
 //   3. Every anchor a brief links to exists on the Method page, rendered to
 //      markup: #argument and #background, #score-1 … #score-10, the count
 //      labels, each flag type, each document signal any standard or hybrid can
@@ -205,14 +205,15 @@ const none = { eligible: false, keyClaims: [] }
 const unscored = renderMark(null, argumentBox({ argument: none, claims: [] }))
 log('no argument: says so, links to /method#argument, shows no score', unscored.includes('No argument') && unscored.includes('href="/method#argument"') && !/method#score-|\/ 10/.test(unscored))
 
-// The List and the add-to-list panel: every place a score is printed links.
-const SOURCES = ['src/pages/ListPage.jsx', 'src/components/results/AddToList.jsx']
-for (const p of SOURCES) {
+// The List and the add-to-list panel: they print the gap, never a score, and
+// every gap printed links to /method#gap (briefTop.js GAP_HREF).
+const SOURCES = { 'src/pages/ListPage.jsx': '{gapWords}', 'src/components/results/AddToList.jsx': '{said}' }
+for (const [p, shown] of Object.entries(SOURCES)) {
   const src = readFileSync(join(ROOT, p), 'utf8')
-  const printed = [...src.matchAll(/(?<!\$)\{score\.toFixed\(1\)\}/g)].length // printed, not inside a template string
-  const linked = [...src.matchAll(/scoreAnchor\(Math\.round\(score\)\)\}`\}[^>]*>\{score\.toFixed\(1\)\}/g)].length
-    + [...src.matchAll(/scoreAnchor\(shown\)\}`\}[^>]*>\{score\.toFixed\(1\)\}/g)].length
-  log(`${p}: every printed score links to its definition`, printed > 0 && linked === printed, `${linked}/${printed}`)
+  const printed = src.split(`>${shown}<`).length - 1
+  const linked = src.split(`to={GAP_HREF}>${shown}</Link>`).length - 1
+  log(`${p}: every gap printed links to /method#gap, and no score is printed`,
+    printed > 0 && linked === printed && !/toFixed|scoreAnchor/.test(src) && /gapLabel\(/.test(src), `${linked}/${printed}`)
 }
 
 // ── 3. every anchor a brief links to exists on Method ───────────────────────

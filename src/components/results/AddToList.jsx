@@ -1,25 +1,30 @@
 import React, { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { INDUSTRIES, REPORT_TYPES } from '../../list/fields.js'
-import { draftEntry, validateEntry, buildEntry, docHash, LIMITS } from '../../list/entry.js'
+import { draftEntry, validateEntry, buildEntry, docHash, gapReadingOf, LIMITS } from '../../list/entry.js'
 import { addToList, LIST_IS_LIVE } from '../../list/store.js'
 import { ENGINE_VERSION } from '../../engine/version.js'
-import { METHOD, scoreAnchor, statsOf } from './briefTop.js'
+import { gapLabel } from '../../engine/gapCopy.js'
+import { GAP_HREF, statsOf } from './briefTop.js'
 
 // The last part of the evidence brief: add this report to The List. The engine
 // cannot tell who published a report or when, so the person fills those in;
 // the report type and name start from what the engine and the upload suggest.
-// Shown only when The List is live (src/list/store.js).
+// The entry carries the brief's gap (src/list/entry.js gapReadingOf), the same
+// words The List shows. Shown only when The List is live (src/list/store.js)
+// and the brief has a gap.
 export default function AddToList({ text, meta, result }) {
   const initial = useMemo(() => draftEntry({ text, meta, result }), [text, meta, result])
+  const reading = useMemo(() => gapReadingOf(result), [result])
   const [draft, setDraft] = useState(initial)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // idle | sending | added | duplicate | failed
   const today = new Date().toISOString().slice(0, 10)
 
-  // A document with no claims has no score to list.
-  if (!LIST_IS_LIVE || result?.documentScore?.score == null) return null
-  const score = result.documentScore.score
+  if (!LIST_IS_LIVE || !reading) return null
+  // The gap as the brief's box words it, run into a sentence.
+  const label = gapLabel({ status: reading.gapStatus, worst: reading.gapWorst }) || ''
+  const said = label.charAt(0).toLowerCase() + label.slice(1)
 
   const set = (key) => (e) => {
     setDraft({ ...draft, [key]: e.target.value })
@@ -28,11 +33,11 @@ export default function AddToList({ text, meta, result }) {
 
   async function submit(e) {
     e.preventDefault()
-    const found = validateEntry(draft, { today })
+    const found = validateEntry(draft, { today, reading })
     setErrors(found)
     if (Object.keys(found).length) return
     setStatus('sending')
-    const entry = buildEntry(draft, { score, engine: ENGINE_VERSION, docHash: await docHash(text), stats: statsOf(result) })
+    const entry = buildEntry(draft, { reading, engine: ENGINE_VERSION, docHash: await docHash(text), stats: statsOf(result) })
     const res = await addToList(entry)
     setStatus(res.ok ? 'added' : res.reason === 'duplicate' ? 'duplicate' : 'failed')
   }
@@ -43,7 +48,7 @@ export default function AddToList({ text, meta, result }) {
         <p className="label-tag">The List</p>
         <p className="eh-addlist-done">
           {status === 'added'
-            ? <>Added, with its score of <Link className="eh-score-link" to={`${METHOD}#${scoreAnchor(Math.round(score))}`}>{score.toFixed(1)}</Link>. <Link to="/list">See it on The List</Link>.</>
+            ? <>Added, with its gap: <Link className="eh-score-link" to={GAP_HREF}>{said}</Link>. <Link to="/list">See it on The List</Link>.</>
             : <>This report is already on The List. <Link to="/list">See The List</Link>.</>}
         </p>
       </section>
@@ -64,9 +69,9 @@ export default function AddToList({ text, meta, result }) {
       <p className="label-tag">The List</p>
       <h2 id="addlist-h" className="eh-addlist-h">Add this report to The List</h2>
       <p className="eh-addlist-dek">
-        The List shows every report added, with its score of{' '}
-        <Link className="tabular-nums font-semibold eh-score-link" to={`${METHOD}#${scoreAnchor(Math.round(score))}`}>{score.toFixed(1)}</Link>, so anyone can sort and
-        compare them. Fill in who published it and when; the engine cannot read those reliably.
+        The List shows every report added with the gap this brief leads with (
+        <Link className="font-semibold eh-score-link" to={GAP_HREF}>{said}</Link> for this one), so anyone
+        can sort and compare them. Fill in who published it and when; the engine cannot read those reliably.
       </p>
 
       <form onSubmit={submit} noValidate className="eh-addlist-form">
@@ -96,13 +101,16 @@ export default function AddToList({ text, meta, result }) {
           {status === 'failed' && (
             <p className="eh-field-error" role="alert">The List did not take the entry. Check your connection and try again.</p>
           )}
+          {errors.gap && <p className="eh-field-error" role="alert">{errors.gap}</p>}
         </div>
       </form>
 
       <p className="eh-addlist-note">
-        We send only these details, the score, the engine build, how many claims were weighed and how
-        many each flag marks, and a fingerprint of the text (a one-way hash that keeps the same report
-        from being listed twice). The text itself stays in your browser.
+        We send only these details, the gap, the counts, the engine build and a fingerprint of the text (a
+        one-way hash that keeps the same report from being listed twice). The gap goes with its scale and
+        the median key claim, or with why it wasn’t measured. The counts are how many claims stay within
+        their evidence, how many statements were weighed and how many each flag marks. The text itself
+        stays in your browser.
         The entry is public, and adding it means you accept the{' '}
         <Link to="/legal#adding">terms for The List</Link>.
       </p>

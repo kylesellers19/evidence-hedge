@@ -38,6 +38,9 @@ export const ANCHORS = {
   level: (key) => `severity-${key}`,
   signal: (id) => `signal-${id}`,
 }
+// What the gap means, on the Method page: the brief's box, the add form and
+// The List all link a gap here.
+export const GAP_HREF = `${METHOD}#${ANCHORS.gap}`
 
 const plural = (n, one, many) => (n === 1 ? one : many)
 
@@ -58,7 +61,7 @@ export function readingOf(rubric, posture) {
  * unsupported (or overconfident) and an overreach, so
  * unsupported + overconfident + overreach − twoFlags = flagged. These are the
  * counts the 0–10 score is made from. The brief's own row counts claims
- * (claimStatsOf); The List keeps these until Part G.
+ * (claimStatsOf); The List keeps these beside the gap (Part G).
  */
 export function statsOf(result) {
   const s = result.summary
@@ -267,7 +270,7 @@ export function gapVerdictBox(result) {
   // not read as something the gap leaves out.
   const x = boxCarriesLeftOut(result) ? excludedShare(result) : null
   return {
-    score: b.score, summary: b.summary, weakest: null, href: `${METHOD}#${ANCHORS.gap}`,
+    score: b.score, summary: b.summary, weakest: null, href: GAP_HREF,
     leftOut: x ? { lead: 'Not counted', rest: leftOutRest(x.advice, x.total) } : null,
     leftOutAfter: true,
     ariaLabel: 'How far its claims go past their evidence',
@@ -300,7 +303,7 @@ export function briefTop(result, rubric) {
     dek: s?.genreNote || null,
     // The worst gap leads (gap-score Part D); the share of claims that hold
     // stays as a description inside the box. The 0–10 score stays in the
-    // result, unread here, for The List's write path until Part G.
+    // result, unread here; The List carries the gap (Part G).
     verdictBox: gap ? gapVerdictBox(result) : argumentBox(result),
     stats: st,
     levels: levelsText(st),

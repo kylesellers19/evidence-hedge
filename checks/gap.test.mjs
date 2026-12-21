@@ -22,6 +22,11 @@
 //      randomized trial reads rct, the Pew survey cross_sectional_survey, the
 //      press releases and news no_own_study; method statements are out of the
 //      claim count.
+//   6. The List's words are the brief's (Part G): gapLabel is the box's score
+//      for every document; GAP_REASONS holds gap.js's own reasons, word for
+//      word, and every reason the engine gives over the corpus and the
+//      fixtures has a code; The List's labels, short reasons and gap bands
+//      hold no truth word and no word kept from readers.
 // ─────────────────────────────────────────────────────────────────────────────
 import { readFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
@@ -33,7 +38,8 @@ import { routeDocument } from '../src/rubrics/route.js'
 import { judgmentFor } from '../src/rubrics/index.js'
 import { analyze } from '../src/engine/analyze.js'
 import { briefTop } from '../src/components/results/briefTop.js'
-import { DISCLAIMER, TRUTH_WORDS, gapHeadline, gapBox, designLine, keyClaimLine, distributionOf, sourcePhrase, medianClause, gapHeadlineWithMedian } from '../src/engine/gapCopy.js'
+import { DISCLAIMER, TRUTH_WORDS, gapHeadline, gapBox, designLine, keyClaimLine, distributionOf, sourcePhrase, medianClause, gapHeadlineWithMedian, GAP_REASONS, GAP_REASONS_SHORT, gapReasonCode, gapLabel, medianWords } from '../src/engine/gapCopy.js'
+import { GAP_BANDS } from '../src/list/filter.js'
 import { CLAIM_LEVELS, ADVICE_LEVELS, CLAIM_MAX_GAP, ADVICE_MAX_GAP } from '../src/engine/design/ceilings.js'
 
 let ok = true
@@ -87,6 +93,7 @@ const arith = []
 const named = []
 const medianOff = [], medianTwice = []
 const unread = []
+const labelOff = [], uncoded = []
 let scored = 0
 const design = {}
 for (const r of runs) {
@@ -105,6 +112,9 @@ for (const r of runs) {
     gapHeadlineWithMedian(g, { noun: rubric.documentNoun, gateHeadline: result.summary.verdict }),
   ]
   for (const s of strings) { const w = badWords(s); if (w) worded.push(`${r.id}: "${w}" in ${s}`) }
+  // 6. The List's label is the box's; a reason the brief gives has a code.
+  if (gapLabel(g) !== gapBox(g, result.whole)?.score) labelOff.push(r.id)
+  if (g.status !== 'scored' && !gapReasonCode(g.why)) uncoded.push(`${r.id}: ${g.why}`)
   const html = renderGap(result)
   const claimText = new Set(result.claims.map((c) => c.text))
   let shown = text(html)
@@ -150,6 +160,34 @@ log('the Method page carries the disclaimer, and its gap section no word kept fr
 const COMMENT = /never (?:says|challenges|judges) whether (?:a|the) claim is true|NEVER says whether a claim is true|never says whether a claim is true/
 for (const p of ['src/engine/gap.js', 'src/engine/gapCopy.js', 'src/components/results/GapSection.jsx']) {
   log(`${p}: a comment says the gap never says whether a claim is true`, COMMENT.test(readFileSync(join(ROOT, p), 'utf8')))
+}
+
+// 6. The List's words.
+log(`gapLabel is the brief box's score for every document [${runs.length} documents]`, labelOff.length === 0, labelOff.join(', '))
+log('every reason the engine gives for a gap it can’t measure has a code', uncoded.length === 0, uncoded.join(' · '))
+{
+  const gapSrc = readFileSync(join(ROOT, 'src/engine/gap.js'), 'utf8')
+  const written = [...gapSrc.matchAll(/\bwhy = '([^']+)'/g)].map((m) => m[1])
+  const held = Object.values(GAP_REASONS)
+  log(`GAP_REASONS holds gap.js's reasons word for word [${written.length}]`,
+    written.length === held.length && written.every((w) => held.includes(w)) && written.every((w) => GAP_REASONS[gapReasonCode(w)] === w),
+    written.filter((w) => !held.includes(w)).join(' · '))
+  log('a reason reads back to its code as the brief prints it, capitalized with a period',
+    Object.entries(GAP_REASONS).every(([code, w]) => gapReasonCode(`${w.charAt(0).toUpperCase()}${w.slice(1)}.`) === code) && gapReasonCode('something else') === null)
+  log('every reason has a short form for The List', Object.keys(GAP_REASONS).every((code) => GAP_REASONS_SHORT[code]) && Object.keys(GAP_REASONS_SHORT).length === Object.keys(GAP_REASONS).length)
+  const steps = Array.from({ length: 9 }, (_, i) => i / 2)
+  const listWords = [
+    ...Object.values(GAP_REASONS_SHORT), ...GAP_BANDS.map((b) => b.label),
+    ...steps.map((w) => gapLabel({ status: 'scored', worst: w })), gapLabel({ status: 'not-measured' }),
+    ...Array.from({ length: 17 }, (_, i) => medianWords(i / 4)),
+  ]
+  const listBad = listWords.filter((s) => !s || badWords(s))
+  log(`The List's gap words hold no truth word and no word kept from readers [${listWords.length}]`, listBad.length === 0, listBad.join(' · '))
+  log('gapLabel words each half step as the brief does',
+    gapLabel({ status: 'scored', worst: 0 }) === 'Within its evidence' && gapLabel({ status: 'scored', worst: 2.5 }) === 'Two and a half steps past' &&
+    gapLabel({ status: 'scored', worst: { gap: 1 } }) === 'One step past' && gapLabel({ status: 'NOT INTERPRETABLE' }) === 'Not measured')
+  log('a median between half steps reads as between them',
+    medianWords(0.75) === 'between half a step and one step past' && medianWords(0.25) === 'less than half a step past' && medianWords(2) === 'two steps past' && medianWords(0) === 'within its evidence')
 }
 
 // 5. The design reading on the gold corpus, pinned.

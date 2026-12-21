@@ -2,14 +2,19 @@
 // One entry on The List: what the add form sends, and nothing more.
 //
 // The entry carries the details the person confirms (company, industry, report
-// type, report name, publication date), the score and the engine build that
-// produced it, how many claims were weighed and flagged and how many each flag
-// marks (the brief's own counts, statsOf), and a SHA-256 fingerprint of the
-// text so the same report is not listed twice. The document's text never
-// leaves the browser; a check holds that (checks/list.test.mjs).
+// type, report name, publication date); the brief's gap (gapReadingOf: how far
+// the furthest key claim goes past its evidence, its scale and the median key
+// claim, or why it wasn't measured) and its count of the claims that stay
+// within their evidence; the engine build that read it; how many statements
+// were weighed and flagged and how many each flag marks (statsOf); and a
+// SHA-256 fingerprint of the text so the same report is not listed twice. The
+// document's text never leaves the browser; a check holds that
+// (checks/list.test.mjs). Entries added before the gap carry a 0–10 score
+// instead, which The List no longer shows.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { INDUSTRIES, REPORT_TYPES, REPORT_TYPE_FOR_FORM } from './fields.js'
+import { GAP_REASONS, gapReasonCode } from '../engine/gapCopy.js'
 
 export const LIMITS = { company: 120, reportName: 300 }
 
@@ -38,8 +43,50 @@ export function guessReportName(text, meta = {}) {
   return first && first.length <= 140 ? first : ''
 }
 
+// The brief's gap, as an entry carries it (docs/the-list.sql version 4), from
+// result.gap and result.whole. Steps are kept to one decimal, as the table
+// keeps them. The count of claims that stay within their evidence is the
+// brief's own (gapBox), sent only when the brief shows it. Null when the
+// result has no gap.
+export function gapReadingOf(result) {
+  const g = result?.gap
+  if (!g) return null
+  // Quarter steps occur (a median of an even count of half steps): two places, as numeric(3,2) holds.
+  const steps = (v) => (Number.isFinite(v) ? Math.round(v * 100) / 100 : null)
+  const scored = g.status === 'scored'
+  const whole = result.whole && result.whole.of > 0 ? result.whole : null
+  return {
+    gapStatus: scored ? 'scored' : 'not-measured',
+    gapReason: scored ? null : gapReasonCode(g.why),
+    gapWorst: scored ? steps(g.worst?.gap) : null,
+    gapAxis: scored ? g.worst?.axis ?? null : null,
+    gapMedian: scored ? steps(g.median) : null,
+    claimsHold: whole ? whole.held : null,
+    claimsOf: whole ? whole.of : null,
+  }
+}
+
+// Whether a gap reading meets the table's checks (docs/the-list.sql version 4,
+// list_entries_gap and list_entries_claims_hold): a scored entry has its
+// distance and scale (no more than two steps on the advice scale) and no
+// reason; one not measured has its reason and no distance, scale or median;
+// the two claim counts come together, the first no larger than the second.
+// An entry from the add form always has a gap: it carries no score.
+export function readingHolds(r) {
+  if (!r) return false
+  const steps = (v) => typeof v === 'number' && v >= 0 && v <= 4
+  const gap = r.gapStatus === 'scored'
+    ? r.gapReason == null && steps(r.gapWorst) && (r.gapAxis === 'claim' || (r.gapAxis === 'advice' && r.gapWorst <= 2)) && (r.gapMedian == null || steps(r.gapMedian))
+    : r.gapStatus === 'not-measured' && Object.hasOwn(GAP_REASONS, r.gapReason ?? '') && r.gapWorst == null && r.gapAxis == null && r.gapMedian == null
+  const count = (v) => Number.isInteger(v) && v >= 0
+  const claims = (r.claimsHold == null && r.claimsOf == null) || (count(r.claimsHold) && count(r.claimsOf) && r.claimsHold <= r.claimsOf)
+  return gap && claims
+}
+
 // Problems with a draft, by field; an empty object means it can be sent.
-export function validateEntry(draft, { today = new Date().toISOString().slice(0, 10) } = {}) {
+// reading, when given, is the brief's gap (gapReadingOf): one the table would
+// refuse is a problem under "gap", which the form shows with its button.
+export function validateEntry(draft, { today = new Date().toISOString().slice(0, 10), reading } = {}) {
   const errors = {}
   const company = clean(draft.company)
   const reportName = clean(draft.reportName)
@@ -52,12 +99,14 @@ export function validateEntry(draft, { today = new Date().toISOString().slice(0,
   if (!ISO_DATE.test(draft.publishedOn || '')) errors.publishedOn = 'Give the date it was published.'
   else if (draft.publishedOn > today) errors.publishedOn = 'That date is in the future.'
   else if (draft.publishedOn < '1900-01-01') errors.publishedOn = 'Check the year.'
+  if (reading !== undefined && !readingHolds(reading)) errors.gap = 'The List can’t take this brief’s gap.'
   return errors
 }
 
-// The record sent to The List. Only these fields; never the text. stats is
-// the brief's stats row (src/components/results/briefTop.js statsOf).
-export function buildEntry(draft, { score, engine, docHash, stats = null }) {
+// The record sent to The List. Only these fields; never the text. reading is
+// the brief's gap (gapReadingOf); stats is the sentence counts the flags are
+// counted in (src/components/results/briefTop.js statsOf).
+export function buildEntry(draft, { reading, engine, docHash, stats = null }) {
   const count = (v) => (Number.isInteger(v) && v >= 0 ? v : null)
   return {
     company: clean(draft.company),
@@ -65,7 +114,13 @@ export function buildEntry(draft, { score, engine, docHash, stats = null }) {
     reportType: draft.reportType,
     reportName: clean(draft.reportName),
     publishedOn: draft.publishedOn,
-    score: Math.round(Number(score) * 10) / 10,
+    gapStatus: reading?.gapStatus ?? null,
+    gapReason: reading?.gapReason ?? null,
+    gapWorst: reading?.gapWorst ?? null,
+    gapAxis: reading?.gapAxis ?? null,
+    gapMedian: reading?.gapMedian ?? null,
+    claimsHold: reading?.claimsHold ?? null,
+    claimsOf: reading?.claimsOf ?? null,
     engine: String(engine),
     docHash,
     claims: count(stats?.claims),
@@ -76,7 +131,10 @@ export function buildEntry(draft, { score, engine, docHash, stats = null }) {
   }
 }
 
-// An entry as the table answers it (snake_case), as the site reads it.
+// An entry as the table answers it (snake_case), as the site reads it. score
+// is the 0–10 score of an entry from before the gap; an entry read with the
+// gap has none.
+const numOrNull = (v) => (v == null ? null : Number(v))
 export const fromRow = (r) => ({
   id: r.id,
   addedAt: r.created_at,
@@ -86,7 +144,14 @@ export const fromRow = (r) => ({
   reportName: r.report_name,
   publishedOn: r.published_on,
   publishedPrecision: r.published_precision || 'day',
-  score: Number(r.score),
+  score: numOrNull(r.score),
+  gapStatus: r.gap_status ?? null,
+  gapReason: r.gap_reason ?? null,
+  gapWorst: numOrNull(r.gap_worst),
+  gapAxis: r.gap_axis ?? null,
+  gapMedian: numOrNull(r.gap_median),
+  claimsHold: r.claims_hold ?? null,
+  claimsOf: r.claims_of ?? null,
   engine: r.engine,
   sourceUrl: r.source_url || null,
   origin: r.origin || 'reader',
@@ -124,14 +189,16 @@ export function withFileCounts(entries, map) {
   return entries.map((e) => {
     if (e.unsupported != null && e.overconfident != null && e.overreach != null) return e
     const c = map.get(e.id)
-    if (!c || c.engine !== e.engine || Math.round(c.score * 10) !== Math.round(e.score * 10) || c.claims !== e.claims || c.flagged !== e.flagged) return e
+    if (!c || e.score == null || c.engine !== e.engine || Math.round(c.score * 10) !== Math.round(e.score * 10) || c.claims !== e.claims || c.flagged !== e.flagged) return e
     const next = { ...e, unsupported: c.unsupported, overconfident: c.overconfident, overreach: c.overreach }
     return countsHold(next) ? next : e
   })
 }
 
-// The row an entry becomes: its details, score, build and fingerprint, and,
-// for a table that has the columns, its claim and flag counts.
+// The row an entry becomes: its details, its gap and claims that hold, its
+// build and fingerprint, and, for a table that has the columns, its statement
+// and flag counts. No score: an entry read with the gap leaves it empty
+// (docs/the-list.sql version 4).
 export function rowOf(entry, { counts = false } = {}) {
   const row = {
     company: entry.company,
@@ -139,7 +206,13 @@ export function rowOf(entry, { counts = false } = {}) {
     report_type: entry.reportType,
     report_name: entry.reportName,
     published_on: entry.publishedOn,
-    score: entry.score,
+    gap_status: entry.gapStatus,
+    gap_reason: entry.gapReason,
+    gap_worst: entry.gapWorst,
+    gap_axis: entry.gapAxis,
+    gap_median: entry.gapMedian,
+    claims_hold: entry.claimsHold,
+    claims_of: entry.claimsOf,
     engine: entry.engine,
     doc_hash: entry.docHash,
   }

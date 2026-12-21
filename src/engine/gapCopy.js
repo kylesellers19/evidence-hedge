@@ -1,6 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Reader copy for the gap (gap-score Part E): the brief's headline, its top
-// box, the gap section and the Method page all build their words here.
+// box, the gap section, the Method page and The List all build their words
+// here.
 // PROVISIONAL — not ratified (templates).
 //
 // The gap is the distance between what a claim asserts and the strongest thing
@@ -126,7 +127,9 @@ export function medianClause(gap) {
   const m = gap.median
   if (m === 0) return 'the median key claim stays within its evidence'
   if (m === gap.worst.gap) return 'the median key claim goes as far'
-  return `the median key claim goes ${stepsWords(m)} past`
+  // A median can fall on a quarter step (the middle of an even count of half
+  // steps): it is said as lying between the two half steps, never rounded.
+  return `the median key claim goes ${medianWords(m)}`
 }
 
 /** The headline with the median joined to it: one sentence. */
@@ -136,15 +139,70 @@ export function gapHeadlineWithMedian(gap, opts = {}) {
   return h && c ? `${h.replace(/\.$/, '')}; ${c}.` : h
 }
 
+// Why a gap can't be measured, as gap.js writes it (result.gap.why), by the
+// code The List stores (docs/the-list.sql version 4, gap_reason). check:gap
+// holds these to gap.js's own strings, and every why the engine gives over the
+// corpus and the fixtures to a code.
+export const GAP_REASONS = {
+  experience: 'it speaks from experience, so no claim in it owes a source',
+  'few-claims': 'it has fewer than three claims, so no argument to read',
+  'design-unread': 'it reports work of its own and does not say how the work was done clearly enough to read its design',
+  'no-key-claim': 'no key claim could be scored',
+  'study-unread': 'a key claim rests on its own study, whose design could not be read',
+}
+
+// The same reasons, short enough for a cell on The List.
+export const GAP_REASONS_SHORT = {
+  experience: 'Speaks from experience',
+  'few-claims': 'Fewer than three claims',
+  'design-unread': 'Doesn’t say how its own work was done',
+  'no-key-claim': 'No key claim could be scored',
+  'study-unread': 'A key claim’s study can’t be read',
+}
+
+/** The code for a gap's why ("few-claims"), or null when it is not one of GAP_REASONS. */
+export function gapReasonCode(why) {
+  const w = String(why ?? '').trim().replace(/\.$/, '')
+  const plain = w.charAt(0).toLowerCase() + w.slice(1)
+  return Object.keys(GAP_REASONS).find((code) => GAP_REASONS[code] === plain) || null
+}
+
+/**
+ * The gap in a few words, as the brief's box and The List both show it:
+ * "Within its evidence", "Two steps past", "Not measured". status is the
+ * gap's ('scored', or anything else for a gap that can't be read); worst is
+ * the furthest key claim (result.gap.worst) or its distance in steps.
+ */
+export function gapLabel({ status, worst } = {}) {
+  if (status !== 'scored') return 'Not measured'
+  const w = typeof worst === 'number' ? worst : worst?.gap
+  if (w == null) return null
+  return w === 0 ? 'Within its evidence' : `${cap(stepsWords(w))} past`
+}
+
+/**
+ * A median distance, which can fall between half steps when it is the middle
+ * of an even count: "one step past", "between half a step and one step past",
+ * "less than half a step past";
+ * 0 is within its evidence.
+ */
+export function medianWords(m) {
+  if (m == null) return null
+  if (m === 0) return 'within its evidence'
+  if (Number.isInteger(m * 2)) return `${stepsWords(m)} past`
+  const lo = Math.floor(m * 2) / 2
+  const hi = Math.ceil(m * 2) / 2
+  return lo === 0 ? `less than ${stepsWords(hi)} past` : `between ${stepsWords(lo)} and ${stepsWords(hi)} past`
+}
+
 /** The top box: the worst gap as the score, the share as a description. The median is on the headline's line. */
 export function gapBox(gap, whole) {
   if (!gap) return null
   // The share of claims that hold, retired as a verdict, kept as a description.
   const share = whole && whole.of > 0 ? `${whole.held} of ${whole.of} ${whole.of === 1 ? 'claim stays' : 'claims stay'} within what their evidence shows.` : ''
-  if (gap.status !== 'scored') return { score: 'Not measured', summary: `${cap(gap.why)}.${share ? ` ${share}` : ''}`, worst: null }
+  if (gap.status !== 'scored') return { score: gapLabel(gap), summary: `${cap(gap.why)}.${share ? ` ${share}` : ''}`, worst: null }
   const w = gap.worst
-  const score = w.gap === 0 ? 'Within its evidence' : `${cap(stepsWords(w.gap))} past`
-  return { score, summary: share || null, worst: w.gap > 0 ? w : null }
+  return { score: gapLabel(gap), summary: share || null, worst: w.gap > 0 ? w : null }
 }
 
 /** One key claim's line in the gap section. */

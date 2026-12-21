@@ -2,7 +2,7 @@ import React from 'react'
 import { Link, useLocation } from 'react-router-dom'
 
 const VIEWS = [
-  { to: '/list', name: 'Reports', note: 'Every report and its score' },
+  { to: '/list', name: 'Reports', note: 'Every report and its gap' },
   { to: '/list/compare', name: 'Compare firms', note: 'One firm’s reports beside others’' },
 ]
 

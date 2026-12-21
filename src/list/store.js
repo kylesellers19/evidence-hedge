@@ -7,11 +7,12 @@
 // Configured at build time by VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
 // (repository variables in CI, .env.local in development).
 //
-// Not configured: The List is read from public/the-list.json, edited by hand,
-// and the add form on the evidence brief is not shown.
+// Not configured: The List is read from public/the-list.json, edited by hand
+// (entries as fromRow gives them: camelCase, gapStatus and gapWorst for the
+// gap), and the add form on the evidence brief is not shown.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { NO_FILTERS, matches, restFilter, median } from './filter.js'
+import { NO_FILTERS, matches, restFilter, firmGap } from './filter.js'
 import { rowOf, fromRow, countsFileMap, withFileCounts } from './entry.js'
 
 // The three flag counts (docs/the-list.sql version 3): how many of an entry's
@@ -22,12 +23,18 @@ const FLAG_COLUMNS = 'unsupported,overconfident,overreach'
 const URL_BASE = (import.meta.env.VITE_SUPABASE_URL || '').replace(/\/+$/, '')
 const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || ''
 const TABLE = `${URL_BASE}/rest/v1/list_entries`
-const COLUMNS = 'id,created_at,company,industry,report_type,report_name,published_on,published_precision,score,engine,source_url,origin,claims,flagged'
-// The table before docs/the-list.sql's version 2 block has run.
-const COLUMNS_V1 = 'id,created_at,company,industry,report_type,report_name,published_on,score,engine'
+// The gap and the claims that hold (docs/the-list.sql version 4). The List no
+// longer shows the 0–10 score, so a page doesn't ask for it.
+const GAP_COLUMNS = 'gap_status,gap_reason,gap_worst,gap_axis,gap_median,claims_hold,claims_of'
+const COLUMNS = `id,created_at,company,industry,report_type,report_name,published_on,published_precision,engine,source_url,origin,claims,flagged,${GAP_COLUMNS}`
+// The table before docs/the-list.sql's version 4 block has run: no entry has
+// a gap yet.
+const COLUMNS_V2 = COLUMNS.replace(`,${GAP_COLUMNS}`, '')
+// The table before its version 2 block has run.
+const COLUMNS_V1 = 'id,created_at,company,industry,report_type,report_name,published_on,engine'
 export const PAGE_SIZE = 50
 // The List's sort keys, as the table's columns.
-const COLUMN_OF = { company: 'company', industry: 'industry', reportType: 'report_type', reportName: 'report_name', publishedOn: 'published_on', score: 'score' }
+const COLUMN_OF = { company: 'company', industry: 'industry', reportType: 'report_type', reportName: 'report_name', publishedOn: 'published_on', gapWorst: 'gap_worst' }
 
 export const LIST_IS_LIVE = Boolean(URL_BASE && KEY)
 
@@ -78,13 +85,18 @@ export async function loadPage({ sorts = [], filters = NO_FILTERS, offset = 0, l
     const sorted = sortEntries(all, sorts)
     return { rows: sorted.slice(offset, offset + limit), total: sorted.length }
   }
-  const order = [...sorts.filter((s) => COLUMN_OF[s.key]).map((s) => `${COLUMN_OF[s.key]}.${s.dir}.nullslast`), 'created_at.desc', 'id.desc'].join(',')
-  const ask = (cols, f) => fetch(`${TABLE}?select=${cols}&order=${order}${f}`, {
+  // Entries with no gap sort last either way (nullslast), as they do on the
+  // static List (sort.js).
+  const orderBy = (gap) => [...sorts.filter((s) => COLUMN_OF[s.key] && (gap || s.key !== 'gapWorst')).map((s) => `${COLUMN_OF[s.key]}.${s.dir}.nullslast`), 'created_at.desc', 'id.desc'].join(',')
+  const ask = (cols, f, gap = true) => fetch(`${TABLE}?select=${cols}&order=${orderBy(gap)}${f}`, {
     headers: { ...headers(), Prefer: 'count=exact', 'Range-Unit': 'items', Range: `${offset}-${offset + limit - 1}` },
   })
   let res = await ask(COLUMNS, restFilter(filters))
+  // Until the version 4 columns exist, no entry has a gap: a gap band keeps
+  // none, and a sort by the gap leaves the order as it is.
+  if (res.status === 400) res = filters.gap ? null : await ask(COLUMNS_V2, restFilter(filters), false)
   // Until the version 2 columns exist, every entry is a reader's.
-  if (res.status === 400) res = filters.show === 'audit' ? null : await ask(COLUMNS_V1, restFilter(filters, { origin: false }))
+  if (res?.status === 400) res = filters.show === 'audit' ? null : await ask(COLUMNS_V1, restFilter(filters, { origin: false }), false)
   if (!res) return { rows: [], total: 0 }
   if (!res.ok && res.status !== 206) throw new Error(`list_entries: ${res.status}`)
   const total = Number((res.headers.get('content-range') || '').split('/')[1])
@@ -92,17 +104,18 @@ export async function loadPage({ sorts = [], filters = NO_FILTERS, offset = 0, l
   return { rows, total: Number.isFinite(total) ? total : offset + rows.length }
 }
 
-// Every report from one firm, as a count and the median score, whatever the
-// filters. Resolves { count, median }.
+// Every report from one firm, whatever the filters: how many, the median gap
+// of those measured, how many weren't measured and how many are from before
+// the gap (filter.js firmGap). Resolves { count, measured, median,
+// notMeasured, earlier }.
 export async function loadFirm(company) {
-  if (!LIST_IS_LIVE) {
-    const scores = (await loadList()).filter((r) => r.company === company).map((r) => Number(r.score))
-    return { count: scores.length, median: median(scores) }
-  }
-  const res = await fetch(`${TABLE}?select=score&company=eq.${encodeURIComponent(company)}&limit=5000`, { headers: headers() })
+  if (!LIST_IS_LIVE) return firmGap((await loadList()).filter((r) => r.company === company))
+  const ask = (cols) => fetch(`${TABLE}?select=${cols}&company=eq.${encodeURIComponent(company)}&limit=5000`, { headers: headers() })
+  let res = await ask('gap_status,gap_worst')
+  // Until the version 4 columns exist, every entry is from before the gap.
+  if (res.status === 400) res = await ask('id')
   if (!res.ok) throw new Error(`list_entries: ${res.status}`)
-  const scores = (await res.json()).map((r) => Number(r.score))
-  return { count: scores.length, median: median(scores) }
+  return firmGap((await res.json()).map(fromRow))
 }
 
 // Every entry the compare tool can weigh, with the columns it needs, paged as

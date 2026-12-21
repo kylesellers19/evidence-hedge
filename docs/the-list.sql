@@ -116,65 +116,77 @@ create policy "Anyone can add to The List"
     and ((unsupported is null and overconfident is null and overreach is null)
       or (unsupported is not null and overconfident is not null and overreach is not null)));
 
--- ── Version 4 (Dec. 2026): the argument, replacing the score ─────────────────
--- WRITTEN, NOT RUN. Written Dec. 19, 2026 for the claim-unit change set's
--- Part G, which re-reads every entry and restamps it; run it then, with the
--- restamp, and not before. Safe to run again.
+-- ── Version 4 (Dec. 2026): the gap, replacing the score ──────────────────────
+-- WRITTEN, NOT RUN. Rewritten Dec. 21, 2026 for Part G. The version written on
+-- Dec. 19 for the argument was never run; the brief leads with the gap
+-- instead (Kyle's decision, Dec. 21; docs/gap-score/SESSION_LOG.md, F3). Run
+-- it with Part G's restamp (checks/data/list/, scripts/list-load.mjs --gap),
+-- after version 3. Safe to run again.
 --
--- The brief no longer shows a 0–10 score (claim-unit Part F). It reads a
--- document's argument, its three to twelve key claims, two ways: how many of
--- them hold (key_claims_hold of key_claims), and, after GRADE, how far its
--- weakest key claim falls short (argument_level, argument_steps). The other
--- claims are the background, shown as context. score stays as a legacy column:
--- the entries already on The List keep theirs until the restamp, and an entry
--- added after it may leave it empty. argument_version names the salience
--- config and argument version that read the entry (src/engine/claims/), since
--- key claims are only comparable within one. A document with fewer than three
--- claims has no argument: all five argument columns stay empty.
+-- The brief leads with the gap: how far a document's furthest key claim goes
+-- past what its evidence could show, in steps (0 is within its evidence), on
+-- the claim scale (up to 4) or the advice scale (up to 2), with the median key
+-- claim beside it. Some documents can't be measured, and the brief says why;
+-- The List shows the same words (src/engine/gapCopy.js). Under the gap the
+-- brief counts the claims that stay within their evidence.
+--   gap_status    scored | not-measured
+--   gap_reason    when not measured: experience | few-claims | design-unread
+--                 | no-key-claim | study-unread
+--   gap_worst     the furthest key claim's steps past its evidence, 0 to 4
+--   gap_axis      claim | advice: the scale gap_worst is on
+--   gap_median    the median key claim's steps (quarter steps occur: the
+--                 middle of an even count of half steps)
+--   claims_hold   claims that stay within what their evidence shows, of
+--   claims_of     all the claims the brief counts
+-- score stays as a legacy column. The restamp empties it on the audit's
+-- entries, and an entry added from the gap build leaves it empty. An entry
+-- added before that keeps its score and has no gap.
 
 alter table public.list_entries alter column score drop not null;
 comment on column public.list_entries.score is
-  'Legacy 0–10 score, retired from the brief by claim-unit Part F (Dec. 2026); kept for entries read before the restamp.';
+  'Legacy 0–10 score, before Dec. 2026. Empty on entries read with the gap.';
 
-alter table public.list_entries add column if not exists key_claims integer
-  check (key_claims is null or key_claims between 3 and 12);
-alter table public.list_entries add column if not exists key_claims_hold integer
-  check (key_claims_hold is null or key_claims_hold >= 0);
-alter table public.list_entries add column if not exists argument_level text
-  check (argument_level is null or argument_level in ('holds', 'one-step', 'two-or-more'));
-alter table public.list_entries add column if not exists argument_steps integer
-  check (argument_steps is null or argument_steps >= 0);
-alter table public.list_entries add column if not exists argument_version text
-  check (argument_version is null or argument_version ~ '^[0-9a-f]{12}/[0-9]+$');
-alter table public.list_entries add column if not exists background_claims integer
-  check (background_claims is null or background_claims >= 0);
-alter table public.list_entries add column if not exists background_not_hold integer
-  check (background_not_hold is null or background_not_hold >= 0);
+alter table public.list_entries add column if not exists gap_status text
+  check (gap_status is null or gap_status in ('scored', 'not-measured'));
+alter table public.list_entries add column if not exists gap_reason text
+  check (gap_reason is null or gap_reason in ('experience', 'few-claims', 'design-unread', 'no-key-claim', 'study-unread'));
+alter table public.list_entries add column if not exists gap_worst numeric(3,2)
+  check (gap_worst is null or gap_worst between 0 and 4);
+alter table public.list_entries add column if not exists gap_axis text
+  check (gap_axis is null or gap_axis in ('claim', 'advice'));
+alter table public.list_entries add column if not exists gap_median numeric(3,2)
+  check (gap_median is null or gap_median between 0 and 4);
+alter table public.list_entries add column if not exists claims_hold integer
+  check (claims_hold is null or claims_hold >= 0);
+alter table public.list_entries add column if not exists claims_of integer
+  check (claims_of is null or claims_of >= 0);
 
--- All of the argument or none of it, and its parts consistent: the weakest key
--- claim holds exactly when every key claim does.
-alter table public.list_entries drop constraint if exists list_entries_argument;
-alter table public.list_entries add constraint list_entries_argument check (
-  (key_claims is null and key_claims_hold is null and argument_level is null and argument_steps is null and argument_version is null
-    and background_claims is null and background_not_hold is null)
-  or (key_claims is not null and key_claims_hold is not null and argument_level is not null and argument_steps is not null and argument_version is not null
-    and background_claims is not null and background_not_hold is not null
-    and key_claims_hold <= key_claims
-    and background_not_hold <= background_claims
-    and (argument_level = 'holds') = (key_claims_hold = key_claims)
-    and (argument_level = 'holds') = (argument_steps = 0)
-    and (argument_level <> 'one-step' or argument_steps = 1)
-    and (argument_level <> 'two-or-more' or argument_steps >= 2)));
+-- A scored entry has its distance and scale and no reason; an entry not
+-- measured has its reason and no distance; an entry from before has neither.
+alter table public.list_entries drop constraint if exists list_entries_gap;
+alter table public.list_entries add constraint list_entries_gap check (
+  (gap_status is null and gap_reason is null and gap_worst is null and gap_axis is null and gap_median is null)
+  or (gap_status = 'scored' and gap_reason is null and gap_worst is not null and gap_axis is not null
+    and (gap_axis = 'claim' or gap_worst <= 2))
+  or (gap_status = 'not-measured' and gap_reason is not null and gap_worst is null and gap_axis is null and gap_median is null));
+alter table public.list_entries drop constraint if exists list_entries_claims_hold;
+alter table public.list_entries add constraint list_entries_claims_hold check (
+  (claims_hold is null and claims_of is null)
+  or (claims_hold is not null and claims_of is not null and claims_hold <= claims_of));
+-- Every entry carries one reading: the legacy score or the gap.
+alter table public.list_entries drop constraint if exists list_entries_score_or_gap;
+alter table public.list_entries add constraint list_entries_score_or_gap check (
+  score is not null or gap_status is not null);
 
--- An entry carries a score or an argument (or both, until the restamp).
-alter table public.list_entries drop constraint if exists list_entries_score_or_argument;
-alter table public.list_entries add constraint list_entries_score_or_argument check (
-  score is not null or key_claims is not null or claims < 3);
+create index if not exists list_entries_gap_worst on public.list_entries (gap_worst);
 
+-- Readers may add an entry with the gap, or with a score from a page loaded
+-- before the gap build, while the two are both in browsers.
 drop policy if exists "Anyone can add to The List" on public.list_entries;
 create policy "Anyone can add to The List"
   on public.list_entries for insert
   to anon, authenticated
   with check (origin = 'reader' and published_precision = 'day' and published_on is not null
     and ((unsupported is null and overconfident is null and overreach is null)
-      or (unsupported is not null and overconfident is not null and overreach is not null)));
+      or (unsupported is not null and overconfident is not null and overreach is not null))
+    and (score is not null or gap_status is not null));

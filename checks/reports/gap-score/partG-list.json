@@ -1,0 +1,77 @@
+{
+  "_comment": "Part G: The List on the gap. Written by scripts/list-load.mjs --gap; counts only, no document, title or firm. The SQL it gates is in the gitignored checks/data/list/ and is run by hand in Supabase.",
+  "ledger": "partg-953daf1",
+  "ranEngine": "953daf1",
+  "build": "953daf1",
+  "against": "gs-F1c",
+  "enginePaths": [
+    "src/engine",
+    "src/ingest",
+    "src/rubrics",
+    "src/components/results/briefTop.js",
+    "checks/lib",
+    "package-lock.json"
+  ],
+  "read": 1854,
+  "skipped": {
+    "notAec": 19,
+    "unscored": 24,
+    "noUrl": 0,
+    "duplicateText": 3
+  },
+  "statements": {
+    "documents": 1854,
+    "identical": 1854,
+    "judgmentsMoved": 0,
+    "flagsMoved": 0,
+    "notInReference": 0,
+    "other": {}
+  },
+  "gaps": {
+    "documents": 1854,
+    "same": 1854,
+    "differ": 0,
+    "notInReference": 0
+  },
+  "reasons": {
+    "same": 791,
+    "differ": 0
+  },
+  "clean": true,
+  "membership": {
+    "listedReports": 1812,
+    "listedEntries": 1809,
+    "duplicateText": 3,
+    "unreadNow": 0,
+    "notListed": 45,
+    "notListedGap": {
+      "scored": 17,
+      "design-unread": 5,
+      "few-claims": 23
+    },
+    "added": 0
+  },
+  "gapStatus": {
+    "scored": 1046,
+    "not-measured": 763
+  },
+  "gapReason": {
+    "scored": 1046,
+    "design-unread": 763
+  },
+  "gapWorst": {
+    "advice:1": 48,
+    "not-measured": 763,
+    "claim:0": 177,
+    "claim:4": 227,
+    "claim:1": 210,
+    "claim:3": 131,
+    "claim:2": 162,
+    "claim:0.5": 6,
+    "claim:1.5": 16,
+    "claim:2.5": 22,
+    "advice:1.5": 2,
+    "advice:2": 42,
+    "advice:0": 3
+  }
+}

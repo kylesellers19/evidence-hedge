@@ -345,7 +345,7 @@ async function writeGap() {
   const tallyBy = (f) => (ADD_NEW ? rows : listed).reduce((m, x) => { const k = f(x); m[k] = (m[k] || 0) + 1; return m }, {})
   const report = {
     _comment: 'Part G: The List on the gap. Written by scripts/list-load.mjs --gap; counts only, no document, title or firm. The SQL it gates is in the gitignored checks/data/list/ and is run by hand in Supabase.',
-    ledger: TAG, ranAt: engines[0], build, against: AGAINST, enginePaths: ENGINE_PATHS,
+    ledger: TAG, ranEngine: ran, build, against: AGAINST, enginePaths: ENGINE_PATHS,
     read: rows.length, skipped,
     statements, gaps, reasons, clean,
     membership: {

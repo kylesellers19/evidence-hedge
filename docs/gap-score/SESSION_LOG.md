@@ -836,3 +836,87 @@ Asked whether to keep the brief leading with the gap as built, after F2 withdrew
 - Documents whose design can't be read (42.7% of firm documents) get no gap reading. That is a known cost of this choice, stated to Kyle before he decided.
 - What it decides for Part G (R4): The List should show the same measure the brief leads with, so its column becomes the gap, not the 0–10 number. How a List row shows a document the gap can't read is still open. It is decided when Part G is built, before any restamp. Each live step (the restamp, the v4 SQL, the merge, the push) still waits for Kyle's go.
 - Not changed: none of the constants is ratified, and the withheld figures stay withheld (R2).
+
+## G. Dec. 21, 2026: Part G prepared, nothing live
+
+Kyle asked: "Prepare Part G". Everything below is on the branch and in the gitignored `checks/data/`. Nothing is pushed, merged or run in Supabase. The steps that make it live, in order, are in `docs/gap-score/PART_G.md`, and each waits for Kyle's go.
+
+### G1. How The List shows a report the gap can't read
+
+F3 left this open. Decided here, toward the reading that claims less: The List says what the brief says, in the brief's own words (`gapLabel`, `GAP_REASONS_SHORT` in `src/engine/gapCopy.js`, shared by the box and the cell).
+- **A scored report:** "Within its evidence" or "Two steps past", and the scale (claim or advice).
+- **A report not measured:** "Not measured" and the reason in a few words, e.g. "Doesn't say how its own work was done". It is never given a number, and it sorts after every measured report in both directions. A filter shows only these.
+- **A reader's entry added before the gap:** "Earlier build". Its 0–10 number stays in the table and is not shown.
+- **A firm's line:** the median worst gap of its measured reports, and how many were not measured.
+
+### G2. Who is on The List: held as it is
+
+Part G restamps; it does not reload. The update changes only the reading of the 1,809 audit entries already listed: the gap, the claim counts, the build, and the legacy score emptied. It adds no entry, removes none, and moves no name, date or link.
+
+The run reads 45 AEC reports The List doesn't hold. The legacy score left them off because each has fewer claims than it needed. Of the 45, 17 get a gap reading; 5 are not measured because they don't say how their work was done, and 23 because they have fewer than three claims. `scripts/list-load.mjs --gap --add-new` adds them. Whether to add them is Kyle's call.
+
+### G3. The ledger run
+
+**Writer.** `scripts/audit-corpus.mjs` is extended, the details writer only (Part G: "Extend the details writer only. Never the engine."). Every new field is read from the result the site computes:
+- **Row:** the gap (status, reason, worst, scale, median, design), the brief's claim counts, the run date, and each judged statement as `sentence-baseline.mjs` writes it.
+- **Details (Option B):** for each picked statement, its severity, its claim's gap and ceiling, and its offset and end in the text as read. A statement is found the way `locateSentences` finds it, with whitespace runs as one space. With `--pages` it also gets its PDF page. Page texts are cached beside the text cache and used only when they rebuild the cached text exactly. The key claims are added too.
+- **Smoke test:** on Fixture A, Fixture C and one Arup report, all 890 picked statements were found, and each span reads back as its statement.
+
+**Runs.**
+- `partg-7850bfb`: the dry run.
+- `partg-953daf1`: the run at the build to be deployed. `953daf1` is the commit whose engine files the deploy must match.
+- Both cover 1,900 documents, the same as the List's ledgers plus gold. Every AEC upload is read: 1,857 ok, 21 empty, 3 not in English. The 14 missing are gold-corpus documents.
+- `partg-953daf1` matches the dry run on every statement, gap and engine signature, across all 1,900 documents. Eleven brief headlines differ: the quarter-step medians, worded at G5.
+
+**Reconciliation**, on statements, not scores (`checks/reports/gap-score/partG-list.json`):
+- All 1,854 AEC reports the List can take have every statement judged as in run gs-F1c: the same statements, tier, rung, flag and overreach.
+- Every gap (status, worst, scale, median) is gs-F1c's.
+- Each of the 791 reasons a gap was not measured maps to the brief's wording.
+
+**On The List after the restamp:** 1,046 entries have a gap; 763 are not measured, all because the report doesn't say how its own work was done.
+
+**Matched to the live List.** The restamp's 1,809 text hashes are exactly the 1,809 in the files that loaded and counted the live entries (`list-counts.sql`, `list-restamp-to-90fa8b3.sql`). Text extraction hasn't changed since `90fa8b3`.
+
+### G4. The update, written and not run
+
+**Version 4 of `docs/the-list.sql`, rewritten.**
+- The version written on Dec. 19 for the argument (key claims held, a GRADE-style level) was never run. It is replaced, since the brief leads with the gap (F3).
+- New columns: `gap_status`, `gap_reason`, `gap_worst`, `gap_axis`, `gap_median`, `claims_hold`, `claims_of`.
+- New constraints: `list_entries_gap`, `list_entries_claims_hold` and `list_entries_score_or_gap`.
+- The insert policy now takes an entry with a gap or a score, so a page loaded before the deploy can still add.
+- Medians fall on quarter steps (0.25 to 2.25 occur), so both distances are `numeric(3,2)`.
+
+**`scripts/list-load.mjs --gap --build <sha> --against gs-F1c`** writes `checks/data/list/list-gap-<sha>.sql`, a single transaction. It writes nothing unless:
+- the build's engine files (`ENGINE_PATHS`: `src/engine`, `src/ingest`, `src/rubrics`, `briefTop.js`, `checks/lib`, `package-lock.json`) are the run's;
+- every statement and gap reconciles;
+- every listed report is read.
+
+The SQL itself rolls back if any audit entry is left without its gap.
+
+### G5. The copy
+
+What still spoke of a score as the reading now speaks of the gap:
+- The List's view label and the branch page's posture line;
+- the footer's fine print and `/legal`;
+- the add form, and Method's "Your document";
+- Method's header, eighth step, "numbers on a brief" and limits heading.
+
+**Data statements.** Legal, Method and the form list exactly what `rowOf` sends:
+- the details confirmed;
+- the gap with its scale and median, or why it wasn't measured;
+- the claims within their evidence;
+- the statement and flag counts;
+- the build and the text's fingerprint.
+
+The text is never sent.
+
+**Method's limits** publish claim-unit decision 31's restatement limit in plain words: about seven in ten of a looser reading's restatements are joined, fewer in marketing and opinion.
+
+**A wording fix on the brief.** A median that falls on a quarter step was rounded down to a half step: 0.75 read "half a step past", 1.25 "one and a half steps". It now reads "between half a step and one step past", and 0.25 reads "less than half a step past". This affects 11 of 1,070 scored briefs. It keeps C12's wording ("the median key claim"), and no brief target moved.
+
+**Compare firms** stays down ("being rebuilt"), as on this branch since claim-unit.
+
+### G6. Open for Kyle
+
+1. **Go-live** (`PART_G.md`): run versions 3 and 4 in Supabase, merge `gap-score` into `main` and push, then write and run the restamp for the pushed build.
+2. **The 45 reports** the legacy score left off (G2): add them or not.

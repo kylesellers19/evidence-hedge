@@ -10,6 +10,12 @@ import '../../styles/site.css'
 // page it sits in the flow above a hairline.
 export const CONTACT_EMAIL = 'kyle@evidencehedge.org'
 
+// The company behind Evidence Hedge and its mailing address. They appear in
+// one small line at the foot of every page and on the legal and privacy pages,
+// and nowhere more prominent (Kyle, Dec. 17, 2026).
+export const COMPANY_LEGAL_NAME = 'TKSC, LLC'
+export const COMPANY_ADDRESS_LINE = '950 Fulton St #381081, Brooklyn, NY 11238'
+
 export const NAV = [
   { to: '/list', label: 'The List' },
   { to: '/record', label: 'The Record' },
@@ -20,6 +26,9 @@ export const NAV = [
 
 // The legal page is reached from the footer alone, not the masthead.
 export const LEGAL = { to: '/legal', label: 'Terms and privacy' }
+// The privacy policy by itself: the same list as the legal page's privacy
+// section (src/pages/PrivacyPage.jsx), at the address people look for it.
+export const PRIVACY = { to: '/privacy', label: 'Privacy policy' }
 // The copyright line, in the footer's fine print and on the legal page.
 export const COPYRIGHT = `© ${new Date().getFullYear()} Evidence Hedge`
 
@@ -70,6 +79,7 @@ export default function SiteLayout() {
             <Link className="eh-brand" to="/">Evidence Hedge</Link>
             {NAV.map((item) => <Link key={item.to} to={item.to}>{item.label}</Link>)}
             <Link to={LEGAL.to}>{LEGAL.label}</Link>
+            <Link to={PRIVACY.to}>{PRIVACY.label}</Link>
           </nav>
           <p className="eh-foot-contact">
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
@@ -89,6 +99,11 @@ export default function SiteLayout() {
             listing a report implies no affiliation or endorsement. The site is offered as it is,
             without warranty.
             See <Link to={LEGAL.to}>{LEGAL.label.toLowerCase()}</Link>.
+          </p>
+          {/* The company line: the smallest type on the page, and left off a
+              printed one. */}
+          <p className="eh-co">
+            Evidence Hedge is a product of {COMPANY_LEGAL_NAME}, {COMPANY_ADDRESS_LINE}.
           </p>
         </div>
       </footer>

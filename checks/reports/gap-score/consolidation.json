@@ -1,11 +1,11 @@
 {
- "_comment": "Consolidation Parts B, C, D and F, and gate 3 (scripts/consolidation-read.mjs). Counts only, no text, no document ids.",
- "tag": "gs-F1",
+ "_comment": "Consolidation Parts B, C, D and F, gate 3, and F2 (the citation-habit test) (scripts/consolidation-read.mjs). Counts only, no text, no document ids.",
+ "tag": "gs-F1c",
  "shipped": "ed-lead",
  "before": "gs-A",
  "seed": 20261220,
  "bootstrap": 2000,
- "engine": "75cb864-fixA",
+ "engine": "0d04b7d",
  "constants": {
   "BOUND_WIDTH_UNREPORTABLE": 0.2,
   "NULL_MARGIN": 0.05,
@@ -259,7 +259,7 @@
      }
     },
     "engine": {
-     "75cb864-fixA": {
+     "0d04b7d": {
       "scored": 1063,
       "unscoreable": 791,
       "short": 23,
@@ -450,7 +450,7 @@
      }
     },
     "engine": {
-     "75cb864-fixA": {
+     "0d04b7d": {
       "scored": 127,
       "unscoreable": 23,
       "short": 0,
@@ -2598,6 +2598,304 @@
      "cause | none": 0.149,
      "cause | cross_sectional_survey": 0.028
     }
+   }
+  }
+ },
+ "citationHabit": {
+  "note": "F2: rule, readings and predictions committed before this ran (a4421a4); the primary decides R1, the second readings decide nothing",
+  "constants": {
+   "CITE_CALIPER": 0.02,
+   "CITE_CALIPER_INFO": [
+    0.01,
+    0.05
+   ],
+   "MIN_PAIRS": 30,
+   "NULL_MARGIN": 0.05,
+   "LENGTH_ALONE_BAR": 0.7
+  },
+  "primary": {
+   "documents": {
+    "peer": 150,
+    "aec": 1831
+   },
+   "rate": {
+    "peer": {
+     "n": 150,
+     "median": 0.223,
+     "p25": 0.171,
+     "p75": 0.282,
+     "zero": 1
+    },
+    "aec": {
+     "n": 1831,
+     "median": 0.046,
+     "p25": 0.018,
+     "p75": 0.106,
+     "zero": 243
+    }
+   },
+   "share": {
+    "auc": 0.9097,
+    "interval": [
+     0.8888,
+     0.9291
+    ]
+   },
+   "alone": {
+    "papersCiteMore": 0.9046,
+    "best": 0.9046,
+    "interval": [
+     0.885,
+     0.9223
+    ]
+   },
+   "matched": {
+    "pairs": 144,
+    "ofPapers": 150,
+    "auc": 0.7423,
+    "interval": [
+     0.6972,
+     0.7866
+    ],
+    "rateAfter": 0.5024,
+    "matchedRate": {
+     "peer": {
+      "n": 144,
+      "median": 0.218,
+      "p25": 0.169,
+      "p75": 0.277,
+      "zero": 1
+     },
+     "aec": {
+      "n": 144,
+      "median": 0.218,
+      "p25": 0.169,
+      "p75": 0.274,
+      "zero": 1
+     }
+    },
+    "matchedShare": {
+     "peer": 0.45,
+     "aec": 0.344
+    }
+   },
+   "atOtherCalipers": {
+    "0.01": {
+     "pairs": 138,
+     "auc": 0.7454,
+     "interval": [
+      0.6962,
+      0.7915
+     ]
+    },
+    "0.05": {
+     "pairs": 146,
+     "auc": 0.7423,
+     "interval": [
+      0.6981,
+      0.7871
+     ]
+    }
+   },
+   "rule": {
+    "enoughPairs": true,
+    "separatesMatched": true,
+    "aloneOutsideMargin": false,
+    "verdict": "R1 withdrawn"
+   },
+   "withinGroupSpearman": {
+    "peer": 0.343,
+    "aec": 0.586
+   }
+  },
+  "anySource": {
+   "documents": {
+    "peer": 150,
+    "aec": 1831
+   },
+   "rate": {
+    "peer": {
+     "n": 150,
+     "median": 0.369,
+     "p25": 0.259,
+     "p75": 0.525,
+     "zero": 0
+    },
+    "aec": {
+     "n": 1831,
+     "median": 0.098,
+     "p25": 0.05,
+     "p75": 0.196,
+     "zero": 83
+    }
+   },
+   "share": {
+    "auc": 0.9097,
+    "interval": [
+     0.8888,
+     0.9291
+    ]
+   },
+   "alone": {
+    "papersCiteMore": 0.9055,
+    "best": 0.9055,
+    "interval": [
+     0.8869,
+     0.9237
+    ]
+   },
+   "matched": {
+    "pairs": 133,
+    "ofPapers": 150,
+    "auc": 0.598,
+    "interval": [
+     0.5657,
+     0.6351
+    ],
+    "rateAfter": 0.5,
+    "matchedRate": {
+     "peer": {
+      "n": 133,
+      "median": 0.337,
+      "p25": 0.247,
+      "p75": 0.479,
+      "zero": 0
+     },
+     "aec": {
+      "n": 133,
+      "median": 0.337,
+      "p25": 0.245,
+      "p75": 0.486,
+      "zero": 0
+     }
+    },
+    "matchedShare": {
+     "peer": 0.426,
+     "aec": 0.383
+    }
+   },
+   "atOtherCalipers": {
+    "0.01": {
+     "pairs": 128,
+     "auc": 0.5968,
+     "interval": [
+      0.5633,
+      0.6328
+     ]
+    },
+    "0.05": {
+     "pairs": 135,
+     "auc": 0.5984,
+     "interval": [
+      0.5687,
+      0.6335
+     ]
+    }
+   },
+   "rule": {
+    "enoughPairs": true,
+    "separatesMatched": false,
+    "aloneOutsideMargin": false,
+    "verdict": "R1 withdrawn"
+   },
+   "withinGroupSpearman": {
+    "peer": 0.919,
+    "aec": 0.723
+   }
+  },
+  "sameDocuments": {
+   "documents": {
+    "peer": 127,
+    "aec": 1063
+   },
+   "rate": {
+    "peer": {
+     "n": 127,
+     "median": 0.222,
+     "p25": 0.168,
+     "p75": 0.279,
+     "zero": 0
+    },
+    "aec": {
+     "n": 1063,
+     "median": 0.047,
+     "p25": 0.017,
+     "p75": 0.112,
+     "zero": 139
+    }
+   },
+   "share": {
+    "auc": 0.9006,
+    "interval": [
+     0.8772,
+     0.9233
+    ]
+   },
+   "alone": {
+    "papersCiteMore": 0.9007,
+    "best": 0.9007,
+    "interval": [
+     0.8807,
+     0.9204
+    ]
+   },
+   "matched": {
+    "pairs": 114,
+    "ofPapers": 127,
+    "auc": 0.7323,
+    "interval": [
+     0.6799,
+     0.7873
+    ],
+    "rateAfter": 0.5044,
+    "matchedRate": {
+     "peer": {
+      "n": 114,
+      "median": 0.209,
+      "p25": 0.162,
+      "p75": 0.261,
+      "zero": 0
+     },
+     "aec": {
+      "n": 114,
+      "median": 0.208,
+      "p25": 0.161,
+      "p75": 0.251,
+      "zero": 0
+     }
+    },
+    "matchedShare": {
+     "peer": 0.462,
+     "aec": 0.346
+    }
+   },
+   "atOtherCalipers": {
+    "0.01": {
+     "pairs": 107,
+     "auc": 0.7404,
+     "interval": [
+      0.6854,
+      0.7948
+     ]
+    },
+    "0.05": {
+     "pairs": 119,
+     "auc": 0.7241,
+     "interval": [
+      0.6717,
+      0.7789
+     ]
+    }
+   },
+   "rule": {
+    "enoughPairs": true,
+    "separatesMatched": true,
+    "aloneOutsideMargin": false,
+    "verdict": "R1 withdrawn"
+   },
+   "withinGroupSpearman": {
+    "peer": 0.342,
+    "aec": 0.593
    }
   }
  },

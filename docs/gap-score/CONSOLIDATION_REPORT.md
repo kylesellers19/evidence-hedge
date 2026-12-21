@@ -353,3 +353,12 @@ The design reader now passes over sentences carrying a web address, and a design
   - H8: 14.9% [14.9%, 26.5%];
   - H9: 2.8% [1.6%, 2.8%].
 - P2b's outcome and the cell that leads at each reading are unchanged.
+
+## The citation-habit test (F2, Dec. 21, 2026)
+
+This is Part G's computed test, with its rule committed before it ran (`a4421a4`; `SESSION_LOG.md`, F2):
+- How often a document's statements cite outside evidence separates papers from firm reports at **0.905**, against the retired share's **0.910**. They are within NULL_MARGIN of each other.
+- Matched on that rate (144 pairs), the share still reads **0.742** [0.697, 0.787].
+- Matched instead on whether statements carry any source, it reads **0.598**.
+
+The share is more than citation habit, but across the corpus it separates no better than counting citations. By the rule, R1 (lead with the share) is withdrawn. The brief stays as built.

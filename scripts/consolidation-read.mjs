@@ -542,8 +542,93 @@ function partF() {
 
 // ── The run ──────────────────────────────────────────────────────────────────
 const gate3 = beforeFix()
+// ── F2: citation habit (Part G's computed test; SESSION_LOG.md, section F, F2) ─
+// Does the retired share still separate papers from firm reports once the two
+// are matched on how often their statements cite anything? A document's
+// citation rate is its judged statements citing outside evidence over all its
+// judged statements (run rows' `cites`, scripts/sentence-baseline.mjs).
+// Readings: primary, citesExternal on the share's own documents; second, any
+// rung above the floor; second, Part D's same documents. Rule and predictions
+// were committed before this ran (a4421a4). PROVISIONAL — not ratified.
+export const CITE_CALIPER = 0.02 // absolute, on the citation rate
+const CITE_CALIPER_INFO = [0.01, 0.05] // printed for information; nothing chosen from them
+export const MIN_PAIRS = 30
+const LENGTH_ALONE_BAR = 0.7 // what length alone reaches (0.699): F2's rule 2
+function partCitation() {
+  if (!now.aec.some((d) => d.cites)) return null
+  const RATE = {
+    external: (d) => (d.cites && d.judged > 0 ? d.cites.external / d.judged : null),
+    anySource: (d) => (d.cites && d.judged > 0 ? d.cites.anySource / d.judged : null),
+  }
+  const orient = (a) => (a == null ? null : Math.max(a, 1 - a))
+  // Each paper, in a seeded random order, takes the nearest unused firm report
+  // within the caliper (Part D's match, on the rate itself, not its log).
+  function matchAbs(peer, aec, X, caliper) {
+    const rand = rng(SEED)
+    const order = peer.map((d) => [d, rand()]).sort((a, b) => a[1] - b[1]).map((x) => x[0])
+    const pool = aec.map((d) => ({ d, x: X(d) })).filter((e) => fin(e.x)).sort((a, b) => a.x - b.x)
+    const used = new Uint8Array(pool.length)
+    const pairs = []
+    for (const p of order) {
+      const xp = X(p)
+      if (!fin(xp)) continue
+      let lo = 0, hi = pool.length
+      while (lo < hi) { const m = (lo + hi) >> 1; if (pool[m].x < xp) lo = m + 1; else hi = m }
+      let best = -1, bd = Infinity
+      for (let i = lo - 1; i >= 0 && xp - pool[i].x <= caliper; i--) if (!used[i]) { if (xp - pool[i].x < bd) { bd = xp - pool[i].x; best = i } break }
+      for (let i = lo; i < pool.length && pool[i].x - xp <= caliper; i++) if (!used[i]) { if (pool[i].x - xp < bd) { bd = pool[i].x - xp; best = i } break }
+      if (best >= 0) { used[best] = 1; pairs.push([p, pool[best].d]) }
+    }
+    return pairs
+  }
+  const sameDocs = (rows) => rows.filter((d) => Object.values(CANDIDATES).every((f) => fin(f(d, 'point'))))
+  const describeRate = (rows, X) => { const xs = rows.map(X).filter(fin); return { n: xs.length, median: r3(median(xs)), p25: r3(quantile(xs, 0.25)), p75: r3(quantile(xs, 0.75)), zero: xs.filter((x) => x === 0).length } }
+  function reading(rows, X) {
+    const peer = rows.peer.filter((d) => fin(lead(d)) && fin(X(d))), aec = rows.aec.filter((d) => fin(lead(d)) && fin(X(d)))
+    const shareAuc = auc(peer.map(lead), aec.map(lead))
+    const raw = auc(peer.map(X), aec.map(X)) // P(a paper cites more than a firm report)
+    const alone = { papersCiteMore: r4(raw), best: r4(orient(raw)), interval: boot2((p, a) => orient(auc(p.map(X), a.map(X))), peer, aec) }
+    const onPairs = (pairs) => {
+      const a = (ps) => auc(ps.map((x) => lead(x[0])), ps.map((x) => lead(x[1])))
+      return {
+        pairs: pairs.length, ofPapers: peer.length,
+        auc: r4(a(pairs)), interval: pairs.length ? boot1(a, pairs) : [null, null],
+        rateAfter: r4(auc(pairs.map((x) => X(x[0])), pairs.map((x) => X(x[1])))),
+        matchedRate: { peer: describeRate(pairs.map((x) => x[0]), X), aec: describeRate(pairs.map((x) => x[1]), X) },
+        matchedShare: { peer: r3(median(pairs.map((x) => lead(x[0])))), aec: r3(median(pairs.map((x) => lead(x[1])))) },
+      }
+    }
+    const matched = onPairs(matchAbs(peer, aec, X, CITE_CALIPER))
+    const atOther = Object.fromEntries(CITE_CALIPER_INFO.map((c) => { const m = onPairs(matchAbs(peer, aec, X, c)); return [c, { pairs: m.pairs, auc: m.auc, interval: m.interval }] }))
+    const enough = matched.pairs >= MIN_PAIRS
+    const rule = {
+      enoughPairs: enough,
+      separatesMatched: enough ? matched.interval[0] > 0.5 && matched.auc >= LENGTH_ALONE_BAR : null,
+      aloneOutsideMargin: alone.best < shareAuc - NULL_MARGIN,
+    }
+    rule.verdict = !enough ? 'NOT INTERPRETABLE' : rule.separatesMatched && rule.aloneOutsideMargin ? 'R1 stands' : 'R1 withdrawn'
+    // Within each group, for information: does the share rise with the rate?
+    const within = { peer: r3(spearman(peer.map(X), peer.map(lead))), aec: r3(spearman(aec.map(X), aec.map(lead))) }
+    return {
+      documents: { peer: peer.length, aec: aec.length },
+      rate: { peer: describeRate(peer, X), aec: describeRate(aec, X) },
+      share: { auc: r4(shareAuc), interval: boot2((p, a) => auc(p.map(lead), a.map(lead)), peer, aec) },
+      alone, matched, atOtherCalipers: atOther, rule, withinGroupSpearman: within,
+    }
+  }
+  const own = { peer: now.peer, aec: now.aec }
+  const same = { peer: sameDocs(now.peer), aec: sameDocs(now.aec) }
+  return {
+    note: 'F2: rule, readings and predictions committed before this ran (a4421a4); the primary decides R1, the second readings decide nothing',
+    constants: { CITE_CALIPER, CITE_CALIPER_INFO, MIN_PAIRS, NULL_MARGIN, LENGTH_ALONE_BAR },
+    primary: reading(own, RATE.external),
+    anySource: reading(own, RATE.anySource),
+    sameDocuments: reading(same, RATE.external),
+  }
+}
+
 const report = {
-  _comment: 'Consolidation Parts B, C, D and F, and gate 3 (scripts/consolidation-read.mjs). Counts only, no text, no document ids.',
+  _comment: 'Consolidation Parts B, C, D and F, gate 3, and F2 (the citation-habit test) (scripts/consolidation-read.mjs). Counts only, no text, no document ids.',
   tag: TAG, shipped: SHIPPED, before: BEFORE, seed: SEED, bootstrap: B,
   engine: now.aec[0]?.engine ?? null,
   constants: { BOUND_WIDTH_UNREPORTABLE, NULL_MARGIN, CALIPER, KIND },
@@ -553,6 +638,7 @@ const report = {
   partD: partD(),
   partF: partF(),
   gate3,
+  citationHabit: partCitation(),
 }
 report.gates = {
   gate1: { particularKind: report.partB.call.particularKind, moreThanHalfWithheld: report.partC.headline.moreThanHalf, tripped: report.partB.call.particularKind && report.partC.headline.moreThanHalf },
@@ -569,4 +655,5 @@ console.log(JSON.stringify({
   partD: { length: report.partD.length, candidates: report.partD.candidates, gate2: report.partD.gate2 },
   partF: { aec: report.partF.aec, bounds: report.partF.bounds },
   gate3: gate3.figures, gates: report.gates,
+  citationHabit: report.citationHabit && Object.fromEntries(Object.entries(report.citationHabit).filter(([k]) => !['note', 'constants'].includes(k)).map(([k, r]) => [k, { docs: r.documents, share: r.share.auc, alone: r.alone.best, matched: [r.matched.pairs, r.matched.auc, r.matched.interval, r.matched.rateAfter], other: r.atOtherCalipers, verdict: r.rule.verdict }])),
 }, null, 0))

@@ -71,6 +71,7 @@ const engineOptions = {
 }
 
 let buildGap = null
+let citesExternal = null
 
 async function engineAt(root) {
   const at = (p) => import(pathToFileURL(join(root, p)).href)
@@ -95,6 +96,8 @@ async function run(tag) {
   const siteRun = await engineAt(root)
   // The gap layer, where the engine has one (gap-score Part D).
   if (existsSync(join(root, 'src/engine/gap.js'))) buildGap = (await import(pathToFileURL(join(root, 'src/engine/gap.js')).href)).buildGap
+  // The engine's own test for a statement that cites outside evidence (gap-score F2).
+  if (existsSync(join(root, 'src/engine/claims/argument.js'))) citesExternal = (await import(pathToFileURL(join(root, 'src/engine/claims/argument.js')).href)).citesExternal || null
   const [k, n] = arg('shard', '1/1').split('/').map(Number)
   const only = arg('only') ? new Set(arg('only').split(',')) : null
   const mine = corpusDocs().filter((d) => !only || only.has(d.id)).filter((_, i) => i % n === k - 1)
@@ -232,6 +235,10 @@ function argumentRow(doc, out, r, text, ladder) {
     // From evidence-detection Part 1: the claim set's statements by the tie that gave them an in-document rung.
     ...(r.claims.some((c) => 'inDocumentBasis' in c) ? { inDocument: r.claims.filter((c) => c.claimId && c.inDocumentBasis).reduce((m, c) => ({ ...m, [c.inDocumentBasis]: (m[c.inDocumentBasis] || 0) + 1 }), {}) } : {}),
     consistency: { singletons: a.consistency.singletons, disagree: a.consistency.disagree },
+    // How often the judged statements cite (gap-score F2, Part G's citation-habit
+    // test): citing outside evidence (claims/argument.js citesExternal), and at
+    // any rung above the floor. Counts over `judged`.
+    ...(citesExternal ? { cites: { external: r.claims.filter(citesExternal).length, anySource: r.claims.filter((c) => (c.rung?.rank ?? 0) > 0).length } } : {}),
     ...(narrow ? { disclosed: { items: narrow.items, shown: narrow.shown, lift: narrow.lift, narrow: { ...compact(narrow.argument), lifted: narrow.lifted }, wide: alt('wide') } } : {}),
     // Each key claim's canonical sentence index, so two runs' key claims can be compared (the sort-off test).
     keyK: a.eligible ? a.keyClaims.map((c) => c.canonical) : [],

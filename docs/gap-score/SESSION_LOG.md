@@ -30,7 +30,7 @@ Dec. 21, 2026 (section F below):
 - [x] F1: Fixture A's misread fixed in the design reader; validation re-run
 - [x] Runs gs-H0 (head, unchanged: the control) and gs-F1 (with the fix); the reports re-read on gs-F1
 - [x] Recommendations on every open item (R1–R8)
-- [ ] F2: the citation-habit test (Part G's), rule and predictions stated before computing
+- [x] F2: the citation-habit test (Part G's), rule and predictions stated before computing (a4421a4); run gs-F1c; **R1 withdrawn by the rule**
 
 ## Baseline
 
@@ -737,7 +737,7 @@ P2b's outcome does not change: it stays contradicted, and the same cell leads at
 
 ### Recommendations on the open items
 
-**R1. What the brief leads with.** Lead with the share of all claims that hold (Kyle's Dec. 20 lead, `result.whole`). Keep the gap headline beneath it as the explanation, and show it only where the design is determined. Rank nothing by the worst gap.
+**R1. What the brief leads with.** *Withdrawn by F2's rule, Dec. 21: the citation rate alone separates as well as the share does (0.905 against 0.910). See F2's results.* As first written: lead with the share of all claims that hold (Kyle's Dec. 20 lead, `result.whole`). Keep the gap headline beneath it as the explanation, and show it only where the design is determined. Rank nothing by the worst gap.
 - The share exists on every document. The gap can't be read on 42.7% of AEC documents, and those are a particular kind (gate 1: corporate pages 67%, journalism 73%). A gap-led List would drop most of them.
 - The objection to the share does not hold. It does not track length or restatement: 0.923 matched on length, 0.914 matched on restatement (Part G).
 - The gap measures fall to chance once length is matched. 7 of the 13 headline figures are withheld, all four AUCs among them.
@@ -750,7 +750,7 @@ P2b's outcome does not change: it stays contradicted, and the same cell leads at
 **R3. Fixture A.** Done (F1).
 
 **R4. Part G** (the one corpus re-run at the build to be deployed, a new ledger tag, The List restamped).
-- Wait for R1, since the restamp writes whatever leads, and The List should lead with the same measure as the brief.
+- Wait for Kyle's call on the lead (R1 is withdrawn), since the restamp writes whatever leads, and The List should lead with the same measure as the brief.
 - Then: re-run at that build, tag the ledger, and write the restamp. Kyle runs the v4 SQL in Supabase. Then merge gap-score into main and push.
 - Merging takes Compare firms down (claim-unit `2f32b19`) until it is rebuilt on the new measure.
 - Each of the restamp, the SQL, the merge and the push writes live data or publishes, so each waits for Kyle's go. The report pages (`/list/<firm>/<report>`) follow Part G.
@@ -795,3 +795,35 @@ If 1 fails, the test decides nothing and R1 rests on its other grounds. If 2 or 
 - PH2: at least 30 pairs match at 0.02.
 - PH3: matched, the share falls from about 0.90 and stays at 0.70 or more, so R1 stands.
 - PH4: on the any-source reading, the share falls further than on the primary, because the old unsupported flag reads that very rung.
+
+### F2. Results (run gs-F1c; `scripts/consolidation-read.mjs`, `citationHabit` in `checks/reports/gap-score/consolidation.json`)
+
+Run gs-F1c is gs-F1's engine (`0d04b7d`) with the `cites` field added. Every other row field is identical to gs-F1, and so is every other figure in the report.
+
+**Citation rates.** Papers' median is 22.3% of statements citing outside evidence (quartiles 17.1% to 28.2%; 1 of 150 at zero). Firm reports' median is 4.6% (1.8% to 10.6%; 243 of 1,831 at zero).
+
+| Reading | Share, unmatched | Citation rate alone | Matched pairs | Share, matched | Rule | Verdict |
+|---|---|---|---|---|---|---|
+| **Primary** (outside citations, own documents) | 0.910 [0.889, 0.929] | 0.905 [0.885, 0.922] | 144 of 150 (rate after: 0.502) | 0.742 [0.697, 0.787] | 1 holds, 2 holds, **3 fails** | **R1 withdrawn** |
+| Any source (second) | 0.910 | 0.906 [0.887, 0.924] | 133 | 0.598 [0.566, 0.635] | 1 holds, 2 fails, 3 fails | decides nothing |
+| Same documents (second) | 0.901 | 0.901 | 114 of 127 | 0.732 [0.680, 0.787] | 1 holds, 2 holds, 3 fails | decides nothing |
+
+At the information calipers (primary), 0.01 gives 138 pairs and 0.745, and 0.05 gives 146 pairs and 0.742. Within each group, the share rises with the citation rate (Spearman: papers 0.34, firm reports 0.59), and much more with the any-source rate (papers 0.92, firm reports 0.72).
+
+**What it says.**
+- Across the corpus, counting how often statements cite does as well as the share at telling papers from firm reports. The share's lead over that count is 0.005.
+- The share is not citation habit alone. Among documents that cite equally often, a paper still reads better than a firm report in 74% of pairs (matched medians: papers 0.45, firm reports 0.34). That is above what length alone reaches.
+- Most of the rest is whether statements carry any source at all. Matched on that, the share falls to 0.60, and within papers it moves almost in step with that rate (0.92). That is the rung the old unsupported flag reads, so this was expected (PH4).
+
+**Predictions.**
+- PH1 held: 0.905.
+- PH2 held: 144 pairs.
+- PH3 contradicted in its conclusion. The matched share held at 0.742, but R1 fails on rule 3, which PH3 did not foresee: the citation rate alone does as well as the share.
+- PH4 held: 0.598 against 0.742.
+
+**Consequence.** R1 is withdrawn, as the rule says. Neither candidate has shown it reads evidence better than one document trait:
+- the worst gap is at chance against papers, and can't be read on 42.7% of firm documents;
+- length alone reaches 0.70;
+- the share does no better than counting citations, and once matched on whether statements carry any source it reads 0.60.
+
+The brief stays as built on gap-score: the gap leads, with the count of claims within their evidence beneath it. What leads, and what The List shows at Part G, is Kyle's call with these limits stated. Part G's third test (a ranking test that is not genre separation) was not run.

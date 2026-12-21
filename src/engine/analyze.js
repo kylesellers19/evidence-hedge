@@ -242,7 +242,7 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
   // link to its own study, or an in-document tie.
   const ownWork = claims.some((c) => c.function === 'own-result' || c.inDocument || c.evidence?.ownStudy ||
     (c.attribution?.label === 'own-current' && c.attribution?.confidence === 'high'))
-  const designRead = readDesign(body, { publisher, ownWork, inherited: !!profile.design.inherited, described: profile.design.inherited ? profile.design.design : null, layout: attribution.layout })
+  const designRead = readDesign(body, { publisher, ownWork, inherited: !!profile.design.inherited, described: profile.design.inherited ? profile.design.design : null, layout: attribution.layout, superscriptMarkers })
   // Method statements stay out of the claim count and every denominator: a
   // statement that sits in a design-bearing sentence, names the design itself,
   // and asserts nothing past

@@ -38,7 +38,8 @@ const TAG = arg('tag', 'gs-D')
 const SHIPPED = arg('shipped', 'ed-lead')
 const BEFORE = arg('before', 'gs-A')
 const OUT = join(ROOT, 'checks', 'data', 'audit')
-const REPORTS = join(ROOT, 'checks', 'reports', 'gap-score')
+// --out <dir>: write elsewhere (claim-lanes Part A keeps gap-score's recorded report as it is).
+const REPORTS = arg('out') ? join(ROOT, arg('out')) : join(ROOT, 'checks', 'reports', 'gap-score')
 const SEED = 20261220
 const B = 2000
 

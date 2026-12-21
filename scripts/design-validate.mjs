@@ -163,7 +163,8 @@ if (TAG) {
   }
 }
 
-const dir = join(ROOT, 'checks', 'reports', 'gap-score')
+// --out <dir>: write elsewhere (claim-lanes Part A keeps gap-score's recorded report as it is).
+const dir = arg('out') ? join(ROOT, arg('out')) : join(ROOT, 'checks', 'reports', 'gap-score')
 mkdirSync(dir, { recursive: true })
 writeFileSync(join(dir, 'partA-design.json'), JSON.stringify(report, null, 1) + '\n')
 console.log(JSON.stringify({ chosen, chosenBy: report.chosenBy, withAbstract: report.withAbstract, withMethods: report.withMethods, sweep: primarySweep.map((r) => [r.threshold, r.agreement, r.both, r.coverage]), documents: report.documents ? { aec: report.documents.aec.noDesignSentence, undetermined: report.documents.aec.undetermined, byClass: report.documents.aec.byClass } : null }))

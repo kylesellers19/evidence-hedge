@@ -21,7 +21,8 @@ const arg = (name, dflt = null) => { const i = process.argv.indexOf(`--${name}`)
 const TAG = arg('tag', 'gs-D')
 const SHIPPED = arg('shipped', 'ed-lead')
 const OUT = join(ROOT, 'checks', 'data', 'audit')
-const REPORTS = join(ROOT, 'checks', 'reports', 'gap-score')
+// --out <dir>: write elsewhere (claim-lanes Part A keeps gap-score's recorded report as it is).
+const REPORTS = arg('out') ? join(ROOT, arg('out')) : join(ROOT, 'checks', 'reports', 'gap-score')
 const B = 2000
 const SEED = 20261220
 

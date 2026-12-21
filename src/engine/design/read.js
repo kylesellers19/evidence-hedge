@@ -23,6 +23,15 @@
 // (options.ownWork false), or a derivative document reporting someone else's
 // study (options.inherited). design_undetermined: work of its own, no study
 // determined. The two are never collapsed. Rubric-invariant; read-only.
+//
+// Version 3 (claim-lanes Part A): a sentence the attribution layer gives to
+// another named party (a named source, or carried over from a named study
+// earlier in its paragraph), outside the document's own abstract and methods
+// section, reports another's work: it casts no
+// vote for the document's design and does not count as the document saying
+// how its work was done. It still marks a method statement (bearingAt), so no
+// claim count moves: whose method a statement describes does not decide
+// whether it asserts anything past a method.
 // options.scope 'section' reads a passage that is all one abstract or one
 // methods section (the validation in scripts/design-validate.mjs).
 // PROVISIONAL — not ratified.
@@ -30,7 +39,7 @@
 
 import { CUES, FRAME, OTHER_WORK, NEGATED_BEFORE, BY_NAME_DESIGNS } from '../profile/design.js'
 import { RANDOMIZATION, IDENTIFYING_ASSUMPTION, CONTROLS_STATED, REVIEWED_DESIGNS, REVIEW_CONTEXT, READER_CUES, LISTING, CAPABILITY_AFTER, CAPABILITY_LEAD_WORDS } from '../lexicons/design.js'
-import { attributeSentence, documentLayout } from '../attribution.js'
+import { attributeSentence, attributeSentences, documentLayout } from '../attribution.js'
 import { readSalienceSections } from '../claims/sections.js'
 import { PRIMARY_MAP, SECONDARY_MAP, CLASS_PRECEDENCE, DESIGN_CONFIDENCE_MIN, DESIGN_PSEUDO_COUNT, DESIGN_READER_VERSION, UNDETERMINED } from './classes.js'
 
@@ -44,6 +53,15 @@ const CAPABILITY_RE = new RegExp(CAPABILITY_AFTER, 'i')
 const PLURAL_DESIGN = /(?:trials|studies|RCTs|surveys|cohorts|experiments)\b/i
 const REVIEWED_ORDER = ['rct', 'quasi_experimental', 'cohort_longitudinal', 'cross_sectional_survey']
 const SPAN = 200
+// The attribution cues that give a sentence to another named party's work
+// (v3): "researchers at X", a named organization with a research verb,
+// "according to X", "a study by X", "published in X" (attribution.js). A
+// citation marker is already passed over (OTHER_WORK); the attribution
+// layer's wider marker cues also catch software and figure references ("…
+// using DesignBuilder (2013)"), and its quotation cue catches headings with a
+// colon, so neither is used here. own-prior, the authors' own earlier work, is
+// not other work (claim-lanes session log D3, D4). PROVISIONAL — not ratified.
+export const OTHERS_WORK_CUES = new Set(['named-source', 'according-to', 'study-by', 'published-in'])
 // The profile's cues and the reader's own vocabulary, by profile design.
 const READ_CUES = Object.fromEntries(Object.entries(CUES).map(([d, res]) => [d, [...res, ...(READER_CUES[d] || []).map((src) => new RegExp(src, 'i'))]]))
 // The bare verb "we modeled" / "we simulated" is the one modeling cue that
@@ -73,9 +91,10 @@ function sentencesOf(norm) {
 
 /**
  * @param {string} body
- * @param {{ publisher?: string[], ownWork?: boolean, inherited?: boolean, described?: string|null, scope?: 'document'|'section', min?: number, layout?: object }} [options]
+ * @param {{ publisher?: string[], ownWork?: boolean, inherited?: boolean, described?: string|null, scope?: 'document'|'section', min?: number, layout?: object, superscriptMarkers?: boolean, othersWork?: boolean }} [options]
+ *   othersWork  false reads as version 2 did (a sentence given to someone else still votes); the default, true, is version 3
  */
-export function readDesign(body, { publisher = [], ownWork = true, inherited = false, described = null, scope = 'document', min = DESIGN_CONFIDENCE_MIN, layout: given = null } = {}) {
+export function readDesign(body, { publisher = [], ownWork = true, inherited = false, described = null, scope = 'document', min = DESIGN_CONFIDENCE_MIN, layout: given = null, superscriptMarkers = false, othersWork = true } = {}) {
   // The analysis passes the layout it already built: a second build of a very
   // long body can exhaust memory.
   const layout = given || documentLayout(body || '')
@@ -85,29 +104,49 @@ export function readDesign(body, { publisher = [], ownWork = true, inherited = f
   const names = publisher.filter((n) => n && n.length > 2).map((n) => new RegExp(`\\b${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:['’]s)?\\b`, 'i'))
 
   const bearing = [] // { at, span, designs:[{design, signal}], where }
+  const methodBearing = [] // v3: design-bearing sentences given to someone else, kept for method statements only
+  let othersPassed = 0
   const assumptions = []
   const controls = []
   const reviewed = new Set()
   let randomized = null
-  for (const s of sentencesOf(layout.norm)) {
+  const sentences = sentencesOf(layout.norm)
+  // Whose work each sentence reports, with the paragraph's carryover (a "the
+  // researchers surveyed…" after a sentence naming another study is theirs).
+  // Not in section scope: a passage that is all one abstract or one methods
+  // section is the document's own (below).
+  const attributed = othersWork && scope !== 'section'
+    ? attributeSentences(body, sentences.map((s) => s.text), { publisher, superscriptMarkers }, sentences.map((s) => ({ paragraph: layout.paragraphAt(s.at), section: sectionAt(s.at), offset: s.at })))
+    : null
+  sentences.forEach((s, i) => {
     const inAbstract = abstracts.some(([a, b]) => s.at >= a && s.at < b)
     const inMethods = sectionAt(s.at) === 'methods'
     const a = attributeSentence(s.text, { publisher })
     const ownCurrent = a.label === 'own-current' && a.strength === 'strong'
-    if (!ownCurrent && OTHER_WORK.test(s.text)) continue
+    if (!ownCurrent && OTHER_WORK.test(s.text)) return
     // A web address lists another organization's work, as a citation does.
-    if (!ownCurrent && LISTING_RE.test(s.text)) continue
+    if (!ownCurrent && LISTING_RE.test(s.text)) return
+    // v3: the attribution layer gives the sentence to another named party's
+    // work, by its own cues or carried over from a sentence that named one in
+    // its paragraph. An unnamed appeal ("adopted from prior research") is not
+    // enough, and the document's own abstract and methods section are its
+    // own: a named source there is its instrument or partner ("the
+    // questionnaire developed by the WHO"). Rule 4: pass over only what is
+    // clearly someone else's.
+    const given = attributed?.[i]
+    const others = !ownCurrent && !inAbstract && !inMethods && given?.label === 'cited-other' &&
+      given.cues.some((c) => OTHERS_WORK_CUES.has(c.cue) || c.cue === 'carryover')
     const framed = scope === 'section' || ownCurrent || FRAME.test(s.text) || inAbstract || inMethods
     const byName = !framed && s.text.split(/\s+/).length <= 60 && names.some((re) => re.test(s.text))
-    if (!framed && !byName) continue
+    if (!framed && !byName) return
     const span = s.text.slice(0, SPAN)
-    if (framed) {
+    if (framed && !others) {
       if (!randomized && firstHit(RANDOM_RE, s.text)) randomized = { span }
       for (const [kind, re] of ASSUMPTION_RES) if (firstHit(re, s.text)) assumptions.push({ kind, span })
       if (firstHit(CONTROLS_RE, s.text)) controls.push({ span })
     }
     const reviewCtx = REVIEW_CONTEXT_RE.test(s.text)
-    if (framed) for (const [cls, re] of REVIEWED_RES) if (firstHit(re, s.text)) reviewed.add(cls)
+    if (framed && !others) for (const [cls, re] of REVIEWED_RES) if (firstHit(re, s.text)) reviewed.add(cls)
     const designs = []
     for (const [design, res] of Object.entries(READ_CUES)) {
       if (byName && !BY_NAME_DESIGNS.has(design)) continue
@@ -119,8 +158,10 @@ export function readDesign(body, { publisher = [], ownWork = true, inherited = f
       if (reviewCtx && design !== 'systematic-review' && design !== 'narrative-review' && PLURAL_DESIGN.test(m[0])) continue
       designs.push({ design, signal: m[0] })
     }
-    if (designs.length) bearing.push({ at: s.at, len: s.text.length, span, designs, where: inMethods ? 'methods' : inAbstract ? 'abstract' : byName ? 'by-name' : 'framed' })
-  }
+    if (!designs.length) return
+    const entry = { at: s.at, len: s.text.length, span, designs, where: inMethods ? 'methods' : inAbstract ? 'abstract' : byName ? 'by-name' : 'framed' }
+    if (others) { methodBearing.push(entry); othersPassed++ } else bearing.push(entry)
+  })
 
   const resolve = (map) => (design) => {
     const c = map[design]
@@ -164,10 +205,12 @@ export function readDesign(body, { publisher = [], ownWork = true, inherited = f
     studies: p.status === 'determined' ? primary.determined.map(detail) : [],
     candidates: primary.candidates.filter((c) => c.confidence < min).map((c) => ({ class: c.class, confidence: round(c.confidence), sentences: c.sentences })),
     designBearing: bearing.length,
+    // v3: design-bearing sentences passed over because they report someone else's work.
+    othersWork: othersPassed,
     // Where the design-bearing sentences sit (offsets into the layout's text,
     // never their words): analyze() keeps the method statements among them out
-    // of the claim count.
-    bearingAt: bearing.map((b) => [b.at, b.len]),
+    // of the claim count. Those given to someone else stay here (v3), in order.
+    bearingAt: [...bearing, ...methodBearing].sort((x, y) => x.at - y.at).map((b) => [b.at, b.len]),
     methodsSection: headings.some((h) => h.kind === 'methods'),
     ownWork,
     inherited,

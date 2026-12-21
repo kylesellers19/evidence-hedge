@@ -100,6 +100,25 @@ for (const { doc, text } of targets) {
   if (a.penalty !== null) log(`${doc.id}: overreach penalty identical (${a.penalty} vs ${b.penalty})`, a.penalty === b.penalty)
 }
 
+// ── claim-lanes Part A: the design reader (v3) passes over method sentences
+// another named party's work: a named source, or a "the study surveyed…"
+// carried over from a sentence naming one. The document's own method still
+// reads, and the sentences passed over still mark method statements
+// (bearingAt is the same), so no claim count moves.
+{
+  const { readDesign } = await import('../src/engine/design/read.js')
+  const CASES = [
+    ['a study named, then carried over', 'Workplace trends in 2024.\n\nA 2019 study by Stanford University examined 40 firms. The study surveyed 2,000 office workers in open-plan offices. It found that noise was the top complaint.\n\nOur firm designs offices for clients across the region. We believe quiet rooms matter.', 'design_undetermined'],
+    ['researchers at a named university', 'Workplace trends in 2024.\n\nResearchers at Cornell University surveyed 1,200 employees in a cross-sectional survey of hybrid workers.\n\nOur firm designs offices for clients. We think hybrid work is here to stay.', 'design_undetermined'],
+    ['the document\'s own survey', 'Workplace trends in 2024.\n\nWe surveyed 1,200 employees in a cross-sectional survey of hybrid workers. Our survey was fielded in March 2024.\n\nWe found that 60% of respondents prefer hybrid work.', 'cross_sectional_survey'],
+  ]
+  for (const [label, text, want] of CASES) {
+    const v2 = readDesign(text, { othersWork: false }), v3 = readDesign(text)
+    log(`design reader v3, ${label}: reads ${want}`, v3.class === want, `${v3.status} ${v3.class}`)
+    log(`design reader v3, ${label}: method statements unchanged (bearingAt as v2)`, JSON.stringify(v2.bearingAt) === JSON.stringify(v3.bearingAt))
+  }
+}
+
 if (!ok) { console.error('\ndesign checks failed.'); process.exit(1) }
 console.log('\nDesign checks passed.')
 process.exit(0)

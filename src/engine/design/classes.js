@@ -49,4 +49,6 @@ export const DESIGN_PSEUDO_COUNT = 0.5
 
 // 2: sentences carrying a web address, and a design as the subject of what
 // such a method can do, are passed over (Fixture A, design-ceilings D13).
-export const DESIGN_READER_VERSION = 2
+// 3: a sentence the attribution layer gives to someone else's work casts no
+// vote (claim-lanes Part A); it still marks a method statement.
+export const DESIGN_READER_VERSION = 3

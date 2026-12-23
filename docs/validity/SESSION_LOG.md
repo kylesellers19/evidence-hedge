@@ -23,7 +23,7 @@ Read this first after a break. Each line is updated when its part finishes.
 | K repeatability | done, "Track K" below | `checks/reports/validity/track-k.json` |
 | S scorecard and decision | done: `SCORECARD.md`, `DECISION_MEMO.md`, `COMPLETION_REPORT.md` | |
 
-Background jobs started in the research repo (`validity/`), all cached on disk and safe to restart: `b1_fulltext.py <design>` (six, one per design), `d1_fetch.py` (eLife), `yu_predict.py` on `data/validity/c/statements.jsonl`, and GROBID on port 8070 (stop it at the end). Logs in `data/validity/logs/`.
+Every background job this session started (the fetchers, the reference lookup, the GROBID service on port 8070) has finished or was stopped by it on Dec. 23. Each caches on disk and can be started again: research repo `validity/`, `b1_fulltext.py <design>`, `d1_fetch.py`, `f_resolve.py`.
 
 ## Part P: what was pushed
 
@@ -701,3 +701,23 @@ Full figures: `checks/reports/validity/track-i.json`. Sample: Track A's 550 docu
 - PubMed id searches take about ten seconds per month slice; the six designs run as six processes, well under the three-requests-per-second limit.
 - The full-text fetch ran at about 14 articles a minute as one job; it was restarted as six jobs, one per design, each writing its own count file.
 - Two of Track E's eight shards stopped on a table read as one very long sentence that cannot be turned into a search pattern (the same cause as D7). The runner now counts that document's deletion test as not located, and the two shards were run again.
+- Track E's detector of method sentences (trained on the sentence-role set) marked two or more sentences in 98% of firm reports, so it could not tell a report that states a method from one that does not. It is recorded as a failed instrument. Second readings (a threshold at 0.99 precision, and a count from two separate finders) were committed before they ran.
+- Crossref's open service answered "too many requests" to three lookups at once, and one title query takes about seven seconds. The lookup ran one at a time in a fixed order and was stopped at 886 of 5,927 queued entries when every other track was done (decision D10). OpenAlex allows about a hundred searches a day without a key, and a key needs an email address, which this session does not send to outside services.
+- The Federal Trade Commission's site answered "not found" to scripted requests for its health products guidance. The Internet Archive's copy of the Commission's own address was used and is pinned by hash.
+- RIGOURATE's repository held one 87-byte readme at each of three checks (the last at the sweep, Dec. 23). Track D2 did not run.
+- The script that writes the lock file's new section first rewrote the whole of `artifacts.lock.json` in a different layout. The file was restored from git and the script changed to insert its own section and touch nothing else.
+- The scorecard was not updated as Tracks B, C and D finished, as the brief asks. It was filled in one pass after Track E and kept current from then on.
+- A helper's export script imported the engine from a wrong path and stopped at once; the path was fixed and the export run again.
+- The Track F report had one figure written under a name already in use, so the second overwrote the first, and its "holds up" test read firm-report pairs only. Both were fixed before the final pass; the test now reads all pairs on both claim scales, the reading that claims less.
+- The Track H table first gave the softer rewrites as one figure. Over half of those rewrites change advice wording, which a strength reader has no label for; the table now splits them.
+- The session log used a verb the brief bars, once. It was replaced, and the documents were searched for it before the last commit.
+- `npm run check` writes two report files named for the commit (`checks/reports/links-*.json`, `records-*.json`). This session's two were deleted and not committed.
+
+## The sweep
+
+Each thing set aside got a second attempt after the last track:
+
+- Track D2: RIGOURATE checked again; still not released.
+- Track F: the reference lookup ran until every other track was done and was then stopped at 886 entries; the Track F figures were computed again on all 886.
+- Track B: the full-text fetch finished for all six designs (the Europe PMC failure was answered by taking the same articles from NCBI).
+- Not attempted again, because the obstacle is a license and not a host: SciFact (D3), the Peters and Chin-Yee data on OSF (no license stated; not opened), the Advertising Standards Authority's rulings (no reuse license stated), and the 305 full texts under non-commercial or publisher terms (D11).

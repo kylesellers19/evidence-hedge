@@ -63,6 +63,7 @@ The scan run before each push of `validity-battery` (no file under `checks/data/
 - The Track H table first gave the softer rewrites as one figure. Over half of those rewrites change advice wording, which a strength reader has no label for; the table now splits them.
 - The session log used a verb the brief bars, once. It was replaced, and the documents were searched for it before the last commit.
 - `npm run check` writes two report files named for the commit (`checks/reports/links-*.json`, `records-*.json`). This session's two were deleted and not committed.
+- While building the no-verdict brief (decision D14) the new reader was first written to `src/engine/disclosure.js`, a file that already exists and reads something else (a stated absence of evidence in one claim). The build failed at once; the file was restored from git unchanged and the new reader was written as `src/engine/ownWork.js`. Nothing was committed in between.
 
 ## 3. Track A's table
 
@@ -286,6 +287,8 @@ Not used, because the license bars or does not grant this use: SciFact (non-comm
 
 - **D13. Kyle accepted the memo (Dec. 23, 2026, in his words: "Accept the memo").** It is read as accepting the memo's main line and its four further answers: ship no verdict and show each claim with what stands behind it and what the report discloses; retire the lanes; leave the steps in `docs/gap-score/PART_G.md` unrun; no aggregator; the hedge-aware claim scale. Alternative reading: the main line only, since that is what the closing question asked; the wider reading was taken because he named the memo and each of the four answers follows from the same evidence. Nothing is built by this decision. `main` (at `1de1d0c`) already leads the brief with the gap, so the site shows a verdict until a change set removes it; that change set is not started.
 
+- **D14. Kyle asked for the open decisions to be made and acted on (Dec. 23, 2026: "make executive decisions and execute and commit and push").** The eighteen were decided, each with its alternative, in `docs/no-verdict.md` on the new branch `no-verdict` (cut from `main`, pushed at `ff79d28`). What was done: the brief's top has no score, box, mark, furthest claim or count sentence; a new section lists what the report says about its own work (the eight items of Track E, never summed); each key claim's gap stands alone, on the hedge-aware scale; the lanes are retired (tag `claim-lanes-retired`, pushed); the tag `pre-measurement-validity` is pushed. `npm run check` passes on that branch with Fixture C's brief re-recorded. What was not done, on purpose: no merge to `main` (it deploys the public site; that waits for Kyle's word), and The List's page is unchanged (its own change set). The license questions were each decided toward the use that claims less: nothing set aside was opened. Alternative for the whole: wait for Kyle on each item; he asked not to be waited on.
+
 ## 8. Tracks that stopped at their minimum, and why
 
 | Track | Where it stopped | Why |
@@ -303,42 +306,19 @@ Not used, because the license bars or does not grant this use: SciFact (non-comm
 
 Added to the Notes list, above "The repo is public":
 
-> The validity battery (branch `validity-battery`, Dec. 22–23, 2026) tested whether any number the brief could lead with reads what it claims to read, with no engine file changed: edits to real documents, public human-labeled data, published expert judgments and split-half repeats. Only "a method is stated" passed; Kyle accepted the decision memo on Dec. 23: no verdict, each claim shown with what stands behind it, the lanes retired, The List left off the gap, the hedge-aware claim scale. None of that is built yet, and `main` still leads the brief with the gap. Start at `docs/validity/COMPLETION_REPORT.md`; harness in `checks/validity/` (it reads the engine and is not part of `npm run check`), counts in `checks/reports/validity/`, data and trained models in the private research repo.
+> The validity battery (branch `validity-battery`, Dec. 22–23, 2026) tested whether any number the brief could lead with reads what it claims to read, with no engine file changed: edits to real documents, public human-labeled data, published expert judgments and split-half repeats. Only "a method is stated" passed; Kyle accepted the decision memo on Dec. 23: no verdict, each claim shown with what stands behind it, the lanes retired, The List left off the gap, the hedge-aware claim scale. The brief without a verdict is built on branch `no-verdict` (`docs/no-verdict.md`), not merged; `main` still leads the brief with the gap until it is. Start at `docs/validity/COMPLETION_REPORT.md`; harness in `checks/validity/` (it reads the engine and is not part of `npm run check`), counts in `checks/reports/validity/`, data and trained models in the private research repo.
 
 ## 10. What a person still has to look at
 
 Decisions only. Nothing below asks anyone to read documents or label anything.
 
-**Answered since the report was first written.** Kyle accepted the memo on Dec. 23, 2026 (decision D13). That answers what were the first four items: no verdict, with each claim shown with what stands behind it and what the report discloses; the lanes retired; The List left as it is (the steps in `docs/gap-score/PART_G.md` stay unrun); the hedge-aware claim scale. None of it is built. `main` already leads the brief with the gap, so the first decision below is new.
+**Answered since the report was first written.** Kyle accepted the memo on Dec. 23, 2026 (decision D13), then asked for the open decisions to be made and acted on (decision D14). All eighteen are decided, each with its alternative, in `docs/no-verdict.md` on branch `no-verdict`, where the brief without a verdict is built and pushed. In short: the verdict is off the brief on that branch; the lanes are retired (tag `claim-lanes-retired`); The List's restamp stays unrun; the hedge-aware scale is adopted; the eight disclosure items are shown as a list; word-matching links, the design model and version 2 of the scope reader are not taken further now; nothing set aside for its license was opened; `given-claims` stays beside its clean copy; the tag `pre-measurement-validity` is pushed; the untracked files were not touched; `docs/validity/` stays on this branch.
 
-**On the product**
+**What is left for a person**
 
-1. When to take the verdict off the live brief. The site shows the gap as its lead today; the change set that removes it is not started.
-2. (answered: the lanes are retired; the code that reads them is still in the tree and is removed by the same change set or a later one.)
-3. (answered: The List stays as it is.)
-4. (answered: the hedge-aware claim scale, in the change set that rebuilds the brief.)
-5. Whether a later change set replaces linking by position with word matching. It finds the right sentence three times as often and needs no model; it does not reach the precision needed to report "no evidence sentence".
-6. Whether "what this report discloses" (the eight items of Track E) becomes a section of the brief. It reads its target item by item; as a single yes or no it follows the report's length.
-7. Whether to take the linear design model further. It needs an answer of "none of these" and a test on firm reports first. Its table is 1,399 weights (25 KB) and stays in the private repository.
-8. Whether to take version 2 of the scope reader further. Its present-tense reading agrees with a tagger at 0.78 against 0.05 today; where it places the main verb is still unsettled.
+1. Whether to merge `no-verdict` to `main`. That deploys the public site with the new brief. From the main checkout: `git checkout main && git merge --ff-only no-verdict && git push origin main`.
+2. Whether The List drops the furthest key claim's distance (its column, filter, sort and firm line). That is its own change set and is not started. Until then a report a reader adds still shows that distance on The List.
+3. Who labels a set of firm-report sentences for claim strength, if anyone. Without such a set no strength reader can be checked on the documents the product reads.
+4. Any of the eighteen decisions he would have made differently; each can be reversed.
 
-**On evidence the rules of this session barred**
-
-9. Whether to make a set of firm-report sentences with strength labels made by people. Without one, no reader of claim strength can be checked on the documents the product reads. This session's rules bar hand-labeling, so nothing was started.
-
-**On licenses**
-
-10. SciFact is licensed for non-commercial use. May it be used to measure a consulting tool's reader (D3)? It was not used.
-11. InSciOut and the PubMed 200k RCT set state no license. They were read locally, pinned by hash and never redistributed (D4). Keep the figures that rest on them (Tracks D3, E, G, H), or withdraw them?
-12. The Peters and Chin-Yee data (OSF project `q936d`) states no license and was not opened. Ask the authors, or leave it?
-13. 305 open-access full texts under non-commercial or publisher terms were set aside (D11). Read them or not?
-14. The Advertising Standards Authority's rulings can be fetched but state no reuse license. Ask, or leave Track J on the Commission's documents?
-
-**On the repositories**
-
-15. `given-claims` is local and unpushed; `given-claims-clean` is its pushed copy without the one 2.3 MB file. Keep both, or make the clean copy the branch?
-16. The tag `pre-measurement-validity` exists only locally and was not in the list to push.
-17. `TKSC_ENTITY_INVENTORY.md` (both repositories) and `AGENTS.md` are untracked and were not touched.
-18. Whether `docs/validity/` and `checks/validity/` should reach `main`. Nothing was merged. If so, from the main checkout: `git checkout main && git merge --no-ff validity-battery && git push origin main`. That push deploys the site; the branch changes no file the site builds from, and it brings the four `claim-lanes` commits with it.
-
-**What this session cannot compute.** How a reader takes the headline wording. Every figure here says how a number behaves; none says what a person understands when they read "this report's furthest claim goes two steps past its evidence", or what they would understand from a brief with no verdict at all. That is left as it is.
+**What this session cannot compute.** How a reader takes the headline wording. Every figure here says how a number behaves; none says what a person understands from a brief with no verdict, or from the one sentence that now leads it. That is left as it is.

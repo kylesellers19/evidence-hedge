@@ -696,6 +696,8 @@ Full figures: `checks/reports/validity/track-i.json`. Sample: Track A's 550 docu
 
 - **D13. Kyle accepted the memo (Dec. 23, 2026, in his words: "Accept the memo").** It is read as accepting the memo's main line and its four further answers: ship no verdict and show each claim with what stands behind it and what the report discloses; retire the lanes; leave the steps in `docs/gap-score/PART_G.md` unrun; no aggregator; the hedge-aware claim scale. Alternative reading: the main line only, since that is what the closing question asked; the wider reading was taken because he named the memo and each of the four answers follows from the same evidence. Nothing is built by this decision. `main` (at `1de1d0c`) already leads the brief with the gap, so the site shows a verdict until a change set removes it; that change set is not started.
 
+- **D14. Kyle asked for the open decisions to be made and acted on (Dec. 23, 2026: "make executive decisions and execute and commit and push").** The eighteen were decided, each with its alternative, in `docs/no-verdict.md` on the new branch `no-verdict` (cut from `main`, pushed at `ff79d28`). What was done: the brief's top has no score, box, mark, furthest claim or count sentence; a new section lists what the report says about its own work (the eight items of Track E, never summed); each key claim's gap stands alone, on the hedge-aware scale; the lanes are retired (tag `claim-lanes-retired`, pushed); the tag `pre-measurement-validity` is pushed. `npm run check` passes on that branch with Fixture C's brief re-recorded. What was not done, on purpose: no merge to `main` (it deploys the public site; that waits for Kyle's word), and The List's page is unchanged (its own change set). The license questions were each decided toward the use that claims less: nothing set aside was opened. Alternative for the whole: wait for Kyle on each item; he asked not to be waited on.
+
 ## Problems met and what was done
 
 - The eCFR refuses requests that do not accept compression; fetched again with compression allowed.
@@ -714,6 +716,7 @@ Full figures: `checks/reports/validity/track-i.json`. Sample: Track A's 550 docu
 - The Track H table first gave the softer rewrites as one figure. Over half of those rewrites change advice wording, which a strength reader has no label for; the table now splits them.
 - The session log used a verb the brief bars, once. It was replaced, and the documents were searched for it before the last commit.
 - `npm run check` writes two report files named for the commit (`checks/reports/links-*.json`, `records-*.json`). This session's two were deleted and not committed.
+- While building the no-verdict brief (decision D14) the new reader was first written to `src/engine/disclosure.js`, a file that already exists and reads something else (a stated absence of evidence in one claim). The build failed at once; the file was restored from git unchanged and the new reader was written as `src/engine/ownWork.js`. Nothing was committed in between.
 
 ## The sweep
 

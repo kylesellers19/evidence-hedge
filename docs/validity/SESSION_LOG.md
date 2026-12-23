@@ -541,6 +541,23 @@ Full figures: research repo `reports/validity/track-h.json` (the report names wo
 
 **Sentence role (PubMed 200k RCT; 400,000 training sentences).** Test accuracy 0.842, macro-F1 0.775 for five roles (0.873 and 0.855 for methods, results, conclusions and other). On firm reports it calls 39% of the design reader's method sentences "methods" against 26% of other sentences from the same reports; on peer papers 59% against 21%. The rule cannot be read for this model (no word-list reader is scored on the same test part and the transfer has no labels). The table is 42,368 weights (893 KB). With Track E's detector, this is the second model trained on trial abstracts that does not find a firm report's method sentences.
 
+**The published model on Track A's rewrites** (the reading added Dec. 23; research repo `reports/validity/track-h-published.json`). Each rewritten sentence read alone; the share of pairs whose reading moves the stated way:
+
+| Rewrite | Pairs | The published model | The word lists, today's scale | The word lists, hedge-aware scale |
+|---|---|---|---|---|
+| One step firmer, key claims | 79 | 16% | 11% | 78% |
+| One step firmer, other claims | 448 | 13% | 4% | 77% |
+| Softer, a causal verb changed, key claims | 43 | 49% | 7% | 86% |
+| Softer, a causal verb changed, other claims | 211 | 51% | 9% | 82% |
+| Softer, advice wording changed | 323 | 1% to 4% | 0% | 0% to 2% (read on the claim scale; advice has its own scale) |
+| Same step, key claims (should not move) | 167 | 1.8% moved | 0% | 0% |
+| Same step, other claims | 523 | 5.2% moved | 0.2% | 0.2% |
+
+- The published model does not pass on firm-report sentences: it moves the stated way on one firmer rewrite in six, and moves on 5% of same-step rewrites of other claims. The model that reads labeled biomedical conclusions best (0.873) does not register these templates' changes in firm-report prose; most of the firmer templates change a modal to "will", which its four labels do not hold apart outside a causal sentence.
+- The word lists under the hedge-aware scale pass. That is partly by construction: the templates swap words the lists hold. It shows the scale responds to its own vocabulary; it does not show the lists read firm-report strength correctly.
+- So Part S's fifth line is not met as written. On labeled biomedical sentences only the neural model reads strength well; on firm reports there is no labeled set, and on the one test that can be computed there the neural model fails too.
+- My guess (40% to 60% on firmer rewrites, 5% to 15% moved on same-step) missed on the first and held on the second for other claims only.
+
 **Predictions against outcomes (Track H):**
 
 | Prediction | Outcome | Kyle's | Mine |

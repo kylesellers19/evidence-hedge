@@ -11,10 +11,10 @@ Read this first after a break. Each line is updated when its part finishes.
 | P push | done | "Part P" below |
 | 0 baseline, inventory, predictions | done (this commit) | this file |
 | A change one thing | done | "Track A" below; `checks/reports/validity/track-a.json` |
-| B human labels at both ends | sample fetched and read by the engine; Yu's sentences still being found; full text being fetched (Europe PMC down, NCBI as fallback); analysis not run | research repo `data/validity/b1`, `b3` |
-| C where the error enters | not started | |
-| D published expert judgment | not started (InSciOut archive downloaded) | |
-| E reports that cannot be scored | not started | |
+| B human labels at both ends | done on abstracts ("Track B" below); the full-text reading of B2 waits for the fetch (six jobs, one per design) | `checks/reports/validity/track-b.json`; research repo `validity/b_analysis.py` |
+| C where the error enters | stage swaps and simulation done (in "Track B and C" below); the firm-report strength swap waits for the published model's run over 10,113 statements | research repo `validity/c_swap.py` |
+| D published expert judgment | eLife articles being fetched; InSciOut archive downloaded; RIGOURATE not released | research repo `validity/d1_fetch.py` |
+| E reports that cannot be scored | rules committed ("Track E, readings fixed before its run"); reader and runner written; run not started | `checks/validity/disclosure.mjs`, `track-e.mjs` |
 | F read what the citations point at | not started | |
 | G claim to evidence sentence | not started | |
 | H small trained models | not started | |
@@ -23,7 +23,7 @@ Read this first after a break. Each line is updated when its part finishes.
 | K repeatability | not started | |
 | S scorecard and decision | mapping committed below; memo not written | |
 
-Background jobs started in the research repo (`validity/`), all cached on disk and safe to restart: `b1_fetch.py` (PubMed sample), `b3_join.py` (Yu's sentences found in PubMed). Logs in `data/validity/logs/`.
+Background jobs started in the research repo (`validity/`), all cached on disk and safe to restart: `b1_fulltext.py <design>` (six, one per design), `d1_fetch.py` (eLife), `yu_predict.py` on `data/validity/c/statements.jsonl`, and GROBID on port 8070 (stop it at the end). Logs in `data/validity/logs/`.
 
 ## Part P: what was pushed
 
@@ -160,6 +160,18 @@ Kyle's, verbatim, each followed by mine. Mine were written after reading the eng
 - A13 has a control, each paragraph's sentences re-joined in their own order with single spaces; the shuffle is read against that control, so only order differs.
 - "Stable" counts A7 (both readings), A8, A9, A10 on key claims, A11, A12 and the A13 shuffle against its control.
 
+**Track E, readings fixed before its run** (added with the reader, before it ran over the corpus; the reader was tried on 11 documents to see that it runs):
+- Population: every firm report the engine reads (the whole corpus of 1,881, not Track A's sample of 400), with the 150 peer papers beside them as a comparison. "No readable design" is a design read as undetermined; "no design sentence" is a design reader that found no sentence about how the work was done. The counts are reported as this run finds them, beside the brief's 769 and 1,067.
+- E1, four probes. Headings: a line of at most 8 words that names a method section (`METHOD_HEADING` in `checks/validity/disclosure.mjs`). Sample statements: the disclosure reader's "how many were studied" or "who or what was studied" items. Figures: the count of percentages and of numbers in the body. The independent detector: a linear classifier (logistic regression on word one- and two-grams, seed 20261222) trained on the training part of the PubMed 200k RCT sentence-role set (the release with numbers replaced by "@", because that is the release that ships as a zip file; the same replacement is applied to a report's sentences before they are read), "METHODS" against every other role, with its threshold the lowest score at which precision on the set's held-out test part is 0.90 or more. A document "states a method by the detector" at two or more sentences at or above the threshold (PROVISIONAL); the reading at one or more is reported beside it.
+- The detector was trained on trial abstracts, so how it reads firm reports is checked two ways, both computed: on the 150 peer papers, the share of its hits that fall inside the methods section against the share of all sentences that do; and on Track A's A4 documents, whether its hits fall when the method sentences are removed.
+- E2, capture and recapture. First capture: the design reader found at least one sentence about how the work was done. Second capture: the detector, at two or more sentences. Estimate of documents that state a method: Chapman's form, (n1+1)(n2+1)/(m+1) − 1, with a seeded bootstrap interval over documents. The two captures both key on method words, so they are not independent; that makes the estimate too low. V-P10 is read as (estimate − first capture) ÷ the number of firm reports with no readable design, and beside it ÷ the number with no design sentence. Two bounds are stated with it: the count both captures agree on (lowest) and the count where any probe fires, heading or detector at one sentence or sample statement (highest).
+- The Part S line "Track E confirms most unscoreable reports truly state no method" is read on the highest of those readings, the one that claims least: it is confirmed only if, counting every report where any probe fires as stating a method, more than half of the reports with no readable design still state none.
+- E3: 200 firm reports with no design sentence, in hash order (seed 20261222), each PDF sent to GROBID. "GROBID sees a methods section" is a section whose heading matches the heading probe. "The app's text lacks it" is fewer than half of that section's first ten sentences of six words or more found in the app's text after both are reduced to lower-case letters and digits (PROVISIONAL).
+- E4: a document read as a single-site case study "reports a measurement" when at least one statement the engine reads as the document's own result has a number with a unit or a percentage; otherwise it is a project write-up. The rule is PROVISIONAL and its two groups are described, not scored.
+- E5: the state is "can be appraised" when the report says how the work was done and either how many were studied or who or what was studied (PROVISIONAL); otherwise "cannot be appraised", with what it states and what it omits. Each item is tested by deleting the sentences that state it (the item must go in 95% of documents that had it) and by padding the document to twice its length with its own sentences that state no item (stable by Track A's default: an item changes in at most 2% of documents).
+- E6: two figures per group. The share of reports that can be appraised (every report has a state, so no bounds). The share of reports whose furthest key claim is at least one step past its limit, with the reports the gap does not score counted at their worst and at their best; withheld when the two differ by more than 0.20. Groups: document type (the engine's reading), publisher class (the corpus's segment), year. Control: reports above against below the median length. Length-matched reading: each group's figure recomputed with every length quarter weighted equally.
+- My guesses, before the run: the deletion test passes at 97% or more for every item; padding changes an item in under 2% of documents; 25% to 45% of firm reports and over 85% of peer papers can be appraised; GROBID shows a methods section the app's text lacks in under 5% of the 200; 60% to 80% of single-site case studies are project write-ups; the widest reading still leaves more than half of the reports with no readable design stating no method.
+
 **Part S, the decision mapping** (also the opening of `DECISION_MEMO.md`):
 - The gap agrees with the gold gap (within one step in at least 70% of B3) and reads its target: the gap stands as the verdict for documents that state a method, and its failure to separate papers from reports is not evidence against it.
 - The gap fails B3 but Track C shows one reader is the cause, and Track H's model fixes it: the next change set ships that table of weights.
@@ -226,6 +238,47 @@ Most firmer rewrites turn "may" into "will", which today's scale reads as the sa
 | V-P5 method removal makes the gap "not measured" in at least 95% | 81.5% (255 of 313) | missed | held (70% to 90%) |
 | V-P13 synonym swaps move any candidate in at most 1% | 3.6% (6 of 167) on key claims; 0 of 523 on other claims; the worst gap never | missed | missed |
 
+## Track B and C: human labels at both ends, and where the error enters
+
+Source: 12,000 PubMed abstracts, 2,000 for each of six design labels the indexers assigned, and Yu and colleagues' 3,052 hand-labeled conclusion sentences, of which 2,845 were found in exactly one PubMed record (163 not found, 44 found in more than one). 1,562 of those sit in a record with exactly one design label (minimum 500). Full figures: `checks/reports/validity/track-b.json`.
+
+**B2, the design reader against the indexers (V-P6).** Reading the abstract as one passage, the reader names a design in 50.7% of abstracts (6,088 of 12,000) and is right in 76.5% of those (4,658). By label, share read and share right: randomized trial 63%, 83%; cross-sectional 81%, 92%; systematic review 79%, 85%; cohort 44%, 68%; case-control 29%, 24%; case report 8%, 22%. Reading the abstract by the document route gives the same figures within a point. When the reader says "randomized trial" it is right 98% of the time on the labeled-sentence records; when it says "single case study" it was right in 0 of 20. The full-text reading waits for the fetch.
+
+**B3, the gap against the gold gap.** The rule committed before the run asks for agreement within one step in at least 70% of labeled sentences. The engine's gap could be read for 772 of the 1,562 sentences (it did not keep 147 as statements, and 643 sit in abstracts where no gap was scored).
+
+| | Sentences | Within one step | A reader that always says "no gap" | Past-limit sentences found | Right when it says "past its limit" | Rank correlation |
+|---|---|---|---|---|---|---|
+| The engine, today's claim scale | 772 | 88.7% | 93.0% | 51 of 84 (61%) | 51 of 189 (27%) | 0.32 |
+| The engine, hedge-aware scale | 773 | 91.1% | 95.6% | 46 of 80 (58%) | 46 of 180 (26%) | 0.29 |
+
+By the letter of the committed rule the gap agrees with the gold gap. The rule turned out not to test anything: nine in ten labeled sentences have no gap, so a reader that never reports one scores higher on it. The two columns added after the run say what the rule missed. On these abstracts the engine finds about six in ten of the sentences that go past their design's limit, and about one in four of the sentences it marks are past the limit by the labels. This is recorded as: the committed test is met and is not evidence; the gap's agreement with the labels is weak. Part S does not rest the first line of its mapping on this test.
+
+**Track C, one stage swapped at a time** (same sentences, each sentence read alone for strength, the abstract's design as the limit; today's scale):
+
+| Strength from | Design from | Sentences | Past-limit found | Right when marked | Rank correlation |
+|---|---|---|---|---|---|
+| the engine | the engine | 912 | 61 of 108 (56%) | 61 of 136 (45%) | 0.43 |
+| the labels | the engine | 912 | 90 of 108 (83%) | 90 of 110 (82%) | 0.81 |
+| the engine | the labels | 1,562 | 150 of 216 (69%) | 150 of 268 (56%) | 0.54 |
+
+Putting the human strength label in lifts every figure by far more than putting the indexers' design in. The strength reader loses the most where the design is read; the design reader's loss is coverage (it reads 58% of these abstracts). The full route (0.32) is below the two readers used directly (0.43), so choosing the claim and finding what it rests on costs a further share. On these same sentences the strength reader's macro-F1 against the labels is 0.70.
+
+**B4 and B6, the strength reader against the published model, and published figures (V-P7).** On 24,072 conclusion sentences the strength reader and Yu's published model give the same label for 71.6% (macro-F1 0.66); the model's labels are model-made, not human. The share of observational abstracts whose conclusion has a sentence read as direct causal: the engine 24.8% (1,456 of 5,881), the published model 23.2%, Yu and colleagues' published 32.4%. Within 8 points: V-P7 holds. For cross-sectional abstracts alone, direct or conditional causal wording: the engine 39.3%, the model 33.7%, beside Isch and colleagues' 46% of cross-sectional articles (different fields and unit, so no pass or fail).
+
+**B5, known groups (V-P8).** Among abstracts whose conclusion the published model reads as causal (661 cross-sectional, 1,418 trials), the worst gap separates the two designs at 0.81 where it is scored (70.8%). Counting the unscored at their worst and best the figure runs from 0.48 to 0.87, wider than 0.20, so it is withheld. Abstract length separates them at 0.44, outside 0.45 to 0.55 (trial abstracts are longer). V-P8 as written does not hold. Beside it: the gap of the conclusion sentence itself separates at 0.88 (read for 46% to 59%); the median gap at 0.57; the share that hold at 0.47, the argument share at 0.46, the old score at 0.53 and the citation rate at 0.53, none better than length. With the indexers' design in place of the reader's, the engine's strength reading separates the two at 0.88.
+
+**The ceiling by simulation.** Drawing 40,000 pairs at the measured stage accuracies (a cross-sectional abstract with a true gap of 2 against a trial with none), the best separation the engine's two readers allow is 0.80 to 0.81 among abstracts read and 0.74 counting unread abstracts as ties. The 0.81 measured in B5 sits at that ceiling: the comparison could not have shown more with these readers.
+
+**B7, the claim scale.** Both conditions of the committed rule are met: the hedge-aware scale does not lower agreement within one step (91.1% against 88.7%), and A1 and A2 reach 0.77 and 0.79 under it. The hedge-aware scale is the proposed claim scale. It finds no more of the past-limit sentences than today's scale does (58% against 61%); what it fixes is that a claim made firmer or softer by one hedge now moves.
+
+**Predictions against outcomes (Track B):**
+
+| Prediction | Outcome | Kyle's | Mine |
+|---|---|---|---|
+| V-P6 design reader right in at least 80% of abstracts it reads, reads 40% to 70% | right 76.5%, reads 50.7% | missed (coverage held, accuracy did not) | held (70% to 82%, 45% to 65%) |
+| V-P7 direct causal rate within 8 points of 32.4% | 24.8% | held | held |
+| V-P8 worst gap separates at 0.70 or better, length between 0.45 and 0.55 | 0.81 where scored (70.8% scored), bounds 0.48 to 0.87, withheld; length 0.44 | missed (length outside its range; the bounded figure is withheld) | held on the gap and the withholding; missed on coverage (I said under 40%) and on length (I said 0.55 to 0.65; it is 0.44 the other way) |
+
 ## Decisions, each with its alternative
 
 - **D1. `given-claims` pushed as a clean copy.** The 2.3 MB file holds counts only, but the push rule is by size. Alternative: push the original; not taken.
@@ -237,8 +290,12 @@ Most firmer rewrites turn "may" into "will", which today's scale reads as the sa
 - **D6. A third padding reading was added after the first run** (statements held). The first run is kept as run and decides V-P1. Alternative: replace the first run; not taken, because a prediction is read on the run it was written for.
 - **D7. One document's sentence could not be turned into a search pattern** (a table read as one very long sentence); that document is skipped for A9 and counted.
 
+- **D8. The always-"no gap" comparison was added to B3 after its first run.** The committed figure (within one step) is reported unchanged and beside it; the added columns are marked as added. Alternative: report only the committed figure; not taken, because it would read as agreement when it is not.
+- **D9. The sentence-role set is used in its release with numbers replaced by "@"**, because that release ships as a zip file and the other needs a 7z tool this machine lacks. Alternative: the 20,000-abstract subset with numbers kept; not taken, since the brief names the 200,000 set.
+
 ## Problems met and what was done
 
 - The eCFR refuses requests that do not accept compression; fetched again with compression allowed.
 - Europe PMC's full-text service answered "server error" to every request from about 00:40 on Dec. 23. The fetch now tries it once and then takes the same article from NCBI's PMC, which serves full text where the publisher allows it; which source served each article is counted.
 - PubMed id searches take about ten seconds per month slice; the six designs run as six processes, well under the three-requests-per-second limit.
+- The full-text fetch ran at about 14 articles a minute as one job; it was restarted as six jobs, one per design, each writing its own count file.

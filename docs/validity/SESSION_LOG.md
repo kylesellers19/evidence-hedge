@@ -16,10 +16,10 @@ Read this first after a break. Each line is updated when its part finishes.
 | D published expert judgment | D1 (eLife) and D3 (InSciOut) done, "Track D" below; D2 (RIGOURATE) not released, checked again at the end | `checks/reports/validity/track-d1.json`, `track-d3.json` |
 | E reports that cannot be scored | rules committed ("Track E, readings fixed before its run"); reader and runner written; run not started | `checks/validity/disclosure.mjs`, `track-e.mjs` |
 | F read what the citations point at | rules committed; export and resolver written; not run | `checks/validity/track-f.mjs`; research repo `validity/f_resolve.py` |
-| G claim to evidence sentence | not started | |
+| G claim to evidence sentence | rules committed; run started (helper) | |
 | H small trained models | rules committed; the sentences exported; training running (helper) | research repo `validity/h_models.py` |
-| I scope | not started | |
-| J marketing rule | rules committed; examples parsed; run next | `checks/validity/track-j.mjs` |
+| I scope | rules committed; run started (helper) | |
+| J marketing rule | done, "Track J" below | `checks/reports/validity/track-j.json` |
 | K repeatability | done, "Track K" below | `checks/reports/validity/track-k.json` |
 | S scorecard and decision | mapping committed below; memo not written | |
 
@@ -228,6 +228,23 @@ Kyle's, verbatim, each followed by mine. Mine were written after reading the eng
 - The Advertising Standards Authority: feasibility only (its robots file, three pages); nothing fetched in bulk.
 - My guess: under half of the quoted claims get the right row, because a label such as "recyclable" has no verb and the row needs a benefit reading; the first-sentence reading does better; version 2 finds fewer benefit verbs than version 1 on firm-report statements.
 
+**Track G, readings fixed before its run.**
+- Gold, in the order it is trusted. First, InSciOut's hand codes (the substitute for SciFact, which decision D3 sets aside): for a news story and the press release it was written from, the coders copied the main statement of each; the claim is the news story's statement, the document searched is the press release split into sentences, and the right answer is the press-release sentence that holds the coders' press-release statement (found by exact text, else by the sentence sharing the largest share of the statement's words, at least 0.8; pairs where it is not found are counted and left out). The same from each press-release statement into its own news stories is the second direction, reported apart. Second, the engine's own abstract-to-body pairs in the 150 peer papers and the eLife articles: these pairs are made by shared words, so they favor word matching, and are reported with that said. Third, RIGOURATE if it is released by the end.
+- Candidates, each deterministic: nearness (the sentence at the same relative position in the searched text, then its neighbors; within one document, the body sentences nearest the claim: a stand-in for the engine's rule, which links by position); word matching (BM25 over lower-cased word stems, plus a fixed bonus for each shared number, unit and capitalized term); the sentence encoder pinned in the research repo's lock file; both together (the mean of the two ranks). Long texts are split into windows of at most 1,000 tokens and the best sentence across windows is kept.
+- Reported per gold set and candidate: top-three recall and top-one precision with intervals. V-P14 is read on the InSciOut news-to-press-release set, marked as a substitute: word matching's top-three recall inside 60% to 75%, and the encoder at least 0.05 above it.
+- "The best" is the candidate with the highest top-three recall on the InSciOut set; a tie within 0.02 goes to word matching, which needs no model. "There is an evidence sentence" is cut at the lowest score at which that candidate's top-one precision on the InSciOut set is 0.80; if no score reaches it, at its best precision, and the figure is marked as below the bar.
+- Applied to Track A's sample (400 firm reports, 150 peer papers): for each key claim that sits in a summary, abstract or conclusion, whether the body has an evidence sentence; of what kind (a number, a comparison, a test, a sample, a quotation, a citation, by fixed patterns, more than one allowed); and that sentence's own strength under the hedge-aware scale. The difference in steps between the claim and its linked sentence is reported as a second reading beside the design gap, never in its place: a report that overreaches the same way throughout shows no difference.
+- Check: remove the linked sentence and link again; the link must change (a different sentence, or none) in every case, and the count of cases where it does not is reported.
+- My guesses beyond V-P14: on the engine's own pairs word matching has top-three recall over 0.9 (they were made by shared words); under half of firm-report key claims in a summary or conclusion have an evidence sentence in the body, against over 70% for peer papers; where linked, the summary claim is one step or more stronger than its sentence in 20% to 35% of cases in both kinds.
+
+**Track I, readings fixed before its run.**
+- Version 2 of the scope reader sits beside version 1 in `checks/validity/` and closes the two known gaps from stated sources, written before any miss is looked at: quantifiers from the closed classes a grammar lists (the Universal Dependencies English guidelines: cardinal and fractional numerals, percentages, and the quantifying determiners), so a leading "62% of" or "one in five" counts as a quantifier; tense from the form of the sentence's first finite verb (present auxiliaries and modals as the Penn Treebank tag set lists them; a past form by "-ed" or a fixed table of irregular past forms from a named public word list), not from a list of verbs.
+- Rewrite test, by fixed template on every key claim version 1 marks as a general truth or as present tense over a past study in Track A's sample: "In this study, " is put in front and the first finite verb is put in the past by the same table. Pass: the mark drops in at least 90% of rewritten claims, for each mark and each version. A rewrite the template cannot make is counted and left out.
+- Agreement with a part-of-speech tagger (spaCy, pinned in the research repo) on the same statements: tense of the first finite verb (present or past) and whether the subject has a quantifier or numeral; agreement and Cohen's kappa for each version.
+- Peters and Chin-Yee's coded data (Open Science Framework projects q936d, 25ct6, 9cs23): used only if a file with sentence text and their codes is public with a license that allows this use; then agreement and kappa of each version with their codes for a general statement, present tense and action-guiding wording. If it is not, that is recorded and the track stands on the first three items.
+- A version 2 mark is proposed only if it passes the rewrite test and agrees with the tagger better than version 1 does; nothing in the shipped reader changes.
+- My guesses: version 1 passes the rewrite test for present tense and fails it for the general-truth mark (a past-tense sentence can still have a bare plural subject; the mark is defined by present tense, so it may pass trivially); version 2 agrees with the tagger on tense at kappa 0.7 to 0.85 against 0.4 to 0.6 for version 1; a leading percentage is in 3% to 8% of the statements version 1 marks as general.
+
 **Part S, the decision mapping** (also the opening of `DECISION_MEMO.md`):
 - The gap agrees with the gold gap (within one step in at least 70% of B3) and reads its target: the gap stands as the verdict for documents that state a method, and its failure to separate papers from reports is not evidence against it.
 - The gap fails B3 but Track C shows one reader is the cause, and Track H's model fixes it: the next change set ships that table of weights.
@@ -430,6 +447,24 @@ Full figures: `checks/reports/validity/track-k.json`. Reliability is the rank co
 - Beside the gap: the old score 0.80 and the share that hold 0.76 over pages (both follow citation habits, which are steady across a report: the citation rate is 0.90); "method stated" 0.60; the lane measure 0.51; the argument share 0.30. Length, by construction, 0.98.
 - By the rule committed before the run, the aggregator for Part S is the most repeatable one that also read its target in Track A. None read its target at the 0.80 default and none is repeatable at 0.70, so no aggregator qualifies; the mean of the worst three is named as the least unreliable, and the tie rule does not apply.
 - My guess held: none reaches 0.70 over pages; the mean of the worst three is the most repeatable over key claims. The worst gap is not the least (the median is, by a little).
+
+## Track J: the marketing rule against the regulator's own examples
+
+Full figures: `checks/reports/validity/track-j.json`. 123 examples: 71 in the Green Guides, 52 in the Health Products Compliance Guidance. The sets are small and every share has a wide interval.
+
+| Reading of "the claim" | Source | Claims | Right row | Right row, or the row for a claim that names its support | Falls to "a claim of no listed type" | Exempted as praise |
+|---|---|---|---|---|---|---|
+| Each quoted string | Green Guides | 93 | 3 (3%) | 3 | 87 | 1 |
+| Each quoted string | Health Products | 40 | 3 (8%) | 8 (20%) | 32 | 0 |
+| The example's first sentence | Green Guides | 71 | 11 (15%) | 12 | 58 | 0 |
+| The example's first sentence | Health Products | 52 | 13 (25%) | 15 (29%) | 35 | 0 |
+
+- The table puts few of the Commission's own example claims in the row the Commission treats them under. Two causes, both countable. The topic word is missing: the environmental word list finds a topic word in 64 of 93 quoted Green Guides claims and the health list in 10 of 40 quoted health claims (it has no "joint", "immune system" in the sense of a product name, "weight", "memory" and the like). And the row needs a benefit verb or a causal reading: a label such as "recyclable" or "50% more recycled content" has neither, so 87 of 93 fall to the general row. The general row still asks for a reasonable basis, so these claims are not exempted; they are held to a lower floor than the Commission's.
+- Praise: neither source has an example the Commission treats as praise, so the exemption is untested here. Of 256 claim readings, the table exempted one as praise.
+- Unqualified general claims (the Green Guides' section 260.4): of that section's 10 quoted claims the table marks none as general, and one of its 5 first sentences. The general mark sits inside the environmental row, which these claims never reach for lack of a benefit verb. This is a gap in the rule, found by the regulator's own text.
+- The benefit-verb list. Version 2, built from the strength reader's causal words (210 patterns against 73), finds a benefit verb in 8 of 93 and 7 of 40 quoted claims against 5 and 3 for version 1, and in 14 of 71 and 26 of 52 first sentences against 12 and 17. On the statements of 100 firm reports the two lists mark the same share (25.0% and 25.3% of 24,379) and agree on only half of what either marks (12.3% marked by both). Neither list is the fix: the misses are claims with no verb at all.
+- The Advertising Standards Authority's rulings: its robots file allows the rulings pages; each ruling has the sections Background, Ad description, Issue, Response, Assessment and the code rules; 1,489 rulings and 2,582 informally resolved cases are listed. No reuse license is stated (the pages say only that the Authority holds the copyright), so nothing was fetched in bulk. Feasible to parse; needs a decision on the license before use.
+- My guesses held: under half of quoted claims get the right row (3% and 8%); the first-sentence reading does better (15% and 25%); version 2 marks slightly fewer firm-report statements than version 1.
 
 ## Decisions, each with its alternative
 

@@ -700,6 +700,8 @@ Full figures: `checks/reports/validity/track-i.json`. Sample: Track A's 550 docu
 
 - **D15. `no-verdict` merged to `main` and deployed (Dec. 23, 2026, on Kyle's word: "Merge and deploy").** A fast-forward from `1de1d0c` to `ff79d28`, pushed; the Pages run for `ff79d28` finished and GitHub records the deployment as a success. The live page could not be loaded from this machine to look at it: the network here answers for `evidencehedge.org` with a certificate the machine does not trust, as it has before. So the deploy is confirmed by GitHub's record and by the local build of the same commit, not by sight of the live site. The List's change set runs in its own session.
 
+- **D16. The List without the gap is merged to `main` and deployed (Dec. 23, 2026, on Kyle's word: "Merge and deploy").** The change set was built in its own session on branch `no-verdict-list` (record in `docs/no-verdict.md`, section "The List"). That session made the fast-forward to `af5a369` and pushed it; when this session went to do the same, `main` was already there, so nothing was pushed twice. Checked here: `npm run check` on that tree passes (1,183 lines pass, none fail), the Pages run for `af5a369` finished, and GitHub records the deployment as a success. As with D15, the live page could not be loaded from this machine. A new entry on The List still sends the furthest key claim's distance, unshown, because the table refuses an entry with neither a score nor a gap; changing that needs a change to the table, which is Kyle's to make.
+
 ## Problems met and what was done
 
 - The eCFR refuses requests that do not accept compression; fetched again with compression allowed.

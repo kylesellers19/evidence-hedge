@@ -291,6 +291,8 @@ Not used, because the license bars or does not grant this use: SciFact (non-comm
 
 - **D15. `no-verdict` merged to `main` and deployed (Dec. 23, 2026, on Kyle's word: "Merge and deploy").** A fast-forward from `1de1d0c` to `ff79d28`, pushed; the Pages run for `ff79d28` finished and GitHub records the deployment as a success. The live page could not be loaded from this machine to look at it: the network here answers for `evidencehedge.org` with a certificate the machine does not trust, as it has before. So the deploy is confirmed by GitHub's record and by the local build of the same commit, not by sight of the live site. The List's change set runs in its own session.
 
+- **D16. The List without the gap is merged to `main` and deployed (Dec. 23, 2026, on Kyle's word: "Merge and deploy").** The change set was built in its own session on branch `no-verdict-list` (record in `docs/no-verdict.md`, section "The List"). That session made the fast-forward to `af5a369` and pushed it; when this session went to do the same, `main` was already there, so nothing was pushed twice. Checked here: `npm run check` on that tree passes (1,183 lines pass, none fail), the Pages run for `af5a369` finished, and GitHub records the deployment as a success. As with D15, the live page could not be loaded from this machine. A new entry on The List still sends the furthest key claim's distance, unshown, because the table refuses an entry with neither a score nor a gap; changing that needs a change to the table, which is Kyle's to make.
+
 ## 8. Tracks that stopped at their minimum, and why
 
 | Track | Where it stopped | Why |
@@ -308,7 +310,7 @@ Not used, because the license bars or does not grant this use: SciFact (non-comm
 
 Added to the Notes list, above "The repo is public":
 
-> The validity battery (branch `validity-battery`, Dec. 22–23, 2026) tested whether any number the brief could lead with reads what it claims to read, with no engine file changed: edits to real documents, public human-labeled data, published expert judgments and split-half repeats. Only "a method is stated" passed; Kyle accepted the decision memo on Dec. 23: no verdict, each claim shown with what stands behind it, the lanes retired, The List left off the gap, the hedge-aware claim scale. The brief without a verdict (`docs/no-verdict.md`) was merged to `main` and deployed on Dec. 23 at `ff79d28`. Start at `docs/validity/COMPLETION_REPORT.md`; harness in `checks/validity/` (it reads the engine and is not part of `npm run check`), counts in `checks/reports/validity/`, data and trained models in the private research repo.
+> The validity battery (branch `validity-battery`, Dec. 22–23, 2026) tested whether any number the brief could lead with reads what it claims to read, with no engine file changed: edits to real documents, public human-labeled data, published expert judgments and split-half repeats. Only "a method is stated" passed; Kyle accepted the decision memo on Dec. 23: no verdict, each claim shown with what stands behind it, the lanes retired, The List left off the gap, the hedge-aware claim scale. The brief without a verdict, and The List without the gap (`docs/no-verdict.md`), were merged to `main` and deployed on Dec. 23 (`af5a369`). Start at `docs/validity/COMPLETION_REPORT.md`; harness in `checks/validity/` (it reads the engine and is not part of `npm run check`), counts in `checks/reports/validity/`, data and trained models in the private research repo.
 
 ## 10. What a person still has to look at
 
@@ -319,7 +321,7 @@ Decisions only. Nothing below asks anyone to read documents or label anything.
 **What is left for a person**
 
 1. (answered: `no-verdict` was merged to `main` and deployed on Dec. 23 at `ff79d28`, decision D15. The live page was not seen from this machine, whose network does not let it load; look at it once from another.)
-2. (under way: taking the furthest key claim's distance off The List runs in its own session, on its own branch. Its merge to `main` will be a decision when it is done.)
+2. (answered: The List without the gap was merged to `main` and deployed on Dec. 23 at `af5a369`, decision D16.) What remains of it: a new entry still sends the furthest key claim's distance, unshown, because the table refuses an entry with neither a score nor a gap. Whether to change the table so nothing of the gap is sent is a decision, and the SQL would be his to run.
 3. Who labels a set of firm-report sentences for claim strength, if anyone. Without such a set no strength reader can be checked on the documents the product reads.
 4. Any of the eighteen decisions he would have made differently; each can be reversed.
 

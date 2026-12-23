@@ -515,13 +515,13 @@ Full figures: research repo `reports/validity/track-h.json` (the report names wo
 
 | | Out of fold, macro-F1 | Eureka | Wright, press / abstract (accuracy) | InSciOut statements, macro-F1 / rank correlation | Firmer / softer rewrite moves the stated way |
 |---|---|---|---|---|---|
-| The word lists (the shipped reader) | 0.708 | 0.626 | 0.504 / 0.590 | 0.45 / 0.14 | 0.77 / 0.37 (hedge-aware scale) |
+| The word lists (the shipped reader) | 0.708 | 0.626 | 0.504 / 0.590 | 0.45 / 0.14 | 0.77 / 0.37 (each sentence read alone, hedge-aware claim scale) |
 | Linear model, n-grams | 0.710 (0.690 to 0.729) | 0.654 | 0.496 / 0.576 | 0.43 / 0.01 | 0.11 to 0.16 / 0.22 to 0.29 |
 | Linear model, n-grams and the word lists' cues | 0.763 (0.745 to 0.781) | 0.659 | 0.496 / 0.589 | 0.42 / 0.06 | the same range |
 | The published model (BioBERT) | 0.873 | 0.831 | | 0.54 / 0.40 | |
 
 - Not a candidate. The n-gram model ties the word lists held out (+0.002). With the word lists' cues added it gains 0.055, but the word lists were tuned on part of these sentences, so that score is not fully held out, and it falls below the word lists on 10 of 11 transfer comparisons.
-- On firm reports the model fails the test the brief names: a claim rewritten one step firmer moves the model's reading the stated way in 11% to 16% of cases, against 77% for the word lists under the hedge-aware scale. A model trained on 3,052 biomedical sentences does not know the templates' verbs.
+- On firm reports the model fails the test the brief names: a claim rewritten one step firmer moves the model's reading the stated way in 11% to 16% of cases, against 77% for the word lists under the hedge-aware scale. A model trained on 3,052 biomedical sentences does not know the templates' verbs. The softer column says less than it seems to: 57 of the 100 softer rewrites change advice wording ("should" to "could"), which a four-label causal model has no label for and which the word lists read on the advice scale, not on the claim scale these sentences were read on here (Track A's own claim-by-claim figure for softer rewrites, read in the document, is 77% to 79%).
 - Swapped into Track B's stage table (out-of-fold labels, the indexers' design as the limit, today's scale): past-limit sentences found 126 of 216 and right in 126 of 238, rank correlation 0.47, against the word lists' 150 of 216, 150 of 268, 0.54; with the word lists' cues 147 of 216, 147 of 246, 0.57; the human labels give 0.81. The linear model does not fix the reader that Track C found to lose the most.
 - The table would be 2,096 weights (39 KB).
 

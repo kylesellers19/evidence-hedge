@@ -37,7 +37,7 @@ export default function SiteLayout() {
   const home = pathname === '/'
 
   // A new page starts at its top, as a page load would. A link to an anchor
-  // (/method#gap, from the gap on a brief or The List) lands on that
+  // (/method#gap, from a key claim's gap on a brief) lands on that
   // heading instead, on a click as on a direct load: the page renders after
   // the browser's own jump, so wait for the element.
   useEffect(() => {

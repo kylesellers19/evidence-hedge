@@ -23,7 +23,7 @@ import {
  */
 
 // Associated Press style, as every date on the site.
-export const UPDATED = 'Dec. 21, 2026'
+export const UPDATED = 'Dec. 23, 2026'
 
 export const POLICIES = {
   github: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',
@@ -48,12 +48,13 @@ export function PrivacyDetails() {
       </li>
       <li>
         <strong>The List.</strong> Opening The List asks a database hosted by Supabase for its entries.
-        Adding a report sends the details you confirm, the gap, the counts, the engine build and a
-        one-way fingerprint of the text, which keeps the same report from being listed twice. The gap
-        goes with its scale and the median key claim, or with why it wasn’t measured. The counts are how
-        many claims stay within their evidence, how many statements were weighed and how many each flag
-        marks. The text itself is never sent, and an entry records nothing about the person who added
-        it. Comparing firms reads the same entries and sends nothing.
+        Adding a report sends the details you confirm, the counts, the engine build, a one-way
+        fingerprint of the text, which keeps the same report from being listed twice, and one reading
+        the table requires of every entry: how far the report’s furthest key claim goes past its
+        evidence and on which scale, or why that wasn’t measured. That reading is stored with the
+        entry, and The List does not show it. The counts are how many statements were weighed and how
+        many each flag marks. The text itself is never sent, and an entry records nothing about the
+        person who added it. Comparing firms reads the same entries and sends nothing.
       </li>
       <li>
         <strong>Conference research.</strong> The public research files are served with the site by
@@ -144,11 +145,12 @@ export default function LegalPage() {
         <h2 id="list">The List</h2>
         <p>
           <Link to="/list">The List</Link> is public. It holds reports we weighed in our own audit and
-          reports that readers added, each with its publisher’s name, the report’s name, type and date, and
-          its gap. A gap there describes one document as one build of the engine read it. It is not a
-          rating of the firm that published the report, of the people who wrote it or of the firm’s other
-          work. A report added before the gap keeps the 0–10 score it was given then, which The List no
-          longer shows. A comparison of firms describes their reports on The List in the same way, not the firms.
+          reports that readers added, each with its publisher’s name and the report’s name, type and date.
+          It shows no score and no gap for a report. An entry there is not a rating of the firm that
+          published the report, of the people who wrote it or of the firm’s other work. The database
+          behind it still holds the 0–10 score a report was given before December 2026, and the one
+          reading sent with a report added since; The List shows neither. A comparison of firms describes
+          their reports on The List, not the firms.
         </p>
         <p>
           Company names, report titles and trademarks belong to their owners, and we use them only to say

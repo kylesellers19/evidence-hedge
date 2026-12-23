@@ -22,11 +22,14 @@
 //      randomized trial reads rct, the Pew survey cross_sectional_survey, the
 //      press releases and news no_own_study; method statements are out of the
 //      claim count.
-//   6. The List's words are the brief's (Part G): gapLabel is the box's score
-//      for every document; GAP_REASONS holds gap.js's own reasons, word for
-//      word, and every reason the engine gives over the corpus and the
-//      fixtures has a code; The List's labels, short reasons and gap bands
-//      hold no truth word and no word kept from readers.
+//   6. The gap's short words (Part G wrote them for The List, which showed
+//      them until the no-verdict change set; no page shows them now, and
+//      checks/brief-top.test.mjs uses them to hold that): gapLabel is the
+//      box's score for every document; GAP_REASONS holds gap.js's own
+//      reasons, word for word, and every reason the engine gives over the
+//      corpus and the fixtures has a code, which an entry added to The List
+//      still sends; the labels and short reasons hold no truth word and no
+//      word kept from readers.
 // ─────────────────────────────────────────────────────────────────────────────
 import { readFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
@@ -39,7 +42,6 @@ import { judgmentFor } from '../src/rubrics/index.js'
 import { analyze } from '../src/engine/analyze.js'
 import { briefTop } from '../src/components/results/briefTop.js'
 import { DISCLAIMER, TRUTH_WORDS, gapHeadline, gapBox, designLine, keyClaimLine, distributionOf, sourcePhrase, medianClause, gapHeadlineWithMedian, GAP_REASONS, GAP_REASONS_SHORT, gapReasonCode, gapLabel, medianWords, HEDGE_NOTE, OWN_WORK_DEK } from '../src/engine/gapCopy.js'
-import { GAP_BANDS } from '../src/list/filter.js'
 import { CLAIM_LEVELS, ADVICE_LEVELS, CLAIM_MAX_GAP, ADVICE_MAX_GAP } from '../src/engine/design/ceilings.js'
 
 let ok = true
@@ -161,7 +163,7 @@ for (const p of ['src/engine/gap.js', 'src/engine/gapCopy.js', 'src/components/r
   log(`${p}: a comment says the gap never says whether a claim is true`, COMMENT.test(readFileSync(join(ROOT, p), 'utf8')))
 }
 
-// 6. The List's words.
+// 6. The gap's short words.
 log(`gapLabel is the brief box's score for every document [${runs.length} documents]`, labelOff.length === 0, labelOff.join(', '))
 log('every reason the engine gives for a gap it can’t measure has a code', uncoded.length === 0, uncoded.join(' · '))
 {
@@ -173,15 +175,15 @@ log('every reason the engine gives for a gap it can’t measure has a code', unc
     written.filter((w) => !held.includes(w)).join(' · '))
   log('a reason reads back to its code as the brief prints it, capitalized with a period',
     Object.entries(GAP_REASONS).every(([code, w]) => gapReasonCode(`${w.charAt(0).toUpperCase()}${w.slice(1)}.`) === code) && gapReasonCode('something else') === null)
-  log('every reason has a short form for The List', Object.keys(GAP_REASONS).every((code) => GAP_REASONS_SHORT[code]) && Object.keys(GAP_REASONS_SHORT).length === Object.keys(GAP_REASONS).length)
+  log('every reason has a short form', Object.keys(GAP_REASONS).every((code) => GAP_REASONS_SHORT[code]) && Object.keys(GAP_REASONS_SHORT).length === Object.keys(GAP_REASONS).length)
   const steps = Array.from({ length: 9 }, (_, i) => i / 2)
   const listWords = [
-    ...Object.values(GAP_REASONS_SHORT), ...GAP_BANDS.map((b) => b.label),
+    ...Object.values(GAP_REASONS_SHORT),
     ...steps.map((w) => gapLabel({ status: 'scored', worst: w })), gapLabel({ status: 'not-measured' }),
     ...Array.from({ length: 17 }, (_, i) => medianWords(i / 4)),
   ]
   const listBad = listWords.filter((s) => !s || badWords(s))
-  log(`The List's gap words hold no truth word and no word kept from readers [${listWords.length}]`, listBad.length === 0, listBad.join(' · '))
+  log(`the gap's short words hold no truth word and no word kept from readers [${listWords.length}]`, listBad.length === 0, listBad.join(' · '))
   log('gapLabel words each half step as the brief does',
     gapLabel({ status: 'scored', worst: 0 }) === 'Within its evidence' && gapLabel({ status: 'scored', worst: 2.5 }) === 'Two and a half steps past' &&
     gapLabel({ status: 'scored', worst: { gap: 1 } }) === 'One step past' && gapLabel({ status: 'NOT INTERPRETABLE' }) === 'Not measured')

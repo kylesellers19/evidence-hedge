@@ -51,7 +51,46 @@ Kyle asked for these to be decided and acted on. Each can be reversed.
 
 ## What is not done
 
-- The List still shows the furthest key claim's distance for a report a reader adds, and its filter, sort and firm line still use it. Every corpus-audit entry shows "Earlier build".
-- The footer and `/legal` still describe "the gap". What they say is still accurate of the gap shown claim by claim; they were left alone because no lawyer has reviewed a rewrite.
+- The List showed the furthest key claim's distance when this was written. It no longer does: see "The List" below.
+- The footer and `/legal` still describe "the gap". What they say is still accurate of the gap shown claim by claim; they were left alone because no lawyer has reviewed a rewrite. (`/legal`'s paragraph on The List and its privacy list were changed with The List, below.)
 - The 0–10 score and the count sentence are still computed in the result; nothing on the brief reads them.
 - How a reader takes the new headline is not something a check can compute.
+
+## The List
+
+Dec. 23, 2026. Branch `no-verdict-list`, cut from `no-verdict` at `ff79d28`. Not merged. When it was cut, `main` and `origin/main` were already at `ff79d28`, so the live site had the no-verdict brief and a List that still showed the distance. No SQL was run and nothing was written to the table; the live table was read only.
+
+The List now matches the brief: it names the reports weighed and gives no verdict on any of them.
+
+| Where | Before | Now |
+|---|---|---|
+| The table (`src/pages/ListPage.jsx`, `src/list/fields.js`) | Six columns, the last one "Gap": the furthest key claim's distance, "Not measured" with a reason, or "Earlier build"; a title on each cell with the build, the scale, the median and the claims that hold | Five columns: company, industry, report type, report name, publication date. No cell has a title |
+| Filters and sort | A "Gap" filter with six bands; a sort by the gap | Industry, report type and who added the entry. The gap is not a sort |
+| A firm's line | Its number of reports, the median gap of those measured, how many were not measured or came from an earlier build | Its number of reports |
+| The page's words | A dek and two notes that described the gap; "Every report and its gap" under the "Reports" view | A dek that says what The List names and that it gives no verdict, with a link to Method's account of why; notes on firm names, links and the corpus audit |
+| What a page asks the table (`src/list/store.js`) | The seven columns of version 4 with every page, and `gap_status,gap_worst` for a firm | No gap column and no score. A firm is asked for its ids, to count them |
+| An address from before (`src/list/filter.js`) | `gap=two` narrowed The List; `sort=gapWorst.desc` sorted it | Both load and are read as nothing: every report shows, in the default order. The next address the page writes drops them (`RETIRED`). The static file and the table's query ignore them alike |
+| The add form (`AddToList.jsx`) | "the distance of its furthest key claim (two steps past for this one)"; "Added, with its gap: …" | Says what The List names and that it gives no verdict. "Added." No distance and no link to the gap |
+| A new entry (`src/list/entry.js`) | The distance, its scale, the median key claim, the claims that hold, or the reason it was not measured | The distance and its scale, or the reason. The median and the claims that hold are no longer sent |
+| `/legal`, Method | Described an entry's gap, and what was sent with it | Say The List shows no score and no gap, and what a new entry sends, in the same words as the form's note |
+
+`gapLabel`, `medianWords`, `GAP_REASONS_SHORT`, `gapHeadline` and `gapBox` stay in `gapCopy.js`. No page reads them now. `check:gap` still holds their wording, and `check:brieftop` uses them as the list of words The List and the form must not show.
+
+### Decisions, each with its alternative
+
+| # | Decision | Alternative, and why not |
+|---|---|---|
+| L1 | A new entry still sends the furthest key claim's distance and its scale (or the reason it was not measured), and nothing else of the gap. The form's note, Method's "Your document" and `/legal` say so, and say The List does not show it | Send no gap at all, which was preferred. The table refuses it: `docs/the-list.sql` version 4 takes no entry that has neither a score nor a gap (`list_entries_score_or_gap`, and the same clause in the insert policy), and a gap that is "scored" must have its distance and scale (`list_entries_gap`). The live table has the version 4 columns (a read on Dec. 23 found them; the rules themselves cannot be read with the public key and are taken from the file). So an entry with no gap would be refused, and the form would stop working. Changing the rule is a change to the table, which this change set does not make |
+| L2 | The median key claim and the count of claims that hold are no longer sent. The table lets both stay empty | Keep sending them: nothing on the site reads them |
+| L3 | Sending the 0–10 score in place of the gap was not considered further | It would satisfy the table's rule, and it is the other document number the battery did not support |
+| L4 | An old `gap=` address is ignored and left in the address bar until the page next writes the address | Rewrite the address on load: the page has never rewritten an address a reader did not change, and `score=` from before is handled the same way |
+| L5 | The table's definition (`docs/the-list.sql`) is unchanged, comments included | Mark version 4 as no longer shown: `check:list` reads that file by its version headings, and nothing in it is wrong |
+| L6 | `/legal`'s paragraph on The List was changed, though no lawyer has reviewed it | Leave it: it said each entry shows its gap, which would no longer match the page |
+
+### What is not done
+
+- Sending no gap with a new entry. It needs Kyle to change two rules on the table: drop `list_entries_score_or_gap`, and take `and (score is not null or gap_status is not null)` out of the insert policy. After that `requiredReadingOf` and the four `gap_` lines in `rowOf` can go, and the three places that describe what is sent lose a sentence each.
+- The restamp (`docs/gap-score/PART_G.md`, step 3) stays unrun, and The List no longer needs it: the page shows no gap for it to fill. The 1,809 audit entries keep their 0–10 score in the table, which only Compare firms asks for.
+- The table still has the gap's columns, and anyone with the public key can read them. Readers' entries added while the gap build was live (none on Dec. 23) and any added from here on have a distance there.
+- Compare firms still says it is being rebuilt. It was left alone.
+- The "Added." line could not be looked at in a browser without adding an entry to the live table. It is held from source.

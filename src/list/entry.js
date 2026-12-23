@@ -1,16 +1,22 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // One entry on The List: what the add form sends, and nothing more.
 //
-// The entry carries the details the person confirms (company, industry, report
-// type, report name, publication date); the brief's gap (gapReadingOf: how far
-// the furthest key claim goes past its evidence, its scale and the median key
-// claim, or why it wasn't measured) and its count of the claims that stay
-// within their evidence; the engine build that read it; how many statements
-// were weighed and flagged and how many each flag marks (statsOf); and a
-// SHA-256 fingerprint of the text so the same report is not listed twice. The
-// document's text never leaves the browser; a check holds that
-// (checks/list.test.mjs). Entries added before the gap carry a 0–10 score
-// instead, which The List no longer shows.
+// The entry holds the details the person confirms (company, industry, report
+// type, report name, publication date); the engine build that read it; how
+// many statements were weighed and flagged and how many each flag marks
+// (statsOf); a SHA-256 fingerprint of the text so the same report is not
+// listed twice; and the one reading the table requires of every entry
+// (requiredReadingOf). The document's text never leaves the browser; a check
+// holds that (checks/list.test.mjs).
+//
+// The List gives no verdict on a report (docs/no-verdict.md) and shows no
+// reading of one. The table still refuses an entry that has neither a 0–10
+// score nor a gap (docs/the-list.sql version 4: list_entries_score_or_gap and
+// the insert policy), and its definition is not changed here, so the form
+// sends the least those rules let through: the furthest key claim's distance
+// and its scale, or why it wasn't measured. It no longer sends the median key
+// claim or the count of claims that stay within their evidence. The form's
+// note, Method's "Your document" and /legal say so.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { INDUSTRIES, REPORT_TYPES, REPORT_TYPE_FOR_FORM } from './fields.js'
@@ -43,49 +49,41 @@ export function guessReportName(text, meta = {}) {
   return first && first.length <= 140 ? first : ''
 }
 
-// The brief's gap, as an entry carries it (docs/the-list.sql version 4), from
-// result.gap and result.whole. Steps are kept to one decimal, as the table
-// keeps them. The count of claims that stay within their evidence is the
-// brief's own (gapBox), sent only when the brief shows it. Null when the
-// result has no gap.
-export function gapReadingOf(result) {
+// The one reading the table requires of an entry, and nothing past it
+// (docs/the-list.sql version 4), from result.gap: the furthest key claim's
+// distance and its scale, or the reason it wasn't measured. Steps are kept to
+// two places, as the table keeps them. Not shown on The List or the form.
+// Null when the result has no gap.
+export function requiredReadingOf(result) {
   const g = result?.gap
   if (!g) return null
-  // Quarter steps occur (a median of an even count of half steps): two places, as numeric(3,2) holds.
   const steps = (v) => (Number.isFinite(v) ? Math.round(v * 100) / 100 : null)
   const scored = g.status === 'scored'
-  const whole = result.whole && result.whole.of > 0 ? result.whole : null
   return {
     gapStatus: scored ? 'scored' : 'not-measured',
     gapReason: scored ? null : gapReasonCode(g.why),
     gapWorst: scored ? steps(g.worst?.gap) : null,
     gapAxis: scored ? g.worst?.axis ?? null : null,
-    gapMedian: scored ? steps(g.median) : null,
-    claimsHold: whole ? whole.held : null,
-    claimsOf: whole ? whole.of : null,
   }
 }
 
-// Whether a gap reading meets the table's checks (docs/the-list.sql version 4,
-// list_entries_gap and list_entries_claims_hold): a scored entry has its
-// distance and scale (no more than two steps on the advice scale) and no
-// reason; one not measured has its reason and no distance, scale or median;
-// the two claim counts come together, the first no larger than the second.
-// An entry from the add form always has a gap: it carries no score.
+// Whether that reading meets the table's check (docs/the-list.sql version 4,
+// list_entries_gap): a scored entry has its distance and scale (no more than
+// two steps on the advice scale) and no reason; one not measured has its
+// reason and no distance or scale. An entry from the add form always has
+// one: it has no score, and the table takes no entry with neither.
 export function readingHolds(r) {
   if (!r) return false
   const steps = (v) => typeof v === 'number' && v >= 0 && v <= 4
-  const gap = r.gapStatus === 'scored'
-    ? r.gapReason == null && steps(r.gapWorst) && (r.gapAxis === 'claim' || (r.gapAxis === 'advice' && r.gapWorst <= 2)) && (r.gapMedian == null || steps(r.gapMedian))
-    : r.gapStatus === 'not-measured' && Object.hasOwn(GAP_REASONS, r.gapReason ?? '') && r.gapWorst == null && r.gapAxis == null && r.gapMedian == null
-  const count = (v) => Number.isInteger(v) && v >= 0
-  const claims = (r.claimsHold == null && r.claimsOf == null) || (count(r.claimsHold) && count(r.claimsOf) && r.claimsHold <= r.claimsOf)
-  return gap && claims
+  return r.gapStatus === 'scored'
+    ? r.gapReason == null && steps(r.gapWorst) && (r.gapAxis === 'claim' || (r.gapAxis === 'advice' && r.gapWorst <= 2))
+    : r.gapStatus === 'not-measured' && Object.hasOwn(GAP_REASONS, r.gapReason ?? '') && r.gapWorst == null && r.gapAxis == null
 }
 
 // Problems with a draft, by field; an empty object means it can be sent.
-// reading, when given, is the brief's gap (gapReadingOf): one the table would
-// refuse is a problem under "gap", which the form shows with its button.
+// reading, when given, is the table's required reading (requiredReadingOf):
+// one the table would refuse is a problem under "reading", which the form
+// shows with its button.
 export function validateEntry(draft, { today = new Date().toISOString().slice(0, 10), reading } = {}) {
   const errors = {}
   const company = clean(draft.company)
@@ -99,13 +97,13 @@ export function validateEntry(draft, { today = new Date().toISOString().slice(0,
   if (!ISO_DATE.test(draft.publishedOn || '')) errors.publishedOn = 'Give the date it was published.'
   else if (draft.publishedOn > today) errors.publishedOn = 'That date is in the future.'
   else if (draft.publishedOn < '1900-01-01') errors.publishedOn = 'Check the year.'
-  if (reading !== undefined && !readingHolds(reading)) errors.gap = 'The List can’t take this brief’s gap.'
+  if (reading !== undefined && !readingHolds(reading)) errors.reading = 'The List can’t take this report.'
   return errors
 }
 
 // The record sent to The List. Only these fields; never the text. reading is
-// the brief's gap (gapReadingOf); stats is the sentence counts the flags are
-// counted in (src/components/results/briefTop.js statsOf).
+// the table's required reading (requiredReadingOf); stats is the sentence
+// counts the flags are counted in (src/components/results/briefTop.js statsOf).
 export function buildEntry(draft, { reading, engine, docHash, stats = null }) {
   const count = (v) => (Number.isInteger(v) && v >= 0 ? v : null)
   return {
@@ -118,9 +116,6 @@ export function buildEntry(draft, { reading, engine, docHash, stats = null }) {
     gapReason: reading?.gapReason ?? null,
     gapWorst: reading?.gapWorst ?? null,
     gapAxis: reading?.gapAxis ?? null,
-    gapMedian: reading?.gapMedian ?? null,
-    claimsHold: reading?.claimsHold ?? null,
-    claimsOf: reading?.claimsOf ?? null,
     engine: String(engine),
     docHash,
     claims: count(stats?.claims),
@@ -132,8 +127,9 @@ export function buildEntry(draft, { reading, engine, docHash, stats = null }) {
 }
 
 // An entry as the table answers it (snake_case), as the site reads it. score
-// is the 0–10 score of an entry from before the gap; an entry read with the
-// gap has none.
+// is the 0–10 score of an entry from before Dec. 2026, which only Compare
+// firms asks for; an entry added since has none. The site reads no gap: the
+// table's gap columns are never asked for (store.js), and none is kept here.
 const numOrNull = (v) => (v == null ? null : Number(v))
 export const fromRow = (r) => ({
   id: r.id,
@@ -145,13 +141,6 @@ export const fromRow = (r) => ({
   publishedOn: r.published_on,
   publishedPrecision: r.published_precision || 'day',
   score: numOrNull(r.score),
-  gapStatus: r.gap_status ?? null,
-  gapReason: r.gap_reason ?? null,
-  gapWorst: numOrNull(r.gap_worst),
-  gapAxis: r.gap_axis ?? null,
-  gapMedian: numOrNull(r.gap_median),
-  claimsHold: r.claims_hold ?? null,
-  claimsOf: r.claims_of ?? null,
   engine: r.engine,
   sourceUrl: r.source_url || null,
   origin: r.origin || 'reader',
@@ -195,10 +184,10 @@ export function withFileCounts(entries, map) {
   })
 }
 
-// The row an entry becomes: its details, its gap and claims that hold, its
+// The row an entry becomes: its details, the table's required reading, its
 // build and fingerprint, and, for a table that has the columns, its statement
-// and flag counts. No score: an entry read with the gap leaves it empty
-// (docs/the-list.sql version 4).
+// and flag counts. No score, no median key claim and no count of claims that
+// hold: those columns stay empty (docs/the-list.sql version 4 allows it).
 export function rowOf(entry, { counts = false } = {}) {
   const row = {
     company: entry.company,
@@ -210,9 +199,6 @@ export function rowOf(entry, { counts = false } = {}) {
     gap_reason: entry.gapReason,
     gap_worst: entry.gapWorst,
     gap_axis: entry.gapAxis,
-    gap_median: entry.gapMedian,
-    claims_hold: entry.claimsHold,
-    claims_of: entry.claimsOf,
     engine: entry.engine,
     doc_hash: entry.docHash,
   }

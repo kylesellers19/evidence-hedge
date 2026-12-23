@@ -17,9 +17,9 @@
 //      the sentence counts The List keeps (statsOf), not from the row.
 //   2. No verdict (Kyle, Dec. 23, 2026, accepting the validity battery's
 //      memo): the top has no box, mark, furthest claim or count sentence.
-//      The List and the add-to-list panel still print the furthest key
-//      claim's distance (their change set is separate): every one they print
-//      links to /method#gap, read from source.
+//      The List and the add-to-list panel print no distance, score or
+//      "Earlier build" mark either (docs/no-verdict.md, "The List"): read
+//      from source, and from both rendered to markup.
 //   3. Every anchor a brief links to exists on the Method page, rendered to
 //      markup: #argument and #background, #score-1 … #score-10, the count
 //      labels, each flag type, each document signal any standard or hybrid can
@@ -141,13 +141,13 @@ if (withTop.length) {
 // node_modules as themselves (packages stay external).
 const tmp = join(ROOT, 'node_modules', '.cache', 'eh-brief-top')
 mkdirSync(tmp, { recursive: true })
-async function bundle(entry, name) {
+async function bundle(entry, name, define = {}) {
   const out = join(tmp, `${name}.mjs`)
   await build({
     stdin: { contents: entry, resolveDir: ROOT, loader: 'jsx' },
     bundle: true, format: 'esm', platform: 'node', outfile: out, jsx: 'automatic',
     loader: { '.css': 'empty', '.json': 'json' }, logLevel: 'error',
-    define: { 'import.meta.env.BASE_URL': '"/"' },
+    define: { 'import.meta.env.BASE_URL': '"/"', ...define },
     packages: 'external',
   })
   return import(pathToFileURL(out).href)
@@ -165,15 +165,58 @@ const { renderMethod } = await bundle(`
 log('the brief has no verdict mark: no component, and the results page imports none',
   !existsSync(join(ROOT, 'src/components/results/VerdictMark.jsx')) && !/VerdictMark|verdictBox/.test(readFileSync(join(ROOT, 'src/pages/ResultsPage.jsx'), 'utf8')))
 
-// The List and the add-to-list panel: they print the gap, never a score, and
-// every gap printed links to /method#gap (briefTop.js GAP_HREF).
-const SOURCES = { 'src/pages/ListPage.jsx': '{gapWords}', 'src/components/results/AddToList.jsx': '{said}' }
-for (const [p, shown] of Object.entries(SOURCES)) {
+// The List and the add-to-list panel: neither prints a distance, a score or an
+// "Earlier build" mark. From source: neither reads the gap's words
+// (gapCopy.js) or sets a figure to a decimal place, and the form links to
+// nothing about the gap.
+const NO_READING = /gapCopy|gapLabel|medianWords|stepsWords|GAP_REASONS|GapCell|gapTitle|firmLine|GAP_BANDS|Earlier build|toFixed|scoreAnchor|\.score\b|gapWorst|gapMedian|claimsHold/
+for (const p of ['src/pages/ListPage.jsx', 'src/components/results/AddToList.jsx']) {
   const src = readFileSync(join(ROOT, p), 'utf8')
-  const printed = src.split(`>${shown}<`).length - 1
-  const linked = src.split(`to={GAP_HREF}>${shown}</Link>`).length - 1
-  log(`${p}: every gap printed links to /method#gap, and no score is printed`,
-    printed > 0 && linked === printed && !/toFixed|scoreAnchor/.test(src) && /gapLabel\(/.test(src), `${linked}/${printed}`)
+  const hit = src.match(NO_READING)
+  log(`${p}: prints no distance, score or “Earlier build” mark`, !hit, hit ? hit[0] : '')
+}
+log('the add form links to nothing about the gap', !/GAP_HREF|#gap/.test(readFileSync(join(ROOT, 'src/components/results/AddToList.jsx'), 'utf8')))
+
+// Rendered, as a build with a live List renders them (the address and key
+// here reach nothing: static markup runs no effect and sends no request). The
+// List is rendered at an address from before, with a gap band and a sort by
+// the gap; the form for a measured report and for one that wasn't.
+const { renderList, renderAddForm } = await bundle(`
+  import React from 'react'
+  import { renderToStaticMarkup } from 'react-dom/server'
+  import { MemoryRouter } from 'react-router-dom'
+  import ListPage from './src/pages/ListPage.jsx'
+  import AddToList from './src/components/results/AddToList.jsx'
+  const wrap = (el, at = '/') => renderToStaticMarkup(React.createElement(MemoryRouter, { initialEntries: [at] }, el))
+  export const renderList = (at) => wrap(React.createElement(ListPage), at)
+  export const renderAddForm = (result) => wrap(React.createElement(AddToList, { text: 'A report.', meta: { filename: 'report.pdf' }, result }))
+`, 'list', { 'import.meta.env.VITE_SUPABASE_URL': '"https://list.invalid"', 'import.meta.env.VITE_SUPABASE_ANON_KEY': '"check"' })
+const textOf = (markup) => markup.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#x27;|&apos;/g, '’').replace(/\s+/g, ' ')
+// Every way the gap was worded on The List: each distance, each band, "Not
+// measured", the mark for an older entry, and the word itself.
+const { gapLabel, GAP_REASONS, GAP_REASONS_SHORT } = await import('../src/engine/gapCopy.js')
+const DISTANCE_WORDS = [
+  ...Array.from({ length: 9 }, (_, i) => gapLabel({ status: 'scored', worst: i / 2 })), gapLabel({ status: 'not-measured' }), ...Object.values(GAP_REASONS_SHORT),
+  'Earlier build', 'Any gap', 'steps past', 'step past', 'Median', 'Smallest first', 'Largest first',
+].map((w) => w.toLowerCase())
+const shows = (text) => [...DISTANCE_WORDS.filter((w) => text.toLowerCase().includes(w)), ...(/\bgaps?\b/i.test(text) ? ['gap'] : []), ...(/\d\.\d/.test(text) ? ['a decimal figure'] : [])]
+for (const at of ['/list', '/list?gap=two&sort=gapWorst.desc', '/list?firm=Arup&gap=not-measured']) {
+  const markup = renderList(at)
+  const heads = [...markup.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => textOf(m[1]).trim())
+  const found = shows(textOf(markup))
+  log(`The List at ${at}: five columns, no gap filter or sort, and no word for a distance`,
+    JSON.stringify(heads) === JSON.stringify(['Company', 'Industry', 'Report type', 'Report name', 'Publication date']) && found.length === 0 &&
+    /gives no verdict on a report/.test(textOf(markup)), `${heads.join(', ')}${found.length ? ' · shows: ' + found.join(', ') : ''}`)
+}
+const FORM_RESULTS = {
+  'a measured report': { gap: { status: 'scored', why: null, worst: { gap: 2.5, axis: 'claim' }, median: 0.75 }, whole: { held: 30, of: 46 } },
+  'a report that wasn’t measured': { gap: { status: 'NOT INTERPRETABLE', why: GAP_REASONS['few-claims'], worst: null, median: null }, whole: null },
+}
+for (const [what, result] of Object.entries(FORM_RESULTS)) {
+  const markup = renderAddForm(result)
+  const found = shows(textOf(markup))
+  log(`the add form for ${what}: shown, with no word for its distance and no link to the gap`,
+    /Add this report to The List/.test(markup) && found.length === 0 && !/#gap/.test(markup) && /gives no verdict on a report/.test(textOf(markup)), found.join(', '))
 }
 
 // ── 3. every anchor a brief links to exists on Method ───────────────────────

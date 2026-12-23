@@ -26,6 +26,8 @@ What changes on the live site:
 
 ## 3. The restamp: The List on the gap
 
+Not needed since Dec. 23, 2026: The List no longer shows the gap (`docs/no-verdict.md`, "The List"), so there is nothing on the page for the restamp to fill. Kept as the record of what was prepared.
+
 Right after step 2, write the update for the commit that was pushed:
 
 ```bash

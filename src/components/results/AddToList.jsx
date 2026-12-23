@@ -1,30 +1,29 @@
 import React, { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { INDUSTRIES, REPORT_TYPES } from '../../list/fields.js'
-import { draftEntry, validateEntry, buildEntry, docHash, gapReadingOf, LIMITS } from '../../list/entry.js'
+import { draftEntry, validateEntry, buildEntry, docHash, requiredReadingOf, LIMITS } from '../../list/entry.js'
 import { addToList, LIST_IS_LIVE } from '../../list/store.js'
 import { ENGINE_VERSION } from '../../engine/version.js'
-import { gapLabel } from '../../engine/gapCopy.js'
-import { GAP_HREF, statsOf } from './briefTop.js'
+import { statsOf } from './briefTop.js'
 
 // The last part of the evidence brief: add this report to The List. The engine
 // cannot tell who published a report or when, so the person fills those in;
 // the report type and name start from what the engine and the upload suggest.
-// The entry carries the brief's gap (src/list/entry.js gapReadingOf), the same
-// words The List shows. Shown only when The List is live (src/list/store.js)
-// and the brief has a gap.
+// The form shows no reading of the report, as The List shows none
+// (docs/no-verdict.md). The entry still takes the one reading the table
+// requires (src/list/entry.js requiredReadingOf), and the note under the form
+// says so; that note, Method's "Your document" and /legal have to agree.
+// Shown only when The List is live (src/list/store.js) and the result has
+// that reading.
 export default function AddToList({ text, meta, result }) {
   const initial = useMemo(() => draftEntry({ text, meta, result }), [text, meta, result])
-  const reading = useMemo(() => gapReadingOf(result), [result])
+  const reading = useMemo(() => requiredReadingOf(result), [result])
   const [draft, setDraft] = useState(initial)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // idle | sending | added | duplicate | failed
   const today = new Date().toISOString().slice(0, 10)
 
   if (!LIST_IS_LIVE || !reading) return null
-  // The furthest key claim's distance, as The List words it, run into a sentence.
-  const label = gapLabel({ status: reading.gapStatus, worst: reading.gapWorst }) || ''
-  const said = label.charAt(0).toLowerCase() + label.slice(1)
 
   const set = (key) => (e) => {
     setDraft({ ...draft, [key]: e.target.value })
@@ -48,7 +47,7 @@ export default function AddToList({ text, meta, result }) {
         <p className="label-tag">The List</p>
         <p className="eh-addlist-done">
           {status === 'added'
-            ? <>Added, with its gap: <Link className="eh-score-link" to={GAP_HREF}>{said}</Link>. <Link to="/list">See it on The List</Link>.</>
+            ? <>Added. <Link to="/list">See it on The List</Link>.</>
             : <>This report is already on The List. <Link to="/list">See The List</Link>.</>}
         </p>
       </section>
@@ -69,9 +68,9 @@ export default function AddToList({ text, meta, result }) {
       <p className="label-tag">The List</p>
       <h2 id="addlist-h" className="eh-addlist-h">Add this report to The List</h2>
       <p className="eh-addlist-dek">
-        The List shows every report added with the distance of its furthest key claim (
-        <Link className="font-semibold eh-score-link" to={GAP_HREF}>{said}</Link> for this one), so anyone
-        can sort and compare them. Fill in who published it and when; the engine cannot read those reliably.
+        The List names every report added, with its firm, industry, type and publication date, so anyone
+        can find and sort them. It gives no verdict on a report. Fill in who published it and when; the
+        engine cannot read those reliably.
       </p>
 
       <form onSubmit={submit} noValidate className="eh-addlist-form">
@@ -101,16 +100,17 @@ export default function AddToList({ text, meta, result }) {
           {status === 'failed' && (
             <p className="eh-field-error" role="alert">The List did not take the entry. Check your connection and try again.</p>
           )}
-          {errors.gap && <p className="eh-field-error" role="alert">{errors.gap}</p>}
+          {errors.reading && <p className="eh-field-error" role="alert">{errors.reading}</p>}
         </div>
       </form>
 
       <p className="eh-addlist-note">
-        We send only these details, the gap, the counts, the engine build and a fingerprint of the text (a
-        one-way hash that keeps the same report from being listed twice). The gap goes with its scale and
-        the median key claim, or with why it wasn’t measured. The counts are how many claims stay within
-        their evidence, how many statements were weighed and how many each flag marks. The text itself
-        stays in your browser.
+        We send only these details, the counts, the engine build, a fingerprint of the text (a one-way
+        hash that keeps the same report from being listed twice) and one reading the table requires of
+        every entry: how far the report’s furthest key claim goes past its evidence and on which scale,
+        or why that wasn’t measured. That reading is stored with the entry, and The List does not show
+        it. The counts are how many statements were weighed and how many each flag marks. The text
+        itself stays in your browser.
         The entry is public, and adding it means you accept the{' '}
         <Link to="/legal#adding">terms for The List</Link>.
       </p>

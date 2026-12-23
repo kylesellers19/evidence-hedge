@@ -4,21 +4,21 @@ import { usePageTitle } from '../components/layout/SiteLayout.jsx'
 import { LIST_FIELDS, MAX_SORTS, DIR_WORDS, INDUSTRIES, REPORT_TYPES, fieldByKey } from '../list/fields.js'
 import { clickHeading, setLevel, defaultDir } from '../list/sort.js'
 import { apDatePartial } from '../list/entry.js'
-import { NO_FILTERS, ORIGINS, GAP_BANDS, isFiltered, readParams, writeParams, searchWords } from '../list/filter.js'
+import { NO_FILTERS, ORIGINS, isFiltered, readParams, writeParams, searchWords } from '../list/filter.js'
 import { loadPage, loadFirm, LIST_IS_LIVE, PAGE_SIZE } from '../list/store.js'
 import ListViews from '../list/ListViews.jsx'
 import { GAP_HREF } from '../components/results/briefTop.js'
-import { gapLabel, medianWords, stepsWords, GAP_REASONS, GAP_REASONS_SHORT } from '../engine/gapCopy.js'
 
 /**
- * The List — every report weighed and added, with its gap: how far its
- * furthest key claim goes past what its evidence could show, in the brief's
- * own words (src/engine/gapCopy.js gapLabel).
+ * The List — every report weighed and added: its firm, industry, report type,
+ * name and publication date. It gives no verdict on a report, as the brief
+ * gives none (docs/no-verdict.md): no score, no distance, nothing that ranks
+ * one report against another.
  *
  * A Delgam data table: sans, tabular figures, a dark rule under the headings,
- * hairlines between rows, the gap last, linked to what it means. Search firm
- * and report names, narrow by industry, report type, gap and who added the
- * entry, or select a firm's name for that firm alone. Sort by up to three
+ * hairlines between rows. Search firm and report names, narrow by industry,
+ * report type and who added the entry, or select a firm's name for that firm
+ * alone. Sort by up to three
  * columns, from the controls above the table or from the headings
  * (Shift-click adds a column as the next level). The address holds every
  * choice (src/list/filter.js), so a view can be shared and Back undoes it.
@@ -39,7 +39,7 @@ export default function ListPage() {
   const [loading, setLoading] = useState(true)
   const [failed, setFailed] = useState(false)
   const [more, setMore] = useState(false)
-  const [firm, setFirm] = useState(null) // { company, count, measured, median, notMeasured, earlier } for a firm's view
+  const [firm, setFirm] = useState(null) // { company, count } for a firm's view
   const [text, setText] = useState(filters.q)
   const findRef = useRef(null)
 
@@ -107,9 +107,8 @@ export default function ListPage() {
         <p className="eh-dek">
           Each entry is a report run through Evidence Hedge: by a reader who chose to add it, or by us, when we
           weighed every freely available report from the architecture, engineering and construction firms in
-          our corpus. Each shows its gap: how far the report’s furthest key claim goes past what its evidence
-          could show, in steps (up to four for a claim, two for advice). The gap does not say whether a claim
-          is true.
+          our corpus. The List names each one by firm, industry, report type, name and publication date. It
+          gives no verdict on a report, and the <Link to={GAP_HREF}>Method</Link> page says why.
         </p>
       </header>
 
@@ -137,8 +136,6 @@ export default function ListPage() {
               options={[['', 'Any industry'], ...INDUSTRIES.map((v) => [v, v])]} />
             <Filter label="Report type" value={filters.type} onChange={(v) => setFilter('type', v)}
               options={[['', 'Any type'], ...REPORT_TYPES.map((v) => [v, v])]} />
-            <Filter label="Gap" value={filters.gap} onChange={(v) => setFilter('gap', v)}
-              options={[['', 'Any gap'], ...GAP_BANDS.map((b) => [b.key, b.label])]} />
             <Filter label="Show" value={filters.show} onChange={(v) => setFilter('show', v)} options={ORIGINS} />
             {filtered && (
               <button type="button" className="eh-button is-quiet eh-listclear" onClick={clearFilters}>
@@ -152,7 +149,7 @@ export default function ListPage() {
         {filters.firm && (
           <p className="eh-list-firm">
             <strong>{filters.firm}</strong>
-            {firm?.company === filters.firm && firm.count > 0 && ` ${firmLine(firm)}`}{' '}
+            {firm?.company === filters.firm && firm.count > 0 && ` has ${num(firm.count)} ${firm.count === 1 ? 'report' : 'reports'} on The List.`}{' '}
             <button type="button" className="eh-inlinebutton" onClick={() => setFilter('firm', '')}>Show every firm</button>
           </p>
         )}
@@ -228,9 +225,6 @@ export default function ListPage() {
                     {r.origin === 'audit' && <span className="eh-list-origin">Corpus audit</span>}
                   </td>
                   <td className="eh-list-date">{apDatePartial(r.publishedOn, r.publishedPrecision)}</td>
-                  <td className="eh-list-gap" title={gapTitle(r)}>
-                    <GapCell entry={r} />
-                  </td>
                 </tr>
               ))}
             </tbody>
@@ -258,18 +252,15 @@ export default function ListPage() {
         {shown.length > 0 && (
           <>
             <p className="eh-small">
-              Point at a gap to see the engine build that read it, its scale, the median key claim and how many
-              claims stay within their evidence. A report marked “Earlier build” was added before the gap, and
-              its 0–10 score is no longer shown. A firm’s name shows only that firm’s reports, and a report’s
-              name links to the report itself. The rules behind every gap are provisional, and
-              the <Link to="/method">Method</Link> page lists each one.
-              {LIST_IS_LIVE && <> To add a report, <Link to="/">weigh it</Link> and use the form at the bottom of its evidence brief.</>}
+              A firm’s name shows only that firm’s reports, and a report’s name links to the report itself,
+              where we have a link. To see how a report’s claims sit against their evidence,{' '}
+              <Link to="/">weigh it</Link>: the evidence brief shows that claim by claim.
+              {LIST_IS_LIVE && <> To add a report, use the form at the bottom of its brief.</>}
             </p>
             {filters.show !== 'reader' && (
               <p className="eh-small">
-                Reports marked “Corpus audit” were weighed as their PDFs upload, by the engine build named on
-                each gap. How we collected them, read each one and checked the engine against them
-                is in <a href={AUDIT_REPORT}>the audit report</a>.
+                Reports marked “Corpus audit” were weighed as their PDFs upload. How we collected them, read
+                each one and checked the engine against them is in <a href={AUDIT_REPORT}>the audit report</a>.
               </p>
             )}
           </>
@@ -284,7 +275,7 @@ const num = (n) => Number(n).toLocaleString('en-US')
 // The filters a count line names by their column, joined as Delgam joins a
 // list: no serial comma.
 function narrowedBy(f) {
-  const names = [f.industry && 'industry', f.type && 'report type', f.gap && 'gap'].filter(Boolean)
+  const names = [f.industry && 'industry', f.type && 'report type'].filter(Boolean)
   if (!names.length) return ''
   return `, narrowed by ${names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0]}`
 }
@@ -352,56 +343,10 @@ function SortControls({ sorts, onChange }) {
   )
 }
 
-// The gap, in the brief's words, linked to what it means. A report not
-// measured says why under it; a report from before the gap says so, muted.
-function GapCell({ entry: r }) {
-  if (!r.gapStatus) return <span className="eh-gap-earlier">Earlier build</span>
-  const gapWords = gapLabel({ status: r.gapStatus, worst: r.gapWorst })
-  const reason = r.gapStatus === 'not-measured' ? GAP_REASONS_SHORT[r.gapReason] : null
-  return (
-    <>
-      <Link className="eh-score-link eh-gap-label" to={GAP_HREF}>{gapWords}</Link>
-      {reason && <span className="eh-gap-reason">{reason}</span>}
-    </>
-  )
-}
-
-const SCALE = { claim: 'the claim scale, up to four steps', advice: 'the advice scale, up to two steps' }
-
-// What pointing at a gap shows: the build, the scale, the median key claim,
-// the claims that stay within their evidence, or why it wasn't measured.
-function gapTitle(r) {
-  const build = r.engine ? `Engine ${r.engine}.` : ''
-  if (!r.gapStatus) return `${r.engine ? `Read by engine ${r.engine}` : 'Read'} before the brief led with the gap. Its 0–10 score is no longer shown.`
-  const lines = [build]
-  if (r.gapStatus === 'scored') {
-    lines.push(r.gapWorst === 0
-      ? 'Every key claim stays within its evidence.'
-      : `Furthest key claim: ${stepsWords(r.gapWorst)} past its evidence${SCALE[r.gapAxis] ? `, on ${SCALE[r.gapAxis]}` : ''}.`)
-    if (r.gapMedian != null && r.gapWorst !== 0) lines.push(`Median key claim: ${medianWords(r.gapMedian)}.`)
-  } else if (GAP_REASONS[r.gapReason]) {
-    lines.push(`Not measured: ${GAP_REASONS[r.gapReason]}.`)
-  }
-  if (r.claimsHold != null && r.claimsOf > 0) lines.push(`${num(r.claimsHold)} of ${num(r.claimsOf)} ${r.claimsOf === 1 ? 'claim stays' : 'claims stay'} within what their evidence shows.`)
-  return lines.filter(Boolean).join(' ')
-}
-
-// A firm's line: its reports, the median gap of those measured, and the rest.
-function firmLine(f) {
-  const parts = [`has ${num(f.count)} ${f.count === 1 ? 'report' : 'reports'} on The List.`]
-  if (f.measured > 0) parts.push(f.measured === 1 ? `Gap of the one measured: ${medianWords(f.median)}.` : `Median gap of the ${num(f.measured)} measured: ${medianWords(f.median)}.`)
-  const rest = [
-    f.notMeasured > 0 && `${num(f.notMeasured)} could not be measured`,
-    f.earlier > 0 && `${num(f.earlier)} ${f.earlier === 1 ? 'comes' : 'come'} from an earlier build`,
-  ].filter(Boolean)
-  if (rest.length) parts.push(`${f.measured > 0 ? 'Of the rest' : 'Of these'}, ${rest.join(' and ')}.`)
-  return parts.join(' ')
-}
-
 function describe(sorts) {
   return sorts
     .map((s) => {
-      const words = DIR_WORDS[fieldByKey[s.key].type][s.dir].replace(/^(High|Low|Newest|Oldest|Smallest|Largest)/, (w) => w.toLowerCase())
+      const words = DIR_WORDS[fieldByKey[s.key].type][s.dir].replace(/^(High|Low|Newest|Oldest)/, (w) => w.toLowerCase())
       return `${fieldByKey[s.key].label.toLowerCase()} (${words})`
     })
     .join(', then ')

@@ -727,8 +727,7 @@ export default function MethodPage() {
           </p>
           <p className="eh-note">
             The 0–10 score below is how reports were read before December 2026. A brief now shows no score
-            and no verdict. The List still shows the furthest key claim’s distance for a report added since then;
-            a report added before is marked as from an earlier build, and its score is no longer shown. Every rule in this section is provisional, and none has yet been checked against
+            and no verdict, and The List shows neither a score nor a distance for any report. Every rule in this section is provisional, and none has yet been checked against
             people’s own picks of a document’s key claims.
           </p>
 
@@ -890,11 +889,12 @@ export default function MethodPage() {
           </p>
           <p>
             A report reaches <Link to="/list">The List</Link> only if you add it from the bottom of its evidence
-            brief. Then we send the details you confirm, the gap, the counts, the engine build and a one-way
-            fingerprint of the text that keeps the same report from being listed twice. The gap goes with its
-            scale and the median key claim, or with why it wasn’t measured. The counts are how many claims stay
-            within their evidence, how many statements were weighed and how many each flag marks. The text
-            itself is never sent. Comparing firms reads The List and sends nothing.
+            brief. Then we send the details you confirm, the counts, the engine build, a one-way fingerprint
+            of the text that keeps the same report from being listed twice, and one reading the table
+            requires of every entry: how far the report’s furthest key claim goes past its evidence and on
+            which scale, or why that wasn’t measured. That reading is stored with the entry, and The List
+            does not show it. The counts are how many statements were weighed and how many each flag marks.
+            The text itself is never sent. Comparing firms reads The List and sends nothing.
           </p>
 
           {/* ── 15 ────────────────────────────────────────────────────────── */}
@@ -1159,8 +1159,8 @@ function BriefNumbers({ rubrics }) {
           shows (a causal overreach). One claim can fail both ways, so the three counts under the row can add
           up to more than the flagged total; the brief says how many claims have two flags. The
           claims that are not flagged are the claims that hold. The line under the row
-          splits the flagged into <a href="#severity">serious</a>, moderate and minor. The 0–10 score, which The List showed before the
-          gap, counts statements, not claims.
+          splits the flagged into <a href="#severity">serious</a>, moderate and minor. The 0–10 score, which The List showed until
+          December 2026, counts statements, not claims.
         </dd>
         <dt id={ANCHORS.strictest}>The strictest setting</dt>
         <dd>

@@ -151,7 +151,8 @@ export const GAP_REASONS = {
   'study-unread': 'a key claim rests on its own study, whose design could not be read',
 }
 
-// The same reasons, short enough for a cell on The List.
+// The same reasons, short. The List showed them in a cell until Dec. 23, 2026
+// (docs/no-verdict.md); no page shows them now.
 export const GAP_REASONS_SHORT = {
   experience: 'Speaks from experience',
   'few-claims': 'Fewer than three claims',
@@ -168,7 +169,8 @@ export function gapReasonCode(why) {
 }
 
 /**
- * The gap in a few words, as the brief's box and The List both show it:
+ * The gap in a few words, as the brief's box and The List showed it until
+ * Dec. 23, 2026 (no page shows it now; docs/no-verdict.md):
  * "Within its evidence", "Two steps past", "Not measured". status is the
  * gap's ('scored', or anything else for a gap that can't be read); worst is
  * the furthest key claim (result.gap.worst) or its distance in steps.

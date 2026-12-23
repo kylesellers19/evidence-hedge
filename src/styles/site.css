@@ -665,25 +665,6 @@
   white-space: nowrap;
 }
 
-/* The gap: the brief's words, linked; why it wasn't measured under it; an
-   entry from before the gap, muted. */
-.eh-list-gap {
-  min-width: 150px;
-}
-.eh-gap-label {
-  font-weight: 600;
-}
-.eh-gap-reason {
-  display: block;
-  margin-top: 2px;
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--eh-ink-soft);
-}
-.eh-gap-earlier {
-  color: var(--eh-ink-soft);
-}
-
 .eh-list-empty {
   border-bottom: 1px solid var(--eh-hairline);
   padding: 4px 0 18px;

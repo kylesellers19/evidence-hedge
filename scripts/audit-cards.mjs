@@ -105,7 +105,7 @@ function card(n, r, d, sc) {
   L.push(`SCORE: ${r.score} (shown ${r.display}) ${r.band} · ${r.claims} claims · ${r.strong} strong · UA ${r.flags['unsupported-assertion']} OC ${r.flags.overconfident} CO ${r.flags['causal-overreach']} · at standard ${r.flaggedAtStandard} · refs ${r.references} · signals ${r.signals.join(', ') || 'none'}`)
   L.push(`BREAKDOWN: flags −${b.flagContribution} (rate ${b.flagRate}) · overreach −${b.overreachPenalty} · signals −${b.signalPenalty} · completeness −${b.completenessPenalty} · platitudes −${b.platitudePenalty} · self-citation −${b.selfCitationPenalty} · discounted ${b.provenanceDiscounted}`)
   L.push(`BY RUBRIC: ${Object.entries(r.byRubric).map(([k, v]) => `${k} ${v.claims}c ${v.score}`).join(' · ')} · repeat ${r.deterministic ? 'same' : 'DIFFERS'}`)
-  L.push(`RENDERED: [${r.rendered.tagRowVisible}] dek: ${r.rendered.dek} | H1: ${r.rendered.headline} | box: ${r.rendered.verdictBox.score} ${r.rendered.verdictBox.summary} | stats ${r.rendered.stats.claimsWeighed}/${r.rendered.stats.readAsStrong}/${r.rendered.stats.flagged}`)
+  L.push(`RENDERED: [${r.rendered.tagRowVisible}] dek: ${r.rendered.dek} | H1: ${r.rendered.headline} | box: ${r.rendered.verdictBox?.score ?? 'none'} ${r.rendered.verdictBox?.summary ?? ''} | stats ${r.rendered.stats.claimsWeighed}/${r.rendered.stats.readAsStrong}/${r.rendered.stats.flagged}`)
   L.push(`SCREENS: ${sc.join(' · ') || 'none'}`)
   if (d) {
     L.push('HEAD:')

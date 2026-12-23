@@ -143,7 +143,7 @@ out.high = rank('HIGH', -1)
 
 // ── 6. previously reported failures ──────────────────────────────────────────
 const parity = existsSync(join(A, `parity-${BEFORE}.json`)) ? JSON.parse(readFileSync(join(A, `parity-${BEFORE}.json`), 'utf8')) : []
-out.parity = parity.map((p) => { const r = byId.get(p.id); const R = r.rendered; return { id: p.id, mode: r.mode, match: R.verdictBox.score === p.box && R.tagRow === p.tag && R.headline === p.h1 && [R.stats.claimsWeighed, R.stats.readAsStrong, R.stats.flagged].join() === p.stats.join(), live: !!p.live } })
+out.parity = parity.map((p) => { const r = byId.get(p.id); const R = r.rendered; return { id: p.id, mode: r.mode, match: R.verdictBox?.score === p.box && R.tagRow === p.tag && R.headline === p.h1 && [R.stats.claimsWeighed, R.stats.readAsStrong, R.stats.flagged].join() === p.stats.join(), live: !!p.live } })
 
 // ── 7. Part 7: every engine output identical before and after ───────────────
 if (after) {

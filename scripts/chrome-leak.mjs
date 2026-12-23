@@ -35,7 +35,19 @@ import { phraseRe } from '../src/engine/signals/util.js'
 // Part B's candidate top lines (topLineCandidates.js) stay on brief-headline:
 // gap-score's headline supersedes them (consolidation Part A). Rows written on
 // gap-score carry partB and rebuilt as null.
-import { excludedShare, boxCarriesLeftOut, EXCLUDED_SHARE_PROMINENCE } from '../src/components/results/briefTop.js'
+// The box these three described left the brief with the no-verdict change set
+// (Dec. 23, 2026); they are kept here as they were, so this record still runs.
+const EXCLUDED_SHARE_PROMINENCE = 0.2
+function excludedShare(result) {
+  const n = result.summary?.claimCounts
+  if (!n) return null
+  const total = n.claims + n.adviceNoStudy
+  return total ? { advice: n.adviceNoStudy, total, share: n.adviceNoStudy / total } : null
+}
+function boxCarriesLeftOut(result) {
+  const x = excludedShare(result)
+  return !!(result.argument?.eligible && result.whole?.of && x && x.advice > 0 && x.share > EXCLUDED_SHARE_PROMINENCE)
+}
 import { sha } from '../checks/lib/sentences.mjs'
 
 const arg = (name, dflt = null) => { const i = process.argv.indexOf(`--${name}`); return i < 0 ? dflt : process.argv[i + 1] }

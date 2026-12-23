@@ -18,7 +18,7 @@ Read this first after a break. Each line is updated when its part finishes.
 | F read what the citations point at | rules committed; export and resolver written; not run | `checks/validity/track-f.mjs`; research repo `validity/f_resolve.py` |
 | G claim to evidence sentence | rules committed; run started (helper) | |
 | H small trained models | rules committed; the sentences exported; training running (helper) | research repo `validity/h_models.py` |
-| I scope | rules committed; run started (helper) | |
+| I scope | done, "Track I" below | `checks/reports/validity/track-i.json`; `checks/validity/scope-v2.mjs` |
 | J marketing rule | done, "Track J" below | `checks/reports/validity/track-j.json` |
 | K repeatability | done, "Track K" below | `checks/reports/validity/track-k.json` |
 | S scorecard and decision | mapping committed below; memo not written | |
@@ -506,6 +506,35 @@ Full figures: `checks/reports/validity/track-j.json`. 123 examples: 71 in the Gr
 - The benefit-verb list. Version 2, built from the strength reader's causal words (210 patterns against 73), finds a benefit verb in 8 of 93 and 7 of 40 quoted claims against 5 and 3 for version 1, and in 14 of 71 and 26 of 52 first sentences against 12 and 17. On the statements of 100 firm reports the two lists mark the same share (25.0% and 25.3% of 24,379) and agree on only half of what either marks (12.3% marked by both). Neither list is the fix: the misses are claims with no verb at all.
 - The Advertising Standards Authority's rulings: its robots file allows the rulings pages; each ruling has the sections Background, Ad description, Issue, Response, Assessment and the code rules; 1,489 rulings and 2,582 informally resolved cases are listed. No reuse license is stated (the pages say only that the Authority holds the copyright), so nothing was fetched in bulk. Feasible to parse; needs a decision on the license before use.
 - My guesses held: under half of quoted claims get the right row (3% and 8%); the first-sentence reading does better (15% and 25%); version 2 marks slightly fewer firm-report statements than version 1.
+
+## Track I: scope
+
+Full figures: `checks/reports/validity/track-i.json`. Sample: Track A's 550 documents, 2,667 key claims (43 more have no gap entry and are left out), 148,030 statements. Version 2 (`checks/validity/scope-v2.mjs`) was written before any result and not revised after.
+
+**What version 1 misses.** Against a part-of-speech tagger (spaCy 3.8.4, `en_core_web_lg` 3.8.0) on 7,667 statements, version 1's present-tense reading agrees at kappa 0.05: the tagger reads 4,245 statements as present and version 1's verb list finds 697 of them. Version 2, which reads the form of the first finite verb, agrees at kappa 0.78 (0.75 on firm reports, 0.82 on peer papers). On whether the subject has a quantifier: version 1 kappa 0.19, version 2 0.54. Version 2 marks 1,688 key claims as stated as a general truth where version 1 marks 365. The known gap about a leading percentage is small: 0.2% of the statements version 1 marks as general open with a percentage, 1.7% with a percentage or numeral.
+
+**Rewrite test** ("In this study, " in front, first finite verb put in the past; pass at 90%):
+
+| Mark | Version 1 | Version 2, the committed template | Version 2, verb placed by the tagger |
+|---|---|---|---|
+| Stated as a general truth | 311 of 311 | 283 of 283 | 261 of 261 |
+| Present tense over a past study | 81 of 228 (36%), fails | 220 of 228 (96%), passes | 166 of 209 (79%), fails |
+| Present tense | 123 of 356 (35%), fails | 344 of 356 (97%), passes | 265 of 330 (80%), fails |
+
+- The general-truth mark passes for a reason that tests nothing: "in this study" is itself a sample word, so the prefix alone removes the mark in every case. With the verb changed and no prefix, version 2 drops the mark in 97% on its own verb placement and 81% on the tagger's.
+- Version 1 fails the rewrite test for present tense: after the rewrite it still finds a present-tense verb from its list in two thirds of cases.
+- Version 2 passes on the committed template and fails when the tagger, not version 2 itself, chooses which verb to change: it reads a statement's first finite verb, which in 53 of 65 misses was not the main clause's verb.
+- Peters and Chin-Yee's coded data: project `q936d` is public with nine spreadsheets and states no license; `25ct6` is a registration with a plan only; `9cs23` is a preprint of another paper. The rule committed for this track asks for a stated license, so nothing was opened or downloaded. Placing the data under decision D4's treatment (read locally) is left for Kyle.
+
+**Outcome by the committed rule.** By the letter (passes the committed rewrite test and agrees with the tagger better than version 1), all three version 2 marks would be proposed. Reading it the way that claims less, none is proposed yet: the present-tense marks fail once the verb is placed independently, and the general-truth pass comes from the prefix. What is established: version 1's present-tense reading finds about one in six present-tense statements, so its scope marks undercount by a wide margin; version 2's tense reading is the better reader and needs the main clause's verb, not the first one, before it is proposed.
+
+**Predictions against outcomes (Track I):**
+
+| Prediction | Outcome | Kyle's | Mine |
+|---|---|---|---|
+| Mine: version 1 passes the rewrite test for present tense and the general-truth mark passes trivially | present tense fails (36%); general truth passes trivially | | half missed, half held |
+| Mine: version 2 agrees with the tagger on tense at kappa 0.7 to 0.85, version 1 at 0.4 to 0.6 | 0.78; 0.05 | | held for version 2; missed for version 1, which is far lower |
+| Mine: a leading percentage is in 3% to 8% of statements version 1 marks as general | 0.2% (1.7% with numerals) | | missed |
 
 ## The shipped engine did not change
 

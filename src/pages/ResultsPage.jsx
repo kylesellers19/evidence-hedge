@@ -9,17 +9,18 @@ import JudgmentBasis from '../components/results/JudgmentBasis.jsx'
 import { getRubric } from '../rubrics/index.js'
 import { ENGINE_VERSION } from '../engine/version.js'
 import RubricProvenance from '../components/results/RubricProvenance.jsx'
-import VerdictMark from '../components/results/VerdictMark.jsx'
 import AddToList from '../components/results/AddToList.jsx'
 import GapSection from '../components/results/GapSection.jsx'
+import OwnWorkSection from '../components/results/OwnWorkSection.jsx'
 import EvidenceSection from '../components/results/EvidenceSection.jsx'
 import { briefTop, statsLabels, levelParts, notCountedParts, adviceClaims, METHOD, ANCHORS, standardAnchor } from '../components/results/briefTop.js'
 
 // The one-page evidence brief — a standalone editorial report, three layers
 // top to bottom, serving three readers at once (with how it was judged — the
 // genre reading and the standard it set — between the verdict and the profile):
-//   1. Verdict       — plain-language, Source Serif display headline, then
-//                      the evidence section: what each claim stands on
+//   1. The top       — what the page shows, the document's own design, the
+//                      counts; then what it discloses, each key claim's gap and
+//                      the evidence section. No verdict on the document.
 //   2. Patterns      — named patterns + verbatim examples (the heart)
 //   3. Distribution  — the structural ladder view, understated (the analyst)
 // Shares the global token source: blue accent, hairline rules, mono figures.
@@ -55,11 +56,6 @@ export default function ResultsPage() {
         ← New document
       </button>
 
-      {/* ── Verdict mark — the top layer: the quality-encoding sphere ────── */}
-      {top.verdictBox && (
-        <VerdictMark whole={'mark' in top.verdictBox ? (top.verdictBox.mark == null ? null : { value: top.verdictBox.mark }) : result.argument?.eligible ? result.whole : null} box={top.verdictBox} rubricId={standard.id} />
-      )}
-
       {/* ── Kicker, then the title block: what it was read as and the standard
           it was held to, once, each linked to its definition. After a drawing's
           title block (labeled cells under a hairline) and a rating action's
@@ -76,11 +72,11 @@ export default function ResultsPage() {
         </div>
       </dl>
 
-      {/* ── Layer 1: Verdict — one sentence; the counts sit in the row under it ── */}
+      {/* ── Layer 1: what the page shows, in one sentence. No verdict (Dec. 23,
+          2026): no score, box or mark; the counts sit in the row under it ── */}
       <h1 className="font-serif text-3xl sm:text-4xl font-medium leading-tight tracking-tight text-gray-900 mt-5">
         {top.headline}
       </h1>
-      {top.headlineClaim && <blockquote className="eh-brief-claim">“{top.headlineClaim}”</blockquote>}
       {top.design && (
         <p className="eh-brief-dek">
           {top.design} <Link to={toMethod(ANCHORS.designs)}>What each kind of study can show</Link>
@@ -88,7 +84,6 @@ export default function ResultsPage() {
       )}
       {top.dek && <p className="eh-brief-dek">{top.dek}</p>}
       <div className="eh-stats">
-        {top.counts && <p className="eh-stats-note">{top.counts}</p>}
         <p className="eh-stats-row">
           <span><b>{st.claims}</b> <Link to={toMethod(L.claims[1])}>{L.claims[0]}</Link></span>
           <span><b>{st.strong}</b> <Link to={toMethod(L.strong[1])}>{L.strong[0]}</Link></span>
@@ -130,7 +125,15 @@ export default function ResultsPage() {
 
       <hr className="brief-rule" />
 
-      {/* ── The gap — how far each key claim goes past its evidence (gap-score Part E) ── */}
+      {/* ── What the report says about its own work (engine/ownWork.js) ── */}
+      {result.ownWork && (
+        <>
+          <OwnWorkSection result={result} />
+          <hr className="brief-rule" />
+        </>
+      )}
+
+      {/* ── The gap — how far each key claim goes past its evidence, claim by claim ── */}
       {result.gap && (
         <>
           <GapSection result={result} />

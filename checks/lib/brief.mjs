@@ -17,8 +17,8 @@ import { PATTERN_META } from '../../src/engine/patterns.js'
 import { GENRE_LABELS, PROVENANCE_LABELS, roleText } from '../../src/components/genre/labels.js'
 import { textHash } from './units.mjs'
 import { buildEvidenceSection, VERDICTS, LEVEL_LABELS, SECTION_TITLE } from '../../src/engine/evidenceSection.js'
-import { briefTop, leftOutText } from '../../src/components/results/briefTop.js'
-import { keyClaimLine, distributionOf, stepsWords } from '../../src/engine/gapCopy.js'
+import { briefTop } from '../../src/components/results/briefTop.js'
+import { keyClaimLine, distributionOf } from '../../src/engine/gapCopy.js'
 
 // Copied from src/components/results/DocumentProfile.jsx (not exported there).
 const REGISTER_LABELS = {
@@ -64,28 +64,19 @@ export function briefOf(run) {
       heldTo: top.heldTo,
       draft: !!rubric.stub,
       dek: top.dek,
-      // The argument box (claim-unit Part F): the count, the weakest key claim
-      // read after GRADE, and that claim, hashed (it is the document's text).
-      score: top.verdictBox?.score ?? null,
-      scoreHref: top.verdictBox?.href ?? null,
-      verdictBox: top.verdictBox?.summary ?? null,
-      // Above EXCLUDED_SHARE_PROMINENCE the box names the advice its count leaves out.
-      leftOut: leftOutText(top.verdictBox?.leftOut),
-      weakestKeyClaim: top.verdictBox?.weakest ? textHash(top.verdictBox.weakest) : null,
-    },
-    verdict: summary.verdict,
-    // The gap (gap-score Part E): the headline, the furthest claim it quotes
-    // (hashed), the design line, the count sentence as a description, and
-    // the gap section's lines.
-    gap: result.gap ? {
+      // No verdict (Dec. 23, 2026): the top has no score, box or furthest
+      // claim. The headline names what the page shows.
       headline: top.headline,
-      headlineClaim: top.headlineClaim ? textHash(top.headlineClaim) : null,
       design: top.design,
-      countLine: top.counts,
+    },
+    // What the report says about its own work (engine/ownWork.js): each item,
+    // whether a sentence states it, and that sentence, hashed.
+    ownWork: result.ownWork ? result.ownWork.items.map((i) => ({ item: i.label, found: i.found, quotes: i.quotes.map((q) => textHash(q)) })) : null,
+    // The gap, claim by claim: each key claim's line, and every scored claim
+    // counted by distance. No distance stands for the document.
+    gap: result.gap ? {
       status: result.gap.status,
       why: result.gap.why,
-      worst: result.gap.worst ? stepsWords(result.gap.worst.gap) : null,
-      median: result.gap.median == null ? null : stepsWords(result.gap.median),
       keyClaims: result.gap.keyGaps.map((k) => ({ rank: k.rank, claim: textHash(result.claims.find((c) => c.k === k.canonical)?.text || ''), line: keyClaimLine(k) })),
       distribution: distributionOf(result.gap).map((d) => `${d.axis} ${d.label}: ${d.n}`),
     } : null,

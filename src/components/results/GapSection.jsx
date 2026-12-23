@@ -1,12 +1,12 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { keyClaimLine, distributionOf, stepsWords, DISCLAIMER } from '../../engine/gapCopy.js'
+import { keyClaimLine, distributionOf, DISCLAIMER } from '../../engine/gapCopy.js'
 import { METHOD, ANCHORS } from './briefTop.js'
 
-// How far each key claim goes past what its evidence could show (gap-score
-// Part E): every key claim's distance, the furthest marked, and every scored
-// claim counted by distance. The median is on the headline's line
-// (consolidation Part E). Read from result.gap (gap.js).
+// How far each key claim goes past what its evidence could show: every key
+// claim's distance, and every scored claim counted by distance. Since the
+// no-verdict change set (Dec. 23, 2026) no claim is marked as the furthest and
+// no single distance stands for the document. Read from result.gap (gap.js).
 //
 // The gap measures the distance between what a claim asserts and what its
 // study design could show. It never says whether a claim is true, and nothing
@@ -29,13 +29,12 @@ export default function GapSection({ result }) {
       ) : (
         <>
           <p className="eh-stats-note">
-            {/* The median sits on the headline's line (consolidation Part E). */}
-            Furthest of its {gap.keyGaps.length} key claims: <b>{stepsWords(gap.worst.gap)}</b>.{' '}
+            Its {gap.keyGaps.length} key claims, each against what its evidence could show.{' '}
             <Link to={`${METHOD}#${ANCHORS.gap}`}>What a step is</Link>
           </p>
           <ol className="eh-gap-list">
             {gap.keyGaps.map((k) => (
-              <li key={k.id} data-furthest={gap.worst.id === k.id && gap.worst.gap > 0 ? '' : undefined}>
+              <li key={k.id}>
                 <q>{byK.get(k.canonical)?.text}</q>
                 <span className="eh-gap-line">{keyClaimLine(k)}</span>
               </li>

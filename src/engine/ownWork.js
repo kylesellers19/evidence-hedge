@@ -1,0 +1,112 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// What a report says about its own work (no-verdict change set, Dec. 23, 2026;
+// not disclosure.js, which reads a stated absence of evidence in one claim;
+// the reader the validity battery tested as Track E5, docs/validity on branch
+// validity-battery). It reads the document and changes nothing in the result.
+//
+// Eight items, each with the sentences that state it:
+//   who     who did the work
+//   how     how the work was done
+//   howMany how many were studied
+//   whom    who or what was studied
+//   when    when the work was done
+//   paid    who paid for it
+//   asked   what was asked or measured
+//   limits  the limits it states
+//
+// Basis: AACODS, the grey-literature checklist (authority, accuracy, coverage,
+// objectivity, date, significance; Tyndall, 2010), and the disclosure items of
+// the American Association for Public Opinion Research's Transparency
+// Initiative. The cue lists are written from those items' definitions; none
+// was chosen from a document the battery tested.
+//
+// The items are never summed and never rolled into one answer: counted as one
+// yes or no, the reading followed a report's length (the battery's E5). An
+// item "not found" means no sentence matched a cue; the report may state it in
+// words these lists lack. It never says whether a claim is true.
+// ─────────────────────────────────────────────────────────────────────────────
+import { segmentDocument } from './measure/segment.js'
+import { splitSentences } from './extractClaims.js'
+
+const MONTH = '(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan\\.?|Feb\\.?|Mar\\.?|Apr\\.?|Jun\\.?|Jul\\.?|Aug\\.?|Sept?\\.?|Oct\\.?|Nov\\.?|Dec\\.?|spring|summer|fall|autumn|winter|Q[1-4]|(?:19|20)\\d\\d)'
+const APPROX = '(?:more\\s+than\\s+|over\\s+|nearly\\s+|approximately\\s+|about\\s+|some\\s+|almost\\s+)?'
+const UNITS = '(?:respondents|participants|interviews|interviewees|responses|executives|employees|workers|professionals|firms|companies|organi[sz]ations|households|consumers|adults|leaders|buildings|projects|properties|offices|sites|patients|students|teachers|schools|hospitals|homes|cities|occupants|tenants|owners|architects|engineers|contractors|developers|investors|managers|people|individuals|members|residents)'
+const DID = '(?:surveyed|interviewed|analy[sz]ed|polled|collected|measured|monitored|reviewed|model(?:l)?ed|simulated|sampled|tracked|examined|compared|studied|tested|benchmarked|audited|assessed|evaluated)'
+
+// PROVISIONAL — not ratified: each item's cues (regular expressions, case ignored).
+export const OWN_WORK_CUES = {
+  who: [
+    `\\b(?:conducted|carried\\s+out|fielded|prepared|authored|written|produced|researched|compiled|developed)\\s+by\\b`,
+    `\\bin\\s+(?:partnership|collaboration|association|conjunction)\\s+with\\b`,
+    `\\babout\\s+the\\s+authors?\\b`, `\\b(?:lead\\s+)?authors?\\s*:`, `\\bresearch\\s+team\\b`, `\\bprincipal\\s+investigators?\\b`,
+  ],
+  how: [
+    `\\b(?:we|the\\s+(?:firm|team|researchers|authors|study|survey|research|report|analysis))\\s+(?:also\\s+)?${DID}\\b`,
+    `\\b(?:online|telephone|phone|web(?:-based)?|in-person|face-to-face|mail|email|mobile)\\s+(?:survey|interviews?|poll|questionnaire|panel)\\b`,
+    `\\b(?:survey|poll|study|research|analysis|fieldwork)\\s+(?:was|were)\\s+(?:conducted|fielded|carried\\s+out|administered|undertaken|performed)\\b`,
+    `\\bmethodolog(?:y|ies|ical)\\b`, `\\bresearch\\s+(?:design|method|approach)\\b`, `\\bhow\\s+we\\s+did\\s+it\\b`, `\\babout\\s+(?:this|the)\\s+(?:research|study|survey|report|data|analysis)\\b`,
+    `\\bdata\\s+(?:was|were|is|are)\\s+(?:collected|gathered|drawn|sourced|obtained|compiled|weighted)\\b`,
+    `\\bbased\\s+on\\s+(?:a|an|the|our)\\s+(?:\\w+\\s+){0,2}(?:survey|poll|analysis|review|study|interviews?|sample|data\\s?set|data|case\\s+stud(?:y|ies)|focus\\s+groups?)\\s+of\\b`,
+    `\\bfocus\\s+groups?\\b`, `\\b(?:random(?:ly)?|stratified|convenience|purposive|quota)\\s+(?:sampl\\w+|select\\w+|assign\\w+)\\b`, `\\bweighted\\s+(?:to|by)\\b`,
+    `\\b(?:regression|statistical|quantitative|qualitative|thematic|content)\\s+analys[ie]s\\b`,
+  ],
+  howMany: [
+    `\\bn\\s*=\\s*[\\d,]+`, `\\b(?:surveyed|interviewed|polled|sampled|analy[sz]ed|studied|reviewed)\\s+${APPROX}[\\d,]{2,}`,
+    `\\b[\\d,]{2,}\\+?\\s+(?:[\\w-]+\\s+){0,3}${UNITS}\\b`,
+    `\\b(?:sample|panel|survey|poll|base|dataset|data\\s+set)\\s+(?:size\\s+)?of\\s+${APPROX}[\\d,]{2,}`, `\\bresponse\\s+rate\\b`, `\\bsample\\s+size\\b`,
+  ],
+  whom: [
+    `\\b(?:respondents|participants|interviewees|the\\s+sample|panelists)\\s+(?:were|was|included|comprised|represent(?:ed|s)?|came\\s+from|span(?:ned|s)?|work(?:ed)?\\s+in)\\b`,
+    `\\b(?:survey|poll|study|sample|panel|interviews?|analysis)\\s+(?:of|with)\\s+${APPROX}(?:[\\d,]+\\s+)?(?:[\\w.-]+\\s+){0,4}${UNITS}\\b`,
+    `\\bacross\\s+${APPROX}(?:\\d+|two|three|four|five|six|seven|eight|nine|ten|twelve)\\s+(?:countries|markets|cities|industries|sectors|regions|states|sites|firms|offices)\\b`,
+    `\\b(?:nationally\\s+)?representative\\s+(?:sample|of)\\b`, `\\b(?:target\\s+)?population\\b`, `\\binclusion\\s+criteria\\b`, `\\bsampling\\s+frame\\b`,
+  ],
+  when: [
+    `\\b(?:conducted|fielded|collected|surveyed|carried\\s+out|gathered|interviewed|undertaken|ran|administered)\\s+(?:[\\w,]+\\s+){0,6}(?:in|between|from|during|throughout|over)\\s+(?:the\\s+)?(?:(?:early|mid|late)[- ])?${MONTH}\\b`,
+    `\\b(?:fieldwork|field\\s+work|data\\s+collection)\\s+(?:\\w+\\s+){0,4}(?:took\\s+place|ran|occurred|was\\s+conducted|dates?|period)\\b`,
+    `\\bbetween\\s+${MONTH}\\s+(?:\\d{1,2},?\\s+)?(?:(?:19|20)\\d\\d\\s+)?(?:and|to|through|[–-])\\s+${MONTH}\\b`,
+    `\\b(?:as\\s+of|data\\s+(?:as\\s+of|through|from))\\s+${MONTH}\\b`,
+  ],
+  paid: [
+    `\\b(?:sponsored|funded|commissioned|underwritten|financed|paid\\s+for)\\s+by\\b`, `\\b(?:funding|financial\\s+support|grant)\\s+(?:was\\s+|is\\s+)?(?:provided|received|from|by)\\b`,
+    `\\bon\\s+behalf\\s+of\\b`, `\\bconflicts?\\s+of\\s+interest\\b`, `\\bcompeting\\s+interests?\\b`, `\\bindependent(?:ly)?\\s+(?:research|conducted|funded|of)\\b`, `\\bsupported\\s+by\\s+(?:a\\s+)?(?:grant|funding)\\b`,
+  ],
+  asked: [
+    `\\b(?:respondents|participants|interviewees|employees|executives|people|they|we)\\s+were\\s+asked\\b`, `\\bwe\\s+asked\\b`, `\\basked\\s+(?:respondents|participants|them|employees|executives|people|workers|leaders)\\b`,
+    `\\bquestionnaire\\b`, `\\b(?:question|survey)\\s+(?:wording|items?|instrument|questions?)\\b`, `\\bmeasured\\s+(?:by|using|with|as|through|in|on)\\b`,
+    `\\b(?:metrics?|indicators?|variables?|measures)\\s+(?:include|included|were|are|used)\\b`, `\\bon\\s+a\\s+(?:\\d+|five|seven|ten)[- ]point\\s+scale\\b`, `\\b(?:is|are|was|were)\\s+defined\\s+as\\b`, `\\bLikert\\b`,
+  ],
+  limits: [
+    `\\blimitations?\\b`, `\\bmargin\\s+of\\s+(?:sampling\\s+)?error\\b`, `\\bnot\\s+(?:be\\s+)?(?:nationally\\s+|statistically\\s+|necessarily\\s+)?representative\\b`,
+    `\\bshould\\s+be\\s+(?:interpreted|read|treated|viewed)\\s+with\\s+caution\\b`, `\\bcaveats?\\b`, `\\bself[- ]reported\\b`,
+    `\\bmay\\s+not\\s+(?:be\\s+generali[sz]able|reflect|generali[sz]e|sum|add\\s+up|total)\\b`, `\\bsample\\s+(?:size\\s+)?(?:is|was)\\s+(?:small|limited)\\b`,
+    `\\b(?:does|do|did)\\s+not\\s+(?:imply|establish|prove|demonstrate)\\s+caus`, `\\bconfidence\\s+(?:interval|level)\\b`, `\\bfurther\\s+(?:research|study)\\s+is\\s+needed\\b`,
+  ],
+}
+export const ITEMS = Object.keys(OWN_WORK_CUES)
+const RES = Object.fromEntries(ITEMS.map((k) => [k, OWN_WORK_CUES[k].map((src) => new RegExp(src, 'i'))]))
+
+/** The page's label for each item, as the object of "It says …". */
+export const ITEM_LABEL = {
+  who: 'Who did the work', how: 'How the work was done', howMany: 'How many were studied', whom: 'Who or what was studied',
+  when: 'When the work was done', paid: 'Who paid for it', asked: 'What was asked or measured', limits: 'The limits it states',
+}
+
+// PROVISIONAL — not ratified: sentences quoted under an item that is found.
+export const OWN_WORK_QUOTES = 1
+
+/**
+ * @param {string} body  the document's body, as analyze() segments it
+ * @param {string[]} [sentences]  the body's sentences, when already split
+ * @returns {{ items: { key: string, label: string, found: boolean, count: number, quotes: string[] }[], found: number, of: number }}
+ */
+export function ownWorkOf(body, sentences = splitSentences(body)) {
+  const items = ITEMS.map((key) => {
+    const hits = sentences.filter((s) => RES[key].some((re) => re.test(s)))
+    return { key, label: ITEM_LABEL[key], found: hits.length > 0, count: hits.length, quotes: hits.slice(0, OWN_WORK_QUOTES) }
+  })
+  return { items, found: items.filter((i) => i.found).length, of: items.length }
+}
+
+/** The same reading from a whole document, for callers outside analyze(). */
+export const ownWorkOfDocument = (text) => ownWorkOf(segmentDocument(text).body)

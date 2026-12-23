@@ -15,12 +15,11 @@
 //      the row's claims less its flagged, of its claims; the "Not counted"
 //      line names the advice left out of both. The 0–10 score follows from
 //      the sentence counts The List keeps (statsOf), not from the row.
-//   2. The verdict mark leads with the share of all claims that hold (Kyle,
-//      Dec. 20, 2026), the argument underneath, never a 0–10 score, and links
-//      it to /method#argument, rendered to markup for every share of key
-//      claims that hold and for a document with no argument.
-//      The List and the add-to-list panel print the gap, not a score (Part
-//      G): every gap they print links to /method#gap, read from source.
+//   2. No verdict (Kyle, Dec. 23, 2026, accepting the validity battery's
+//      memo): the top has no box, mark, furthest claim or count sentence.
+//      The List and the add-to-list panel still print the furthest key
+//      claim's distance (their change set is separate): every one they print
+//      links to /method#gap, read from source.
 //   3. Every anchor a brief links to exists on the Method page, rendered to
 //      markup: #argument and #background, #score-1 … #score-10, the count
 //      labels, each flag type, each document signal any standard or hybrid can
@@ -36,8 +35,8 @@ import { loadFixture, FIXTURES } from './lib/fixtures.mjs'
 import { routeDocument } from '../src/rubrics/route.js'
 import { judgmentFor } from '../src/rubrics/index.js'
 import { analyze } from '../src/engine/analyze.js'
-import { gapBox } from '../src/engine/gapCopy.js'
-import { briefTop, argumentBox, gapVerdictBox, statsOf, ANCHORS, scoreAnchor, standardAnchor, EXCLUDED_SHARE_PROMINENCE, excludedShare, notCountedParts } from '../src/components/results/briefTop.js'
+import { noVerdictHeadline } from '../src/engine/gapCopy.js'
+import { briefTop, statsOf, ANCHORS, scoreAnchor, standardAnchor } from '../src/components/results/briefTop.js'
 import { RUBRIC_ORDER, getRubric, HYBRIDS } from '../src/rubrics/index.js'
 import { FLAG_ORDER } from '../src/engine/patterns.js'
 import { LEVELS } from '../src/engine/severity.js'
@@ -46,11 +45,12 @@ let ok = true
 const log = (label, pass, extra = '') => { if (!pass) ok = false; console.log(`${pass ? 'PASS ✅' : 'FAIL ❌'}  ${label}${extra ? ' — ' + extra : ''}`) }
 
 // ── 1. reconciliation ────────────────────────────────────────────────────────
-function reconciles(top) {
+function reconciles(top, sentence) {
   const st = top.stats
-  // The count sentence: the headline before the gap score, a description in
-  // the stats row since (top.counts; gap-score Part E).
-  const h = top.counts ?? top.headline
+  // The count sentence: the headline before the gap score, then a line in the
+  // stats row; since the no-verdict change set it is off the page and read
+  // from the engine (result.summary.verdict). A ledger row keeps its own.
+  const h = sentence ?? top.counts ?? top.headline
   const sum = st.unsupported + st.overconfident + st.overreach - st.twoFlags === st.flagged
   let head
   if (/no expert claims|speaks from experience/.test(h)) head = st.flagged === 0
@@ -94,21 +94,18 @@ function scoreFollows(result) {
   return Math.abs(expected - s.score) < 0.051
 }
 
-// The lead box and the "Not counted" line count the row's claims. Above
-// EXCLUDED_SHARE_PROMINENCE the box names the advice itself and the line goes.
-function leadFollows(result, top) {
+// No verdict (Dec. 23, 2026): the top has no box, no furthest claim and no
+// count sentence; its headline is the one fixed sentence, or the line for a
+// document that speaks from experience. Advice left out of the counts is
+// always named on the "Not counted" line.
+function noVerdict(result, top, rubric) {
   const st = top.stats, n = result.summary.claimCounts
-  // The box leads with the worst gap (gap-score Part E); the share of claims
-  // that hold stays in it as a description, counting the row's claims.
-  const g = gapBox(result.gap, result.argument.eligible ? result.whole : null)
-  const box = top.verdictBox.score === g.score && (!result.argument.eligible || st.claims === 0 || top.verdictBox.summary.includes(`${st.claims - st.flagged} of ${st.claims} ${st.claims === 1 ? 'claim stays' : 'claims stay'} within what their evidence shows`))
-  const inBox = !!(result.argument.eligible && st.claims && n.adviceNoStudy && n.adviceNoStudy / (st.claims + n.adviceNoStudy) > EXCLUDED_SHARE_PROMINENCE)
-  const advice = inBox
-    ? top.scoreLine === null && top.verdictBox.leftOut?.rest === `${n.adviceNoStudy} of its ${st.claims + n.adviceNoStudy} claims, which recommend action, citing nothing, in a document that reports no study of its own.`
-    : n.adviceNoStudy && st.claims
-      ? top.scoreLine === `Not counted: ${n.adviceNoStudy} ${n.adviceNoStudy === 1 ? 'claim recommends' : 'claims recommend'} action, citing nothing, in a document that reports no study of its own.` && !top.verdictBox?.leftOut
-      : top.scoreLine === null && !top.verdictBox?.leftOut
-  return box && advice
+  const bare = !('verdictBox' in top) && !('headlineClaim' in top) && !('counts' in top)
+  const head = /speaks from experience/.test(result.summary.verdict) ? top.headline === result.summary.verdict : top.headline === noVerdictHeadline(rubric.documentNoun || 'document') && !/\d/.test(top.headline)
+  const advice = n.adviceNoStudy && st.claims
+    ? top.scoreLine === `Not counted: ${n.adviceNoStudy} ${n.adviceNoStudy === 1 ? 'claim recommends' : 'claims recommend'} action, citing nothing, in a document that reports no study of its own.`
+    : top.scoreLine === null
+  return bare && head && advice
 }
 
 let bad = []
@@ -119,13 +116,13 @@ for (const r of runs) {
   const { rubric } = judgmentFor(route.profile.genre.roles, route.judgment.genres)
   const result = analyze(r.text, rubric, route.posture, { sourceUrl: r.sourceUrl })
   const top = briefTop(result, rubric)
-  if (!reconciles(top).all) bad.push(`${r.id}: ${top.headline} | ${JSON.stringify(top.stats)}`)
+  if (!reconciles(top, result.summary.verdict).all) bad.push(`${r.id}: ${top.headline} | ${JSON.stringify(top.stats)}`)
   if (!scoreFollows(result)) unfollowed.push(`${r.id}: ${result.documentScore.score} from ${statsOf(result).flagged} of ${statsOf(result).claims}`)
-  if (!leadFollows(result, top)) unled.push(`${r.id}: ${top.verdictBox.score} | ${top.scoreLine} | ${JSON.stringify(top.stats)}`)
+  if (!noVerdict(result, top, rubric)) unled.push(`${r.id}: ${top.headline} | ${top.scoreLine} | ${JSON.stringify(top.stats)}`)
 }
-log(`headline counts reconcile with the stats row on ${runs.length} corpus and fixture documents`, bad.length === 0, bad.slice(0, 3).join(' · '))
+log(`the engine's count sentence reconciles with the stats row on ${runs.length} corpus and fixture documents`, bad.length === 0, bad.slice(0, 3).join(' · '))
 log(`the score follows from the sentence counts The List keeps on ${runs.length} corpus and fixture documents`, unfollowed.length === 0, unfollowed.slice(0, 3).join(' · '))
-log(`the lead box and the "Not counted" line count the stats row's claims on ${runs.length} corpus and fixture documents`, unled.length === 0, unled.slice(0, 3).join(' · '))
+log(`no verdict: the top has no box, furthest claim or count sentence, and names the advice it leaves out, on ${runs.length} corpus and fixture documents`, unled.length === 0, unled.slice(0, 3).join(' · '))
 
 // The latest corpus-audit ledger that records the new top (gitignored).
 const AUDIT = join(ROOT, 'checks', 'data', 'audit')
@@ -155,55 +152,18 @@ async function bundle(entry, name) {
   })
   return import(pathToFileURL(out).href)
 }
-const { renderMark, renderMethod } = await bundle(`
+const { renderMethod } = await bundle(`
   import React from 'react'
   import { renderToStaticMarkup } from 'react-dom/server'
   import { MemoryRouter } from 'react-router-dom'
-  import VerdictMark from './src/components/results/VerdictMark.jsx'
   import MethodPage from './src/pages/MethodPage.jsx'
   const wrap = (el) => renderToStaticMarkup(React.createElement(MemoryRouter, null, el))
-  export const renderMark = (whole, box) => wrap(React.createElement(VerdictMark, { whole, box, rubricId: 'corporate' }))
   export const renderMethod = () => wrap(React.createElement(MethodPage))
 `, 'render')
 
-// ── 2. the verdict mark leads with all claims, the argument underneath ──────
-const markBad = []
-for (let n = 3; n <= 12; n++) for (let k = 0; k <= n; k++) {
-  const argument = { eligible: true, share: { supported: k, of: n, value: k / n }, weakest: { k: 0, rank: 1, steps: k === n ? 0 : 1 } }
-  const whole = { held: k + 7, of: n + 20, adviceNoStudy: 0, value: (k + 7) / (n + 20) }
-  const box = argumentBox({ argument, whole, claims: [{ k: 0, text: 'A claim.' }] })
-  const html = renderMark(whole, box)
-  const keyLine = k === n ? `All ${n} of its key claims hold.` : k === 0 ? `None of its ${n} key claims holds.` : `${k} of its ${n} key claims ${k === 1 ? 'holds' : 'hold'}.`
-  if (!html.includes('href="/method#argument"') || !html.includes(`${k + 7} of ${n + 20} claims hold`) || !html.includes(keyLine) || /\/ 10|method#score-/.test(html)) markBad.push(`${k}/${n}`)
-}
-log('the verdict mark shows "h of m claims hold" with the key claims underneath, for every share, links it to /method#argument, and shows no score', markBad.length === 0, markBad.slice(0, 5).join(', '))
-// Above EXCLUDED_SHARE_PROMINENCE the box names the advice its count leaves
-// out, links it to /method#background, and the line under the row goes.
-{
-  const argument = { eligible: true, share: { supported: 1, of: 3, value: 1 / 3 }, weakest: { k: 0, rank: 1, steps: 1 } }
-  const at = (advice, claims) => {
-    const r = { argument, whole: { held: 5, of: claims, adviceNoStudy: advice, value: 5 / claims }, claims: [{ k: 0, text: 'A claim.' }],
-      summary: { claimCounts: { claims, adviceNoStudy: advice } } }
-    return { r, box: argumentBox(r), share: excludedShare(r).share }
-  }
-  const above = at(30, 40), edge = at(10, 40), below = at(4, 35)
-  const html = renderMark(above.r.whole, above.box)
-  log(`above ${EXCLUDED_SHARE_PROMINENCE} (30 of 70 left out) the box says so, links it, and the line under the row goes`,
-    above.share > EXCLUDED_SHARE_PROMINENCE && html.includes('href="/method#background"') && html.includes('30 of its 70 claims, which recommend action') && notCountedParts(above.r) === null)
-  log(`at ${EXCLUDED_SHARE_PROMINENCE} exactly (10 of 50) and below (4 of 39) the box does not, and the line stays`,
-    edge.share === EXCLUDED_SHARE_PROMINENCE && !edge.box.leftOut && !below.box.leftOut && notCountedParts(below.r)?.advice === 4 && notCountedParts(edge.r)?.advice === 10)
-  // The gap box (gap-score): the share sits in its description, so the line
-  // follows the description, and the same threshold decides it.
-  const gap = { status: 'scored', why: null, median: 1, worst: { gap: 2, max: 4, axis: 'claim', canonical: 0 } }
-  const g = (r) => gapVerdictBox({ ...r, gap })
-  const gHtml = renderMark(above.r.whole, g(above.r))
-  const order = gHtml.indexOf('5 of 40 claims stay within') < gHtml.indexOf('30 of its 70 claims, which recommend action')
-  log(`the gap box carries the same line under its description above ${EXCLUDED_SHARE_PROMINENCE}, and not at or below it`,
-    !!g(above.r).leftOut && order && gHtml.includes('href="/method#background"') && !g(edge.r).leftOut && !g(below.r).leftOut)
-}
-const none = { eligible: false, keyClaims: [] }
-const unscored = renderMark(null, argumentBox({ argument: none, claims: [] }))
-log('no argument: says so, links to /method#argument, shows no score', unscored.includes('No argument') && unscored.includes('href="/method#argument"') && !/method#score-|\/ 10/.test(unscored))
+// ── 2. no verdict mark: the component is gone, and the page renders none ────
+log('the brief has no verdict mark: no component, and the results page imports none',
+  !existsSync(join(ROOT, 'src/components/results/VerdictMark.jsx')) && !/VerdictMark|verdictBox/.test(readFileSync(join(ROOT, 'src/pages/ResultsPage.jsx'), 'utf8')))
 
 // The List and the add-to-list panel: they print the gap, never a score, and
 // every gap printed links to /method#gap (briefTop.js GAP_HREF).
@@ -221,7 +181,7 @@ const method = renderMethod()
 const ids = new Set([...method.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))
 const dup = [...method.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]).filter((id, i, all) => all.indexOf(id) !== i)
 log('Method has #score-1 through #score-10', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].every((n) => ids.has(scoreAnchor(n))), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter((n) => !ids.has(scoreAnchor(n))).join(' '))
-log('Method has #argument and #background', ids.has(ANCHORS.argument) && ids.has(ANCHORS.background))
+log('Method has #argument, #background, #gap and #own-work', ids.has(ANCHORS.argument) && ids.has(ANCHORS.background) && ids.has(ANCHORS.gap) && ids.has(ANCHORS.ownWork))
 const counts = [ANCHORS.readAs, ANCHORS.claims, ANCHORS.strong, ANCHORS.flagged, ANCHORS.strictest]
 log('Method has an anchor for every count label', counts.every((a) => ids.has(a)), counts.filter((a) => !ids.has(a)).join(' '))
 log('Method has an anchor for every flag type', FLAG_ORDER.every((k) => ids.has(ANCHORS.flag(k))), FLAG_ORDER.filter((k) => !ids.has(ANCHORS.flag(k))).join(' '))

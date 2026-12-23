@@ -27,6 +27,7 @@ import { gradeEvidence } from './gradeEvidence.js'
 import { ownStudyContext, inDocumentSupport } from './inDocument.js'
 import { readDesign, namesDesign } from './design/read.js'
 import { buildGap } from './gap.js'
+import { ownWorkOf } from './ownWork.js'
 import { detectMismatch } from './detectMismatch.js'
 import { PATTERN_META, FLAG_ORDER } from './patterns.js'
 import { runSignals } from './signals/index.js'
@@ -364,7 +365,13 @@ export function analyze(document, rubric, posture = rubric.defaultPosture, optio
   // ── The gap (gap-score Part D): how far each key claim goes past what its
   // evidence design could show, read last from the result, changing nothing in
   // it. It never says whether a claim is true (gap.js, gapCopy.js).
-  result.gap = buildGap(result)
+  // The hedge-aware claim scale (no-verdict change set, Dec. 23, 2026; the
+  // validity battery's B7): a hedged statement asserts one step less.
+  result.gap = buildGap(result, { hedgeLowered: true })
+  // ── What the report says about its own work (ownWork.js): eight items,
+  // read from the body, never summed. A document that speaks from experience
+  // owes none of them.
+  result.ownWork = /speaks from experience/.test(result.gap?.why || '') ? null : ownWorkOf(body, sentences)
   return result
 }
 

@@ -205,15 +205,33 @@ export function gapBox(gap, whole) {
   return { score: gapLabel(gap), summary: share || null, worst: w.gap > 0 ? w : null }
 }
 
+// PROVISIONAL — not ratified (wording).
+export const HEDGE_NOTE = 'Its hedge (“may”, “could”) is counted: stated flatly, it would be one step further.'
+
+/**
+ * The brief's headline since the no-verdict change set (Dec. 23, 2026): the
+ * brief gives no verdict on the document. The validity battery found no
+ * document-level number that reads its target, holds still and repeats
+ * (docs/validity on branch validity-battery), so the headline names what the
+ * page shows and nothing more. PROVISIONAL — not ratified (wording).
+ */
+export const noVerdictHeadline = (noun = 'document') => `What this ${noun} claims, and what stands behind each claim.`
+
+// The line under the title of “What it says about its own work”. PROVISIONAL — not ratified.
+export const OWN_WORK_DEK = 'Eight things a reader needs to weigh a report’s findings, each with the first sentence we matched. A match can be a sentence about something else, so read it. “Not found” means we matched none; the report may say it in words we do not read.'
+
 /** One key claim's line in the gap section. */
 export function keyClaimLine(k) {
   if (k.gap == null) return 'It rests on its own study, whose design can’t be read.'
   const asserted = ASSERTS_SHORT[k.asserted]
   const verb = k.axis === 'advice' ? 'Gives' : 'Asserts'
   const on = sourcePhrase(k.source, k.sourceDesign, k.weakest)
-  if (k.gap === 0) return `${verb} ${asserted}, within what ${on === 'nothing' ? 'its evidence' : on} can ${k.axis === 'advice' ? 'support' : 'show'}.`
-  if (on === 'nothing') return `${verb} ${asserted} with nothing behind it: ${stepsWords(k.gap)} past.`
-  return `${verb} ${asserted} on ${on}: ${stepsWords(k.gap)} past.`
+  // The hedge-aware scale (no-verdict change set): a hedged claim is read one
+  // step lower, and the line says so, since the words still name what it asserts.
+  const hedge = k.lowered ? ` ${HEDGE_NOTE}` : ''
+  if (k.gap === 0) return `${verb} ${asserted}, within what ${on === 'nothing' ? 'its evidence' : on} can ${k.axis === 'advice' ? 'support' : 'show'}.${hedge}`
+  if (on === 'nothing') return `${verb} ${asserted} with nothing behind it: ${stepsWords(k.gap)} past.${hedge}`
+  return `${verb} ${asserted} on ${on}: ${stepsWords(k.gap)} past.${hedge}`
 }
 
 /** Every scored claim's gap, as counts by distance. */

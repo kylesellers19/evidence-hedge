@@ -123,7 +123,7 @@ export function buildGap(result, { reading = 'primary', unattributed = 'own', he
     for (const c of members) {
       const a = assertedOf(c, u.sort)
       const level = hedgeLowered && a.hedged ? Math.max(a.level - 1, a.axis === 'advice' ? ADVICE_LEVELS.weak : CLAIM_LEVELS.describe) : a.level
-      if (!asserted || level > asserted.level) asserted = { ...a, level, k: c.k }
+      if (!asserted || level > asserted.level) asserted = { ...a, level, k: c.k, lowered: level < a.level }
       const label = c.attribution?.label || 'undetermined'
       const own = CENTRAL_FUNCTIONS.has(c.function) || c.inDocument || c.evidence?.ownStudy || label === 'own-current' ||
         (unattributed === 'own' && (label === 'unattributed' || label === 'undetermined') && !(c.evidence?.links || []).length)
@@ -155,7 +155,7 @@ export function buildGap(result, { reading = 'primary', unattributed = 'own', he
     if (gap != null && literalMax && status === 'no_own_study' && uncitedNoStudy) gap = axisMax(axis)
     scored.push({
       id: u.id, canonical: u.canonical, statements: u.statements, sort: u.sort, axis,
-      asserted: asserted.reading, assertedLevel: asserted.level, assertedK: asserted.k,
+      asserted: asserted.reading, assertedLevel: asserted.level, assertedK: asserted.k, lowered: !!asserted.lowered,
       ceiling: ceiling === -Infinity ? null : ceiling, gap, max: axisMax(axis),
       source: best ? best.source : null, sourceDesign: best ? best.designClass || null : null, weakest: !!best?.weakest, sourceBasis: best ? best.basis : null,
       assumption: best?.assumption || null,
@@ -182,7 +182,7 @@ export function buildGap(result, { reading = 'primary', unattributed = 'own', he
     design: { status, class: status === 'determined' ? (studies[0]?.class ?? null) : status, studies: studies.map((s) => ({ class: s.class, assumption: s.identifyingAssumption || null, controls: !!s.controls, strongestReviewed: s.strongestReviewed || null })) },
     worst: worst ? { gap: worst.gap, max: worst.max, axis: worst.axis, id: worst.id, canonical: worst.canonical, asserted: worst.asserted, ceiling: worst.ceiling, source: worst.source, sourceDesign: worst.sourceDesign, weakest: worst.weakest, assumption: worst.assumption } : null,
     median: why ? null : median,
-    keyGaps: keys.map((k) => ({ id: k.id, rank: k.rank, canonical: k.canonical, gap: k.gap, max: k.max, axis: k.axis, asserted: k.asserted, ceiling: k.ceiling, source: k.source, sourceDesign: k.sourceDesign, weakest: k.weakest })),
+    keyGaps: keys.map((k) => ({ id: k.id, rank: k.rank, canonical: k.canonical, gap: k.gap, max: k.max, axis: k.axis, asserted: k.asserted, lowered: k.lowered, ceiling: k.ceiling, source: k.source, sourceDesign: k.sourceDesign, weakest: k.weakest })),
     claims: scored,
   }
 }

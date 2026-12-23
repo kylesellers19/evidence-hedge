@@ -16,7 +16,7 @@
 
 import { getRubric } from '../../rubrics/index.js'
 import { READ_AS } from '../../engine/scoreDocument.js'
-import { gapHeadline, gapHeadlineWithMedian, gapBox, designLine, DISCLAIMER } from '../../engine/gapCopy.js'
+import { designLine, noVerdictHeadline } from '../../engine/gapCopy.js'
 
 export const METHOD = '/method'
 export const scoreAnchor = (display) => `score-${display}`
@@ -34,6 +34,7 @@ export const ANCHORS = {
   background: 'background',
   gap: 'gap',
   designs: 'study-designs',
+  ownWork: 'own-work',
   flag: (key) => `flag-${key}`,
   level: (key) => `severity-${key}`,
   signal: (id) => `signal-${id}`,
@@ -176,75 +177,13 @@ export function scoreText(result) {
 // Part 2): "4 claims recommend action, …". PROVISIONAL — not ratified (template).
 export const adviceClaims = (n) => `${n} ${n === 1 ? 'claim recommends' : 'claims recommend'} action, citing nothing, in a document that reports no study of its own.`
 
-// The argument, as one sentence under the lead.
-function argumentLine(share) {
-  const { supported: s, of: n, adviceNoStudy: adv = 0 } = share
-  if (n === 0) return `Its ${adv === 1 ? 'key claim recommends' : `${adv} key claims recommend`} action, citing nothing, and the document reports no study of its own.`
-  if (n === 1) return `Its one key claim ${s ? 'holds' : 'does not hold'}.`
-  if (s === n) return n === 2 ? 'Both of its key claims hold.' : `All ${n} of its key claims hold.`
-  if (s === 0) return n === 2 ? 'Neither of its key claims holds.' : `None of its ${n} key claims holds.`
-  return `${s} of its ${n} key claims ${s === 1 ? 'holds' : 'hold'}.`
-}
-
-export function argumentBox(result) {
-  const a = result.argument
-  if (!a) return null
-  const href = `${METHOD}#${ANCHORS.argument}`
-  if (!a.eligible) return { score: 'No argument', summary: 'The document makes fewer than three claims, too few to read an argument from.', weakest: null, href }
-  const w = result.whole
-  if (!w || w.of === 0) {
-    return { score: 'Only advice', summary: 'Every claim recommends action, citing nothing, and the document reports no study of its own.', weakest: null, href }
-  }
-  const weakest = a.share.of > a.share.supported && a.weakest ? result.claims.find((c) => c.k === a.weakest.k) : null
-  const x = boxCarriesLeftOut(result) ? excludedShare(result) : null
-  return {
-    score: `${w.held} of ${w.of} claims hold`,
-    // Above EXCLUDED_SHARE_PROMINENCE the box says what its count leaves out.
-    leftOut: x ? { lead: 'Not counted', rest: leftOutRest(x.advice, x.total) } : null,
-    summary: argumentLine(a.share),
-    weakest: weakest ? weakest.text : null,
-    href,
-  }
-}
-
 /**
- * When the box must say what its count leaves out (brief-headline Part C).
- * Advice with no study is left out of the count; above this share of the
- * claims the box could count (those it counts and that advice), the box names
- * it itself instead of leaving it to a line under the stats row, so a count of
- * part of the document is not read as the whole of it. Set against the
- * ed-lead ledger (1,850 reports with an argument): 0.20 sits near its 94th
- * percentile, 118 reports above it; the 150 peer papers have 1.
- * PROVISIONAL — not ratified.
- */
-export const EXCLUDED_SHARE_PROMINENCE = 0.2
-
-/** Advice with no study, as a share of the claims the box could count. */
-export function excludedShare(result) {
-  const n = result.summary?.claimCounts
-  if (!n) return null
-  const total = n.claims + n.adviceNoStudy
-  return total ? { advice: n.adviceNoStudy, total, share: n.adviceNoStudy / total } : null
-}
-
-/** Whether the box itself names the advice its count leaves out. */
-export function boxCarriesLeftOut(result) {
-  const x = excludedShare(result)
-  return !!(result.argument?.eligible && result.whole?.of && x && x.advice > 0 && x.share > EXCLUDED_SHARE_PROMINENCE)
-}
-
-// The box's line, after "Not counted: ". PROVISIONAL — not ratified (template).
-const leftOutRest = (n, total) => `${n} of its ${total} claims, which recommend action, citing nothing, in a document that reports no study of its own.`
-export const leftOutText = (leftOut) => (leftOut ? `${leftOut.lead}: ${leftOut.rest}` : null)
-
-/**
- * Claims the lead leaves out: advice with no study and no source, which
- * neither holds nor fails. PROVISIONAL — not ratified (template).
+ * Claims the counts leave out: advice with no study and no source, which
+ * neither holds nor fails. The line under the stats row always says so
+ * (the box that once named it above a threshold is gone with the verdict). PROVISIONAL — not ratified (template).
  */
 export function notCountedParts(result) {
   const n = result.summary.claimCounts?.adviceNoStudy || 0
-  // When the box names it (EXCLUDED_SHARE_PROMINENCE), it is not said twice.
-  if (boxCarriesLeftOut(result)) return null
   return n && result.summary.claimCounts.claims ? { advice: n } : null
 }
 export function notCountedText(result) {
@@ -254,57 +193,28 @@ export function notCountedText(result) {
 }
 
 /**
- * The top box from the gap (gap-score Part E): the worst key claim's distance
- * as the score, the median beside it, the share of claims that hold as a
- * description only, and the furthest claim named. It never says whether a
- * claim is true (gapCopy.js). PROVISIONAL — not ratified (template).
+ * Every string at the top of the brief, as the page shows it.
+ *
+ * No verdict (Kyle, Dec. 23, 2026, accepting the validity battery's memo): the
+ * top names what the page shows, states the document's own design, and counts
+ * the claims. It has no score, no box, no mark and no furthest claim; the
+ * sentence that counted how many claims "say more than their evidence shows"
+ * is gone with them. The document that speaks from experience keeps its one
+ * line, which says why nothing in it owes a source.
  */
-export function gapVerdictBox(result) {
-  const b = gapBox(result.gap, result.argument?.eligible ? result.whole : null)
-  if (!b) return null
-  // The furthest claim is quoted under the headline, so the box doesn't repeat it.
-  const w = result.gap.worst
-  // Above EXCLUDED_SHARE_PROMINENCE the box says what the share in its
-  // description leaves out (brief-headline Part C, carried in consolidation
-  // Part A). The line follows the description, where the count is, so it is
-  // not read as something the gap leaves out.
-  const x = boxCarriesLeftOut(result) ? excludedShare(result) : null
-  return {
-    score: b.score, summary: b.summary, weakest: null, href: GAP_HREF,
-    leftOut: x ? { lead: 'Not counted', rest: leftOutRest(x.advice, x.total) } : null,
-    leftOutAfter: true,
-    ariaLabel: 'How far its claims go past their evidence',
-    // The mark's value: how close the furthest key claim stays, 1 less its gap
-    // over its scale's largest; none when the gap can't be read.
-    mark: w ? 1 - w.gap / w.max : null,
-  }
-}
-
-/** Every string at the top of the brief, as the page shows it. */
 export function briefTop(result, rubric) {
   const reading = readingOf(rubric, result.posture)
   const s = result.documentScore
   const st = claimStatsOf(result)
   const gap = result.gap || null
-  const worst = gap?.worst?.gap > 0 ? result.claims.find((c) => c.k === gap.worst.canonical) : null
+  const gate = /speaks from experience/.test(result.summary.verdict || '')
   return {
     kicker: 'Evidence brief',
     readAs: reading.readAs,
     heldTo: reading.heldTo,
-    // The headline states the worst gap in words and names the design that
-    // sets it, with the median key claim on the same line (consolidation
-    // Part E); the claim is quoted under it (gap-score Part E). The count
-    // sentence stays as a description in the stats row (counts).
-    headline: gap ? gapHeadlineWithMedian(gap, { noun: reading.noun, gateHeadline: result.summary.verdict }) : result.summary.verdict,
-    headlineClaim: worst ? worst.text : null,
-    counts: gap && !/speaks from experience/.test(result.summary.verdict) ? result.summary.verdict : null,
+    headline: gate ? result.summary.verdict : noVerdictHeadline(reading.noun),
     design: gap ? designLine(gap) : null,
-    disclaimer: gap ? DISCLAIMER : null,
     dek: s?.genreNote || null,
-    // The worst gap leads (gap-score Part D); the share of claims that hold
-    // stays as a description inside the box. The 0–10 score stays in the
-    // result, unread here; The List carries the gap (Part G).
-    verdictBox: gap ? gapVerdictBox(result) : argumentBox(result),
     stats: st,
     levels: levelsText(st),
     breakdown: breakdownText(st),

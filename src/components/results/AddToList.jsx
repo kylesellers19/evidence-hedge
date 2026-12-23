@@ -22,7 +22,7 @@ export default function AddToList({ text, meta, result }) {
   const today = new Date().toISOString().slice(0, 10)
 
   if (!LIST_IS_LIVE || !reading) return null
-  // The gap as the brief's box words it, run into a sentence.
+  // The furthest key claim's distance, as The List words it, run into a sentence.
   const label = gapLabel({ status: reading.gapStatus, worst: reading.gapWorst }) || ''
   const said = label.charAt(0).toLowerCase() + label.slice(1)
 
@@ -69,7 +69,7 @@ export default function AddToList({ text, meta, result }) {
       <p className="label-tag">The List</p>
       <h2 id="addlist-h" className="eh-addlist-h">Add this report to The List</h2>
       <p className="eh-addlist-dek">
-        The List shows every report added with the gap this brief leads with (
+        The List shows every report added with the distance of its furthest key claim (
         <Link className="font-semibold eh-score-link" to={GAP_HREF}>{said}</Link> for this one), so anyone
         can sort and compare them. Fill in who published it and when; the engine cannot read those reliably.
       </p>

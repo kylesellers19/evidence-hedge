@@ -25,7 +25,7 @@ import { MIN_LINK_WORDS } from '../ingest/validateText.js'
 import { PROVENANCE_LABELS, ROLE_META, DESIGN_LABELS } from '../components/genre/labels.js'
 import { engine_commit as BENCH_ENGINE, generated as BENCH_DATE, metrics as BENCH } from '../../checks/reports/benchmark-af3c2e7.json'
 import { apDate } from '../list/entry.js'
-import { ANCHORS, scoreAnchor, standardAnchor, EXCLUDED_SHARE_PROMINENCE } from '../components/results/briefTop.js'
+import { ANCHORS, scoreAnchor, standardAnchor } from '../components/results/briefTop.js'
 import { DISCLAIMER, DESIGN_NAMES, SCALE_LINES, stepsWords } from '../engine/gapCopy.js'
 import { PERMITS } from '../engine/design/ceilings.js'
 import { UNKNOWN_TARGET_DISCOUNT } from '../engine/design/targets.js'
@@ -163,9 +163,9 @@ export default function MethodPage() {
           <h1 className="eh-hed">How Evidence Hedge weighs a document</h1>
           <p className="eh-dek">
             It finds every statement that makes a claim, measures how strongly the claim is stated and checks
-            whether the evidence beside it can carry that much. The brief leads with the gap: how far the
-            document’s key claims go past what their evidence could show. A report that states its findings as
-            firmly as its evidence allows, and no more, stays within its evidence.
+            whether the evidence beside it can support that much. The brief gives no verdict on the document. It
+            shows what the document says about its own work and, claim by claim, how far each key claim goes
+            past what its evidence could show.
           </p>
         </header>
 
@@ -555,7 +555,7 @@ export default function MethodPage() {
           </dl>
           <p>
             A claim said several ways takes the most serious level of any of its statements. The levels order
-            the brief. The headline says how many flagged claims are serious, the claims to
+            the brief. The line under the counts says how many flagged claims are serious, the claims to
             check first start with the serious ones, and each pattern’s examples lead with its most serious.
             The levels do not change the score: every claim that does not hold counts once. A level is only as
             good as the reading under it, so a word read as a cause when it is not one (“produces,”
@@ -612,15 +612,38 @@ export default function MethodPage() {
           <SignalTable table={rubrics.length + 1} caption="Checks hybrids add" ids={HYBRID_AUDITS} />
           <SignalTable table={rubrics.length + 2} caption="Checks every document gets" ids={EVERY_DOCUMENT} />
 
-          {/* ── The gap (gap-score Part E) ─────────────────────────────────── */}
+          {/* ── What a report says about its own work (engine/ownWork.js) ───── */}
+          <h2 id={ANCHORS.ownWork}>What a report says about its own work</h2>
+          <p>
+            Before any claim is weighed, a reader needs to know what was done. A brief looks for eight things a
+            report can say about its own work: who did it, how it was done, how many were studied, who or what
+            was studied, when, who paid for it, what was asked or measured, and the limits it states. For each
+            it quotes the first sentence that says it, or says “Not found”.
+          </p>
+          <p>
+            The eight come from two published checklists: AACODS (authority, accuracy, coverage, objectivity,
+            date, significance), written for reports published outside journals, and the disclosure items of the
+            American Association for Public Opinion Research’s Transparency Initiative. Each is found by fixed
+            phrases, so a quoted sentence can be about something else (a line from a table of contents, say): read it.
+            “Not found” means no sentence matched. A report can say the thing in words we do not read,
+            so look at the report before you rely on that line. The brief never adds the eight up: when we
+            tested a single yes or no made from them, it mostly followed how long the report was.
+          </p>
+          <p className="eh-note">Every phrase list is provisional.</p>
+
+          {/* ── The gap, claim by claim ─────────────────────────────────────── */}
           <h2 id={ANCHORS.gap}>How far each claim goes past its evidence</h2>
           <p>
-            A brief leads with one distance: how far the furthest of a document’s key claims goes past the
-            strongest thing its evidence could show. The headline says it in words, names the kind of study that
-            sets the limit, and quotes the claim. On the same line it gives the median key claim’s distance (half
-            the key claims go no further), so a reader can tell whether the furthest claim is the exception or the
-            pattern. Under it the brief gives
-            every key claim’s distance and every claim the document makes counted by distance.
+            A brief gives every key claim’s distance: how far the claim goes past the strongest thing its
+            evidence could show, with the kind of study that sets the limit. Under them it counts every claim
+            the document makes by distance. It gives no single distance for the document.
+          </p>
+          <p>
+            Until Dec. 23, 2026, the brief led with the furthest key claim’s distance. We tested that number on
+            {' '}550 documents and it did not hold up as a reading of a whole document. It moved when a report was
+            padded or its sentences were put in another order. It improved in four documents in ten when citation
+            markers were added. Two halves of the same report often disagreed. So the brief shows the distances
+            claim by claim and leaves the reading of the whole to you.
           </p>
           <p><strong>{DISCLAIMER}</strong> A claim can go far past what its study shows and still turn out to hold;
             another can stay inside it and not. The distance is about the evidence a document puts behind a claim,
@@ -631,6 +654,10 @@ export default function MethodPage() {
           </p>
           <ol>{SCALE_LINES.claim.map((l) => <li key={l}>{l}</li>)}</ol>
           <ol>{SCALE_LINES.advice.map((l) => <li key={l}>{l}</li>)}</ol>
+          <p>
+            A hedged claim (“may”, “could”) is read one step lower than the same claim stated flatly, and its
+            line on the brief says so.
+          </p>
           <p>
             The distance is the step a claim asserts less the step its evidence permits, never below none. A
             cause on a one-time survey, which can show a link, is two steps past; a cause with nothing behind it
@@ -668,13 +695,11 @@ export default function MethodPage() {
           {/* ── 10 ────────────────────────────────────────────────────────── */}
           <h2 id="argument">How much of it holds, and the argument</h2>
           <p>
-            A brief also says how many of a document’s claims hold (“41 of 96 claims stay within what their
-            evidence shows”), as a description beside the distance, not as its verdict. A claim said
+            The counts at the top of a brief are of claims, and a flagged claim is one that does not hold. A claim said
             several ways counts once: it takes the best evidence any of its wordings cites, and the firmest
             wording any of them uses. A claim <strong>holds</strong> when it is stated no more firmly than its
             evidence allows, and claims no more cause, or firmer advice, than the study behind it supports.
-            Advice is held to the second test only. The line under the headline counts the same claims, from
-            the other side: so many of them say more than their evidence shows.
+            Advice is held to the second test only.
           </p>
           <p>
             Underneath, the brief reads the document’s argument: the claims it rests on. It picks between three
@@ -691,22 +716,19 @@ export default function MethodPage() {
             the reason for each key claim in words.
           </p>
           <p>
-            A key claim holds as any claim does. Under the count, the brief says how many of the key claims hold
-            (“2 of its 3 key claims hold”) and names the weakest of them, the one stated furthest beyond its
-            evidence, so a reader knows where to look first.
+            A key claim holds as any claim does. The brief lists each key claim with its distance, in the order
+            they rank, and does not single one out.
           </p>
           <p id={ANCHORS.background}>
             Advice in a document that reports no study of its own, and cites no source for it, neither holds nor
             fails. There is no study for it to go beyond, and nothing behind it either. The brief leaves it out of
             the count and says so (“Not counted: 12 claims recommend action, citing nothing, in a document that reports
-            no study of its own”). When that advice is more than {Math.round(EXCLUDED_SHARE_PROMINENCE * 100)}% of the
-            claims the count could take in, the box under the mark says so itself (“Not counted: 30 of its 70
-            claims”), so a count of part of the document is not read as all of it.
+            no study of its own”).
           </p>
           <p className="eh-note">
-            The 0–10 score below is how reports were read before the brief led with the gap. The List now shows
-            each report’s gap; a report added before then is marked as from an earlier build, and its score is
-            no longer shown. Every rule in this section is provisional, and none has yet been checked against
+            The 0–10 score below is how reports were read before December 2026. A brief now shows no score
+            and no verdict. The List still shows the furthest key claim’s distance for a report added since then;
+            a report added before is marked as from an earlier build, and its score is no longer shown. Every rule in this section is provisional, and none has yet been checked against
             people’s own picks of a document’s key claims.
           </p>
 
@@ -1094,7 +1116,8 @@ function BriefNumbers({ rubrics }) {
       <h2 id="numbers">The numbers on a brief</h2>
       <p>
         The top of every brief says what we read the document as and the standard we held it to, then
-        leads with the gap, with four counts beneath it. The gap has <a href={`#${ANCHORS.gap}`}>its own section</a>;
+        gives the counts. It gives no verdict on the document. The gap, which the brief shows claim by claim,
+        has <a href={`#${ANCHORS.gap}`}>its own section</a>;
         the counts are defined here, and each links here from the brief.
       </p>
       <dl className="eh-defs">
@@ -1134,11 +1157,9 @@ function BriefNumbers({ rubrics }) {
           Claims that do not hold, each counted once: stated more firmly than their evidence allows (an
           unsupported assertion or an overconfident claim), or claiming more cause than the study behind them
           shows (a causal overreach). One claim can fail both ways, so the three counts under the row can add
-          up to more than the flagged total; the brief says how many claims have two flags. The headline
-          counts the same claims, as “so many of so many claims say more than their evidence shows,” and the
-          claims that are not flagged are the claims that hold, the number beneath the gap. The headline
-          also says how many of the flagged are <a href="#severity">serious</a>, and the line under the row
-          splits them into serious, moderate and minor. The 0–10 score, which The List showed before the
+          up to more than the flagged total; the brief says how many claims have two flags. The
+          claims that are not flagged are the claims that hold. The line under the row
+          splits the flagged into <a href="#severity">serious</a>, moderate and minor. The 0–10 score, which The List showed before the
           gap, counts statements, not claims.
         </dd>
         <dt id={ANCHORS.strictest}>The strictest setting</dt>

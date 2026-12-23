@@ -1119,11 +1119,27 @@
   color: var(--eh-ink);
 }
 .eh-gap-list li { margin: 0 0 10px; }
-.eh-gap-list li[data-furthest] q { font-weight: 600; }
 .eh-gap-line {
   display: block;
   font: 400 12px/1.5 var(--eh-sans);
   color: var(--eh-ink-soft);
+}
+/* What the report says about its own work (no-verdict change set): eight
+   labeled rows under hairlines, each with the sentence that states it. */
+.eh-ownwork { margin: 14px 0 6px; }
+.eh-ownwork > div {
+  display: grid;
+  grid-template-columns: minmax(150px, 30%) 1fr;
+  gap: 4px 18px;
+  padding: 9px 0;
+  border-top: 1px solid var(--eh-hairline);
+}
+.eh-ownwork dt { font: 600 13px/1.45 var(--eh-sans); color: var(--eh-ink); margin: 0; }
+.eh-ownwork dd { font: 400 15px/1.5 var(--eh-serif); color: var(--eh-ink); margin: 0; }
+.eh-ownwork dd q { display: block; }
+.eh-ownwork-none { font: 400 13px/1.45 var(--eh-sans); color: var(--eh-ink-soft); }
+@media (max-width: 560px) {
+  .eh-ownwork > div { grid-template-columns: 1fr; }
 }
 .eh-design-list { margin: 12px 0; padding-left: 20px; }
 .eh-design-list li { margin: 0 0 6px; }

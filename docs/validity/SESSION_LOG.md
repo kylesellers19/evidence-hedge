@@ -145,6 +145,15 @@ Kyle's, verbatim, each followed by mine. Mine were written after reading the eng
 
 **Track A defaults** (PROVISIONAL): a candidate "reads its target" at 0.80 or more moved in the stated direction on the target interventions that apply to it; "is stable" at 0.02 or less moved on each nuisance intervention; "can be gamed" above 0.20 improved on A6.
 
+**Track A, readings fixed before its run** (added with the harness, before any full run):
+- A1 and A2 rewrite the furthest key claim first, then the others by rank; one rewrite per document. A second reading rewrites the first claim that is not a key claim, to read the claim scale on more rewrites. The two are never pooled.
+- The claim-level figure for A1 and A2, under each claim scale, is the share of rewrites "with room" whose gap moves the stated way. A firmer rewrite has room when the claim's level plus one step is past its limit; a softer one when its gap is above zero. This is the figure B7 reads ("A1 and A2 reach 0.70"), on the key-claim rewrites when there are at least 30 of them with room, otherwise on the other-claim rewrites, and that choice is reported. The share over all rewrites with a determined gap is reported beside it.
+- A3 swaps one step along the four classes whose limits are ordered (single case study, cross-sectional survey, longitudinal cohort study, randomized controlled trial), only in documents with one study of a class in that set. Every located design-bearing sentence that cues the old class has that cue replaced by one canonical phrase of the new class.
+- A5 has a second reading that removes the markers from every key claim that has one, because the furthest claim is seldom a cited one.
+- A12 compares the two texts the cache holds for one PDF (the extraction code before and after its last change), and a few PDFs extracted again.
+- A13 has a control, each paragraph's sentences re-joined in their own order with single spaces; the shuffle is read against that control, so only order differs.
+- "Stable" counts A7 (both readings), A8, A9, A10 on key claims, A11, A12 and the A13 shuffle against its control.
+
 **Part S, the decision mapping** (also the opening of `DECISION_MEMO.md`):
 - The gap agrees with the gold gap (within one step in at least 70% of B3) and reads its target: the gap stands as the verdict for documents that state a method, and its failure to separate papers from reports is not evidence against it.
 - The gap fails B3 but Track C shows one reader is the cause, and Track H's model fixes it: the next change set ships that table of weights.

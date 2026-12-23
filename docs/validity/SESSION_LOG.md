@@ -17,7 +17,7 @@ Read this first after a break. Each line is updated when its part finishes.
 | E reports that cannot be scored | done, "Track E" below | `checks/reports/validity/track-e.json`; `checks/validity/disclosure.mjs`, `track-e.mjs` |
 | F read what the citations point at | rules committed; export and resolver written; not run | `checks/validity/track-f.mjs`; research repo `validity/f_resolve.py` |
 | G claim to evidence sentence | rules committed; run started (helper) | |
-| H small trained models | rules committed; the sentences exported; training running (helper) | research repo `validity/h_models.py` |
+| H small trained models | done, "Track H" below | research repo `validity/h_models.py`, `reports/validity/track-h.json` |
 | I scope | done, "Track I" below | `checks/reports/validity/track-i.json`; `checks/validity/scope-v2.mjs` |
 | J marketing rule | done, "Track J" below | `checks/reports/validity/track-j.json` |
 | K repeatability | done, "Track K" below | `checks/reports/validity/track-k.json` |
@@ -506,6 +506,47 @@ Full figures: `checks/reports/validity/track-j.json`. 123 examples: 71 in the Gr
 - The benefit-verb list. Version 2, built from the strength reader's causal words (210 patterns against 73), finds a benefit verb in 8 of 93 and 7 of 40 quoted claims against 5 and 3 for version 1, and in 14 of 71 and 26 of 52 first sentences against 12 and 17. On the statements of 100 firm reports the two lists mark the same share (25.0% and 25.3% of 24,379) and agree on only half of what either marks (12.3% marked by both). Neither list is the fix: the misses are claims with no verb at all.
 - The Advertising Standards Authority's rulings: its robots file allows the rulings pages; each ruling has the sections Background, Ad description, Issue, Response, Assessment and the code rules; 1,489 rulings and 2,582 informally resolved cases are listed. No reuse license is stated (the pages say only that the Authority holds the copyright), so nothing was fetched in bulk. Feasible to parse; needs a decision on the license before use.
 - My guesses held: under half of quoted claims get the right row (3% and 8%); the first-sentence reading does better (15% and 25%); version 2 marks slightly fewer firm-report statements than version 1.
+
+## Track H: small trained models that would ship as tables of weights
+
+Full figures: research repo `reports/validity/track-h.json` (the report names word n-grams, so it stays in the private repo). Three sparse linear classifiers on word one-to-three-grams, every setting chosen by cross-validation inside the training data; two full runs gave byte-identical weight tables. Nothing ships.
+
+**Strength (Yu's 3,052 labeled sentences, five folds).**
+
+| | Out of fold, macro-F1 | Eureka | Wright, press / abstract (accuracy) | InSciOut statements, macro-F1 / rank correlation | Firmer / softer rewrite moves the stated way |
+|---|---|---|---|---|---|
+| The word lists (the shipped reader) | 0.708 | 0.626 | 0.504 / 0.590 | 0.45 / 0.14 | 0.77 / 0.37 (hedge-aware scale) |
+| Linear model, n-grams | 0.710 (0.690 to 0.729) | 0.654 | 0.496 / 0.576 | 0.43 / 0.01 | 0.11 to 0.16 / 0.22 to 0.29 |
+| Linear model, n-grams and the word lists' cues | 0.763 (0.745 to 0.781) | 0.659 | 0.496 / 0.589 | 0.42 / 0.06 | the same range |
+| The published model (BioBERT) | 0.873 | 0.831 | | 0.54 / 0.40 | |
+
+- Not a candidate. The n-gram model ties the word lists held out (+0.002). With the word lists' cues added it gains 0.055, but the word lists were tuned on part of these sentences, so that score is not fully held out, and it falls below the word lists on 10 of 11 transfer comparisons.
+- On firm reports the model fails the test the brief names: a claim rewritten one step firmer moves the model's reading the stated way in 11% to 16% of cases, against 77% for the word lists under the hedge-aware scale. A model trained on 3,052 biomedical sentences does not know the templates' verbs.
+- Swapped into Track B's stage table (out-of-fold labels, the indexers' design as the limit, today's scale): past-limit sentences found 126 of 216 and right in 126 of 238, rank correlation 0.47, against the word lists' 150 of 216, 150 of 268, 0.54; with the word lists' cues 147 of 216, 147 of 246, 0.57; the human labels give 0.81. The linear model does not fix the reader that Track C found to lose the most.
+- The table would be 2,096 weights (39 KB).
+
+**Design (methods sections of 9,600 PubMed abstracts; 2,400 held out).**
+
+| | Held out, over all abstracts | Held out, at the reader's coverage (51%) | Open-access full text, methods section, over all | Press releases (InSciOut), over all | Press releases, at the reader's coverage |
+|---|---|---|---|---|---|
+| The design reader (word lists) | 0.389 | 0.761 | 0.494 | 0.034 | 13 of 36 |
+| Linear model, methods variant | 0.901 | 0.992 | 0.876 | 0.169 | 13 of 36 |
+
+- By the rule the methods variant is a candidate: far above the reader held out and on full text, and not below it on press releases, where the two tie at 13 of 36 (the whole-abstract variant gets 12 of 36 and is not a candidate). The tie rests on 36 press releases; transfer to prose written for the public is not settled.
+- On firm reports there is no gold. The model agrees with the design reader on 149 of 237 documents as written; after a design phrase is swapped in (Track A's A3) it names the new design in 96% of swaps to a stronger design and 74% to a weaker one, the second under Track A's 0.80 bar.
+- It always names a design: the six PubMed labels are all it knows, so on a firm report with no study it will still answer. Any use needs a "none of these" class first.
+- The table would be 1,399 weights (25 KB).
+
+**Sentence role (PubMed 200k RCT; 400,000 training sentences).** Test accuracy 0.842, macro-F1 0.775 for five roles (0.873 and 0.855 for methods, results, conclusions and other). On firm reports it calls 39% of the design reader's method sentences "methods" against 26% of other sentences from the same reports; on peer papers 59% against 21%. The rule cannot be read for this model (no word-list reader is scored on the same test part and the transfer has no labels). The table is 42,368 weights (893 KB). With Track E's detector, this is the second model trained on trial abstracts that does not find a firm report's method sentences.
+
+**Predictions against outcomes (Track H):**
+
+| Prediction | Outcome | Kyle's | Mine |
+|---|---|---|---|
+| V-P12 a sparse linear model on Yu's labels reaches macro-F1 0.78 to 0.84 out of fold | 0.710 with n-grams; 0.763 with the word lists' cues (not fully held out) | missed (below the range) | |
+| Mine: the strength model does not reach the published model | 0.710 and 0.763 against 0.873 | | held |
+| Mine: the design model beats the reader held out by more than 0.05 at matched coverage, and falls below it on press releases or fails the swap test | 0.992 against 0.761; ties on press releases; swap to a weaker design 74% | | first half held; second half held on the swap test only |
+| Mine: the role model reaches 0.80 on its test part and calls under half of firm-report method sentences "methods" | accuracy 0.842 (macro-F1 0.775); 39% | | held on accuracy and on the 39% |
 
 ## Track I: scope
 

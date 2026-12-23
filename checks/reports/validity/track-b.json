@@ -5403,6 +5403,388 @@
        "n": 1562,
        "share": 0.9552
       }
+     },
+     "linearModelStrength+engineDesign(abstract as one passage)": {
+      "enginePastLimit": {
+       "interval": [
+        0.1041,
+        0.1469
+       ],
+       "k": 113,
+       "n": 912,
+       "share": 0.1239
+      },
+      "exact": {
+       "interval": [
+        0.824,
+        0.8705
+       ],
+       "k": 774,
+       "n": 912,
+       "share": 0.8487
+      },
+      "goldGapByEngineGap": {
+       "0": {
+        "0": 745,
+        "1": 40,
+        "2": 28,
+        "3": 1,
+        "4": 1
+       },
+       "1": {
+        "0": 28,
+        "1": 15,
+        "2": 6,
+        "3": 1
+       },
+       "2": {
+        "0": 26,
+        "1": 5,
+        "2": 14,
+        "3": 2
+       }
+      },
+      "goldPastLimit": {
+       "interval": [
+        0.088,
+        0.128
+       ],
+       "k": 97,
+       "n": 912,
+       "share": 0.1064
+      },
+      "n": 912,
+      "pastLimitAgreement": {
+       "interval": [
+        0.8403,
+        0.8848
+       ],
+       "k": 788,
+       "n": 912,
+       "share": 0.864
+      },
+      "pastLimitFound": {
+       "interval": [
+        0.3485,
+        0.5424
+       ],
+       "k": 43,
+       "n": 97,
+       "share": 0.4433
+      },
+      "pastLimitRight": {
+       "interval": [
+        0.2963,
+        0.4726
+       ],
+       "k": 43,
+       "n": 113,
+       "share": 0.3805
+      },
+      "rankCorrelation": 0.3383,
+      "withinOneStep": {
+       "interval": [
+        0.9199,
+        0.9514
+       ],
+       "k": 855,
+       "n": 912,
+       "share": 0.9375
+      },
+      "withinOneStepIfAlwaysZero": {
+       "interval": [
+        0.9321,
+        0.961
+       ],
+       "k": 865,
+       "n": 912,
+       "share": 0.9485
+      }
+     },
+     "linearModelStrength+goldDesign": {
+      "enginePastLimit": {
+       "interval": [
+        0.1136,
+        0.1469
+       ],
+       "k": 202,
+       "n": 1562,
+       "share": 0.1293
+      },
+      "exact": {
+       "interval": [
+        0.8612,
+        0.8936
+       ],
+       "k": 1372,
+       "n": 1562,
+       "share": 0.8784
+      },
+      "goldGapByEngineGap": {
+       "0": {
+        "0": 1277,
+        "1": 62,
+        "2": 39,
+        "3": 2
+       },
+       "1": {
+        "0": 43,
+        "1": 68,
+        "2": 1
+       },
+       "2": {
+        "0": 40,
+        "1": 3,
+        "2": 27
+       }
+      },
+      "goldPastLimit": {
+       "interval": [
+        0.1015,
+        0.1334
+       ],
+       "k": 182,
+       "n": 1562,
+       "share": 0.1165
+      },
+      "n": 1562,
+      "pastLimitAgreement": {
+       "interval": [
+        0.8639,
+        0.8961
+       ],
+       "k": 1376,
+       "n": 1562,
+       "share": 0.8809
+      },
+      "pastLimitFound": {
+       "interval": [
+        0.4714,
+        0.6147
+       ],
+       "k": 99,
+       "n": 182,
+       "share": 0.544
+      },
+      "pastLimitRight": {
+       "interval": [
+        0.422,
+        0.5586
+       ],
+       "k": 99,
+       "n": 202,
+       "share": 0.4901
+      },
+      "rankCorrelation": 0.4384,
+      "withinOneStep": {
+       "interval": [
+        0.936,
+        0.9581
+       ],
+       "k": 1481,
+       "n": 1562,
+       "share": 0.9481
+      },
+      "withinOneStepIfAlwaysZero": {
+       "interval": [
+        0.9438,
+        0.9644
+       ],
+       "k": 1492,
+       "n": 1562,
+       "share": 0.9552
+      }
+     },
+     "linearModelWithWordListCuesStrength+engineDesign(abstract as one passage)": {
+      "enginePastLimit": {
+       "interval": [
+        0.1091,
+        0.1527
+       ],
+       "k": 118,
+       "n": 912,
+       "share": 0.1294
+      },
+      "exact": {
+       "interval": [
+        0.8379,
+        0.8827
+       ],
+       "k": 786,
+       "n": 912,
+       "share": 0.8618
+      },
+      "goldGapByEngineGap": {
+       "0": {
+        "0": 748,
+        "1": 39,
+        "2": 25,
+        "3": 2,
+        "4": 1
+       },
+       "1": {
+        "0": 22,
+        "1": 22,
+        "2": 5,
+        "3": 1
+       },
+       "2": {
+        "0": 24,
+        "1": 5,
+        "2": 16,
+        "3": 2
+       }
+      },
+      "goldPastLimit": {
+       "interval": [
+        0.088,
+        0.128
+       ],
+       "k": 97,
+       "n": 912,
+       "share": 0.1064
+      },
+      "n": 912,
+      "pastLimitAgreement": {
+       "interval": [
+        0.8531,
+        0.8959
+       ],
+       "k": 799,
+       "n": 912,
+       "share": 0.8761
+      },
+      "pastLimitFound": {
+       "interval": [
+        0.4273,
+        0.6223
+       ],
+       "k": 51,
+       "n": 97,
+       "share": 0.5258
+      },
+      "pastLimitRight": {
+       "interval": [
+        0.3464,
+        0.5223
+       ],
+       "k": 51,
+       "n": 118,
+       "share": 0.4322
+      },
+      "rankCorrelation": 0.4071,
+      "withinOneStep": {
+       "interval": [
+        0.9248,
+        0.9553
+       ],
+       "k": 859,
+       "n": 912,
+       "share": 0.9419
+      },
+      "withinOneStepIfAlwaysZero": {
+       "interval": [
+        0.9321,
+        0.961
+       ],
+       "k": 865,
+       "n": 912,
+       "share": 0.9485
+      }
+     },
+     "linearModelWithWordListCuesStrength+goldDesign": {
+      "enginePastLimit": {
+       "interval": [
+        0.1172,
+        0.1509
+       ],
+       "k": 208,
+       "n": 1562,
+       "share": 0.1332
+      },
+      "exact": {
+       "interval": [
+        0.8829,
+        0.9128
+       ],
+       "k": 1404,
+       "n": 1562,
+       "share": 0.8988
+      },
+      "goldGapByEngineGap": {
+       "0": {
+        "0": 1290,
+        "1": 55,
+        "2": 33,
+        "3": 2
+       },
+       "1": {
+        "0": 30,
+        "1": 81,
+        "2": 1
+       },
+       "2": {
+        "0": 34,
+        "1": 3,
+        "2": 33
+       }
+      },
+      "goldPastLimit": {
+       "interval": [
+        0.1015,
+        0.1334
+       ],
+       "k": 182,
+       "n": 1562,
+       "share": 0.1165
+      },
+      "n": 1562,
+      "pastLimitAgreement": {
+       "interval": [
+        0.8856,
+        0.9152
+       ],
+       "k": 1408,
+       "n": 1562,
+       "share": 0.9014
+      },
+      "pastLimitFound": {
+       "interval": [
+        0.5766,
+        0.714
+       ],
+       "k": 118,
+       "n": 182,
+       "share": 0.6484
+      },
+      "pastLimitRight": {
+       "interval": [
+        0.4994,
+        0.6328
+       ],
+       "k": 118,
+       "n": 208,
+       "share": 0.5673
+      },
+      "rankCorrelation": 0.5399,
+      "withinOneStep": {
+       "interval": [
+        0.9445,
+        0.9649
+       ],
+       "k": 1493,
+       "n": 1562,
+       "share": 0.9558
+      },
+      "withinOneStepIfAlwaysZero": {
+       "interval": [
+        0.9438,
+        0.9644
+       ],
+       "k": 1492,
+       "n": 1562,
+       "share": 0.9552
+      }
      }
     }
    },
@@ -6008,6 +6390,382 @@
        "k": 1437,
        "n": 1562,
        "share": 0.92
+      },
+      "withinOneStepIfAlwaysZero": {
+       "interval": [
+        0.9075,
+        0.9342
+       ],
+       "k": 1440,
+       "n": 1562,
+       "share": 0.9219
+      }
+     },
+     "linearModelStrength+engineDesign(abstract as one passage)": {
+      "enginePastLimit": {
+       "interval": [
+        0.1132,
+        0.1574
+       ],
+       "k": 122,
+       "n": 912,
+       "share": 0.1338
+      },
+      "exact": {
+       "interval": [
+        0.8205,
+        0.8674
+       ],
+       "k": 771,
+       "n": 912,
+       "share": 0.8454
+      },
+      "goldGapByEngineGap": {
+       "0": {
+        "0": 734,
+        "1": 19,
+        "2": 49,
+        "3": 1,
+        "4": 1
+       },
+       "1": {
+        "0": 17,
+        "1": 7,
+        "2": 7
+       },
+       "2": {
+        "0": 39,
+        "1": 4,
+        "2": 30,
+        "3": 4
+       }
+      },
+      "goldPastLimit": {
+       "interval": [
+        0.099,
+        0.141
+       ],
+       "k": 108,
+       "n": 912,
+       "share": 0.1184
+      },
+      "n": 912,
+      "pastLimitAgreement": {
+       "interval": [
+        0.8379,
+        0.8827
+       ],
+       "k": 786,
+       "n": 912,
+       "share": 0.8618
+      },
+      "pastLimitFound": {
+       "interval": [
+        0.3895,
+        0.5747
+       ],
+       "k": 52,
+       "n": 108,
+       "share": 0.4815
+      },
+      "pastLimitRight": {
+       "interval": [
+        0.342,
+        0.5149
+       ],
+       "k": 52,
+       "n": 122,
+       "share": 0.4262
+      },
+      "rankCorrelation": 0.3784,
+      "withinOneStep": {
+       "interval": [
+        0.8802,
+        0.919
+       ],
+       "k": 822,
+       "n": 912,
+       "share": 0.9013
+      },
+      "withinOneStepIfAlwaysZero": {
+       "interval": [
+        0.8957,
+        0.9319
+       ],
+       "k": 835,
+       "n": 912,
+       "share": 0.9156
+      }
+     },
+     "linearModelStrength+goldDesign": {
+      "enginePastLimit": {
+       "interval": [
+        0.1354,
+        0.171
+       ],
+       "k": 238,
+       "n": 1562,
+       "share": 0.1524
+      },
+      "exact": {
+       "interval": [
+        0.8531,
+        0.8864
+       ],
+       "k": 1360,
+       "n": 1562,
+       "share": 0.8707
+      },
+      "goldGapByEngineGap": {
+       "0": {
+        "0": 1234,
+        "1": 41,
+        "2": 69,
+        "3": 2
+       },
+       "1": {
+        "0": 36,
+        "1": 58
+       },
+       "2": {
+        "0": 54,
+        "2": 68
+       }
+      },
+      "goldPastLimit": {
+       "interval": [
+        0.1221,
+        0.1563
+       ],
+       "k": 216,
+       "n": 1562,
+       "share": 0.1383
+      },
+      "n": 1562,
+      "pastLimitAgreement": {
+       "interval": [
+        0.8531,
+        0.8864
+       ],
+       "k": 1360,
+       "n": 1562,
+       "share": 0.8707
+      },
+      "pastLimitFound": {
+       "interval": [
+        0.5167,
+        0.6471
+       ],
+       "k": 126,
+       "n": 216,
+       "share": 0.5833
+      },
+      "pastLimitRight": {
+       "interval": [
+        0.466,
+        0.5919
+       ],
+       "k": 126,
+       "n": 238,
+       "share": 0.5294
+      },
+      "rankCorrelation": 0.4738,
+      "withinOneStep": {
+       "interval": [
+        0.9055,
+        0.9324
+       ],
+       "k": 1437,
+       "n": 1562,
+       "share": 0.92
+      },
+      "withinOneStepIfAlwaysZero": {
+       "interval": [
+        0.9075,
+        0.9342
+       ],
+       "k": 1440,
+       "n": 1562,
+       "share": 0.9219
+      }
+     },
+     "linearModelWithWordListCuesStrength+engineDesign(abstract as one passage)": {
+      "enginePastLimit": {
+       "interval": [
+        0.1203,
+        0.1656
+       ],
+       "k": 129,
+       "n": 912,
+       "share": 0.1414
+      },
+      "exact": {
+       "interval": [
+        0.8344,
+        0.8797
+       ],
+       "k": 783,
+       "n": 912,
+       "share": 0.8586
+      },
+      "goldGapByEngineGap": {
+       "0": {
+        "0": 736,
+        "1": 21,
+        "2": 44,
+        "3": 2,
+        "4": 1
+       },
+       "1": {
+        "0": 12,
+        "1": 11,
+        "2": 8
+       },
+       "2": {
+        "0": 35,
+        "1": 3,
+        "2": 36,
+        "3": 3
+       }
+      },
+      "goldPastLimit": {
+       "interval": [
+        0.099,
+        0.141
+       ],
+       "k": 108,
+       "n": 912,
+       "share": 0.1184
+      },
+      "n": 912,
+      "pastLimitAgreement": {
+       "interval": [
+        0.8508,
+        0.8939
+       ],
+       "k": 797,
+       "n": 912,
+       "share": 0.8739
+      },
+      "pastLimitFound": {
+       "interval": [
+        0.4707,
+        0.6545
+       ],
+       "k": 61,
+       "n": 108,
+       "share": 0.5648
+      },
+      "pastLimitRight": {
+       "interval": [
+        0.3887,
+        0.5586
+       ],
+       "k": 61,
+       "n": 129,
+       "share": 0.4729
+      },
+      "rankCorrelation": 0.4463,
+      "withinOneStep": {
+       "interval": [
+        0.8898,
+        0.927
+       ],
+       "k": 830,
+       "n": 912,
+       "share": 0.9101
+      },
+      "withinOneStepIfAlwaysZero": {
+       "interval": [
+        0.8957,
+        0.9319
+       ],
+       "k": 835,
+       "n": 912,
+       "share": 0.9156
+      }
+     },
+     "linearModelWithWordListCuesStrength+goldDesign": {
+      "enginePastLimit": {
+       "interval": [
+        0.1403,
+        0.1764
+       ],
+       "k": 246,
+       "n": 1562,
+       "share": 0.1575
+      },
+      "exact": {
+       "interval": [
+        0.8761,
+        0.9069
+       ],
+       "k": 1394,
+       "n": 1562,
+       "share": 0.8924
+      },
+      "goldGapByEngineGap": {
+       "0": {
+        "0": 1247,
+        "1": 39,
+        "2": 58,
+        "3": 2
+       },
+       "1": {
+        "0": 24,
+        "1": 70
+       },
+       "2": {
+        "0": 45,
+        "2": 77
+       }
+      },
+      "goldPastLimit": {
+       "interval": [
+        0.1221,
+        0.1563
+       ],
+       "k": 216,
+       "n": 1562,
+       "share": 0.1383
+      },
+      "n": 1562,
+      "pastLimitAgreement": {
+       "interval": [
+        0.8761,
+        0.9069
+       ],
+       "k": 1394,
+       "n": 1562,
+       "share": 0.8924
+      },
+      "pastLimitFound": {
+       "interval": [
+        0.6157,
+        0.7391
+       ],
+       "k": 147,
+       "n": 216,
+       "share": 0.6806
+      },
+      "pastLimitRight": {
+       "interval": [
+        0.5352,
+        0.6569
+       ],
+       "k": 147,
+       "n": 246,
+       "share": 0.5976
+      },
+      "rankCorrelation": 0.567,
+      "withinOneStep": {
+       "interval": [
+        0.9193,
+        0.9442
+       ],
+       "k": 1457,
+       "n": 1562,
+       "share": 0.9328
       },
       "withinOneStepIfAlwaysZero": {
        "interval": [
@@ -6627,6 +7385,383 @@
        "n": 1562,
        "share": 0.9763
       }
+     },
+     "linearModelStrength+engineDesign(abstract as one passage)": {
+      "enginePastLimit": {
+       "interval": [
+        0.1041,
+        0.1469
+       ],
+       "k": 113,
+       "n": 912,
+       "share": 0.1239
+      },
+      "exact": {
+       "interval": [
+        0.8508,
+        0.8939
+       ],
+       "k": 797,
+       "n": 912,
+       "share": 0.8739
+      },
+      "goldGapByEngineGap": {
+       "0": {
+        "0": 766,
+        "1": 42,
+        "2": 34,
+        "3": 2,
+        "4": 1
+       },
+       "1": {
+        "0": 17,
+        "1": 17,
+        "3": 2
+       },
+       "2": {
+        "0": 16,
+        "1": 1,
+        "2": 14
+       }
+      },
+      "goldPastLimit": {
+       "interval": [
+        0.0583,
+        0.0922
+       ],
+       "k": 67,
+       "n": 912,
+       "share": 0.0735
+      },
+      "n": 912,
+      "pastLimitAgreement": {
+       "interval": [
+        0.8543,
+        0.8969
+       ],
+       "k": 800,
+       "n": 912,
+       "share": 0.8772
+      },
+      "pastLimitFound": {
+       "interval": [
+        0.3906,
+        0.6235
+       ],
+       "k": 34,
+       "n": 67,
+       "share": 0.5075
+      },
+      "pastLimitRight": {
+       "interval": [
+        0.224,
+        0.3909
+       ],
+       "k": 34,
+       "n": 113,
+       "share": 0.3009
+      },
+      "rankCorrelation": 0.3273,
+      "withinOneStep": {
+       "interval": [
+        0.9223,
+        0.9534
+       ],
+       "k": 857,
+       "n": 912,
+       "share": 0.9397
+      },
+      "withinOneStepIfAlwaysZero": {
+       "interval": [
+        0.9522,
+        0.976
+       ],
+       "k": 881,
+       "n": 912,
+       "share": 0.966
+      }
+     },
+     "linearModelStrength+goldDesign": {
+      "enginePastLimit": {
+       "interval": [
+        0.0593,
+        0.0849
+       ],
+       "k": 111,
+       "n": 1562,
+       "share": 0.0711
+      },
+      "exact": {
+       "interval": [
+        0.9158,
+        0.9412
+       ],
+       "k": 1452,
+       "n": 1562,
+       "share": 0.9296
+      },
+      "goldGapByEngineGap": {
+       "0": {
+        "0": 1404,
+        "1": 38,
+        "2": 22,
+        "3": 2
+       },
+       "1": {
+        "0": 29,
+        "1": 30
+       },
+       "2": {
+        "0": 18,
+        "1": 1,
+        "2": 18
+       }
+      },
+      "goldPastLimit": {
+       "interval": [
+        0.0506,
+        0.0745
+       ],
+       "k": 96,
+       "n": 1562,
+       "share": 0.0615
+      },
+      "n": 1562,
+      "pastLimitAgreement": {
+       "interval": [
+        0.9165,
+        0.9418
+       ],
+       "k": 1453,
+       "n": 1562,
+       "share": 0.9302
+      },
+      "pastLimitFound": {
+       "interval": [
+        0.412,
+        0.6081
+       ],
+       "k": 49,
+       "n": 96,
+       "share": 0.5104
+      },
+      "pastLimitRight": {
+       "interval": [
+        0.3526,
+        0.5342
+       ],
+       "k": 49,
+       "n": 111,
+       "share": 0.4414
+      },
+      "rankCorrelation": 0.437,
+      "withinOneStep": {
+       "interval": [
+        0.9639,
+        0.98
+       ],
+       "k": 1520,
+       "n": 1562,
+       "share": 0.9731
+      },
+      "withinOneStepIfAlwaysZero": {
+       "interval": [
+        0.9675,
+        0.9828
+       ],
+       "k": 1525,
+       "n": 1562,
+       "share": 0.9763
+      }
+     },
+     "linearModelWithWordListCuesStrength+engineDesign(abstract as one passage)": {
+      "enginePastLimit": {
+       "interval": [
+        0.1091,
+        0.1527
+       ],
+       "k": 118,
+       "n": 912,
+       "share": 0.1294
+      },
+      "exact": {
+       "interval": [
+        0.8496,
+        0.8929
+       ],
+       "k": 796,
+       "n": 912,
+       "share": 0.8728
+      },
+      "goldGapByEngineGap": {
+       "0": {
+        "0": 764,
+        "1": 47,
+        "2": 30,
+        "3": 3,
+        "4": 1
+       },
+       "1": {
+        "0": 16,
+        "1": 17,
+        "2": 1,
+        "3": 2
+       },
+       "2": {
+        "0": 14,
+        "1": 2,
+        "2": 15
+       }
+      },
+      "goldPastLimit": {
+       "interval": [
+        0.0583,
+        0.0922
+       ],
+       "k": 67,
+       "n": 912,
+       "share": 0.0735
+      },
+      "n": 912,
+      "pastLimitAgreement": {
+       "interval": [
+        0.8555,
+        0.8979
+       ],
+       "k": 801,
+       "n": 912,
+       "share": 0.8783
+      },
+      "pastLimitFound": {
+       "interval": [
+        0.4336,
+        0.6652
+       ],
+       "k": 37,
+       "n": 67,
+       "share": 0.5522
+      },
+      "pastLimitRight": {
+       "interval": [
+        0.2368,
+        0.402
+       ],
+       "k": 37,
+       "n": 118,
+       "share": 0.3136
+      },
+      "rankCorrelation": 0.3569,
+      "withinOneStep": {
+       "interval": [
+        0.9284,
+        0.9582
+       ],
+       "k": 862,
+       "n": 912,
+       "share": 0.9452
+      },
+      "withinOneStepIfAlwaysZero": {
+       "interval": [
+        0.9522,
+        0.976
+       ],
+       "k": 881,
+       "n": 912,
+       "share": 0.966
+      }
+     },
+     "linearModelWithWordListCuesStrength+goldDesign": {
+      "enginePastLimit": {
+       "interval": [
+        0.0582,
+        0.0835
+       ],
+       "k": 109,
+       "n": 1562,
+       "share": 0.0698
+      },
+      "exact": {
+       "interval": [
+        0.9262,
+        0.95
+       ],
+       "k": 1467,
+       "n": 1562,
+       "share": 0.9392
+      },
+      "goldGapByEngineGap": {
+       "0": {
+        "0": 1413,
+        "1": 30,
+        "2": 21,
+        "3": 2
+       },
+       "1": {
+        "0": 25,
+        "1": 34
+       },
+       "2": {
+        "0": 15,
+        "1": 2,
+        "2": 20
+       }
+      },
+      "goldPastLimit": {
+       "interval": [
+        0.0506,
+        0.0745
+       ],
+       "k": 96,
+       "n": 1562,
+       "share": 0.0615
+      },
+      "n": 1562,
+      "pastLimitAgreement": {
+       "interval": [
+        0.9276,
+        0.9512
+       ],
+       "k": 1469,
+       "n": 1562,
+       "share": 0.9405
+      },
+      "pastLimitFound": {
+       "interval": [
+        0.4834,
+        0.6769
+       ],
+       "k": 56,
+       "n": 96,
+       "share": 0.5833
+      },
+      "pastLimitRight": {
+       "interval": [
+        0.4211,
+        0.6055
+       ],
+       "k": 56,
+       "n": 109,
+       "share": 0.5138
+      },
+      "rankCorrelation": 0.5142,
+      "withinOneStep": {
+       "interval": [
+        0.9668,
+        0.9822
+       ],
+       "k": 1524,
+       "n": 1562,
+       "share": 0.9757
+      },
+      "withinOneStepIfAlwaysZero": {
+       "interval": [
+        0.9675,
+        0.9828
+       ],
+       "k": 1525,
+       "n": 1562,
+       "share": 0.9763
+      }
      }
     }
    },
@@ -7225,6 +8360,380 @@
        "k": 1488,
        "n": 1562,
        "share": 0.9526
+      },
+      "withinOneStepIfAlwaysZero": {
+       "interval": [
+        0.9487,
+        0.9683
+       ],
+       "k": 1499,
+       "n": 1562,
+       "share": 0.9597
+      }
+     },
+     "linearModelStrength+engineDesign(abstract as one passage)": {
+      "enginePastLimit": {
+       "interval": [
+        0.1132,
+        0.1574
+       ],
+       "k": 122,
+       "n": 912,
+       "share": 0.1338
+      },
+      "exact": {
+       "interval": [
+        0.8344,
+        0.8797
+       ],
+       "k": 783,
+       "n": 912,
+       "share": 0.8586
+      },
+      "goldGapByEngineGap": {
+       "0": {
+        "0": 751,
+        "1": 26,
+        "2": 56,
+        "3": 1,
+        "4": 1
+       },
+       "1": {
+        "0": 16,
+        "1": 4,
+        "2": 2,
+        "3": 4
+       },
+       "2": {
+        "0": 23,
+        "2": 28
+       }
+      },
+      "goldPastLimit": {
+       "interval": [
+        0.0681,
+        0.1043
+       ],
+       "k": 77,
+       "n": 912,
+       "share": 0.0844
+      },
+      "n": 912,
+      "pastLimitAgreement": {
+       "interval": [
+        0.8414,
+        0.8858
+       ],
+       "k": 789,
+       "n": 912,
+       "share": 0.8651
+      },
+      "pastLimitFound": {
+       "interval": [
+        0.3848,
+        0.6028
+       ],
+       "k": 38,
+       "n": 77,
+       "share": 0.4935
+      },
+      "pastLimitRight": {
+       "interval": [
+        0.2361,
+        0.3983
+       ],
+       "k": 38,
+       "n": 122,
+       "share": 0.3115
+      },
+      "rankCorrelation": 0.3331,
+      "withinOneStep": {
+       "interval": [
+        0.8862,
+        0.924
+       ],
+       "k": 827,
+       "n": 912,
+       "share": 0.9068
+      },
+      "withinOneStepIfAlwaysZero": {
+       "interval": [
+        0.9272,
+        0.9572
+       ],
+       "k": 861,
+       "n": 912,
+       "share": 0.9441
+      }
+     },
+     "linearModelStrength+goldDesign": {
+      "enginePastLimit": {
+       "interval": [
+        0.0759,
+        0.1041
+       ],
+       "k": 139,
+       "n": 1562,
+       "share": 0.089
+      },
+      "exact": {
+       "interval": [
+        0.9055,
+        0.9324
+       ],
+       "k": 1437,
+       "n": 1562,
+       "share": 0.92
+      },
+      "goldGapByEngineGap": {
+       "0": {
+        "0": 1369,
+        "1": 27,
+        "2": 42,
+        "3": 2
+       },
+       "1": {
+        "0": 31,
+        "1": 28
+       },
+       "2": {
+        "0": 23,
+        "2": 40
+       }
+      },
+      "goldPastLimit": {
+       "interval": [
+        0.0658,
+        0.0925
+       ],
+       "k": 122,
+       "n": 1562,
+       "share": 0.0781
+      },
+      "n": 1562,
+      "pastLimitAgreement": {
+       "interval": [
+        0.9055,
+        0.9324
+       ],
+       "k": 1437,
+       "n": 1562,
+       "share": 0.92
+      },
+      "pastLimitFound": {
+       "interval": [
+        0.4688,
+        0.6424
+       ],
+       "k": 68,
+       "n": 122,
+       "share": 0.5574
+      },
+      "pastLimitRight": {
+       "interval": [
+        0.4075,
+        0.5715
+       ],
+       "k": 68,
+       "n": 139,
+       "share": 0.4892
+      },
+      "rankCorrelation": 0.4808,
+      "withinOneStep": {
+       "interval": [
+        0.9459,
+        0.9661
+       ],
+       "k": 1495,
+       "n": 1562,
+       "share": 0.9571
+      },
+      "withinOneStepIfAlwaysZero": {
+       "interval": [
+        0.9487,
+        0.9683
+       ],
+       "k": 1499,
+       "n": 1562,
+       "share": 0.9597
+      }
+     },
+     "linearModelWithWordListCuesStrength+engineDesign(abstract as one passage)": {
+      "enginePastLimit": {
+       "interval": [
+        0.1203,
+        0.1656
+       ],
+       "k": 129,
+       "n": 912,
+       "share": 0.1414
+      },
+      "exact": {
+       "interval": [
+        0.8333,
+        0.8786
+       ],
+       "k": 782,
+       "n": 912,
+       "share": 0.8575
+      },
+      "goldGapByEngineGap": {
+       "0": {
+        "0": 748,
+        "1": 32,
+        "2": 52,
+        "3": 2,
+        "4": 1
+       },
+       "1": {
+        "0": 15,
+        "1": 3,
+        "2": 5,
+        "3": 3
+       },
+       "2": {
+        "0": 20,
+        "2": 31
+       }
+      },
+      "goldPastLimit": {
+       "interval": [
+        0.0681,
+        0.1043
+       ],
+       "k": 77,
+       "n": 912,
+       "share": 0.0844
+      },
+      "n": 912,
+      "pastLimitAgreement": {
+       "interval": [
+        0.8426,
+        0.8868
+       ],
+       "k": 790,
+       "n": 912,
+       "share": 0.8662
+      },
+      "pastLimitFound": {
+       "interval": [
+        0.4347,
+        0.6519
+       ],
+       "k": 42,
+       "n": 77,
+       "share": 0.5455
+      },
+      "pastLimitRight": {
+       "interval": [
+        0.2508,
+        0.4105
+       ],
+       "k": 42,
+       "n": 129,
+       "share": 0.3256
+      },
+      "rankCorrelation": 0.368,
+      "withinOneStep": {
+       "interval": [
+        0.8945,
+        0.9309
+       ],
+       "k": 834,
+       "n": 912,
+       "share": 0.9145
+      },
+      "withinOneStepIfAlwaysZero": {
+       "interval": [
+        0.9272,
+        0.9572
+       ],
+       "k": 861,
+       "n": 912,
+       "share": 0.9441
+      }
+     },
+     "linearModelWithWordListCuesStrength+goldDesign": {
+      "enginePastLimit": {
+       "interval": [
+        0.0747,
+        0.1028
+       ],
+       "k": 137,
+       "n": 1562,
+       "share": 0.0877
+      },
+      "exact": {
+       "interval": [
+        0.9193,
+        0.9442
+       ],
+       "k": 1457,
+       "n": 1562,
+       "share": 0.9328
+      },
+      "goldGapByEngineGap": {
+       "0": {
+        "0": 1380,
+        "1": 20,
+        "2": 38,
+        "3": 2
+       },
+       "1": {
+        "0": 25,
+        "1": 34
+       },
+       "2": {
+        "0": 20,
+        "2": 43
+       }
+      },
+      "goldPastLimit": {
+       "interval": [
+        0.0658,
+        0.0925
+       ],
+       "k": 122,
+       "n": 1562,
+       "share": 0.0781
+      },
+      "n": 1562,
+      "pastLimitAgreement": {
+       "interval": [
+        0.9193,
+        0.9442
+       ],
+       "k": 1457,
+       "n": 1562,
+       "share": 0.9328
+      },
+      "pastLimitFound": {
+       "interval": [
+        0.5427,
+        0.7115
+       ],
+       "k": 77,
+       "n": 122,
+       "share": 0.6311
+      },
+      "pastLimitRight": {
+       "interval": [
+        0.4784,
+        0.6423
+       ],
+       "k": 77,
+       "n": 137,
+       "share": 0.562
+      },
+      "rankCorrelation": 0.5582,
+      "withinOneStep": {
+       "interval": [
+        0.9509,
+        0.97
+       ],
+       "k": 1502,
+       "n": 1562,
+       "share": 0.9616
       },
       "withinOneStepIfAlwaysZero": {
        "interval": [

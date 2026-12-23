@@ -1,0 +1,854 @@
+{
+ "_comment": "Validity battery Track K (research repo validity/k_analysis.py): split-half reliability of each way of turning key-claim gaps into one verdict, over key claims and over pages, and repeatability across the two extraction paths. Counts and statistics only.",
+ "acrossTheExtractionPath": {
+  "argument share": {
+   "correlation": 0.8104,
+   "readInBoth": 333
+  },
+  "method stated": {
+   "correlation": 1.0,
+   "readInBoth": 338
+  },
+  "old score": {
+   "correlation": 0.966,
+   "readInBoth": 330
+  },
+  "pdfsWithTwoDifferentTexts": 338,
+  "share of key claims past their limit (a description)": {
+   "correlation": 0.9349,
+   "sameValue": {
+    "interval": [
+     0.6882,
+     0.803
+    ],
+    "k": 162,
+    "n": 216,
+    "share": 0.75
+   },
+   "scoredInBoth": 216
+  },
+  "share that hold": {
+   "correlation": 0.9602,
+   "readInBoth": 334
+  },
+  "the mean of the worst three": {
+   "correlation": 0.8877,
+   "sameValue": {
+    "interval": [
+     0.6445,
+     0.7649
+    ],
+    "k": 153,
+    "n": 216,
+    "share": 0.7083
+   },
+   "scoredInBoth": 216
+  },
+  "the median": {
+   "correlation": 0.8839,
+   "sameValue": {
+    "interval": [
+     0.8138,
+     0.9049
+    ],
+    "k": 187,
+    "n": 216,
+    "share": 0.8657
+   },
+   "scoredInBoth": 216
+  },
+  "the second worst": {
+   "correlation": 0.8385,
+   "sameValue": {
+    "interval": [
+     0.783,
+     0.8811
+    ],
+    "k": 181,
+    "n": 216,
+    "share": 0.838
+   },
+   "scoredInBoth": 216
+  },
+  "the worst gap": {
+   "correlation": 0.851,
+   "sameValue": {
+    "interval": [
+     0.783,
+     0.8811
+    ],
+    "k": 181,
+    "n": 216,
+    "share": 0.838
+   },
+   "scoredInBoth": 216
+  }
+ },
+ "repeatable(0.70 on both splits)": {
+  "the mean of the worst three": {
+   "overKeyClaims": 0.641,
+   "overPages": 0.4126,
+   "repeatable": false
+  },
+  "the median": {
+   "overKeyClaims": 0.5212,
+   "overPages": 0.3334,
+   "repeatable": false
+  },
+  "the second worst": {
+   "overKeyClaims": 0.5528,
+   "overPages": 0.3394,
+   "repeatable": false
+  },
+  "the worst gap": {
+   "overKeyClaims": 0.5512,
+   "overPages": 0.3538,
+   "repeatable": false
+  }
+ },
+ "seed": 20261222,
+ "splitOverKeyClaims": {
+  "aec": {
+   "documents": 228,
+   "keyClaimsMedian": 10.0,
+   "share of key claims past their limit (a description)": {
+    "halfCorrelation": 0.6683,
+    "reliability": 0.8012
+   },
+   "the mean of the worst three": {
+    "halfCorrelation": 0.5126,
+    "reliability": 0.6778
+   },
+   "the median": {
+    "halfCorrelation": 0.4534,
+    "reliability": 0.6239
+   },
+   "the second worst": {
+    "halfCorrelation": 0.4689,
+    "reliability": 0.6384
+   },
+   "the worst gap": {
+    "halfCorrelation": 0.3634,
+    "reliability": 0.5331
+   }
+  },
+  "both": {
+   "documents": 326,
+   "keyClaimsMedian": 9.0,
+   "share of key claims past their limit (a description)": {
+    "halfCorrelation": 0.5981,
+    "reliability": 0.7485
+   },
+   "the mean of the worst three": {
+    "halfCorrelation": 0.4717,
+    "reliability": 0.641
+   },
+   "the median": {
+    "halfCorrelation": 0.3525,
+    "reliability": 0.5212
+   },
+   "the second worst": {
+    "halfCorrelation": 0.382,
+    "reliability": 0.5528
+   },
+   "the worst gap": {
+    "halfCorrelation": 0.3804,
+    "reliability": 0.5512
+   }
+  },
+  "peer": {
+   "documents": 98,
+   "keyClaimsMedian": 7.0,
+   "share of key claims past their limit (a description)": {
+    "halfCorrelation": 0.3911,
+    "reliability": 0.5622
+   },
+   "the mean of the worst three": {
+    "halfCorrelation": 0.3583,
+    "reliability": 0.5275
+   },
+   "the median": {
+    "halfCorrelation": 0.1646,
+    "reliability": 0.2826
+   },
+   "the second worst": {
+    "halfCorrelation": 0.1986,
+    "reliability": 0.3314
+   },
+   "the worst gap": {
+    "halfCorrelation": 0.4132,
+    "reliability": 0.5848
+   }
+  }
+ },
+ "splitOverPages": {
+  "aec": {
+   "argument share": {
+    "halfCorrelation": 0.0199,
+    "readInBothHalves": 269,
+    "reliability": 0.0391,
+    "sameValue": {
+     "interval": [
+      0.2564,
+      0.3661
+     ],
+     "k": 83,
+     "n": 269,
+     "share": 0.3086
+    }
+   },
+   "citation rate": {
+    "halfCorrelation": 0.5623,
+    "readInBothHalves": 275,
+    "reliability": 0.7198,
+    "sameValue": {
+     "interval": [
+      0.0653,
+      0.1349
+     ],
+     "k": 26,
+     "n": 275,
+     "share": 0.0945
+    }
+   },
+   "documents": 275,
+   "gapScoredInBothHalves": {
+    "interval": [
+     0.2506,
+     0.3585
+    ],
+    "k": 83,
+    "n": 275,
+    "share": 0.3018
+   },
+   "gapScoredInTheWholeDocument": {
+    "interval": [
+     0.5669,
+     0.6806
+    ],
+    "k": 172,
+    "n": 275,
+    "share": 0.6255
+   },
+   "lane measure": {
+    "halfCorrelation": 0.2613,
+    "readInBothHalves": 248,
+    "reliability": 0.4143,
+    "sameValue": {
+     "interval": [
+      0.0309,
+      0.0876
+     ],
+     "k": 13,
+     "n": 248,
+     "share": 0.0524
+    }
+   },
+   "length": {
+    "halfCorrelation": 0.9494,
+    "readInBothHalves": 275,
+    "reliability": 0.974,
+    "sameValue": {
+     "interval": [
+      0.0,
+      0.0138
+     ],
+     "k": 0,
+     "n": 275,
+     "share": 0.0
+    }
+   },
+   "method stated": {
+    "halfCorrelation": 0.3158,
+    "readInBothHalves": 275,
+    "reliability": 0.48,
+    "sameValue": {
+     "interval": [
+      0.619,
+      0.7289
+     ],
+     "k": 186,
+     "n": 275,
+     "share": 0.6764
+    }
+   },
+   "old score": {
+    "halfCorrelation": 0.4774,
+    "readInBothHalves": 271,
+    "reliability": 0.6463,
+    "sameValue": {
+     "interval": [
+      0.0338,
+      0.0893
+     ],
+     "k": 15,
+     "n": 271,
+     "share": 0.0554
+    }
+   },
+   "sameDesignReadInBothHalves": {
+    "interval": [
+     0.372,
+     0.4882
+    ],
+    "k": 118,
+    "n": 275,
+    "share": 0.4291
+   },
+   "scoredInOneHalfOnly": {
+    "interval": [
+     0.3932,
+     0.51
+    ],
+    "k": 124,
+    "n": 275,
+    "share": 0.4509
+   },
+   "share of key claims past their limit (a description)": {
+    "halfCorrelation": 0.4058,
+    "readInBothHalves": 83,
+    "reliability": 0.5773,
+    "sameValue": {
+     "interval": [
+      0.182,
+      0.3689
+     ],
+     "k": 22,
+     "n": 83,
+     "share": 0.2651
+    }
+   },
+   "share that hold": {
+    "halfCorrelation": 0.5127,
+    "readInBothHalves": 273,
+    "reliability": 0.6779,
+    "sameValue": {
+     "interval": [
+      0.002,
+      0.0263
+     ],
+     "k": 2,
+     "n": 273,
+     "share": 0.0073
+    }
+   },
+   "the mean of the worst three": {
+    "halfCorrelation": 0.3405,
+    "readInBothHalves": 83,
+    "reliability": 0.5081,
+    "sameValue": {
+     "interval": [
+      0.0756,
+      0.2219
+     ],
+     "k": 11,
+     "n": 83,
+     "share": 0.1325
+    }
+   },
+   "the median": {
+    "halfCorrelation": 0.1614,
+    "readInBothHalves": 83,
+    "reliability": 0.2779,
+    "sameValue": {
+     "interval": [
+      0.2663,
+      0.4688
+     ],
+     "k": 30,
+     "n": 83,
+     "share": 0.3614
+    }
+   },
+   "the second worst": {
+    "halfCorrelation": 0.2614,
+    "readInBothHalves": 82,
+    "reliability": 0.4145,
+    "sameValue": {
+     "interval": [
+      0.2158,
+      0.4114
+     ],
+     "k": 25,
+     "n": 82,
+     "share": 0.3049
+    }
+   },
+   "the worst gap": {
+    "halfCorrelation": 0.1962,
+    "readInBothHalves": 83,
+    "reliability": 0.328,
+    "sameValue": {
+     "interval": [
+      0.1223,
+      0.2904
+     ],
+     "k": 16,
+     "n": 83,
+     "share": 0.1928
+    }
+   },
+   "the worst gap, hedge-aware": {
+    "halfCorrelation": 0.1655,
+    "readInBothHalves": 83,
+    "reliability": 0.2841,
+    "sameValue": {
+     "interval": [
+      0.1032,
+      0.2634
+     ],
+     "k": 14,
+     "n": 83,
+     "share": 0.1687
+    }
+   }
+  },
+  "both": {
+   "argument share": {
+    "halfCorrelation": 0.1737,
+    "readInBothHalves": 417,
+    "reliability": 0.2959,
+    "sameValue": {
+     "interval": [
+      0.2148,
+      0.2981
+     ],
+     "k": 106,
+     "n": 417,
+     "share": 0.2542
+    }
+   },
+   "citation rate": {
+    "halfCorrelation": 0.8186,
+    "readInBothHalves": 423,
+    "reliability": 0.9002,
+    "sameValue": {
+     "interval": [
+      0.0423,
+      0.0885
+     ],
+     "k": 26,
+     "n": 423,
+     "share": 0.0615
+    }
+   },
+   "documents": 423,
+   "gapScoredInBothHalves": {
+    "interval": [
+     0.3494,
+     0.4421
+    ],
+    "k": 167,
+    "n": 423,
+    "share": 0.3948
+   },
+   "gapScoredInTheWholeDocument": {
+    "interval": [
+     0.6593,
+     0.746
+    ],
+    "k": 298,
+    "n": 423,
+    "share": 0.7045
+   },
+   "lane measure": {
+    "halfCorrelation": 0.3385,
+    "readInBothHalves": 396,
+    "reliability": 0.5058,
+    "sameValue": {
+     "interval": [
+      0.0212,
+      0.0585
+     ],
+     "k": 14,
+     "n": 396,
+     "share": 0.0354
+    }
+   },
+   "length": {
+    "halfCorrelation": 0.962,
+    "readInBothHalves": 423,
+    "reliability": 0.9806,
+    "sameValue": {
+     "interval": [
+      0.0,
+      0.009
+     ],
+     "k": 0,
+     "n": 423,
+     "share": 0.0
+    }
+   },
+   "method stated": {
+    "halfCorrelation": 0.4267,
+    "readInBothHalves": 423,
+    "reliability": 0.5982,
+    "sameValue": {
+     "interval": [
+      0.6691,
+      0.7549
+     ],
+     "k": 302,
+     "n": 423,
+     "share": 0.7139
+    }
+   },
+   "old score": {
+    "halfCorrelation": 0.6625,
+    "readInBothHalves": 419,
+    "reliability": 0.797,
+    "sameValue": {
+     "interval": [
+      0.0311,
+      0.0726
+     ],
+     "k": 20,
+     "n": 419,
+     "share": 0.0477
+    }
+   },
+   "sameDesignReadInBothHalves": {
+    "interval": [
+     0.4164,
+     0.511
+    ],
+    "k": 196,
+    "n": 423,
+    "share": 0.4634
+   },
+   "scoredInOneHalfOnly": {
+    "interval": [
+     0.3563,
+     0.4493
+    ],
+    "k": 170,
+    "n": 423,
+    "share": 0.4019
+   },
+   "share of key claims past their limit (a description)": {
+    "halfCorrelation": 0.3964,
+    "readInBothHalves": 167,
+    "reliability": 0.5678,
+    "sameValue": {
+     "interval": [
+      0.1705,
+      0.2968
+     ],
+     "k": 38,
+     "n": 167,
+     "share": 0.2275
+    }
+   },
+   "share that hold": {
+    "halfCorrelation": 0.6138,
+    "readInBothHalves": 421,
+    "reliability": 0.7607,
+    "sameValue": {
+     "interval": [
+      0.0024,
+      0.0207
+     ],
+     "k": 3,
+     "n": 421,
+     "share": 0.0071
+    }
+   },
+   "the mean of the worst three": {
+    "halfCorrelation": 0.2599,
+    "readInBothHalves": 167,
+    "reliability": 0.4126,
+    "sameValue": {
+     "interval": [
+      0.0645,
+      0.157
+     ],
+     "k": 17,
+     "n": 167,
+     "share": 0.1018
+    }
+   },
+   "the median": {
+    "halfCorrelation": 0.2001,
+    "readInBothHalves": 167,
+    "reliability": 0.3334,
+    "sameValue": {
+     "interval": [
+      0.3584,
+      0.507
+     ],
+     "k": 72,
+     "n": 167,
+     "share": 0.4311
+    }
+   },
+   "the second worst": {
+    "halfCorrelation": 0.2044,
+    "readInBothHalves": 165,
+    "reliability": 0.3394,
+    "sameValue": {
+     "interval": [
+      0.2659,
+      0.4083
+     ],
+     "k": 55,
+     "n": 165,
+     "share": 0.3333
+    }
+   },
+   "the worst gap": {
+    "halfCorrelation": 0.2149,
+    "readInBothHalves": 167,
+    "reliability": 0.3538,
+    "sameValue": {
+     "interval": [
+      0.1758,
+      0.3032
+     ],
+     "k": 39,
+     "n": 167,
+     "share": 0.2335
+    }
+   },
+   "the worst gap, hedge-aware": {
+    "halfCorrelation": 0.1784,
+    "readInBothHalves": 167,
+    "reliability": 0.3028,
+    "sameValue": {
+     "interval": [
+      0.1547,
+      0.2775
+     ],
+     "k": 35,
+     "n": 167,
+     "share": 0.2096
+    }
+   }
+  },
+  "documents": 550,
+  "peer": {
+   "argument share": {
+    "halfCorrelation": 0.1915,
+    "readInBothHalves": 148,
+    "reliability": 0.3215,
+    "sameValue": {
+     "interval": [
+      0.1058,
+      0.2224
+     ],
+     "k": 23,
+     "n": 148,
+     "share": 0.1554
+    }
+   },
+   "citation rate": {
+    "halfCorrelation": 0.4208,
+    "readInBothHalves": 148,
+    "reliability": 0.5924,
+    "sameValue": {
+     "interval": [
+      0.0,
+      0.0253
+     ],
+     "k": 0,
+     "n": 148,
+     "share": 0.0
+    }
+   },
+   "documents": 148,
+   "gapScoredInBothHalves": {
+    "interval": [
+     0.487,
+     0.6447
+    ],
+    "k": 84,
+    "n": 148,
+    "share": 0.5676
+   },
+   "gapScoredInTheWholeDocument": {
+    "interval": [
+     0.7852,
+     0.8997
+    ],
+    "k": 126,
+    "n": 148,
+    "share": 0.8514
+   },
+   "lane measure": {
+    "halfCorrelation": 0.5071,
+    "readInBothHalves": 148,
+    "reliability": 0.673,
+    "sameValue": {
+     "interval": [
+      0.0012,
+      0.0373
+     ],
+     "k": 1,
+     "n": 148,
+     "share": 0.0068
+    }
+   },
+   "length": {
+    "halfCorrelation": 0.9219,
+    "readInBothHalves": 148,
+    "reliability": 0.9593,
+    "sameValue": {
+     "interval": [
+      0.0,
+      0.0253
+     ],
+     "k": 0,
+     "n": 148,
+     "share": 0.0
+    }
+   },
+   "method stated": {
+    "halfCorrelation": 0.3662,
+    "readInBothHalves": 148,
+    "reliability": 0.5361,
+    "sameValue": {
+     "interval": [
+      0.7107,
+      0.8425
+     ],
+     "k": 116,
+     "n": 148,
+     "share": 0.7838
+    }
+   },
+   "old score": {
+    "halfCorrelation": 0.4086,
+    "readInBothHalves": 148,
+    "reliability": 0.5801,
+    "sameValue": {
+     "interval": [
+      0.0145,
+      0.0766
+     ],
+     "k": 5,
+     "n": 148,
+     "share": 0.0338
+    }
+   },
+   "sameDesignReadInBothHalves": {
+    "interval": [
+     0.4469,
+     0.6058
+    ],
+    "k": 78,
+    "n": 148,
+    "share": 0.527
+   },
+   "scoredInOneHalfOnly": {
+    "interval": [
+     0.2418,
+     0.3894
+    ],
+    "k": 46,
+    "n": 148,
+    "share": 0.3108
+   },
+   "share of key claims past their limit (a description)": {
+    "halfCorrelation": 0.354,
+    "readInBothHalves": 84,
+    "reliability": 0.5229,
+    "sameValue": {
+     "interval": [
+      0.1208,
+      0.2872
+     ],
+     "k": 16,
+     "n": 84,
+     "share": 0.1905
+    }
+   },
+   "share that hold": {
+    "halfCorrelation": 0.2882,
+    "readInBothHalves": 148,
+    "reliability": 0.4475,
+    "sameValue": {
+     "interval": [
+      0.0012,
+      0.0373
+     ],
+     "k": 1,
+     "n": 148,
+     "share": 0.0068
+    }
+   },
+   "the mean of the worst three": {
+    "halfCorrelation": 0.2275,
+    "readInBothHalves": 84,
+    "reliability": 0.3707,
+    "sameValue": {
+     "interval": [
+      0.0331,
+      0.1472
+     ],
+     "k": 6,
+     "n": 84,
+     "share": 0.0714
+    }
+   },
+   "the median": {
+    "halfCorrelation": 0.1725,
+    "readInBothHalves": 84,
+    "reliability": 0.2943,
+    "sameValue": {
+     "interval": [
+      0.3954,
+      0.6046
+     ],
+     "k": 42,
+     "n": 84,
+     "share": 0.5
+    }
+   },
+   "the second worst": {
+    "halfCorrelation": 0.2175,
+    "readInBothHalves": 83,
+    "reliability": 0.3574,
+    "sameValue": {
+     "interval": [
+      0.2663,
+      0.4688
+     ],
+     "k": 30,
+     "n": 83,
+     "share": 0.3614
+    }
+   },
+   "the worst gap": {
+    "halfCorrelation": 0.2526,
+    "readInBothHalves": 84,
+    "reliability": 0.4033,
+    "sameValue": {
+     "interval": [
+      0.1899,
+      0.3775
+     ],
+     "k": 23,
+     "n": 84,
+     "share": 0.2738
+    }
+   },
+   "the worst gap, hedge-aware": {
+    "halfCorrelation": 0.2123,
+    "readInBothHalves": 84,
+    "reliability": 0.3502,
+    "sameValue": {
+     "interval": [
+      0.1697,
+      0.3521
+     ],
+     "k": 21,
+     "n": 84,
+     "share": 0.25
+    }
+   }
+  },
+  "skipped": {
+   "under six pages": 127
+  },
+  "split": 423
+ }
+}

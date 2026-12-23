@@ -17,10 +17,10 @@ Read this first after a break. Each line is updated when its part finishes.
 | E reports that cannot be scored | rules committed ("Track E, readings fixed before its run"); reader and runner written; run not started | `checks/validity/disclosure.mjs`, `track-e.mjs` |
 | F read what the citations point at | rules committed; export and resolver written; not run | `checks/validity/track-f.mjs`; research repo `validity/f_resolve.py` |
 | G claim to evidence sentence | not started | |
-| H small trained models | not started | |
+| H small trained models | rules committed; the sentences exported; training running (helper) | research repo `validity/h_models.py` |
 | I scope | not started | |
 | J marketing rule | not started (Green Guides text downloaded) | |
-| K repeatability | rules committed; page-split runner written; not run | `checks/validity/track-k.mjs` |
+| K repeatability | done, "Track K" below | `checks/reports/validity/track-k.json` |
 | S scorecard and decision | mapping committed below; memo not written | |
 
 Background jobs started in the research repo (`validity/`), all cached on disk and safe to restart: `b1_fulltext.py <design>` (six, one per design), `d1_fetch.py` (eLife), `yu_predict.py` on `data/validity/c/statements.jsonl`, and GROBID on port 8070 (stop it at the end). Logs in `data/validity/logs/`.
@@ -212,6 +212,13 @@ Kyle's, verbatim, each followed by mine. Mine were written after reading the eng
 - A verdict "is repeatable" at a stepped-up reliability of 0.70 or more on both splits (PROVISIONAL; the usual floor for a research instrument). The aggregator Part S names is the most repeatable one that also read its target in Track A; a tie goes to the worst gap, the one already built.
 - My guess: none reaches 0.70 over pages; the mean of the worst three is the most repeatable over key claims, the worst gap the least.
 
+**Track H, readings fixed before its run** (the sentences the models are judged on in firm reports were exported from Track A's interventions; no model had been trained when this was written):
+- Three sparse linear classifiers on word one-to-three-grams, seed 20261222, every setting chosen by cross-validation inside the training data only. Strength: Yu's labeled sentences, five folds, macro-F1 out of fold, against the word lists' 0.708 and the published model's 0.873. Design: the methods sections of the 12,000 PubMed abstracts with their indexers' label, one fifth held out. Sentence role: the PubMed 200k RCT set, its own test part.
+- Transfer, each stated beside the word lists' figure on the same data: strength on the Eureka and Wright sets the earlier benchmark used, on InSciOut's coded statements (word lists: macro-F1 0.45, rank correlation 0.14), and on Track A's rewrites (does the model's reading move the stated way on a firmer, a softer and a same-step rewrite; the word lists under the hedge-aware scale moved 0.77 to 0.84 the stated way); design on the open-access full texts, on InSciOut's press releases (word lists: a design named for 9.7%, right in 33% of those) and on Track A's design swaps (the model's class against the class the swap wrote in); role on the method sentences Track A's A4 removes against the same number of other statements from the same document.
+- For design, "beats the word lists by 0.05 held out" is read at matched coverage: the model's accuracy on its most confident share of abstracts equal to the share the design reader names a design for, against the reader's accuracy on the ones it reads; and over all abstracts with an unread abstract counted as wrong, reported beside.
+- A model is a candidate only if it beats the word lists by 0.05 held out and is not below them on any transfer set where both are measured. Nothing ships. B3's agreement with each strength model swapped in is computed from the out-of-fold predictions, so no sentence is read by a model that saw its label.
+- My guess beyond V-P12: the design model beats the reader held out by more than 0.05 at matched coverage and falls below it on press releases or fails the swap test; the strength model does not reach the published model; the role model reaches 0.80 on its own test part and calls under half of firm-report method sentences "methods".
+
 **Part S, the decision mapping** (also the opening of `DECISION_MEMO.md`):
 - The gap agrees with the gold gap (within one step in at least 70% of B3) and reads its target: the gap stands as the verdict for documents that state a method, and its failure to separate papers from reports is not evidence against it.
 - The gap fails B3 but Track C shows one reader is the cause, and Track H's model fixes it: the next change set ships that table of weights.
@@ -396,6 +403,24 @@ Here, where four in ten statements do go past their design by the coders' codes,
 | the engine keeps the statement and scores its gap in under 40% of press releases | 43%: missed by a little |
 
 **D2, RIGOURATE.** Not released when checked (the repository holds a short readme). Checked again at the end.
+
+## Track K: is the number repeatable
+
+Full figures: `checks/reports/validity/track-k.json`. Reliability is the rank correlation between two halves, stepped up to full length (Spearman–Brown).
+
+| Verdict | Over key claims (326 documents with four or more scored key claims) | Over pages (odd against even; 167 documents scored in both halves) | Across the two extraction paths (216 PDFs scored both times): correlation, same value |
+|---|---|---|---|
+| The worst gap | 0.55 | 0.35 | 0.85, 84% |
+| The second worst | 0.55 | 0.34 | 0.84, 84% |
+| The median | 0.52 | 0.33 | 0.88, 87% |
+| The mean of the worst three | 0.64 | 0.41 | 0.89, 71% |
+| Share of key claims past their limit (a description, not a verdict) | 0.75 | 0.57 | 0.93, 75% |
+
+- No verdict reaches 0.70 on either split. The mean of the worst three is the most repeatable verdict; the worst gap, the one built, is among the least. Two halves of one report give the same worst gap in 23% of documents.
+- Of 423 PDFs split by page (127 of the 550 have under six pages), the gap is scored in both halves for 39%, in one half only for 40%, and the two halves are read as the same design in 46%. Whether a report gets a verdict at all depends on which pages are read.
+- Beside the gap: the old score 0.80 and the share that hold 0.76 over pages (both follow citation habits, which are steady across a report: the citation rate is 0.90); "method stated" 0.60; the lane measure 0.51; the argument share 0.30. Length, by construction, 0.98.
+- By the rule committed before the run, the aggregator for Part S is the most repeatable one that also read its target in Track A. None read its target at the 0.80 default and none is repeatable at 0.70, so no aggregator qualifies; the mean of the worst three is named as the least unreliable, and the tie rule does not apply.
+- My guess held: none reaches 0.70 over pages; the mean of the worst three is the most repeatable over key claims. The worst gap is not the least (the median is, by a little).
 
 ## Decisions, each with its alternative
 

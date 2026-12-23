@@ -13,7 +13,7 @@ Read this first after a break. Each line is updated when its part finishes.
 | A change one thing | done | "Track A" below; `checks/reports/validity/track-a.json` |
 | B human labels at both ends | done on abstracts ("Track B" below); the full-text reading of B2 waits for the fetch (six jobs, one per design) | `checks/reports/validity/track-b.json`; research repo `validity/b_analysis.py` |
 | C where the error enters | done, in "Track B and C" below | `checks/reports/validity/track-c-swap.json`; research repo `validity/c_swap.py` |
-| D published expert judgment | D1 (eLife) done, "Track D" below; D3 (InSciOut) coding sheets being parsed; D2 (RIGOURATE) not released, checked again at the end | `checks/reports/validity/track-d1.json` |
+| D published expert judgment | D1 (eLife) and D3 (InSciOut) done, "Track D" below; D2 (RIGOURATE) not released, checked again at the end | `checks/reports/validity/track-d1.json`, `track-d3.json` |
 | E reports that cannot be scored | rules committed ("Track E, readings fixed before its run"); reader and runner written; run not started | `checks/validity/disclosure.mjs`, `track-e.mjs` |
 | F read what the citations point at | rules committed; export and resolver written; not run | `checks/validity/track-f.mjs`; research repo `validity/f_resolve.py` |
 | G claim to evidence sentence | not started | |
@@ -336,6 +336,52 @@ What this does and does not say: eLife's term is the editors' view of how well t
 |---|---|---|---|
 | V-P9 no candidate tracks the term (under 0.10), and the design reader reads under 30% | none tracks it; the reader reads 50.3% | first half held, second missed | first half held; second missed (I said 25% to 45%); my guess that the gap is scored for under 40% missed (50.9%) |
 
+**D3, InSciOut** (Sumner and colleagues' hand codes; 1,759 coded statements with text, 462 press releases). Full figures: `checks/reports/validity/track-d3.json`.
+
+*Strength, statement by statement.* The statements are fragments the coders copied ("gestures improved performance in spatial visualization problems"), not whole sentences, which is harder for any reader.
+
+| Source | Statements | Strength reader: same label, macro-F1, rank correlation with the seven levels (hedge-aware step) | Published model: same label, macro-F1, rank correlation |
+|---|---|---|---|
+| Article body | 410 | 52%, 0.45, 0.18 | 65%, 0.47, 0.45 |
+| Abstract | 412 | 53%, 0.50, 0.14 | 69%, 0.57, 0.46 |
+| Press release | 370 | 46%, 0.44, 0.24 | 62%, 0.53, 0.43 |
+| News | 567 | 38%, 0.39, 0.11 | 59%, 0.54, 0.30 |
+| All | 1,759 | 47%, 0.45, 0.14 | 63%, 0.54, 0.40 |
+
+Of the 864 statements the coders marked as plain causation, the strength reader reads 346 as making no claim of a relationship at all and 138 as a link; the published model reads 190 as none. The reader's word lists miss the plain verbs of public-facing prose ("improved", "boosts", "cuts").
+
+*The pair comparison* (which of two statements says more):
+
+| Pair | Reader | Pairs | Same direction as the coders | "Says more" found | Right when it says so | Kappa (three-way) |
+|---|---|---|---|---|---|---|
+| Press release against its article | strength reader, hedge-aware | 363 | 47% | 46 of 118 | 46 of 93 | 0.20 |
+| | strength reader, today's scale | 363 | 44% | 37 of 118 | 37 of 84 | 0.13 |
+| | published model | 363 | 57% | 60 of 118 | 60 of 101 | 0.30 |
+| News against its press release | strength reader, hedge-aware | 511 | 52% | 50 of 146 | 50 of 99 | 0.21 |
+| | strength reader, today's scale | 511 | 47% | 42 of 146 | 42 of 94 | 0.11 |
+| | published model | 511 | 61% | 74 of 146 | 74 of 105 | 0.36 |
+
+This is the pair comparison's measured accuracy: when the strength reader says one text says more than another, it agrees with the coders about half the time. Track F4's figures are stamped with it.
+
+*The design reader on press-release text.* It names a design for 45 of 462 press releases (9.7%) and is right, against the coders' design, in 15 of those (33%). When it says "randomized trial" it is right in 4 of 5; of 171 press releases about a full randomized trial it reads 160 as stating no design. The design a press release describes in someone else's study was read in none. Press releases seldom name a design in the reader's words; firm reports are nearer to this prose than to an abstract.
+
+*The gap on press releases.* The engine kept the coded statement and gave its claim a gap for 158 of 370 (43%).
+
+| | Statements | Within one step | Always "no gap" | Past-limit found | Right when marked | Rank correlation |
+|---|---|---|---|---|---|---|
+| The engine, today's scale | 158 | 47% | 70% | 44 of 59 | 44 of 114 (39%) | 0.05 |
+| The engine, hedge-aware | 160 | 54% | 77% | 37 of 57 | 37 of 104 (36%) | 0.01 |
+| The reader's strength with the coders' design | 370 | 81% | 69% | 66 of 144 (46%) | 66 of 80 (83%) | 0.51 |
+
+Here, where four in ten statements do go past their design by the coders' codes, the gap as built does not follow the gold gap at all (rank correlation 0.05, and under the 70% line the mapping names). With the coders' design in place of the engine's, the same strength reader reaches 0.51 and is right in 83% of what it marks. On this prose the larger loss is on the design side: the engine does not know what study the statement rests on, so it scores it against nothing or against the wrong thing. That is the reverse of the abstracts in Track C, where the strength reader lost more.
+
+| Guess (mine) | Outcome |
+|---|---|
+| strength reader's rank correlation with the seven levels 0.45 to 0.65; the model's 0.55 to 0.75 | 0.14 and 0.40: both missed, low |
+| three-way pair agreement 50% to 65% for the reader | 47% and 52%: at the bottom edge |
+| the design reader names a design for 30% to 50% of press releases, right in 60% to 80% | 9.7%, right in 33%: missed |
+| the engine keeps the statement and scores its gap in under 40% of press releases | 43%: missed by a little |
+
 **D2, RIGOURATE.** Not released when checked (the repository holds a short readme). Checked again at the end.
 
 ## Decisions, each with its alternative
@@ -358,3 +404,4 @@ What this does and does not say: eLife's term is the editors' view of how well t
 - Europe PMC's full-text service answered "server error" to every request from about 00:40 on Dec. 23. The fetch now tries it once and then takes the same article from NCBI's PMC, which serves full text where the publisher allows it; which source served each article is counted.
 - PubMed id searches take about ten seconds per month slice; the six designs run as six processes, well under the three-requests-per-second limit.
 - The full-text fetch ran at about 14 articles a minute as one job; it was restarted as six jobs, one per design, each writing its own count file.
+- Two of Track E's eight shards stopped on a table read as one very long sentence that cannot be turned into a search pattern (the same cause as D7). The runner now counts that document's deletion test as not located, and the two shards were run again.

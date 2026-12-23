@@ -39,7 +39,9 @@ for (const doc of docs) {
   const d = disclosureOf(text)
   const key = sha(doc.id)
   // Test 1: delete every sentence that states an item; the item must be gone.
-  const located = locateInOrder(text, d.sentences)
+  // A table read as one very long sentence cannot be turned into a search pattern (as in Track A, D7): the deletion test is then counted as not located.
+  let located
+  try { located = locateInOrder(text, d.sentences) } catch { located = [] }
   const deletion = {}
   for (const item of ITEMS) {
     if (!d.has[item]) continue

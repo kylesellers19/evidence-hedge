@@ -2,6 +2,8 @@
 
 Dec. 23, 2026. The six lines below were committed before any track ran, so the memo is not written to fit the results. Figures: `SCORECARD.md`, `SESSION_LOG.md`. Nothing here says whether any claim is true; each figure says how wording relates to stated evidence.
 
+**Accepted by Kyle on Dec. 23, 2026** ("Accept the memo"). That settles the main line and the four further questions as the memo answers them: no verdict; retire the lanes; do not go live with the gap on The List; no aggregator; the hedge-aware claim scale. Nothing has been built on it yet. The live site (`main` at `1de1d0c`) still leads the brief with the gap, and stays that way until a change set takes it off.
+
 **The line that applies is the sixth: ship no verdict.** No document-level number reads its target, stays still under edits that change nothing, resists added citation markers and repeats across two halves of a report. Show each claim with what stands behind it and what the report discloses.
 
 | The line committed before the run | What the evidence says |

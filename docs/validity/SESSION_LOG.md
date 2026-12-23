@@ -21,7 +21,7 @@ Read this first after a break. Each line is updated when its part finishes.
 | I scope | done, "Track I" below | `checks/reports/validity/track-i.json`; `checks/validity/scope-v2.mjs` |
 | J marketing rule | done, "Track J" below | `checks/reports/validity/track-j.json` |
 | K repeatability | done, "Track K" below | `checks/reports/validity/track-k.json` |
-| S scorecard and decision | done: `SCORECARD.md`, `DECISION_MEMO.md`, `COMPLETION_REPORT.md` | |
+| S scorecard and decision | done: `SCORECARD.md`, `DECISION_MEMO.md`, `COMPLETION_REPORT.md`; memo accepted by Kyle Dec. 23 (decision D13) | |
 
 Every background job this session started (the fetchers, the reference lookup, the GROBID service on port 8070) has finished or was stopped by it on Dec. 23. Each caches on disk and can be started again: research repo `validity/`, `b1_fulltext.py <design>`, `d1_fetch.py`, `f_resolve.py`.
 
@@ -693,6 +693,8 @@ Full figures: `checks/reports/validity/track-i.json`. Sample: Track A's 550 docu
 - **D10. The reference lookup is partial, in a fixed order.** Crossref's open service answered "too many requests" to three lookups at once and takes about seven seconds for one title query; OpenAlex allows about a hundred searches a day without a key, and a key needs an email address, which this session does not send to an outside service. So one lookup runs at a time, entries with a DOI first, then one entry in turn from each of four lists in hash order (entries a key claim links to; the 1,500-entry sample of firm-report entries; entries any other statement links to; entries Track A's added markers point at). Whatever is reached by the end of the run is what Track F reports, with the number tried beside every figure. Alternative: wait for the whole queue (about twelve hours); left for a later run, which the resolver resumes where it stopped.
 - **D11. Open-access full texts are read only where the license allows it.** Of the full texts fetched for Track B, some state a non-commercial license or point at a publisher's own terms. As with SciFact (D3) these are set aside: read are the articles under Creative Commons BY, BY-SA, BY-ND or CC0, and those with no license element (treated as the research repo treats a source with no license: read locally, never redistributed). Alternative: read all of them as private measurement; left for Kyle with D3.
 - **D12. F5's threshold has two readings.** "Paired against unpaired" on SPICED's test part is read first as each test pair against a seeded re-pairing of the same sentences (the lower threshold, so fewer citations are said not to address their claim), and second as the pairs people rated 3 or more against those rated under 3. The first is primary because it claims less.
+
+- **D13. Kyle accepted the memo (Dec. 23, 2026, in his words: "Accept the memo").** It is read as accepting the memo's main line and its four further answers: ship no verdict and show each claim with what stands behind it and what the report discloses; retire the lanes; leave the steps in `docs/gap-score/PART_G.md` unrun; no aggregator; the hedge-aware claim scale. Alternative reading: the main line only, since that is what the closing question asked; the wider reading was taken because he named the memo and each of the four answers follows from the same evidence. Nothing is built by this decision. `main` (at `1de1d0c`) already leads the brief with the gap, so the site shows a verdict until a change set removes it; that change set is not started.
 
 ## Problems met and what was done
 

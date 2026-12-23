@@ -2,7 +2,7 @@
 
 Session of Dec. 22 to 23, 2026, run unattended. Branch `validity-battery` in both repositories; nothing merged to `main`, nothing deployed, nothing written to The List or Supabase. No engine file changed. The decision is in `DECISION_MEMO.md`, the figures by candidate in `SCORECARD.md`, and the run as it happened, with every rule committed before its run, in `SESSION_LOG.md`.
 
-**In one paragraph.** The battery asked whether any number the brief could lead with reads what it claims to read. One does: whether a report states a method. The gap, the old score, the share of claims that hold, the lanes and every way of rolling the gap up into one number either do not move when the thing they measure is changed, move when nothing is changed, rise when citation markers are added, or differ between two halves of the same report. The largest single source of error is the reader of claim strength, and neither the word lists, a small trained model nor the published neural model reads strength reliably on firm-report prose. The memo's recommendation follows the sixth line of the mapping committed before the run: ship no verdict, show each claim with what stands behind it and what the report discloses.
+**In one paragraph.** The battery asked whether any number the brief could lead with reads what it claims to read. One does: whether a report states a method. The gap, the old score, the share of claims that hold, the lanes and every way of rolling the gap up into one number either do not move when the thing they measure is changed, move when nothing is changed, rise when citation markers are added, or differ between two halves of the same report. The largest single source of error is the reader of claim strength, and neither the word lists, a small trained model nor the published neural model reads strength reliably on firm-report prose. The memo's recommendation follows the sixth line of the mapping committed before the run: ship no verdict, show each claim with what stands behind it and what the report discloses. Kyle accepted the memo on Dec. 23 (decision D13).
 
 No figure in this report says or implies that a claim is true or false. Each says how wording relates to stated evidence.
 
@@ -284,6 +284,8 @@ Not used, because the license bars or does not grant this use: SciFact (non-comm
 - **D11. Open-access full texts are read only where the license allows it.** Of the full texts fetched for Track B, some state a non-commercial license or point at a publisher's own terms. As with SciFact (D3) these are set aside: read are the articles under Creative Commons BY, BY-SA, BY-ND or CC0, and those with no license element (treated as the research repo treats a source with no license: read locally, never redistributed). Alternative: read all of them as private measurement; left for Kyle with D3.
 - **D12. F5's threshold has two readings.** "Paired against unpaired" on SPICED's test part is read first as each test pair against a seeded re-pairing of the same sentences (the lower threshold, so fewer citations are said not to address their claim), and second as the pairs people rated 3 or more against those rated under 3. The first is primary because it claims less.
 
+- **D13. Kyle accepted the memo (Dec. 23, 2026, in his words: "Accept the memo").** It is read as accepting the memo's main line and its four further answers: ship no verdict and show each claim with what stands behind it and what the report discloses; retire the lanes; leave the steps in `docs/gap-score/PART_G.md` unrun; no aggregator; the hedge-aware claim scale. Alternative reading: the main line only, since that is what the closing question asked; the wider reading was taken because he named the memo and each of the four answers follows from the same evidence. Nothing is built by this decision. `main` (at `1de1d0c`) already leads the brief with the gap, so the site shows a verdict until a change set removes it; that change set is not started.
+
 ## 8. Tracks that stopped at their minimum, and why
 
 | Track | Where it stopped | Why |
@@ -301,18 +303,20 @@ Not used, because the license bars or does not grant this use: SciFact (non-comm
 
 Added to the Notes list, above "The repo is public":
 
-> The validity battery (branch `validity-battery`, Dec. 22–23, 2026) tested whether any number the brief could lead with reads what it claims to read, with no engine file changed: edits to real documents, public human-labeled data, published expert judgments and split-half repeats. Only "a method is stated" passed; the decision memo recommends no verdict, per-claim display, retiring the lanes and leaving The List off the gap, all awaiting Kyle. Start at `docs/validity/COMPLETION_REPORT.md`; harness in `checks/validity/` (it reads the engine and is not part of `npm run check`), counts in `checks/reports/validity/`, data and trained models in the private research repo.
+> The validity battery (branch `validity-battery`, Dec. 22–23, 2026) tested whether any number the brief could lead with reads what it claims to read, with no engine file changed: edits to real documents, public human-labeled data, published expert judgments and split-half repeats. Only "a method is stated" passed; Kyle accepted the decision memo on Dec. 23: no verdict, each claim shown with what stands behind it, the lanes retired, The List left off the gap, the hedge-aware claim scale. None of that is built yet, and `main` still leads the brief with the gap. Start at `docs/validity/COMPLETION_REPORT.md`; harness in `checks/validity/` (it reads the engine and is not part of `npm run check`), counts in `checks/reports/validity/`, data and trained models in the private research repo.
 
 ## 10. What a person still has to look at
 
 Decisions only. Nothing below asks anyone to read documents or label anything.
 
+**Answered since the report was first written.** Kyle accepted the memo on Dec. 23, 2026 (decision D13). That answers what were the first four items: no verdict, with each claim shown with what stands behind it and what the report discloses; the lanes retired; The List left as it is (the steps in `docs/gap-score/PART_G.md` stay unrun); the hedge-aware claim scale. None of it is built. `main` already leads the brief with the gap, so the first decision below is new.
+
 **On the product**
 
-1. Whether to accept the memo's main line: ship no verdict; show each claim with what stands behind it and what the report discloses.
-2. Whether to retire the lanes.
-3. Whether to leave The List as it is. The memo says do not run the steps in `docs/gap-score/PART_G.md`; they are still unrun.
-4. Whether a later change set adopts the hedge-aware claim scale. It passed both conditions set beforehand.
+1. When to take the verdict off the live brief. The site shows the gap as its lead today; the change set that removes it is not started.
+2. (answered: the lanes are retired; the code that reads them is still in the tree and is removed by the same change set or a later one.)
+3. (answered: The List stays as it is.)
+4. (answered: the hedge-aware claim scale, in the change set that rebuilds the brief.)
 5. Whether a later change set replaces linking by position with word matching. It finds the right sentence three times as often and needs no model; it does not reach the precision needed to report "no evidence sentence".
 6. Whether "what this report discloses" (the eight items of Track E) becomes a section of the brief. It reads its target item by item; as a single yes or no it follows the report's length.
 7. Whether to take the linear design model further. It needs an answer of "none of these" and a test on firm reports first. Its table is 1,399 weights (25 KB) and stays in the private repository.

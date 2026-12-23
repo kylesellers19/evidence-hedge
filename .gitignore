@@ -26,3 +26,7 @@ fixtures/cache/
 # Benchmark data: licensed datasets, fixture text, units and research outputs
 # (change set 1). The repo is public; nothing under checks/data/ is committed.
 checks/data/
+
+# Local scratch: example documents and reports written from an uncommitted tree
+example files/
+checks/reports/*-dirty.json

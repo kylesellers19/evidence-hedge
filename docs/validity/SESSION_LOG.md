@@ -14,7 +14,7 @@ Read this first after a break. Each line is updated when its part finishes.
 | B human labels at both ends | done on abstracts ("Track B" below); the full-text reading of B2 waits for the fetch (six jobs, one per design) | `checks/reports/validity/track-b.json`; research repo `validity/b_analysis.py` |
 | C where the error enters | done, in "Track B and C" below | `checks/reports/validity/track-c-swap.json`; research repo `validity/c_swap.py` |
 | D published expert judgment | D1 (eLife) and D3 (InSciOut) done, "Track D" below; D2 (RIGOURATE) not released, checked again at the end | `checks/reports/validity/track-d1.json`, `track-d3.json` |
-| E reports that cannot be scored | rules committed ("Track E, readings fixed before its run"); reader and runner written; run not started | `checks/validity/disclosure.mjs`, `track-e.mjs` |
+| E reports that cannot be scored | done, "Track E" below | `checks/reports/validity/track-e.json`; `checks/validity/disclosure.mjs`, `track-e.mjs` |
 | F read what the citations point at | rules committed; export and resolver written; not run | `checks/validity/track-f.mjs`; research repo `validity/f_resolve.py` |
 | G claim to evidence sentence | rules committed; run started (helper) | |
 | H small trained models | rules committed; the sentences exported; training running (helper) | research repo `validity/h_models.py` |
@@ -172,7 +172,7 @@ Kyle's, verbatim, each followed by mine. Mine were written after reading the eng
 - E6: two figures per group. The share of reports that can be appraised (every report has a state, so no bounds). The share of reports whose furthest key claim is at least one step past its limit, with the reports the gap does not score counted at their worst and at their best; withheld when the two differ by more than 0.20. Groups: document type (the engine's reading), publisher class (the corpus's segment), year. Control: reports above against below the median length. Length-matched reading: each group's figure recomputed with every length quarter weighted equally.
 - My guesses, before the run: the deletion test passes at 97% or more for every item; padding changes an item in under 2% of documents; 25% to 45% of firm reports and over 85% of peer papers can be appraised; GROBID shows a methods section the app's text lacks in under 5% of the 200; 60% to 80% of single-site case studies are project write-ups; the widest reading still leaves more than half of the reports with no readable design stating no method.
 
-**Track E, second readings added after its first run and before they were run.** The first run showed the detector does not carry over to firm reports: at the threshold the brief names (0.90 precision on trial abstracts) it marks two or more sentences in 98% of firm reports, an average of 114 sentences a report, and removing a report's method sentences takes that to 110. On trial abstracts a third of all sentences are method sentences; in a firm report few are, so the same threshold marks mostly ordinary past-tense description. The capture–recapture estimate built on it (1,834 of 1,854 reports "state a method") is therefore not an estimate of anything, and V-P10 cannot be read from it; that is recorded as the outcome of the reading as committed. Two second readings, fixed here before running, neither chosen from a rewritten document:
+**Track E, second readings added after its first run and before they were run.** The first run showed the detector does not transfer to firm reports: at the threshold the brief names (0.90 precision on trial abstracts) it marks two or more sentences in 98% of firm reports, an average of 114 sentences a report, and removing a report's method sentences takes that to 110. On trial abstracts a third of all sentences are method sentences; in a firm report few are, so the same threshold marks mostly ordinary past-tense description. The capture–recapture estimate built on it (1,834 of 1,854 reports "state a method") is therefore not an estimate of anything, and V-P10 cannot be read from it; that is recorded as the outcome of the reading as committed. Two second readings, fixed here before running, neither chosen from a rewritten document:
 - The detector at the lowest score with 0.99 precision on the same held-out part, a document counted at two or more such sentences. It is used for capture and recapture only if it passes both checks stated before the first run, read as: its hits fall in at least 80% of the documents whose method sentences were removed and that had hits (Track A's default for reading a target), and fewer than half of firm reports are marked. If it fails either, it is reported as failed and not used.
 - Capture and recapture from two captures that are each narrow by construction: the design reader found a method sentence, and the heading probe found a method heading. Both key on method words, so the same caveat holds and the estimate is too low; the heading probe also misses headings the PDF reader does not keep on their own line (it fires in 45% of peer papers, nearly all of which have such a heading), which pushes the same way.
 - The widest reading for the Part S line is restated without the detector, which fires almost everywhere: a report states something about its method when the heading probe fires, or the disclosure reader finds how the work was done, or it finds a sample statement.
@@ -429,6 +429,45 @@ Here, where four in ten statements do go past their design by the coders' codes,
 | the engine keeps the statement and scores its gap in under 40% of press releases | 43%: missed by a little |
 
 **D2, RIGOURATE.** Not released when checked (the repository holds a short readme). Checked again at the end.
+
+## Track E: the firm reports that cannot be scored
+
+Full figures: `checks/reports/validity/track-e.json`. Of 1,854 firm reports the design reader reads a design in 624, finds method sentences but no readable design in 769, and finds that 461 report no study of their own. 1,067 have no sentence the reader takes as saying how the work was done; 792 have no scored gap.
+
+**E1, four ways of looking for a stated method in the 769 reports with no readable design.**
+
+| Probe | Reports with no readable design (769) | All firm reports (1,854) | Peer papers (150) |
+|---|---|---|---|
+| A heading for a method section | 4.7% | 11.3% | 45.3% |
+| The disclosure reader finds how the work was done | 29.1% | 39.3% | 92.7% |
+| A sample statement (how many were studied) | 64.9% | | |
+| Five or more percentages | 59.6% (median 8) | | |
+| The trained detector, two or more sentences | 98.8% | 98.1% | 100% |
+| None of heading, "how", sample statement | 28.3% | | |
+
+**The trained detector failed and is not used.** It is a linear model trained on 2.2 million sentences from structured trial abstracts, set at 0.90 precision on a held-out part (recall 0.94). On firm reports it marks two or more sentences in 98%, about 114 sentences a report, and still marks two or more in 99% of reports after their method sentences are removed. It learned what a trial abstract's method sentence looks like against results and conclusions, not what a method sentence looks like against a firm report's prose. Set at 0.99 precision it finds 0.1% of method sentences in its own test part and marks no firm report at all. Neither setting is an instrument.
+
+**E2, capture and recapture, and V-P10.** By the reading committed first (the design reader's sentences and the detector), the estimate is that 1,834 of 1,854 reports state a method, and V-P10's ratio comes to 1.36: not a result, because the second capture marks everything. By the second reading, fixed after that run and before its own (the design reader's sentences, 787 reports, and the heading probe, 209 reports, 175 in both): an estimated 939 reports state a method (interval 876 to 1,007; 51% of firm reports), 152 of them missed by the design reader, which is 20% of the reports with no readable design (interval 12% to 29%). Both captures key on method words and the heading probe misses headings the PDF reader does not keep on their own line, so the estimate is too low. Observed directly: 29% of the reports with no readable design say how the work was done in words the disclosure reader finds.
+
+**E3, a second PDF reader.** GROBID read 200 of the 1,067 reports with no method sentence (195 gave a body): 7 have a method heading (3.5%, interval 1.7% to 7.1%), and in none of them is the section missing from the app's own text. The app's PDF reading is not what hides the methods.
+
+**E4, case studies.** Of 208 single-site case studies, 120 report a measurement (83% of those can be appraised; median 14,712 words) and 88 are project write-ups (56%; median 5,507 words).
+
+**E5, the disclosure items, never summed.** A report "can be appraised" when it says how the work was done and either how many were studied or whom. That holds for 34.0% of firm reports (630 of 1,854) and 88.7% of peer papers (133 of 150); by design reading: no readable design 22.6%, design read 57.2%, no study of its own 21.5%. Items stated, firm reports: who did the work 46%, how 39%, how many 63%, whom 44%, when 30%, who paid 24%, what was asked 30%, limits 25%.
+- Deletion test: removing the sentences an item was found in removes the item in 99.9% or more of documents, for every item (the 95% bar is met).
+- Padding test: appending the report's own non-claim sentences changes some item in 2.75% of firm reports (51 of 1,854; 41 of them "how many") and 4.0% of peer papers, and the "can be appraised" state in 0.27% and 1.3%. The items miss Track A's 2% bar for stability; the state meets it. The "how many" item fires on padded text that the first reading split differently.
+
+**E6, bounded figures.** "Can be appraised" depends heavily on length: 59.3% of the longer half of firm reports against 8.6% of the shorter half; the report gives every group length-matched as well. By type: research 55.5%, a firm's research report 51%, corporate 12.7%, general 6.7%. By publisher class: engineering 73.2%, architecture 56.5%, design 39.4%, construction 11.8%. Every figure of the form "the furthest key claim is one step or more past its limit" is withheld for every group of firm reports, because the bounds with the unscored at their worst and best are wider than 0.20 (all firm reports: 0.47 to 0.90). For peer papers it is 0.73 to 0.89 and is stated.
+
+**What this says about the unscored reports.** The line committed for Part S asks whether more than half of the reports with no readable design state nothing about method on the widest reading. They do not: 28% state none of a method heading, a "how" statement or a sample statement; 70% lack both a heading and a "how" statement; 42% give only a count of who was studied. So "most unscored reports state no method" is not supported as written. What is supported: about three in ten say how the work was done in words the design reader lacks, about four in ten give a sample size and nothing on how, and about three in ten give nothing.
+
+**Predictions against outcomes (Track E):**
+
+| Prediction | Outcome | Kyle's | Mine |
+|---|---|---|---|
+| V-P10: of firm reports with no readable design, 10% to 30% state a method in words the reader lacks | committed reading: not readable (the detector marks every report). Second reading: 20% (12% to 29%) by capture and recapture; 29% observed by the disclosure reader | not readable as committed; inside the range on the second reading | the same |
+| Mine: 60% to 80% of single-site case studies are project write-ups | 42% (88 of 208) | | missed |
+| Mine: the padding test moves a disclosure item in under 2% of reports | 2.75% firm, 4.0% peer | | missed |
 
 ## Track K: is the number repeatable
 

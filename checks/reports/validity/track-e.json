@@ -2,11 +2,14 @@
  "E1": {
   "detector": {
    "features": 400000,
+   "precisionAt99": 1.0,
    "precisionAtThreshold": 0.9,
+   "recallAt99": 0.001,
    "recallAtThreshold": 0.9352,
    "testMethods": 9751,
    "testSentences": 29493,
    "threshold": 0.433,
+   "threshold99": 0.9997,
    "topMethodFeatures": [
     "provides class",
     "were compared",
@@ -142,6 +145,15 @@
     "n": 1854,
     "share": 0.9946
    },
+   "detectorAt99AtTwoSentences(second reading)": {
+    "interval": [
+     0.0,
+     0.0021
+    ],
+    "k": 0,
+    "n": 1854,
+    "share": 0.0
+   },
    "detectorAtOneSentence": {
     "interval": [
      0.9894,
@@ -188,6 +200,15 @@
     "n": 1854,
     "share": 0.6117
    },
+   "headingOrSaysHow": {
+    "interval": [
+     0.3749,
+     0.4194
+    ],
+    "k": 736,
+    "n": 1854,
+    "share": 0.397
+   },
    "howManyStudied": {
     "interval": [
      0.6078,
@@ -216,6 +237,15 @@
     "n": 1854,
     "share": 0.0054
    },
+   "noneOfThose": {
+    "interval": [
+     0.2201,
+     0.2589
+    ],
+    "k": 443,
+    "n": 1854,
+    "share": 0.2389
+   },
    "sampleStatement": {
     "interval": [
      0.6843,
@@ -224,6 +254,15 @@
     "k": 1308,
     "n": 1854,
     "share": 0.7055
+   },
+   "widestWithoutTheDetector(heading, says how, or sample statement)": {
+    "interval": [
+     0.7411,
+     0.7799
+    ],
+    "k": 1411,
+    "n": 1854,
+    "share": 0.7611
    }
   },
   "firm: design read": {
@@ -244,6 +283,15 @@
     "k": 624,
     "n": 624,
     "share": 1.0
+   },
+   "detectorAt99AtTwoSentences(second reading)": {
+    "interval": [
+     0.0,
+     0.0061
+    ],
+    "k": 0,
+    "n": 624,
+    "share": 0.0
    },
    "detectorAtOneSentence": {
     "interval": [
@@ -291,6 +339,15 @@
     "n": 624,
     "share": 0.8013
    },
+   "headingOrSaysHow": {
+    "interval": [
+     0.5701,
+     0.6465
+    ],
+    "k": 380,
+    "n": 624,
+    "share": 0.609
+   },
    "howManyStudied": {
     "interval": [
      0.7648,
@@ -319,6 +376,15 @@
     "n": 624,
     "share": 0.0
    },
+   "noneOfThose": {
+    "interval": [
+     0.0557,
+     0.0969
+    ],
+    "k": 46,
+    "n": 624,
+    "share": 0.0737
+   },
    "sampleStatement": {
     "interval": [
      0.8641,
@@ -327,6 +393,15 @@
     "k": 556,
     "n": 624,
     "share": 0.891
+   },
+   "widestWithoutTheDetector(heading, says how, or sample statement)": {
+    "interval": [
+     0.9031,
+     0.9443
+    ],
+    "k": 578,
+    "n": 624,
+    "share": 0.9263
    }
   },
   "firm: no design sentence": {
@@ -347,6 +422,15 @@
     "k": 1058,
     "n": 1067,
     "share": 0.9916
+   },
+   "detectorAt99AtTwoSentences(second reading)": {
+    "interval": [
+     0.0,
+     0.0036
+    ],
+    "k": 0,
+    "n": 1067,
+    "share": 0.0
    },
    "detectorAtOneSentence": {
     "interval": [
@@ -394,6 +478,15 @@
     "n": 1067,
     "share": 0.4649
    },
+   "headingOrSaysHow": {
+    "interval": [
+     0.2072,
+     0.2577
+    ],
+    "k": 247,
+    "n": 1067,
+    "share": 0.2315
+   },
    "howManyStudied": {
     "interval": [
      0.4817,
@@ -422,6 +515,15 @@
     "n": 1067,
     "share": 0.0084
    },
+   "noneOfThose": {
+    "interval": [
+     0.3271,
+     0.3844
+    ],
+    "k": 379,
+    "n": 1067,
+    "share": 0.3552
+   },
    "sampleStatement": {
     "interval": [
      0.5475,
@@ -430,6 +532,15 @@
     "k": 616,
     "n": 1067,
     "share": 0.5773
+   },
+   "widestWithoutTheDetector(heading, says how, or sample statement)": {
+    "interval": [
+     0.6156,
+     0.6729
+    ],
+    "k": 688,
+    "n": 1067,
+    "share": 0.6448
    }
   },
   "firm: no readable design": {
@@ -450,6 +561,15 @@
     "k": 768,
     "n": 769,
     "share": 0.9987
+   },
+   "detectorAt99AtTwoSentences(second reading)": {
+    "interval": [
+     0.0,
+     0.005
+    ],
+    "k": 0,
+    "n": 769,
+    "share": 0.0
    },
    "detectorAtOneSentence": {
     "interval": [
@@ -497,6 +617,15 @@
     "n": 769,
     "share": 0.5956
    },
+   "headingOrSaysHow": {
+    "interval": [
+     0.2653,
+     0.3297
+    ],
+    "k": 228,
+    "n": 769,
+    "share": 0.2965
+   },
    "howManyStudied": {
     "interval": [
      0.5461,
@@ -525,6 +654,15 @@
     "n": 769,
     "share": 0.0013
    },
+   "noneOfThose": {
+    "interval": [
+     0.2528,
+     0.3164
+    ],
+    "k": 218,
+    "n": 769,
+    "share": 0.2835
+   },
    "sampleStatement": {
     "interval": [
      0.6145,
@@ -533,6 +671,15 @@
     "k": 499,
     "n": 769,
     "share": 0.6489
+   },
+   "widestWithoutTheDetector(heading, says how, or sample statement)": {
+    "interval": [
+     0.6836,
+     0.7472
+    ],
+    "k": 551,
+    "n": 769,
+    "share": 0.7165
    }
   },
   "firm: reports no study of its own": {
@@ -553,6 +700,15 @@
     "k": 452,
     "n": 461,
     "share": 0.9805
+   },
+   "detectorAt99AtTwoSentences(second reading)": {
+    "interval": [
+     0.0,
+     0.0083
+    ],
+    "k": 0,
+    "n": 461,
+    "share": 0.0
    },
    "detectorAtOneSentence": {
     "interval": [
@@ -600,6 +756,15 @@
     "n": 461,
     "share": 0.3818
    },
+   "headingOrSaysHow": {
+    "interval": [
+     0.2387,
+     0.3202
+    ],
+    "k": 128,
+    "n": 461,
+    "share": 0.2777
+   },
    "howManyStudied": {
     "interval": [
      0.4384,
@@ -628,6 +793,15 @@
     "n": 461,
     "share": 0.0195
    },
+   "noneOfThose": {
+    "interval": [
+     0.3449,
+     0.4335
+    ],
+    "k": 179,
+    "n": 461,
+    "share": 0.3883
+   },
    "sampleStatement": {
     "interval": [
      0.5032,
@@ -636,6 +810,15 @@
     "k": 253,
     "n": 461,
     "share": 0.5488
+   },
+   "widestWithoutTheDetector(heading, says how, or sample statement)": {
+    "interval": [
+     0.5665,
+     0.6551
+    ],
+    "k": 282,
+    "n": 461,
+    "share": 0.6117
    }
   },
   "peer: all": {
@@ -656,6 +839,15 @@
     "k": 150,
     "n": 150,
     "share": 1.0
+   },
+   "detectorAt99AtTwoSentences(second reading)": {
+    "interval": [
+     0.0,
+     0.025
+    ],
+    "k": 0,
+    "n": 150,
+    "share": 0.0
    },
    "detectorAtOneSentence": {
     "interval": [
@@ -703,6 +895,15 @@
     "n": 150,
     "share": 0.7467
    },
+   "headingOrSaysHow": {
+    "interval": [
+     0.8735,
+     0.9586
+    ],
+    "k": 139,
+    "n": 150,
+    "share": 0.9267
+   },
    "howManyStudied": {
     "interval": [
      0.803,
@@ -731,6 +932,15 @@
     "n": 150,
     "share": 0.0
    },
+   "noneOfThose": {
+    "interval": [
+     0.0037,
+     0.0473
+    ],
+    "k": 2,
+    "n": 150,
+    "share": 0.0133
+   },
    "sampleStatement": {
     "interval": [
      0.8983,
@@ -739,6 +949,15 @@
     "k": 142,
     "n": 150,
     "share": 0.9467
+   },
+   "widestWithoutTheDetector(heading, says how, or sample statement)": {
+    "interval": [
+     0.9527,
+     0.9963
+    ],
+    "k": 148,
+    "n": 150,
+    "share": 0.9867
    }
   }
  },
@@ -810,9 +1029,156 @@
    "k": 6,
    "n": 792,
    "share": 0.0076
+  },
+  "secondReadings": {
+   "captureRecapture:heading": {
+    "V-P10 interval": [
+     0.116,
+     0.2855
+    ],
+    "V-P10: missed / reports with no readable design": 0.198,
+    "both": 175,
+    "eitherObserved": 821,
+    "estimateThatStateAMethod": 939.2,
+    "estimatedMissedByTheDesignReader": 152.2,
+    "interval": [
+     876.2,
+     1006.6
+    ],
+    "missed / reports with no design sentence": 0.1427,
+    "n1": 787,
+    "n2": 209,
+    "secondCapture": "the heading probe",
+    "shareOfFirmReports": 0.5066
+   },
+   "detectorAt99": {
+    "firmReportsMarked": {
+     "interval": [
+      0.0,
+      0.0021
+     ],
+     "k": 0,
+     "n": 1854,
+     "share": 0.0
+    },
+    "hitsFellWhenMethodSentencesWereRemoved": {
+     "interval": [
+      null,
+      null
+     ],
+     "k": 0,
+     "n": 0,
+     "share": null
+    },
+    "meanHitsAfter": 0.0,
+    "meanHitsBefore": 0.0,
+    "passesBothChecks": false,
+    "recallOnTheHeldOutPart": 0.001,
+    "threshold": 0.9997
+   },
+   "observed": {
+    "noDesignSentence: heading or says how": {
+     "interval": [
+      0.2072,
+      0.2577
+     ],
+     "k": 247,
+     "n": 1067,
+     "share": 0.2315
+    },
+    "noDesignSentence: says how the work was done": {
+     "interval": [
+      0.2036,
+      0.2539
+     ],
+     "k": 243,
+     "n": 1067,
+     "share": 0.2277
+    },
+    "noReadableDesign: heading or says how": {
+     "interval": [
+      0.2653,
+      0.3297
+     ],
+     "k": 228,
+     "n": 769,
+     "share": 0.2965
+    },
+    "noReadableDesign: method heading": {
+     "interval": [
+      0.034,
+      0.0641
+     ],
+     "k": 36,
+     "n": 769,
+     "share": 0.0468
+    },
+    "noReadableDesign: none of heading, says how, sample statement": {
+     "interval": [
+      0.2528,
+      0.3164
+     ],
+     "k": 218,
+     "n": 769,
+     "share": 0.2835
+    },
+    "noReadableDesign: says how the work was done": {
+     "interval": [
+      0.2603,
+      0.3244
+     ],
+     "k": 224,
+     "n": 769,
+     "share": 0.2913
+    },
+    "notScored: neither heading nor says how": {
+     "interval": [
+      0.6783,
+      0.7414
+     ],
+     "k": 563,
+     "n": 792,
+     "share": 0.7109
+    },
+    "notScored: none of heading, says how, sample statement": {
+     "interval": [
+      0.2708,
+      0.3346
+     ],
+     "k": 239,
+     "n": 792,
+     "share": 0.3018
+    }
+   },
+   "partS: more than half of the reports with no readable design state nothing about method, on the widest reading without the detector": false
   }
  },
- "E3": "not run",
+ "E3": {
+  "answered": 200,
+  "appHeadingProbeAlsoFired": 5,
+  "methodsSectionTheAppLacks": 0,
+  "pool": 1067,
+  "sectionsSeen": 4222,
+  "sent": 200,
+  "shareTheAppLacks": {
+   "interval": [
+    0.0,
+    0.0188
+   ],
+   "k": 0,
+   "n": 200
+  },
+  "shareWithMethodsHeading": {
+   "interval": [
+    0.0171,
+    0.0705
+   ],
+   "k": 7,
+   "n": 200
+  },
+  "withBody": 195,
+  "withMethodsHeading": 7
+ },
  "E4": {
   "projectWriteUp": {
    "canBeAppraised": {

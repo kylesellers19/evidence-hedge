@@ -20,7 +20,7 @@ Read this first after a break. Each line is updated when its part finishes.
 | H small trained models | not started | |
 | I scope | not started | |
 | J marketing rule | not started (Green Guides text downloaded) | |
-| K repeatability | not started | |
+| K repeatability | rules committed; page-split runner written; not run | `checks/validity/track-k.mjs` |
 | S scorecard and decision | mapping committed below; memo not written | |
 
 Background jobs started in the research repo (`validity/`), all cached on disk and safe to restart: `b1_fulltext.py <design>` (six, one per design), `d1_fetch.py` (eLife), `yu_predict.py` on `data/validity/c/statements.jsonl`, and GROBID on port 8070 (stop it at the end). Logs in `data/validity/logs/`.
@@ -198,6 +198,14 @@ Kyle's, verbatim, each followed by mine. Mine were written after reading the eng
 - Design, on press-release text (prose written for the public, nearer to a firm report than an abstract is). The coders' design maps to the reader's classes: 0 qualitative → single case study; 1 correlational cross-sectional → cross-sectional survey; 2 correlational longitudinal → longitudinal cohort; 3 intervention, not a full trial → quasi-experimental; 4 full randomized trial → randomized trial; 5 model or simulation → simulation. Read on the press release by the document route: coverage and the share right, by class. A press release reports someone's study, so the reader's "described design" counts when the document's own is not read; the two are reported apart.
 - The gap, on press releases. Gold strength from the press-release statement's code (0, 1 → finding; 2, 3 → link; 4, 5 → cause today and change on the hedge-aware scale; 6 → cause); gold limit from the coded design through the limits table (randomized trial → cause; cross-sectional → link; longitudinal → change; intervention without randomization → link, the table's value with no stated assumption; qualitative → finding; simulation → nothing about the world). The engine's gap is that of the claim holding the statement, where the engine kept it. Reported as in B3, with the always-"no gap" comparison from the start.
 - My guesses: the strength reader's rank correlation with the seven levels is 0.45 to 0.65 and the published model's 0.55 to 0.75; three-way pair agreement 50% to 65% for the reader; the design reader names a design for 30% to 50% of press releases and is right in 60% to 80% of those; the engine keeps the coded statement and scores its gap in under 40% of press releases.
+
+**Track K, readings fixed before its run:**
+- Four ways of turning a document's key-claim gaps into one verdict: the worst, the second worst, the median, the mean of the worst three. Beside them, never a verdict: the share of key claims past their limit.
+- Split over key claims: every firm report and peer paper with at least four scored key claims (from Track C's export of the whole corpus). The key claims are dealt into two halves 200 times by a seeded shuffle; each half gets each verdict; the reliability is the rank correlation between the halves across documents, averaged over the 200 deals and stepped up to full length by the Spearman–Brown formula.
+- Split over pages: for each PDF of Track A's sample with at least six pages (PROVISIONAL), the odd pages as one document and the even pages as another, each read as an upload. Reported for each verdict and each other candidate: the share of documents scored in both halves, the rank correlation between the halves (stepped up the same way), and the share of documents where the two halves give the same value.
+- Across the extraction path (A12): the rank correlation and the share with the same value between the two texts the cache holds for one PDF, from Track A's rows.
+- A verdict "is repeatable" at a stepped-up reliability of 0.70 or more on both splits (PROVISIONAL; the usual floor for a research instrument). The aggregator Part S names is the most repeatable one that also read its target in Track A; a tie goes to the worst gap, the one already built.
+- My guess: none reaches 0.70 over pages; the mean of the worst three is the most repeatable over key claims, the worst gap the least.
 
 **Part S, the decision mapping** (also the opening of `DECISION_MEMO.md`):
 - The gap agrees with the gold gap (within one step in at least 70% of B3) and reads its target: the gap stands as the verdict for documents that state a method, and its failure to separate papers from reports is not evidence against it.

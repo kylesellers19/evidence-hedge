@@ -58,7 +58,7 @@ Kyle asked for these to be decided and acted on. Each can be reversed.
 
 ## The List
 
-Dec. 23, 2026. Branch `no-verdict-list`, cut from `no-verdict` at `ff79d28`, which is also where `main` was. Not merged: merging deploys the site, and that waits for Kyle's word. Until then the live site has the no-verdict brief and a List that still shows the distance. No SQL was run and nothing was written to the table; the live table was read only.
+Dec. 23, 2026. Branch `no-verdict-list`, cut from `no-verdict` at `ff79d28`, which is also where `main` was. Merged to `main` on Dec. 23, 2026, on Kyle's word ("Merge and deploy"); pushing `main` deploys the site. No SQL was run and nothing was written to the table; the live table was read only.
 
 The List now matches the brief: it names the reports weighed and gives no verdict on any of them.
 

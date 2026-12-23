@@ -289,6 +289,8 @@ Not used, because the license bars or does not grant this use: SciFact (non-comm
 
 - **D14. Kyle asked for the open decisions to be made and acted on (Dec. 23, 2026: "make executive decisions and execute and commit and push").** The eighteen were decided, each with its alternative, in `docs/no-verdict.md` on the new branch `no-verdict` (cut from `main`, pushed at `ff79d28`). What was done: the brief's top has no score, box, mark, furthest claim or count sentence; a new section lists what the report says about its own work (the eight items of Track E, never summed); each key claim's gap stands alone, on the hedge-aware scale; the lanes are retired (tag `claim-lanes-retired`, pushed); the tag `pre-measurement-validity` is pushed. `npm run check` passes on that branch with Fixture C's brief re-recorded. What was not done, on purpose: no merge to `main` (it deploys the public site; that waits for Kyle's word), and The List's page is unchanged (its own change set). The license questions were each decided toward the use that claims less: nothing set aside was opened. Alternative for the whole: wait for Kyle on each item; he asked not to be waited on.
 
+- **D15. `no-verdict` merged to `main` and deployed (Dec. 23, 2026, on Kyle's word: "Merge and deploy").** A fast-forward from `1de1d0c` to `ff79d28`, pushed; the Pages run for `ff79d28` finished and GitHub records the deployment as a success. The live page could not be loaded from this machine to look at it: the network here answers for `evidencehedge.org` with a certificate the machine does not trust, as it has before. So the deploy is confirmed by GitHub's record and by the local build of the same commit, not by sight of the live site. The List's change set runs in its own session.
+
 ## 8. Tracks that stopped at their minimum, and why
 
 | Track | Where it stopped | Why |
@@ -306,7 +308,7 @@ Not used, because the license bars or does not grant this use: SciFact (non-comm
 
 Added to the Notes list, above "The repo is public":
 
-> The validity battery (branch `validity-battery`, Dec. 22–23, 2026) tested whether any number the brief could lead with reads what it claims to read, with no engine file changed: edits to real documents, public human-labeled data, published expert judgments and split-half repeats. Only "a method is stated" passed; Kyle accepted the decision memo on Dec. 23: no verdict, each claim shown with what stands behind it, the lanes retired, The List left off the gap, the hedge-aware claim scale. The brief without a verdict is built on branch `no-verdict` (`docs/no-verdict.md`), not merged; `main` still leads the brief with the gap until it is. Start at `docs/validity/COMPLETION_REPORT.md`; harness in `checks/validity/` (it reads the engine and is not part of `npm run check`), counts in `checks/reports/validity/`, data and trained models in the private research repo.
+> The validity battery (branch `validity-battery`, Dec. 22–23, 2026) tested whether any number the brief could lead with reads what it claims to read, with no engine file changed: edits to real documents, public human-labeled data, published expert judgments and split-half repeats. Only "a method is stated" passed; Kyle accepted the decision memo on Dec. 23: no verdict, each claim shown with what stands behind it, the lanes retired, The List left off the gap, the hedge-aware claim scale. The brief without a verdict (`docs/no-verdict.md`) was merged to `main` and deployed on Dec. 23 at `ff79d28`. Start at `docs/validity/COMPLETION_REPORT.md`; harness in `checks/validity/` (it reads the engine and is not part of `npm run check`), counts in `checks/reports/validity/`, data and trained models in the private research repo.
 
 ## 10. What a person still has to look at
 
@@ -316,8 +318,8 @@ Decisions only. Nothing below asks anyone to read documents or label anything.
 
 **What is left for a person**
 
-1. Whether to merge `no-verdict` to `main`. That deploys the public site with the new brief. From the main checkout: `git checkout main && git merge --ff-only no-verdict && git push origin main`.
-2. Whether The List drops the furthest key claim's distance (its column, filter, sort and firm line). That is its own change set and is not started. Until then a report a reader adds still shows that distance on The List.
+1. (answered: `no-verdict` was merged to `main` and deployed on Dec. 23 at `ff79d28`, decision D15. The live page was not seen from this machine, whose network does not let it load; look at it once from another.)
+2. (under way: taking the furthest key claim's distance off The List runs in its own session, on its own branch. Its merge to `main` will be a decision when it is done.)
 3. Who labels a set of firm-report sentences for claim strength, if anyone. Without such a set no strength reader can be checked on the documents the product reads.
 4. Any of the eighteen decisions he would have made differently; each can be reversed.
 

@@ -19,7 +19,7 @@ Read this first after a break. Each line is updated when its part finishes.
 | G claim to evidence sentence | not started | |
 | H small trained models | rules committed; the sentences exported; training running (helper) | research repo `validity/h_models.py` |
 | I scope | not started | |
-| J marketing rule | not started (Green Guides text downloaded) | |
+| J marketing rule | rules committed; examples parsed; run next | `checks/validity/track-j.mjs` |
 | K repeatability | done, "Track K" below | `checks/reports/validity/track-k.json` |
 | S scorecard and decision | mapping committed below; memo not written | |
 
@@ -218,6 +218,15 @@ Kyle's, verbatim, each followed by mine. Mine were written after reading the eng
 - For design, "beats the word lists by 0.05 held out" is read at matched coverage: the model's accuracy on its most confident share of abstracts equal to the share the design reader names a design for, against the reader's accuracy on the ones it reads; and over all abstracts with an unread abstract counted as wrong, reported beside.
 - A model is a candidate only if it beats the word lists by 0.05 held out and is not below them on any transfer set where both are measured. Nothing ships. B3's agreement with each strength model swapped in is computed from the out-of-fold predictions, so no sentence is read by a model that saw its label.
 - My guess beyond V-P12: the design model beats the reader held out by more than 0.05 at matched coverage and falls below it on press releases or fails the swap test; the strength model does not reach the published model; the role model reaches 0.80 on its own test part and calls under half of firm-report method sentences "methods".
+
+**Track J, readings fixed before its run.** The examples were parsed by fixed patterns (research repo `validity/j_parse.py`): 71 in the Green Guides and 52 in the Health Products Compliance Guidance; the Commission's view read as deceptive, not deceptive, needs qualifying, needs support, or unread (9 unread); 81 examples have at least one quoted claim. The guidance's PDF came from the Internet Archive's copy of the Commission's own address, which answered "not found" to five tries.
+- Two readings of "the claim", never pooled: primary, each quoted string in an example (the marketer's own words); second, the example's first sentence (the Commission's description of the ad). Examples with no quoted claim are counted and left out of the primary reading.
+- The right row: `environmental` for a Green Guides claim, `health-safety` for a Health Products claim. Reported strictly, and counting the row for a claim that names its own support as also right (the table tries that row first by design).
+- Praise: neither source has an example the Commission treats as praise, so the exemption cannot be tested on them. Counted instead: how many of these claims the table exempts as praise; the Commission treats every one as a claim that needs support.
+- Unqualified general claims: the Green Guides' section 260.4 is about them. Reported: the share of that section's claims the table marks as general, and the share it marks in other sections.
+- The benefit-verb list, version 2, is built from one stated source: every causal linking word the strength reader already holds (rated roots at or above its causal cut, the unrated causal verbs, the change verbs). It sits beside version 1; both are counted on these claims and on the statements of 100 firm reports.
+- The Advertising Standards Authority: feasibility only (its robots file, three pages); nothing fetched in bulk.
+- My guess: under half of the quoted claims get the right row, because a label such as "recyclable" has no verb and the row needs a benefit reading; the first-sentence reading does better; version 2 finds fewer benefit verbs than version 1 on firm-report statements.
 
 **Part S, the decision mapping** (also the opening of `DECISION_MEMO.md`):
 - The gap agrees with the gold gap (within one step in at least 70% of B3) and reads its target: the gap stands as the verdict for documents that state a method, and its failure to separate papers from reports is not evidence against it.

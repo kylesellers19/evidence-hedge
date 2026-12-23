@@ -505,6 +505,12 @@ Full figures: `checks/reports/validity/track-j.json`. 123 examples: 71 in the Gr
 - The Advertising Standards Authority's rulings: its robots file allows the rulings pages; each ruling has the sections Background, Ad description, Issue, Response, Assessment and the code rules; 1,489 rulings and 2,582 informally resolved cases are listed. No reuse license is stated (the pages say only that the Authority holds the copyright), so nothing was fetched in bulk. Feasible to parse; needs a decision on the license before use.
 - My guesses held: under half of quoted claims get the right row (3% and 8%); the first-sentence reading does better (15% and 25%); version 2 marks slightly fewer firm-report statements than version 1.
 
+## The shipped engine did not change
+
+- No file under `src/`, `scripts/` or `package.json` differs between this branch and the commit it started from (`git diff --stat 8f7ee81..HEAD -- src scripts package.json` prints nothing). Every reader this session added sits in `checks/validity/`.
+- `npm run check` on this branch, Dec. 23: exit 0; 1,224 lines passed, none failed. The suite skips the fixtures whose supplied files are not on this machine (`hks-human-potential`, `reading-jones-2025`, `sciencealert-plants`), as it does on the starting commit.
+- A corpus run at this checkout (tag `vb-A`, the audit corpus in 5 shards, and `vb-A-peer`, the 150 peer papers in 2) compared with run cl-A by `scripts/sentence-baseline.mjs --compare`: 1,900 documents and 455,806 judged sentences the same, 0 changed; 150 peer papers and 46,038 sentences the same, 0 changed.
+
 ## Decisions, each with its alternative
 
 - **D1. `given-claims` pushed as a clean copy.** The 2.3 MB file holds counts only, but the push rule is by size. Alternative: push the original; not taken.

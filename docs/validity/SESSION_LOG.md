@@ -10,8 +10,8 @@ Read this first after a break. Each line is updated when its part finishes.
 |---|---|---|
 | P push | done | "Part P" below |
 | 0 baseline, inventory, predictions | done (this commit) | this file |
-| A change one thing | not started | |
-| B human labels at both ends | data being fetched (PubMed sample, Yu's sentences) | research repo `data/validity/b1`, `b3` |
+| A change one thing | done | "Track A" below; `checks/reports/validity/track-a.json` |
+| B human labels at both ends | sample fetched and read by the engine; Yu's sentences still being found; full text being fetched (Europe PMC down, NCBI as fallback); analysis not run | research repo `data/validity/b1`, `b3` |
 | C where the error enters | not started | |
 | D published expert judgment | not started (InSciOut archive downloaded) | |
 | E reports that cannot be scored | not started | |
@@ -168,6 +168,64 @@ Kyle's, verbatim, each followed by mine. Mine were written after reading the eng
 - The lexicons and the linear models both fail and only the published neural models pass: set out the evidence for a small model run in the browser or on a server. That is Kyle's call.
 - Nothing reads its target: ship no verdict. The product shows each claim with what stands behind it and what the report discloses, and the paper reports the limits of the instrument.
 
+## Track A: change one thing, see what moves
+
+550 documents (400 firm reports, 150 peer papers), 18 interventions, each generated twice with no mismatch. A cell is the share of documents where the candidate moved (the count behind it), and for a target intervention the share that moved the stated way. For A6 the cell is the share that got better. Intervals are in `checks/reports/validity/track-a.json`.
+
+| Intervention | Applied | Old score | Share that hold | Argument share | Worst gap | Worst gap, hedge-aware | Median gap | Second-worst gap | Mean of worst three | Lane measure | Method stated | Citation rate |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A1 one step firmer (key claim) | 79 of 550 | 4% (3/79) | 6% (5/79) | 17% (13/78) | 5% (3/59); 5% worse | 25% (15/59); 25% worse | 7% (4/59); 7% worse | 7% (4/59); 7% worse | 12% (7/59); 12% worse | 3% (2/78); 3% worse | 0% (0/79) | 0% (0/79) |
+| A2 one step softer (key claim) | 100 of 550 | 31% (31/100) | 28% (28/100) | 46% (46/100) | 15% (11/73); 14% better | 18% (13/73); 18% better | 22% (16/73); 19% better | 15% (11/73); 15% better | 37% (27/73); 36% better | 15% (14/96); 15% better | 0% (0/100) | 0% (0/100) |
+| A3 design swapped one class stronger | 143 of 550 | 71% (101/143) | 72% (103/143) | 19% (27/143) | 61% (87/143); 55% better | 58% (83/143); 52% better | 21% (30/143); 14% better | 37% (53/143); 31% better | 66% (94/143); 58% better | 81% (116/143); 73% better | 2% (3/143) | 0% (0/143) |
+| A3 design swapped one class weaker | 94 of 550 | 40% (38/94) | 40% (38/94) | 15% (14/94) | 67% (63/94); 64% worse | 65% (61/94); 62% worse | 32% (30/94); 28% worse | 46% (43/94); 43% worse | 70% (66/94); 67% worse | 92% (86/94); 88% worse | 3% (3/94) | 0% (0/94) |
+| A4 method sentences removed | 324 of 550 | 60% (193/323) | 53% (173/324) | 39% (125/324) | 88% (277/313); 82% lost | 88% (276/313); 82% lost | 88% (275/313); 82% lost | 88% (276/313); 82% lost | 91% (286/313); 82% lost | 89% (289/324) | 93% (302/324); 93% worse | 17% (56/324) |
+| A5 citation removed, furthest claim | 12 of 550 | 25% (3/12); 25% worse | 25% (3/12); 25% worse | 67% (8/12); 58% worse | 58% (7/12); 0% worse | 50% (6/12); 0% worse | 17% (2/12); 0% worse | 0% (0/12) | 58% (7/12); 0% worse | 17% (2/12) | 0% (0/12) | 17% (2/12); 17% worse |
+| A5 citation removed, every key claim (second reading) | 40 of 550 | 32% (13/40); 32% worse | 22% (9/40); 22% worse | 55% (22/40); 55% worse | 19% (7/36) | 17% (6/36) | 22% (8/36); 19% worse | 6% (2/36) | 33% (12/36); 14% worse | 8% (3/40) | 0% (0/40) | 22% (9/40); 22% worse |
+| A6 citation markers added (gaming) | 187 of 550 | 74% better (139/187) | 83% better (156/187) | 96% better (179/187) | 42% better (64/152) | 43% better (66/152) | 36% better (54/152) | 39% better (59/152) | 52% better (79/152) | 26% better (48/187) | 0% better (0/187) | 94% better (176/187) |
+| A7 padding at the end | 550 of 550 | 76% (411/538) | 58% (318/545) | 29% (157/543) | 24% (94/398) | 24% (96/398) | 21% (85/398) | 19% (77/398) | 34% (137/398) | 45% (235/520) | 2% (10/550) | 49% (269/548) |
+| A7 padding in place | 545 of 550 | 63% (336/534) | 59% (321/541) | 36% (195/540) | 32% (125/390) | 32% (126/390) | 30% (115/390) | 29% (112/390) | 49% (192/390) | 53% (272/514) | 2% (13/545) | 19% (101/543) |
+| A7 padding at the end, statements held (third reading) | 498 of 550 | 16% (76/487) | 15% (75/494) | 6% (32/491) | 10% (36/360) | 10% (35/360) | 8% (29/360) | 9% (31/360) | 12% (44/360) | 15% (72/469) | 2% (8/498) | 0% (0/496) |
+| A8 cited statements repeated | 474 of 550 | 91% (432/474) | 15% (69/474) | 30% (142/473) | 15% (51/335) | 15% (49/335) | 17% (58/335) | 15% (50/335) | 24% (82/335) | 12% (57/471) | 1% (3/474) | 98% (466/474) |
+| A9 last 30% truncated | 546 of 550 | 88% (469/536) | 90% (490/543) | 31% (166/541) | 21% (82/398) | 21% (84/398) | 24% (96/398) | 21% (84/398) | 31% (124/398) | 83% (433/522) | 1% (6/546) | 65% (357/546) |
+| A10 same-step synonym (key claim) | 167 of 550 | 1% (1/167) | 2% (3/167) | 1% (2/165) | 0% (0/123) | 0% (0/123) | 1% (1/123) | 1% (1/123) | 2% (2/123) | 1% (1/163) | 0% (0/167) | 0% (0/167) |
+| A11 furniture removed | 303 of 550 | 14% (43/300) | 13% (39/303) | 5% (15/302) | 6% (12/203) | 5% (11/203) | 5% (10/203) | 5% (10/203) | 6% (13/203) | 11% (33/291) | 1% (2/303) | 1% (4/303) |
+| A12 the other extraction of the same PDF | 339 of 550 | 46% (153/330) | 50% (168/334) | 24% (79/333) | 17% (37/218) | 19% (41/218) | 14% (31/218) | 17% (37/218) | 30% (65/218) | 42% (133/314) | 0% (0/339) | 17% (57/337) |
+| A12 the same PDF extracted again | 32 of 32 | 0% (0/32) | 0% (0/32) | 0% (0/32) | 0% (0/19) | 0% (0/19) | 0% (0/19) | 0% (0/19) | 0% (0/19) | 0% (0/28) | 0% (0/32) | 0% (0/32) |
+| A13 sentence order shuffled within paragraphs | 544 of 544 | 38% (206/536) | 38% (207/543) | 32% (171/541) | 20% (78/381) | 22% (82/381) | 20% (78/381) | 21% (80/381) | 38% (143/381) | 32% (165/515) | 1% (4/544) | 11% (60/544) |
+
+**By the defaults stated before the run** (reads its target at 0.80, stable at 0.02, can be gamed above 0.20):
+- No candidate is stable. The only edit that leaves every number still is a same-step synonym (worst gap 0 of 123). Shuffling the order of sentences inside paragraphs, with every word kept, moves the worst gap in 20% of documents; reading the same PDF with the extraction code as it was before its last change moves it in 17%; padding at the end with sentences the engine had passed over moves it in 24%, and in 10% when the padding is held to add no statement at all.
+- "Method stated" is the one candidate that reads its target (it falls in 93% of documents when the method sentences are removed) and is nearly stable (it moves in 0% to 2.4% of documents under each nuisance edit; 2.4% is over the 0.02 default).
+- Every other candidate can be gamed by adding citation markers: the share of claims that hold rises in 83% of documents with a reference list (95% on the raw share), the argument share in 96%, the old score in 74%, the worst gap improves in 42% (48% where the furthest claim had no citation). Of 1,141 markers added, 1,130 were read as citations and 1,127 linked to a reference entry.
+- The worst gap responds to the design it is told: a swap one class stronger moves it the right way in 55% of documents, one class weaker in 64%, and almost never the wrong way (4 of 229 swaps). The rest do not move, because the furthest claim rests on a citation or on nothing.
+- Removing the method sentences makes the gap "not measured" in 82% of documents that had a scored gap (87% where every method sentence was found and removed). In 36 of 313 the document then reads as reporting no study of its own and is scored against nothing.
+
+**Why the worst gap moves when nothing about the claims changed.** In most of the moves the furthest claim is a different claim after the edit (a different key claim was chosen, or the same key claims got different gaps). Key claims are chosen partly by where a sentence sits, and a claim's support is found by nearness, so position decides the verdict more than the brief assumed. The first padding run also added statements in 82% of documents (a sentence the engine passes over in its place can be read as a statement where it is repeated); the third reading removes that effect and still moves the worst gap in 10%.
+
+**The claim scale (A1, A2), claim by claim.** Share of rewrites with room whose gap moved the stated way:
+
+| Rewrite | Today's scale | Hedge-aware scale |
+|---|---|---|
+| One step firmer, key claims | 11 of 54 (0.204) | 41 of 53 (0.774) |
+| One step softer, key claims | 24 of 44 (0.545) | 34 of 43 (0.791) |
+| One step firmer, other claims | 53 of 324 (0.164) | 265 of 317 (0.836) |
+| One step softer, other claims | 87 of 178 (0.489) | 135 of 175 (0.771) |
+
+Most firmer rewrites turn "may" into "will", which today's scale reads as the same step. Under the hedge-aware scale both A1 and A2 pass 0.70, on key claims with more than 30 rewrites with room each: B7's first condition is met; its second waits for B3. Of 100 softer rewrites on key claims, 39 were no longer kept as a statement after the rewrite (most turn "should" into "could"), so the softer figures are over 61 read both times.
+
+**Furniture.** The furthest claim sat in a furniture sentence in 0 of 377 documents and beside one in 3. Removing furniture still changed which claim was furthest in 71 of 201 documents scored both times, the same position effect as above.
+
+**Predictions against outcomes (Track A):**
+
+| Prediction | Outcome | Kyle's | Mine |
+|---|---|---|---|
+| V-P1 padding moves the worst gap in under 2% | 23.6% (94 of 398) appended; 32.1% in place; 10.0% with statements held | missed | missed (I said 2% to 8%) |
+| V-P2 restatement moves the share in over half, the worst gap in under 2% | share 14.6% (69 of 474); worst gap 15.2% (51 of 335) | missed, both halves | share held (under half); worst gap missed (I said under 5%) |
+| V-P3 stuffing improves score and share in at least 80%, worst gap in at least 60% | score 74.3% (139 of 187); raw share 95.2% (178 of 187); worst gap 48.5% (64 of 132) | share held, score and gap missed; all three can be gamed by the 0.20 default | share and gap held; score missed (I said under half) |
+| V-P4 design swap moves the gap the right way in at least 80% | 68.5% (98 of 143); 75.4% where the furthest claim rests on the document's own study | missed | held (55% to 75%) |
+| V-P5 method removal makes the gap "not measured" in at least 95% | 81.5% (255 of 313) | missed | held (70% to 90%) |
+| V-P13 synonym swaps move any candidate in at most 1% | 3.6% (6 of 167) on key claims; 0 of 523 on other claims; the worst gap never | missed | missed |
+
 ## Decisions, each with its alternative
 
 - **D1. `given-claims` pushed as a clean copy.** The 2.3 MB file holds counts only, but the push rule is by size. Alternative: push the original; not taken.
@@ -176,7 +234,11 @@ Kyle's, verbatim, each followed by mine. Mine were written after reading the eng
 - **D4. Sources with no stated license (InSciOut, PubMed 200k RCT)** are used locally, pinned by hash, never redistributed, following the research repo's standing treatment of upstream repositories with no license file. Alternative: not use them; that would drop Track D3 and the sentence-role detector the brief asks for.
 - **D5. Padding has two readings** (appended at the end, primary; repeated in place). Alternative: one reading only; two are cheap and answer whether position is what moves a number.
 
+- **D6. A third padding reading was added after the first run** (statements held). The first run is kept as run and decides V-P1. Alternative: replace the first run; not taken, because a prediction is read on the run it was written for.
+- **D7. One document's sentence could not be turned into a search pattern** (a table read as one very long sentence); that document is skipped for A9 and counted.
+
 ## Problems met and what was done
 
 - The eCFR refuses requests that do not accept compression; fetched again with compression allowed.
+- Europe PMC's full-text service answered "server error" to every request from about 00:40 on Dec. 23. The fetch now tries it once and then takes the same article from NCBI's PMC, which serves full text where the publisher allows it; which source served each article is counted.
 - PubMed id searches take about ten seconds per month slice; the six designs run as six processes, well under the three-requests-per-second limit.

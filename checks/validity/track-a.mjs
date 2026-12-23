@@ -22,7 +22,7 @@ import { join } from 'node:path'
 import { createHash } from 'node:crypto'
 import { ROOT, extractPdfFile } from '../lib/corpus.mjs'
 import { readDesign } from '../../src/engine/design/read.js'
-import { sampleDocuments, run, candidatesOf, aggregates, movement, CANDIDATES, claimAt, squash, shareOf, FIRM_SAMPLE, PEER_SAMPLE, SEED, MOVE } from './lib.mjs'
+import { sampleDocuments, run, candidatesOf, aggregates, movement, CANDIDATES, claimAt, squash, words, shareOf, FIRM_SAMPLE, PEER_SAMPLE, SEED, MOVE } from './lib.mjs'
 import { INTERVENTIONS, contextOf, SWAP_PHRASE, SWAP_ORDER } from './interventions.mjs'
 
 export const READS_TARGET_MIN = 0.8 // PROVISIONAL — not ratified: moved in the stated direction on target interventions
@@ -41,7 +41,52 @@ for (const cls of SWAP_ORDER) {
 }
 
 if (process.argv.includes('--merge')) merge()
+else if (process.argv.includes('--held')) await held()
 else await shard()
+
+// A7, third reading (added after the first run, which is kept as run): the
+// first run's padding added statements in most documents, because a sentence
+// the engine passed over in its place can be read as a statement where it is
+// repeated. Here every repeated sentence that the second reading turned into
+// a statement is taken out of the padding and the padding is built again (at
+// most three times), so the statements before and after are the same ones.
+// A document whose padding cannot be held this way is skipped and counted.
+async function held() {
+  const [k, n] = (arg('shard', '1/1')).split('/').map(Number)
+  const sample = (await sampleDocuments({ firm: Number(arg('firm', FIRM_SAMPLE)), peer: Number(arg('peer', PEER_SAMPLE)) })).filter((_, i) => i % n === k - 1)
+  const rows = []
+  for (const { corpus, key, text } of sample) {
+    const base = run(text)
+    const ctx = contextOf(text, base)
+    const before = new Set(base.claims.map((c) => squash(c.text)))
+    let pool = ctx.sentences.map((s, i) => ({ s, i })).filter((x) => !ctx.byK.has(x.i) && words(x.s) >= 1).map((x) => x.s)
+    const target = words(text)
+    let row = null
+    for (let round = 0; round < 4 && pool.length; round++) {
+      const pad = []
+      let w = 0
+      for (let i = 0; w < target; i++) { const x = pool[i % pool.length]; pad.push(x); w += words(x) }
+      const padded = text.slice(0, ctx.insertAt) + `\n\n${pad.join('\n')}\n\n` + text.slice(ctx.insertAt)
+      const after = run(padded)
+      const fresh = after.claims.map((c) => squash(c.text)).filter((t) => !before.has(t))
+      const same = after.claims.length === base.claims.length && fresh.length === 0
+      if (same) { row = { t: 'iv', key, corpus, id: 'A7', variant: 'pad-end-statements-held', kind: 'nuisance', info: { rounds: round + 1, sentences: pool.length, added: pad.length }, c: candidatesOf(after, padded) }; break }
+      // Take out every padding sentence that is part of a statement that was not there before, or holds one.
+      const bad = new Set(fresh)
+      const dropped = new Set(after.claims.filter((c) => bad.has(squash(c.text))).map((c) => squash(c.sentence || c.text)))
+      const keep = pool.filter((x) => { const q = squash(x); return ![...bad, ...dropped].some((f) => f.includes(q) || q.includes(f)) })
+      if (keep.length === pool.length) {
+        // The count changed with no new wording: repeated statements of the same text. Take out sentences equal to a statement.
+        const keep2 = pool.filter((x) => !before.has(squash(x)))
+        if (keep2.length === pool.length) break
+        pool = keep2
+      } else pool = keep
+    }
+    rows.push(row || { t: 'iv', key, corpus, id: 'A7', variant: 'pad-end-statements-held', kind: 'nuisance', skip: pool.length ? 'the padding could not be held free of new statements' : 'no non-claim sentence stays a non-claim when repeated' })
+  }
+  writeFileSync(join(DATA, `rows.held.shard-${k}-of-${n}.jsonl`), rows.map((r) => JSON.stringify(r)).join('\n') + '\n')
+  console.log(`held padding, shard ${k}/${n}: ${rows.filter((r) => !r.skip).length} of ${rows.length} documents`)
+}
 
 async function shard() {
   const [k, n] = (arg('shard', '1/1')).split('/').map(Number)
@@ -106,7 +151,7 @@ async function shard() {
 }
 
 function merge() {
-  const rows = readdirSync(DATA).filter((f) => /^rows\.shard-.*\.jsonl$/.test(f)).sort().flatMap((f) => readFileSync(join(DATA, f), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)))
+  const rows = readdirSync(DATA).filter((f) => /^rows\.(?:held\.)?shard-.*\.jsonl$/.test(f)).sort().flatMap((f) => readFileSync(join(DATA, f), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)))
   const derive = (c) => { const a = aggregates(c.keys); return { ...c, second: c.gapSt ? a.second : null, top3: c.gapSt ? a.top3 : null, sharePast: c.gapSt ? a.sharePast : null } }
   const base = new Map(rows.filter((r) => r.t === 'base').map((r) => [r.key, derive(r.c)]))
   const corpusOf = new Map(rows.filter((r) => r.t === 'base').map((r) => [r.key, r.corpus]))

@@ -107,8 +107,8 @@
    }
   },
   "fullTextCounts": {
-   "records": 0,
-   "withMethodsSection": 0
+   "records": 1260,
+   "withMethodsSection": 1008
   },
   "primary": {
    "abstractAsOnePassage": {
@@ -1092,171 +1092,569 @@
     }
    },
    "fullTextBodyByTheDocumentRoute": {
-    "byLabel": {},
+    "byLabel": {
+     "case_control": {
+      "coverage": {
+       "interval": [
+        0.5851,
+        0.7019
+       ],
+       "k": 164,
+       "n": 254,
+       "share": 0.6457
+      },
+      "readAs": {
+       "case_single_site": 8,
+       "cohort_longitudinal": 18,
+       "cross_sectional_survey": 57,
+       "design_undetermined": 85,
+       "no_own_study": 5,
+       "quasi_experimental": 56,
+       "rct": 19,
+       "review_synthesis": 6
+      },
+      "recall": {
+       "interval": [
+        0.1774,
+        0.2796
+       ],
+       "k": 57,
+       "n": 254,
+       "share": 0.2244
+      },
+      "records": 254,
+      "rightAmongRead": {
+       "interval": [
+        0.2789,
+        0.4232
+       ],
+       "k": 57,
+       "n": 164,
+       "share": 0.3476
+      }
+     },
+     "case_report": {
+      "coverage": {
+       "interval": [
+        0.0594,
+        0.1288
+       ],
+       "k": 23,
+       "n": 261,
+       "share": 0.0881
+      },
+      "readAs": {
+       "case_single_site": 4,
+       "cohort_longitudinal": 2,
+       "cross_sectional_survey": 1,
+       "design_undetermined": 214,
+       "no_own_study": 24,
+       "quasi_experimental": 2,
+       "rct": 2,
+       "review_synthesis": 10,
+       "simulation_model": 2
+      },
+      "recall": {
+       "interval": [
+        0.006,
+        0.0387
+       ],
+       "k": 4,
+       "n": 261,
+       "share": 0.0153
+      },
+      "records": 261,
+      "rightAmongRead": {
+       "interval": [
+        0.0698,
+        0.3714
+       ],
+       "k": 4,
+       "n": 23,
+       "share": 0.1739
+      }
+     },
+     "cohort": {
+      "coverage": {
+       "interval": [
+        0.6509,
+        0.765
+       ],
+       "k": 170,
+       "n": 239,
+       "share": 0.7113
+      },
+      "readAs": {
+       "case_single_site": 10,
+       "cohort_longitudinal": 87,
+       "cross_sectional_survey": 57,
+       "design_undetermined": 66,
+       "no_own_study": 3,
+       "quasi_experimental": 5,
+       "rct": 5,
+       "review_synthesis": 3,
+       "simulation_model": 3
+      },
+      "recall": {
+       "interval": [
+        0.3056,
+        0.4267
+       ],
+       "k": 87,
+       "n": 239,
+       "share": 0.364
+      },
+      "records": 239,
+      "rightAmongRead": {
+       "interval": [
+        0.4372,
+        0.5858
+       ],
+       "k": 87,
+       "n": 170,
+       "share": 0.5118
+      }
+     },
+     "cross_sectional": {
+      "coverage": {
+       "interval": [
+        0.81,
+        0.8941
+       ],
+       "k": 228,
+       "n": 266,
+       "share": 0.8571
+      },
+      "readAs": {
+       "case_single_site": 16,
+       "cohort_longitudinal": 7,
+       "cross_sectional_survey": 200,
+       "design_undetermined": 35,
+       "no_own_study": 3,
+       "quasi_experimental": 3,
+       "rct": 1,
+       "simulation_model": 1
+      },
+      "recall": {
+       "interval": [
+        0.6966,
+        0.8
+       ],
+       "k": 200,
+       "n": 266,
+       "share": 0.7519
+      },
+      "records": 266,
+      "rightAmongRead": {
+       "interval": [
+        0.8282,
+        0.9137
+       ],
+       "k": 200,
+       "n": 228,
+       "share": 0.8772
+      }
+     },
+     "rct": {
+      "coverage": {
+       "interval": [
+        0.8039,
+        0.8932
+       ],
+       "k": 205,
+       "n": 240,
+       "share": 0.8542
+      },
+      "readAs": {
+       "case_single_site": 14,
+       "cohort_longitudinal": 12,
+       "cross_sectional_survey": 29,
+       "design_undetermined": 32,
+       "no_own_study": 3,
+       "quasi_experimental": 6,
+       "rct": 141,
+       "review_synthesis": 2,
+       "simulation_model": 1
+      },
+      "recall": {
+       "interval": [
+        0.5243,
+        0.6479
+       ],
+       "k": 141,
+       "n": 240,
+       "share": 0.5875
+      },
+      "records": 240,
+      "rightAmongRead": {
+       "interval": [
+        0.6214,
+        0.7473
+       ],
+       "k": 141,
+       "n": 205,
+       "share": 0.6878
+      }
+     }
+    },
     "byReaderClass": {
      "case_single_site": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.0303,
+        0.1817
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 4,
+       "n": 52,
+       "share": 0.0769
       },
-      "read": 0
+      "read": 52
      },
      "cohort_longitudinal": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.6051,
+        0.7646
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 87,
+       "n": 126,
+       "share": 0.6905
       },
-      "read": 0
+      "read": 126
      },
      "cross_sectional_survey": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.6986,
+        0.7901
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 257,
+       "n": 344,
+       "share": 0.7471
       },
-      "read": 0
+      "read": 344
      },
      "rct": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.7763,
+        0.8871
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 141,
+       "n": 168,
+       "share": 0.8393
       },
-      "read": 0
+      "read": 168
      },
      "review_synthesis": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.0,
+        0.1546
        ],
        "k": 0,
-       "n": 0,
-       "share": null
+       "n": 21,
+       "share": 0.0
       },
-      "read": 0
+      "read": 21
      }
     },
     "coverage": {
      "interval": [
-      null,
-      null
+      0.5999,
+      0.6533
      ],
-     "k": 0,
-     "n": 0,
-     "share": null
+     "k": 790,
+     "n": 1260,
+     "share": 0.627
     },
-    "records": 0,
+    "records": 1260,
     "rightAmongRead": {
      "interval": [
-      null,
-      null
+      0.5846,
+      0.6522
      ],
-     "k": 0,
-     "n": 0,
-     "share": null
+     "k": 489,
+     "n": 790,
+     "share": 0.619
     }
    },
    "fullTextMethodsSection": {
-    "byLabel": {},
+    "byLabel": {
+     "case_control": {
+      "coverage": {
+       "interval": [
+        0.5301,
+        0.6511
+       ],
+       "k": 148,
+       "n": 250,
+       "share": 0.592
+      },
+      "readAs": {
+       "case_single_site": 7,
+       "cohort_longitudinal": 13,
+       "cross_sectional_survey": 64,
+       "design_undetermined": 102,
+       "quasi_experimental": 40,
+       "rct": 18,
+       "review_synthesis": 6
+      },
+      "recall": {
+       "interval": [
+        0.2059,
+        0.3135
+       ],
+       "k": 64,
+       "n": 250,
+       "share": 0.256
+      },
+      "records": 250,
+      "rightAmongRead": {
+       "interval": [
+        0.3553,
+        0.513
+       ],
+       "k": 64,
+       "n": 148,
+       "share": 0.4324
+      }
+     },
+     "case_report": {
+      "coverage": {
+       "interval": [
+        0.1021,
+        0.3954
+       ],
+       "k": 6,
+       "n": 28,
+       "share": 0.2143
+      },
+      "readAs": {
+       "case_single_site": 1,
+       "cohort_longitudinal": 2,
+       "design_undetermined": 22,
+       "quasi_experimental": 2,
+       "rct": 1
+      },
+      "recall": {
+       "interval": [
+        0.0063,
+        0.1771
+       ],
+       "k": 1,
+       "n": 28,
+       "share": 0.0357
+      },
+      "records": 28,
+      "rightAmongRead": {
+       "interval": [
+        0.0301,
+        0.5635
+       ],
+       "k": 1,
+       "n": 6,
+       "share": 0.1667
+      }
+     },
+     "cohort": {
+      "coverage": {
+       "interval": [
+        0.5542,
+        0.678
+       ],
+       "k": 144,
+       "n": 233,
+       "share": 0.618
+      },
+      "readAs": {
+       "case_single_site": 11,
+       "cohort_longitudinal": 60,
+       "cross_sectional_survey": 58,
+       "design_undetermined": 89,
+       "quasi_experimental": 9,
+       "rct": 3,
+       "simulation_model": 3
+      },
+      "recall": {
+       "interval": [
+        0.2056,
+        0.3173
+       ],
+       "k": 60,
+       "n": 233,
+       "share": 0.2575
+      },
+      "records": 233,
+      "rightAmongRead": {
+       "interval": [
+        0.3393,
+        0.4983
+       ],
+       "k": 60,
+       "n": 144,
+       "share": 0.4167
+      }
+     },
+     "cross_sectional": {
+      "coverage": {
+       "interval": [
+        0.8357,
+        0.9147
+       ],
+       "k": 229,
+       "n": 260,
+       "share": 0.8808
+      },
+      "readAs": {
+       "case_single_site": 18,
+       "cohort_longitudinal": 7,
+       "cross_sectional_survey": 199,
+       "design_undetermined": 31,
+       "quasi_experimental": 2,
+       "rct": 1,
+       "review_synthesis": 1,
+       "simulation_model": 1
+      },
+      "recall": {
+       "interval": [
+        0.7102,
+        0.8128
+       ],
+       "k": 199,
+       "n": 260,
+       "share": 0.7654
+      },
+      "records": 260,
+      "rightAmongRead": {
+       "interval": [
+        0.8191,
+        0.9067
+       ],
+       "k": 199,
+       "n": 229,
+       "share": 0.869
+      }
+     },
+     "rct": {
+      "coverage": {
+       "interval": [
+        0.8015,
+        0.8919
+       ],
+       "k": 202,
+       "n": 237,
+       "share": 0.8523
+      },
+      "readAs": {
+       "case_single_site": 12,
+       "cohort_longitudinal": 12,
+       "cross_sectional_survey": 41,
+       "design_undetermined": 35,
+       "quasi_experimental": 6,
+       "rct": 131
+      },
+      "recall": {
+       "interval": [
+        0.4891,
+        0.6147
+       ],
+       "k": 131,
+       "n": 237,
+       "share": 0.5527
+      },
+      "records": 237,
+      "rightAmongRead": {
+       "interval": [
+        0.5805,
+        0.711
+       ],
+       "k": 131,
+       "n": 202,
+       "share": 0.6485
+      }
+     }
+    },
     "byReaderClass": {
      "case_single_site": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.0036,
+        0.1069
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 1,
+       "n": 49,
+       "share": 0.0204
       },
-      "read": 0
+      "read": 49
      },
      "cohort_longitudinal": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.5375,
+        0.7282
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 60,
+       "n": 94,
+       "share": 0.6383
       },
-      "read": 0
+      "read": 94
      },
      "cross_sectional_survey": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.6784,
+        0.7699
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 263,
+       "n": 362,
+       "share": 0.7265
       },
-      "read": 0
+      "read": 362
      },
      "rct": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.7859,
+        0.8984
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 131,
+       "n": 154,
+       "share": 0.8506
       },
-      "read": 0
+      "read": 154
      },
      "review_synthesis": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.0,
+        0.3543
        ],
        "k": 0,
-       "n": 0,
-       "share": null
+       "n": 7,
+       "share": 0.0
       },
-      "read": 0
+      "read": 7
      }
     },
     "coverage": {
      "interval": [
-      null,
-      null
+      0.6948,
+      0.7499
      ],
-     "k": 0,
-     "n": 0,
-     "share": null
+     "k": 729,
+     "n": 1008,
+     "share": 0.7232
     },
-    "records": 0,
+    "records": 1008,
     "rightAmongRead": {
      "interval": [
-      null,
-      null
+      0.5884,
+      0.6586
      ],
-     "k": 0,
-     "n": 0,
-     "share": null
+     "k": 455,
+     "n": 729,
+     "share": 0.6241
     }
    }
   },
@@ -2242,171 +2640,569 @@
     }
    },
    "fullTextBodyByTheDocumentRoute": {
-    "byLabel": {},
+    "byLabel": {
+     "case_control": {
+      "coverage": {
+       "interval": [
+        0.5851,
+        0.7019
+       ],
+       "k": 164,
+       "n": 254,
+       "share": 0.6457
+      },
+      "readAs": {
+       "case_single_site": 8,
+       "cohort_longitudinal": 18,
+       "cross_sectional_survey": 57,
+       "design_undetermined": 85,
+       "no_own_study": 5,
+       "quasi_experimental": 56,
+       "rct": 19,
+       "review_synthesis": 6
+      },
+      "recall": {
+       "interval": [
+        0.0453,
+        0.1092
+       ],
+       "k": 18,
+       "n": 254,
+       "share": 0.0709
+      },
+      "records": 254,
+      "rightAmongRead": {
+       "interval": [
+        0.0706,
+        0.1668
+       ],
+       "k": 18,
+       "n": 164,
+       "share": 0.1098
+      }
+     },
+     "case_report": {
+      "coverage": {
+       "interval": [
+        0.0594,
+        0.1288
+       ],
+       "k": 23,
+       "n": 261,
+       "share": 0.0881
+      },
+      "readAs": {
+       "case_single_site": 4,
+       "cohort_longitudinal": 2,
+       "cross_sectional_survey": 1,
+       "design_undetermined": 214,
+       "no_own_study": 24,
+       "quasi_experimental": 2,
+       "rct": 2,
+       "review_synthesis": 10,
+       "simulation_model": 2
+      },
+      "recall": {
+       "interval": [
+        0.006,
+        0.0387
+       ],
+       "k": 4,
+       "n": 261,
+       "share": 0.0153
+      },
+      "records": 261,
+      "rightAmongRead": {
+       "interval": [
+        0.0698,
+        0.3714
+       ],
+       "k": 4,
+       "n": 23,
+       "share": 0.1739
+      }
+     },
+     "cohort": {
+      "coverage": {
+       "interval": [
+        0.6509,
+        0.765
+       ],
+       "k": 170,
+       "n": 239,
+       "share": 0.7113
+      },
+      "readAs": {
+       "case_single_site": 10,
+       "cohort_longitudinal": 87,
+       "cross_sectional_survey": 57,
+       "design_undetermined": 66,
+       "no_own_study": 3,
+       "quasi_experimental": 5,
+       "rct": 5,
+       "review_synthesis": 3,
+       "simulation_model": 3
+      },
+      "recall": {
+       "interval": [
+        0.3056,
+        0.4267
+       ],
+       "k": 87,
+       "n": 239,
+       "share": 0.364
+      },
+      "records": 239,
+      "rightAmongRead": {
+       "interval": [
+        0.4372,
+        0.5858
+       ],
+       "k": 87,
+       "n": 170,
+       "share": 0.5118
+      }
+     },
+     "cross_sectional": {
+      "coverage": {
+       "interval": [
+        0.81,
+        0.8941
+       ],
+       "k": 228,
+       "n": 266,
+       "share": 0.8571
+      },
+      "readAs": {
+       "case_single_site": 16,
+       "cohort_longitudinal": 7,
+       "cross_sectional_survey": 200,
+       "design_undetermined": 35,
+       "no_own_study": 3,
+       "quasi_experimental": 3,
+       "rct": 1,
+       "simulation_model": 1
+      },
+      "recall": {
+       "interval": [
+        0.6966,
+        0.8
+       ],
+       "k": 200,
+       "n": 266,
+       "share": 0.7519
+      },
+      "records": 266,
+      "rightAmongRead": {
+       "interval": [
+        0.8282,
+        0.9137
+       ],
+       "k": 200,
+       "n": 228,
+       "share": 0.8772
+      }
+     },
+     "rct": {
+      "coverage": {
+       "interval": [
+        0.8039,
+        0.8932
+       ],
+       "k": 205,
+       "n": 240,
+       "share": 0.8542
+      },
+      "readAs": {
+       "case_single_site": 14,
+       "cohort_longitudinal": 12,
+       "cross_sectional_survey": 29,
+       "design_undetermined": 32,
+       "no_own_study": 3,
+       "quasi_experimental": 6,
+       "rct": 141,
+       "review_synthesis": 2,
+       "simulation_model": 1
+      },
+      "recall": {
+       "interval": [
+        0.5243,
+        0.6479
+       ],
+       "k": 141,
+       "n": 240,
+       "share": 0.5875
+      },
+      "records": 240,
+      "rightAmongRead": {
+       "interval": [
+        0.6214,
+        0.7473
+       ],
+       "k": 141,
+       "n": 205,
+       "share": 0.6878
+      }
+     }
+    },
     "byReaderClass": {
      "case_single_site": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.0303,
+        0.1817
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 4,
+       "n": 52,
+       "share": 0.0769
       },
-      "read": 0
+      "read": 52
      },
      "cohort_longitudinal": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.7586,
+        0.8883
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 105,
+       "n": 126,
+       "share": 0.8333
       },
-      "read": 0
+      "read": 126
      },
      "cross_sectional_survey": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.5286,
+        0.6323
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 200,
+       "n": 344,
+       "share": 0.5814
       },
-      "read": 0
+      "read": 344
      },
      "rct": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.7763,
+        0.8871
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 141,
+       "n": 168,
+       "share": 0.8393
       },
-      "read": 0
+      "read": 168
      },
      "review_synthesis": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.0,
+        0.1546
        ],
        "k": 0,
-       "n": 0,
-       "share": null
+       "n": 21,
+       "share": 0.0
       },
-      "read": 0
+      "read": 21
      }
     },
     "coverage": {
      "interval": [
-      null,
-      null
+      0.5999,
+      0.6533
      ],
-     "k": 0,
-     "n": 0,
-     "share": null
+     "k": 790,
+     "n": 1260,
+     "share": 0.627
     },
-    "records": 0,
+    "records": 1260,
     "rightAmongRead": {
      "interval": [
-      null,
-      null
+      0.5348,
+      0.6037
      ],
-     "k": 0,
-     "n": 0,
-     "share": null
+     "k": 450,
+     "n": 790,
+     "share": 0.5696
     }
    },
    "fullTextMethodsSection": {
-    "byLabel": {},
+    "byLabel": {
+     "case_control": {
+      "coverage": {
+       "interval": [
+        0.5301,
+        0.6511
+       ],
+       "k": 148,
+       "n": 250,
+       "share": 0.592
+      },
+      "readAs": {
+       "case_single_site": 7,
+       "cohort_longitudinal": 13,
+       "cross_sectional_survey": 64,
+       "design_undetermined": 102,
+       "quasi_experimental": 40,
+       "rct": 18,
+       "review_synthesis": 6
+      },
+      "recall": {
+       "interval": [
+        0.0306,
+        0.0869
+       ],
+       "k": 13,
+       "n": 250,
+       "share": 0.052
+      },
+      "records": 250,
+      "rightAmongRead": {
+       "interval": [
+        0.0521,
+        0.1445
+       ],
+       "k": 13,
+       "n": 148,
+       "share": 0.0878
+      }
+     },
+     "case_report": {
+      "coverage": {
+       "interval": [
+        0.1021,
+        0.3954
+       ],
+       "k": 6,
+       "n": 28,
+       "share": 0.2143
+      },
+      "readAs": {
+       "case_single_site": 1,
+       "cohort_longitudinal": 2,
+       "design_undetermined": 22,
+       "quasi_experimental": 2,
+       "rct": 1
+      },
+      "recall": {
+       "interval": [
+        0.0063,
+        0.1771
+       ],
+       "k": 1,
+       "n": 28,
+       "share": 0.0357
+      },
+      "records": 28,
+      "rightAmongRead": {
+       "interval": [
+        0.0301,
+        0.5635
+       ],
+       "k": 1,
+       "n": 6,
+       "share": 0.1667
+      }
+     },
+     "cohort": {
+      "coverage": {
+       "interval": [
+        0.5542,
+        0.678
+       ],
+       "k": 144,
+       "n": 233,
+       "share": 0.618
+      },
+      "readAs": {
+       "case_single_site": 11,
+       "cohort_longitudinal": 60,
+       "cross_sectional_survey": 58,
+       "design_undetermined": 89,
+       "quasi_experimental": 9,
+       "rct": 3,
+       "simulation_model": 3
+      },
+      "recall": {
+       "interval": [
+        0.2056,
+        0.3173
+       ],
+       "k": 60,
+       "n": 233,
+       "share": 0.2575
+      },
+      "records": 233,
+      "rightAmongRead": {
+       "interval": [
+        0.3393,
+        0.4983
+       ],
+       "k": 60,
+       "n": 144,
+       "share": 0.4167
+      }
+     },
+     "cross_sectional": {
+      "coverage": {
+       "interval": [
+        0.8357,
+        0.9147
+       ],
+       "k": 229,
+       "n": 260,
+       "share": 0.8808
+      },
+      "readAs": {
+       "case_single_site": 18,
+       "cohort_longitudinal": 7,
+       "cross_sectional_survey": 199,
+       "design_undetermined": 31,
+       "quasi_experimental": 2,
+       "rct": 1,
+       "review_synthesis": 1,
+       "simulation_model": 1
+      },
+      "recall": {
+       "interval": [
+        0.7102,
+        0.8128
+       ],
+       "k": 199,
+       "n": 260,
+       "share": 0.7654
+      },
+      "records": 260,
+      "rightAmongRead": {
+       "interval": [
+        0.8191,
+        0.9067
+       ],
+       "k": 199,
+       "n": 229,
+       "share": 0.869
+      }
+     },
+     "rct": {
+      "coverage": {
+       "interval": [
+        0.8015,
+        0.8919
+       ],
+       "k": 202,
+       "n": 237,
+       "share": 0.8523
+      },
+      "readAs": {
+       "case_single_site": 12,
+       "cohort_longitudinal": 12,
+       "cross_sectional_survey": 41,
+       "design_undetermined": 35,
+       "quasi_experimental": 6,
+       "rct": 131
+      },
+      "recall": {
+       "interval": [
+        0.4891,
+        0.6147
+       ],
+       "k": 131,
+       "n": 237,
+       "share": 0.5527
+      },
+      "records": 237,
+      "rightAmongRead": {
+       "interval": [
+        0.5805,
+        0.711
+       ],
+       "k": 131,
+       "n": 202,
+       "share": 0.6485
+      }
+     }
+    },
     "byReaderClass": {
      "case_single_site": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.0036,
+        0.1069
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 1,
+       "n": 49,
+       "share": 0.0204
       },
-      "read": 0
+      "read": 49
      },
      "cohort_longitudinal": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.6825,
+        0.849
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 73,
+       "n": 94,
+       "share": 0.7766
       },
-      "read": 0
+      "read": 94
      },
      "cross_sectional_survey": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.4982,
+        0.6002
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 199,
+       "n": 362,
+       "share": 0.5497
       },
-      "read": 0
+      "read": 362
      },
      "rct": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.7859,
+        0.8984
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 131,
+       "n": 154,
+       "share": 0.8506
       },
-      "read": 0
+      "read": 154
      },
      "review_synthesis": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.0,
+        0.3543
        ],
        "k": 0,
-       "n": 0,
-       "share": null
+       "n": 7,
+       "share": 0.0
       },
-      "read": 0
+      "read": 7
      }
     },
     "coverage": {
      "interval": [
-      null,
-      null
+      0.6948,
+      0.7499
      ],
-     "k": 0,
-     "n": 0,
-     "share": null
+     "k": 729,
+     "n": 1008,
+     "share": 0.7232
     },
-    "records": 0,
+    "records": 1008,
     "rightAmongRead": {
      "interval": [
-      null,
-      null
+      0.5179,
+      0.5899
      ],
-     "k": 0,
-     "n": 0,
-     "share": null
+     "k": 404,
+     "n": 729,
+     "share": 0.5542
     }
    }
   },
@@ -3271,171 +4067,490 @@
     }
    },
    "fullTextBodyByTheDocumentRoute": {
-    "byLabel": {},
+    "byLabel": {
+     "case_report": {
+      "coverage": {
+       "interval": [
+        0.0594,
+        0.1288
+       ],
+       "k": 23,
+       "n": 261,
+       "share": 0.0881
+      },
+      "readAs": {
+       "case_single_site": 4,
+       "cohort_longitudinal": 2,
+       "cross_sectional_survey": 1,
+       "design_undetermined": 214,
+       "no_own_study": 24,
+       "quasi_experimental": 2,
+       "rct": 2,
+       "review_synthesis": 10,
+       "simulation_model": 2
+      },
+      "recall": {
+       "interval": [
+        0.006,
+        0.0387
+       ],
+       "k": 4,
+       "n": 261,
+       "share": 0.0153
+      },
+      "records": 261,
+      "rightAmongRead": {
+       "interval": [
+        0.0698,
+        0.3714
+       ],
+       "k": 4,
+       "n": 23,
+       "share": 0.1739
+      }
+     },
+     "cohort": {
+      "coverage": {
+       "interval": [
+        0.6509,
+        0.765
+       ],
+       "k": 170,
+       "n": 239,
+       "share": 0.7113
+      },
+      "readAs": {
+       "case_single_site": 10,
+       "cohort_longitudinal": 87,
+       "cross_sectional_survey": 57,
+       "design_undetermined": 66,
+       "no_own_study": 3,
+       "quasi_experimental": 5,
+       "rct": 5,
+       "review_synthesis": 3,
+       "simulation_model": 3
+      },
+      "recall": {
+       "interval": [
+        0.3056,
+        0.4267
+       ],
+       "k": 87,
+       "n": 239,
+       "share": 0.364
+      },
+      "records": 239,
+      "rightAmongRead": {
+       "interval": [
+        0.4372,
+        0.5858
+       ],
+       "k": 87,
+       "n": 170,
+       "share": 0.5118
+      }
+     },
+     "cross_sectional": {
+      "coverage": {
+       "interval": [
+        0.81,
+        0.8941
+       ],
+       "k": 228,
+       "n": 266,
+       "share": 0.8571
+      },
+      "readAs": {
+       "case_single_site": 16,
+       "cohort_longitudinal": 7,
+       "cross_sectional_survey": 200,
+       "design_undetermined": 35,
+       "no_own_study": 3,
+       "quasi_experimental": 3,
+       "rct": 1,
+       "simulation_model": 1
+      },
+      "recall": {
+       "interval": [
+        0.6966,
+        0.8
+       ],
+       "k": 200,
+       "n": 266,
+       "share": 0.7519
+      },
+      "records": 266,
+      "rightAmongRead": {
+       "interval": [
+        0.8282,
+        0.9137
+       ],
+       "k": 200,
+       "n": 228,
+       "share": 0.8772
+      }
+     },
+     "rct": {
+      "coverage": {
+       "interval": [
+        0.8039,
+        0.8932
+       ],
+       "k": 205,
+       "n": 240,
+       "share": 0.8542
+      },
+      "readAs": {
+       "case_single_site": 14,
+       "cohort_longitudinal": 12,
+       "cross_sectional_survey": 29,
+       "design_undetermined": 32,
+       "no_own_study": 3,
+       "quasi_experimental": 6,
+       "rct": 141,
+       "review_synthesis": 2,
+       "simulation_model": 1
+      },
+      "recall": {
+       "interval": [
+        0.5243,
+        0.6479
+       ],
+       "k": 141,
+       "n": 240,
+       "share": 0.5875
+      },
+      "records": 240,
+      "rightAmongRead": {
+       "interval": [
+        0.6214,
+        0.7473
+       ],
+       "k": 141,
+       "n": 205,
+       "share": 0.6878
+      }
+     }
+    },
     "byReaderClass": {
      "case_single_site": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.0359,
+        0.2116
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 4,
+       "n": 44,
+       "share": 0.0909
       },
-      "read": 0
+      "read": 44
      },
      "cohort_longitudinal": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.721,
+        0.8692
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 87,
+       "n": 108,
+       "share": 0.8056
       },
-      "read": 0
+      "read": 108
      },
      "cross_sectional_survey": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.6414,
+        0.7472
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 200,
+       "n": 287,
+       "share": 0.6969
       },
-      "read": 0
+      "read": 287
      },
      "rct": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.8976,
+        0.9725
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 141,
+       "n": 149,
+       "share": 0.9463
       },
-      "read": 0
+      "read": 149
      },
      "review_synthesis": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.0,
+        0.2039
        ],
        "k": 0,
-       "n": 0,
-       "share": null
+       "n": 15,
+       "share": 0.0
       },
-      "read": 0
+      "read": 15
      }
     },
     "coverage": {
      "interval": [
-      null,
-      null
+      0.5919,
+      0.6517
      ],
-     "k": 0,
-     "n": 0,
-     "share": null
+     "k": 626,
+     "n": 1006,
+     "share": 0.6223
     },
-    "records": 0,
+    "records": 1006,
     "rightAmongRead": {
      "interval": [
-      null,
-      null
+      0.6528,
+      0.7251
      ],
-     "k": 0,
-     "n": 0,
-     "share": null
+     "k": 432,
+     "n": 626,
+     "share": 0.6901
     }
    },
    "fullTextMethodsSection": {
-    "byLabel": {},
+    "byLabel": {
+     "case_report": {
+      "coverage": {
+       "interval": [
+        0.1021,
+        0.3954
+       ],
+       "k": 6,
+       "n": 28,
+       "share": 0.2143
+      },
+      "readAs": {
+       "case_single_site": 1,
+       "cohort_longitudinal": 2,
+       "design_undetermined": 22,
+       "quasi_experimental": 2,
+       "rct": 1
+      },
+      "recall": {
+       "interval": [
+        0.0063,
+        0.1771
+       ],
+       "k": 1,
+       "n": 28,
+       "share": 0.0357
+      },
+      "records": 28,
+      "rightAmongRead": {
+       "interval": [
+        0.0301,
+        0.5635
+       ],
+       "k": 1,
+       "n": 6,
+       "share": 0.1667
+      }
+     },
+     "cohort": {
+      "coverage": {
+       "interval": [
+        0.5542,
+        0.678
+       ],
+       "k": 144,
+       "n": 233,
+       "share": 0.618
+      },
+      "readAs": {
+       "case_single_site": 11,
+       "cohort_longitudinal": 60,
+       "cross_sectional_survey": 58,
+       "design_undetermined": 89,
+       "quasi_experimental": 9,
+       "rct": 3,
+       "simulation_model": 3
+      },
+      "recall": {
+       "interval": [
+        0.2056,
+        0.3173
+       ],
+       "k": 60,
+       "n": 233,
+       "share": 0.2575
+      },
+      "records": 233,
+      "rightAmongRead": {
+       "interval": [
+        0.3393,
+        0.4983
+       ],
+       "k": 60,
+       "n": 144,
+       "share": 0.4167
+      }
+     },
+     "cross_sectional": {
+      "coverage": {
+       "interval": [
+        0.8357,
+        0.9147
+       ],
+       "k": 229,
+       "n": 260,
+       "share": 0.8808
+      },
+      "readAs": {
+       "case_single_site": 18,
+       "cohort_longitudinal": 7,
+       "cross_sectional_survey": 199,
+       "design_undetermined": 31,
+       "quasi_experimental": 2,
+       "rct": 1,
+       "review_synthesis": 1,
+       "simulation_model": 1
+      },
+      "recall": {
+       "interval": [
+        0.7102,
+        0.8128
+       ],
+       "k": 199,
+       "n": 260,
+       "share": 0.7654
+      },
+      "records": 260,
+      "rightAmongRead": {
+       "interval": [
+        0.8191,
+        0.9067
+       ],
+       "k": 199,
+       "n": 229,
+       "share": 0.869
+      }
+     },
+     "rct": {
+      "coverage": {
+       "interval": [
+        0.8015,
+        0.8919
+       ],
+       "k": 202,
+       "n": 237,
+       "share": 0.8523
+      },
+      "readAs": {
+       "case_single_site": 12,
+       "cohort_longitudinal": 12,
+       "cross_sectional_survey": 41,
+       "design_undetermined": 35,
+       "quasi_experimental": 6,
+       "rct": 131
+      },
+      "recall": {
+       "interval": [
+        0.4891,
+        0.6147
+       ],
+       "k": 131,
+       "n": 237,
+       "share": 0.5527
+      },
+      "records": 237,
+      "rightAmongRead": {
+       "interval": [
+        0.5805,
+        0.711
+       ],
+       "k": 131,
+       "n": 202,
+       "share": 0.6485
+      }
+     }
+    },
     "byReaderClass": {
      "case_single_site": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.0042,
+        0.1232
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 1,
+       "n": 42,
+       "share": 0.0238
       },
-      "read": 0
+      "read": 42
      },
      "cohort_longitudinal": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.636,
+        0.8237
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 60,
+       "n": 81,
+       "share": 0.7407
       },
-      "read": 0
+      "read": 81
      },
      "cross_sectional_survey": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.6125,
+        0.7188
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 199,
+       "n": 298,
+       "share": 0.6678
       },
-      "read": 0
+      "read": 298
      },
      "rct": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.9168,
+        0.9842
        ],
-       "k": 0,
-       "n": 0,
-       "share": null
+       "k": 131,
+       "n": 136,
+       "share": 0.9632
       },
-      "read": 0
+      "read": 136
      },
      "review_synthesis": {
       "precision": {
        "interval": [
-        null,
-        null
+        0.0,
+        0.7935
        ],
        "k": 0,
-       "n": 0,
-       "share": null
+       "n": 1,
+       "share": 0.0
       },
-      "read": 0
+      "read": 1
      }
     },
     "coverage": {
      "interval": [
-      null,
-      null
+      0.7351,
+      0.7952
      ],
-     "k": 0,
-     "n": 0,
-     "share": null
+     "k": 581,
+     "n": 758,
+     "share": 0.7665
     },
-    "records": 0,
+    "records": 758,
     "rightAmongRead": {
      "interval": [
-      null,
-      null
+      0.6338,
+      0.7099
      ],
-     "k": 0,
-     "n": 0,
-     "share": null
+     "k": 391,
+     "n": 581,
+     "share": 0.673
     }
    }
   }

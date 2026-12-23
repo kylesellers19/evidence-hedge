@@ -12,10 +12,10 @@ Read this first after a break. Each line is updated when its part finishes.
 | 0 baseline, inventory, predictions | done (this commit) | this file |
 | A change one thing | done | "Track A" below; `checks/reports/validity/track-a.json` |
 | B human labels at both ends | done on abstracts ("Track B" below); the full-text reading of B2 waits for the fetch (six jobs, one per design) | `checks/reports/validity/track-b.json`; research repo `validity/b_analysis.py` |
-| C where the error enters | stage swaps and simulation done (in "Track B and C" below); the firm-report strength swap waits for the published model's run over 10,113 statements | research repo `validity/c_swap.py` |
-| D published expert judgment | eLife articles being fetched; InSciOut archive downloaded; RIGOURATE not released | research repo `validity/d1_fetch.py` |
+| C where the error enters | done, in "Track B and C" below | `checks/reports/validity/track-c-swap.json`; research repo `validity/c_swap.py` |
+| D published expert judgment | D1 (eLife) done, "Track D" below; D3 (InSciOut) coding sheets being parsed; D2 (RIGOURATE) not released, checked again at the end | `checks/reports/validity/track-d1.json` |
 | E reports that cannot be scored | rules committed ("Track E, readings fixed before its run"); reader and runner written; run not started | `checks/validity/disclosure.mjs`, `track-e.mjs` |
-| F read what the citations point at | not started | |
+| F read what the citations point at | rules committed; export and resolver written; not run | `checks/validity/track-f.mjs`; research repo `validity/f_resolve.py` |
 | G claim to evidence sentence | not started | |
 | H small trained models | not started | |
 | I scope | not started | |
@@ -183,6 +183,15 @@ Kyle's, verbatim, each followed by mine. Mine were written after reading the eng
 - My guess beyond V-P9: the gap is scored for under 40% of articles; article length tracks the term more than any candidate does.
 - D2: the RIGOURATE repository held only a short readme when checked; it is checked once more at the end. D3: InSciOut's coding sheets are being parsed by fixed patterns; its readings are fixed in this log before the engine reads any of its statements.
 
+**Track F, readings fixed before its run** (the export and the resolver were written and the resolver tried on one entry when this was written):
+- F1. Reference entries are the engine's own (`result.references`); a claim-and-citation pair is one statement the engine links to one reference entry. Entries looked up: every entry some statement links to (up to 4,000 in hash order, PROVISIONAL) and, for the share that resolve, the first 1,500 distinct entries of firm reports in hash order (PROVISIONAL). An entry resolves by a DOI written in it (the Crossref record of that DOI), else by a Crossref query accepted only when the candidate's title has at least 20 characters (PROVISIONAL), matches the entry at 0.9 or better, and its year is written in the entry; OpenAlex under the same rule when the Crossref request fails. The title match is the share of the title's characters found in order inside the entry, both reduced to lower-case letters, digits and single spaces. No address is sent with the requests.
+- F2. The cited work's design is the indexers' one design label when PubMed has the record (the rule of Track B's sample), else the design reader on its abstract as one passage; Track B's accuracy for each is stated beside every figure that uses it (the reader: right in 76.5% of the abstracts it reads). V-P11's first half is read on the 1,500-entry sample: the share that resolve to a work with a design from either source. Its second half: the share of firm-report statements linked to an entry whose design is so known, over all firm-report statements.
+- F3. The second reading gives the engine's own gap code a copy of the result in which a linked entry whose cited design is known has, as its text, one fixed phrase naming that design (the six classes the limits table orders; a case-control label uses the two mappings of B2, primary cross-sectional). The engine's rule for a reference entry that names a design then applies: the cited design's limit at its most permissive. Reported: how many claims' limits move and which way, how many gaps, how many documents' furthest gap. Then Track A's A6 again on its sample: the share of documents whose furthest gap improves after markers are added, with and without the cited designs. "A marker pointing at a weak-design reference no longer helps" is read on the documents whose added markers all point at entries with a known design whose limit is at or below the fixed discount's (a case study or, on the claim scale, nothing above a link).
+- F4. A pair is a citing statement and the cited abstract's conclusion: its sentences in a section labeled as conclusions, else its last two sentences (PROVISIONAL). Strength of each side is the strength reader's step (finding, link, change, cause; advice left out) and, separately, the published model's label. "The report says more" is the citing statement at least one step above the strongest conclusion sentence. Reported with intervals for firm reports and peer papers apart, by each reader, and stamped with the pair comparison's measured accuracy (the strength reader's macro-F1 of 0.70 on Yu's labeled sentences; the published model's 0.87 as published). Minimum 300 pairs with an abstract.
+- F5. Similarity between the citing statement and the cited abstract, by the encoder the research repo pinned for SPICED, as the highest similarity to any one sentence of the abstract. The threshold is fixed on SPICED's own test pairs before any citing pair is scored: the value that best separates its paired from its unpaired sentences there (highest balanced accuracy). Below it, the wording is "the cited abstract does not appear to address this".
+- "F4 holds up" in Part S's mapping is read as: at least 300 pairs, and the two readers (the lexicon and the published model) agree on which pairs say more at a rate clearly above chance (Cohen's kappa of 0.40 or more, PROVISIONAL). Otherwise citation inflation is reported as a description and not proposed as a reading.
+- My guesses beyond V-P11: 40% to 60% of linked entries resolve; under 15% of resolved works have an indexer label; F3 moves the furthest gap in under 5% of scored firm reports; with cited designs in place, added markers still improve the furthest gap in over 30% of documents, because most markers point at entries with no known design.
+
 **Part S, the decision mapping** (also the opening of `DECISION_MEMO.md`):
 - The gap agrees with the gold gap (within one step in at least 70% of B3) and reads its target: the gap stands as the verdict for documents that state a method, and its failure to separate papers from reports is not evidence against it.
 - The gap fails B3 but Track C shows one reader is the cause, and Track H's model fixes it: the next change set ships that table of weights.
@@ -274,6 +283,8 @@ By the letter of the committed rule the gap agrees with the gold gap. The rule t
 
 Putting the human strength label in lifts every figure by far more than putting the indexers' design in. The strength reader loses the most where the design is read; the design reader's loss is coverage (it reads 58% of these abstracts). The full route (0.32) is below the two readers used directly (0.43), so choosing the claim and finding what it rests on costs a further share. On these same sentences the strength reader's macro-F1 against the labels is 0.70.
 
+**Track C on the firm reports, the strength reader swapped.** Every key claim's statements (10,113 statements, 5,729 of them in firm-report claims on the claim scale) were read by Yu's published model in the lexicon's place. The two give the same label for 70.1% of the firm-report statements. Of 1,062 firm reports with a scored gap (of 1,854), the furthest gap changes in 43.0% (457: lower in 309, higher in 148) on today's scale, 38.7% when the engine's "change" step is kept where the model has none, and 45.7% and 41.2% on the hedge-aware scale. The brief's line was 10%: the strength reader is a bottleneck on firm reports too. The mean furthest gap, with unscored reports at their best and worst, runs 1.13 to 2.84 before the swap and 0.99 to 2.70 after. For the 127 scored peer papers the furthest gap changes in 25.2% to 33.9%.
+
 **B4 and B6, the strength reader against the published model, and published figures (V-P7).** On 24,072 conclusion sentences the strength reader and Yu's published model give the same label for 71.6% (macro-F1 0.66); the model's labels are model-made, not human. The share of observational abstracts whose conclusion has a sentence read as direct causal: the engine 24.8% (1,456 of 5,881), the published model 23.2%, Yu and colleagues' published 32.4%. Within 8 points: V-P7 holds. For cross-sectional abstracts alone, direct or conditional causal wording: the engine 39.3%, the model 33.7%, beside Isch and colleagues' 46% of cross-sectional articles (different fields and unit, so no pass or fail).
 
 **B5, known groups (V-P8).** Among abstracts whose conclusion the published model reads as causal (661 cross-sectional, 1,418 trials), the worst gap separates the two designs at 0.81 where it is scored (70.8%). Counting the unscored at their worst and best the figure runs from 0.48 to 0.87, wider than 0.20, so it is withheld. Abstract length separates them at 0.44, outside 0.45 to 0.55 (trial abstracts are longer). V-P8 as written does not hold. Beside it: the gap of the conclusion sentence itself separates at 0.88 (read for 46% to 59%); the median gap at 0.57; the share that hold at 0.47, the argument share at 0.46, the old score at 0.53 and the citation rate at 0.53, none better than length. With the indexers' design in place of the reader's, the engine's strength reading separates the two at 0.88.
@@ -289,6 +300,36 @@ Putting the human strength label in lifts every figure by far more than putting 
 | V-P6 design reader right in at least 80% of abstracts it reads, reads 40% to 70% | right 76.5%, reads 50.7% | missed (coverage held, accuracy did not) | held (70% to 82%, 45% to 65%) |
 | V-P7 direct causal rate within 8 points of 32.4% | 24.8% | held | held |
 | V-P8 worst gap separates at 0.70 or better, length between 0.45 and 0.55 | 0.81 where scored (70.8% scored), bounds 0.48 to 0.87, withheld; length 0.44 | missed (length outside its range; the bounded figure is withheld) | held on the gap and the withholding; missed on coverage (I said under 40%) and on length (I said 0.55 to 0.65; it is 0.44 the other way) |
+
+## Track D: expert judgment that is already published
+
+**D1, eLife.** 1,500 articles in hash order from the 3,556 whose assessment has exactly one strength-of-evidence term (616 convincing, 469 solid, 321 compelling, 84 incomplete, 7 exceptional, 3 inadequate; minimum 500). Second set: the same with every article of the three rarest terms added (1,631). Full figures: `checks/reports/validity/track-d1.json`.
+
+| Candidate | Read on | Rank correlation with the term (interval) | Trend p | Length-matched | Three bands |
+|---|---|---|---|---|---|
+| Old score | 100% | 0.05 (−0.01 to 0.10) | 0.08 | 0.04 | 0.04 |
+| Share that hold | 100% | 0.07 (0.01 to 0.12) | 0.009 | 0.06 | 0.06 |
+| Argument share | 100% | −0.03 (−0.08 to 0.02) | 0.24 | −0.03 | −0.02 |
+| Worst gap | 51% | −0.03 (−0.10 to 0.04) | 0.42 | −0.03 | 0.01 |
+| Worst gap, hedge-aware | 51% | −0.02 (−0.09 to 0.04) | 0.52 | −0.03 | 0.02 |
+| Median gap | 51% | −0.01 (−0.08 to 0.05) | 0.72 | −0.01 | 0.01 |
+| Second-worst gap | 54% | 0.01 (−0.06 to 0.08) | 0.79 | 0.01 | 0.03 |
+| Mean of worst three | 65% | −0.03 (−0.09 to 0.04) | 0.42 | −0.03 | 0.01 |
+| Lane measure | 100% | −0.02 (−0.07 to 0.03) | 0.38 | −0.02 | 0.00 |
+| Method stated | 100% | −0.04 (−0.09 to 0.01) | 0.14 | −0.05 | −0.04 |
+| Can be appraised (Track E's state) | 100% | 0.05 (0.00 to 0.10) | 0.07 | 0.04 | 0.04 |
+| Citation rate | 100% | 0.05 (0.00 to 0.10) | 0.06 | 0.05 | 0.04 |
+| Length (the null) | 100% | 0.06 (0.01 to 0.11) | 0.02 | | 0.05 |
+
+No candidate tracks the editors' term: none reaches 0.10, in six terms or three bands, matched for length or not, with the rare terms added or not. The share that hold has the one interval that excludes zero (0.07), which is about what article length does (0.06; 0.11 with the rare terms added). The design reader names a design in 50.3% of these articles (755 of 1,500) and the gap is scored for 50.9%.
+
+What this does and does not say: eLife's term is the editors' view of how well the whole body of experiments supports the main claims, in bench science, where the limits table has almost nothing to say (most articles are experiments). A number that reads wording against a stated design has no reason to follow it. This is no evidence for any candidate; it is weak evidence against none.
+
+| Prediction | Outcome | Kyle's | Mine |
+|---|---|---|---|
+| V-P9 no candidate tracks the term (under 0.10), and the design reader reads under 30% | none tracks it; the reader reads 50.3% | first half held, second missed | first half held; second missed (I said 25% to 45%); my guess that the gap is scored for under 40% missed (50.9%) |
+
+**D2, RIGOURATE.** Not released when checked (the repository holds a short readme). Checked again at the end.
 
 ## Decisions, each with its alternative
 

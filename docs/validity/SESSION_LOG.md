@@ -15,7 +15,7 @@ Read this first after a break. Each line is updated when its part finishes.
 | C where the error enters | done, in "Track B and C" below | `checks/reports/validity/track-c-swap.json`; research repo `validity/c_swap.py` |
 | D published expert judgment | D1 (eLife) and D3 (InSciOut) done, "Track D" below; D2 (RIGOURATE) not released, checked again at the end | `checks/reports/validity/track-d1.json`, `track-d3.json` |
 | E reports that cannot be scored | done, "Track E" below | `checks/reports/validity/track-e.json`; `checks/validity/disclosure.mjs`, `track-e.mjs` |
-| F read what the citations point at | rules committed; export and resolver written; not run | `checks/validity/track-f.mjs`; research repo `validity/f_resolve.py` |
+| F read what the citations point at | done on a partial lookup (886 of 5,927 queued entries; decision D10), "Track F" below | `checks/reports/validity/track-f.json`; research repo `validity/f_resolve.py`, `f_analysis.py` |
 | G claim to evidence sentence | done, "Track G" below; no candidate reaches the precision bar | `checks/reports/validity/track-g.json`; research repo `validity/g_link.py` |
 | H small trained models | done, "Track H" below | research repo `validity/h_models.py`, `reports/validity/track-h.json` |
 | I scope | done, "Track I" below | `checks/reports/validity/track-i.json`; `checks/validity/scope-v2.mjs` |
@@ -508,6 +508,53 @@ Full figures: `checks/reports/validity/track-j.json`. 123 examples: 71 in the Gr
 - The benefit-verb list. Version 2, built from the strength reader's causal words (210 patterns against 73), finds a benefit verb in 8 of 93 and 7 of 40 quoted claims against 5 and 3 for version 1, and in 14 of 71 and 26 of 52 first sentences against 12 and 17. On the statements of 100 firm reports the two lists mark the same share (25.0% and 25.3% of 24,379) and agree on only half of what either marks (12.3% marked by both). Neither list is the fix: the misses are claims with no verb at all.
 - The Advertising Standards Authority's rulings: its robots file allows the rulings pages; each ruling has the sections Background, Ad description, Issue, Response, Assessment and the code rules; 1,489 rulings and 2,582 informally resolved cases are listed. No reuse license is stated (the pages say only that the Authority holds the copyright), so nothing was fetched in bulk. Feasible to parse; needs a decision on the license before use.
 - My guesses held: under half of quoted claims get the right row (3% and 8%); the first-sentence reading does better (15% and 25%); version 2 marks slightly fewer firm-report statements than version 1.
+
+## Track F: read what the citations point at
+
+Full figures: `checks/reports/validity/track-f.json`. The corpus has 23,792 distinct reference entries and 12,420 statement-and-entry pairs. The lookup is partial (decision D10): 886 of 5,927 queued entries were tried before the run ended, in the fixed order. Every figure rests on those 886.
+
+**F1, what resolves.**
+
+| Entries | Tried | Resolve to a work | With an abstract | With a design (indexers' label, else the design reader on the abstract) |
+|---|---|---|---|---|
+| The sample of firm-report entries (1,500 queued) | 281 | 22% (62) | 17% | 6.4% (18) |
+| The same, entries with no DOI written in them | 261 | 16% | 11% | 5.0% |
+| Entries a key claim links to | 81 of 81 | 41% | 35% | 11% |
+| Entries any other statement links to (4,000 queued; most are peer papers' entries) | 505 | 72% | 49% | 22% |
+| All tried | 886 | 55% (212 by a DOI in the entry, 278 by title) | 38% | 16.6% (22 by the indexers, 125 by the design reader) |
+
+Firm reports cite mostly things Crossref does not hold or that have no abstract: other firms' reports, standards, news, web pages. One firm-report entry in six resolves; one in sixteen leads to a work whose design can be read.
+
+**V-P11.** First half: 6.4% of sampled firm-report entries resolve to a work with a readable design (18 of 281 tried), under the 15% to 35% predicted. Second half holds whatever the rest of the lookup finds: only 0.65% of firm-report statements (2,970 of 453,603) are linked to any reference entry at all.
+
+**F2, the cited designs.** 147 entries with a design: systematic review 50, cross-sectional 34, single case study 32, cohort 10, quasi-experimental 8, randomized trial 7, simulation 6. The design reader named a design for 40% of the abstracts it was given (125 of 313) and is right in 76.5% of the PubMed abstracts it reads (Track B2), so about one in four of these is wrong.
+
+**F3, cited designs in place of the fixed discount.** In firm reports 15 documents have a cited design in place (66 links): 44 claims' limits moved (37 up, 7 down), 27 claims' gaps moved (23 smaller, 3 larger), and no document's furthest gap or scored state moved. In peer papers: 46 documents, 186 links, 113 limits (101 up), 62 gaps (57 smaller), no furthest gap moved. Where a cited design is known it is usually more permissive than the fixed discount of half a step, so the reading mostly lowers gaps; it never touched a verdict on this partial lookup, where the entries of 11% of linked firm-report statements had been tried.
+
+**A6 again.** Of 187 documents with citation markers added (1,141 markers), 49 markers point at an entry with a known design. The furthest gap improves in 42.4% of documents (64 of 151 scored both times) with the fixed discount and in 42.4% with cited designs: no change. No document has all its added markers pointing at a weak-design entry, so "a marker at a weak-design reference no longer helps" could not be tested. Reading the cited works does not close the gaming route, because a marker can point at an entry nobody can resolve.
+
+**F4, citation inflation** (a citing statement against the cited abstract's conclusion; 556 pairs with an abstract: 113 from firm reports, 443 from peer papers; the conclusion was a labeled section in 6 and the last two sentences otherwise).
+
+| "The report says more than the paper's conclusion" | Firm reports | Peer papers |
+|---|---|---|
+| The word lists, today's scale | 23% (25 of 108) | 29% (120 of 419) |
+| The word lists, hedge-aware scale | 25% | 30% |
+| The published model | 27% (30 of 113) | 24% (106 of 443) |
+| Agreement between the two readers on which pairs (kappa; today's scale, hedge-aware) | 0.39, 0.31 | 0.28, 0.22 |
+
+Stamp: on InSciOut's hand-coded pairs these readers' direction agrees with the coders' at kappa 0.20 (word lists, hedge-aware), 0.13 (today's scale) and 0.30 (the published model). The minimum of 300 pairs is met. By the rule committed before the run (kappa of 0.40 or more), F4 does not hold up: on all pairs the two readers agree at 0.30 and 0.24. Citation inflation is reported as a description and is not proposed as a reading.
+
+**F5, whether the cited abstract addresses the claim** (the highest similarity between the citing statement and any sentence of the abstract; threshold fixed on SPICED's test pairs first). At the primary threshold (1.46; it separates SPICED's own pairs from re-paired ones at 0.81 balanced accuracy): "the cited abstract does not appear to address this" for 6.2% of firm-report pairs (7 of 113) and 2.5% of peer-paper pairs (11 of 443). At the second threshold (2.34, pairs people rated alike against pairs they did not): 29% and 27%. The two readings differ fivefold, so no rate is proposed; the primary reading says that a cited abstract that resolves is nearly always on the claim's subject.
+
+**Predictions against outcomes (Track F):**
+
+| Prediction | Outcome | Kyle's | Mine |
+|---|---|---|---|
+| V-P11 15% to 35% of reference entries resolve to a work whose design can be read; under 5% of firm-report claims are touched | 6.4% (18 of 281 tried); at most 0.65% | first half missed (below), second held | |
+| Mine: 40% to 60% of linked entries resolve | 68% (399 of 586 tried) | | missed (higher; most are peer papers' entries) |
+| Mine: under 15% of resolved works have an indexer label | 4.5% (22 of 490) | | held |
+| Mine: F3 moves the furthest gap in under 5% of scored firm reports | 0 of 1,062 | | held |
+| Mine: with cited designs in place, added markers still improve the furthest gap in over 30% | 42.4%, unchanged | | held |
 
 ## Track G: a link from a claim to its evidence sentence
 

@@ -16,7 +16,7 @@ Read this first after a break. Each line is updated when its part finishes.
 | D published expert judgment | D1 (eLife) and D3 (InSciOut) done, "Track D" below; D2 (RIGOURATE) not released, checked again at the end | `checks/reports/validity/track-d1.json`, `track-d3.json` |
 | E reports that cannot be scored | done, "Track E" below | `checks/reports/validity/track-e.json`; `checks/validity/disclosure.mjs`, `track-e.mjs` |
 | F read what the citations point at | rules committed; export and resolver written; not run | `checks/validity/track-f.mjs`; research repo `validity/f_resolve.py` |
-| G claim to evidence sentence | rules committed; run started (helper) | |
+| G claim to evidence sentence | done, "Track G" below; no candidate reaches the precision bar | `checks/reports/validity/track-g.json`; research repo `validity/g_link.py` |
 | H small trained models | done, "Track H" below | research repo `validity/h_models.py`, `reports/validity/track-h.json` |
 | I scope | done, "Track I" below | `checks/reports/validity/track-i.json`; `checks/validity/scope-v2.mjs` |
 | J marketing rule | done, "Track J" below | `checks/reports/validity/track-j.json` |
@@ -508,6 +508,33 @@ Full figures: `checks/reports/validity/track-j.json`. 123 examples: 71 in the Gr
 - The benefit-verb list. Version 2, built from the strength reader's causal words (210 patterns against 73), finds a benefit verb in 8 of 93 and 7 of 40 quoted claims against 5 and 3 for version 1, and in 14 of 71 and 26 of 52 first sentences against 12 and 17. On the statements of 100 firm reports the two lists mark the same share (25.0% and 25.3% of 24,379) and agree on only half of what either marks (12.3% marked by both). Neither list is the fix: the misses are claims with no verb at all.
 - The Advertising Standards Authority's rulings: its robots file allows the rulings pages; each ruling has the sections Background, Ad description, Issue, Response, Assessment and the code rules; 1,489 rulings and 2,582 informally resolved cases are listed. No reuse license is stated (the pages say only that the Authority holds the copyright), so nothing was fetched in bulk. Feasible to parse; needs a decision on the license before use.
 - My guesses held: under half of quoted claims get the right row (3% and 8%); the first-sentence reading does better (15% and 25%); version 2 marks slightly fewer firm-report statements than version 1.
+
+## Track G: a link from a claim to its evidence sentence
+
+Full figures: `checks/reports/validity/track-g.json`. Gold: InSciOut's hand codes, standing in for SciFact (511 news statements with a coded statement in their press release, from 184 press releases; 157 of 668 stories left out because one side has no coded statement), and the engine's own abstract-to-body pairs (131 in the peer papers, 334 in eLife articles), which are made by shared words. RIGOURATE is not released. The encoder is the one the research repo pins (`copenlu/spiced` at `c32c33a`), run offline on one thread.
+
+| Candidate | News statement to its press-release sentence (511): top-three recall / top-one precision | Press-release statement to the news story (499) | Engine pairs, peer papers (131) | Engine pairs, eLife (334) |
+|---|---|---|---|---|
+| Nearness (position) | 0.18 / 0.06 | 0.11 / 0.03 | 0.02 / 0.01 | 0.00 / 0.00 |
+| Word matching | 0.55 (0.51 to 0.59) / 0.29 | 0.30 / 0.13 | 0.56 / 0.23 | 0.63 / 0.39 |
+| The sentence encoder | 0.63 (0.59 to 0.67) / 0.30 | 0.32 / 0.15 | 0.46 / 0.25 | 0.59 / 0.36 |
+| Both (mean of the two ranks) | 0.64 (0.60 to 0.68) / 0.33 | 0.33 / 0.15 | 0.53 / 0.28 | 0.66 / 0.40 |
+
+- Linking by position, which is what the engine does today, finds the right sentence in its top three 18% of the time across documents and almost never inside one. Any of the three replacements is three times better.
+- The best candidate by the committed rule is both together. No score reaches the committed bar of 0.80 top-one precision: where word matching and the encoder name the same first sentence (214 of 511 pairs) the link is right in 45% (97 of 214). Every figure below is therefore marked as below the bar: of the links it reports, more than half may be the wrong sentence.
+- Applied to Track A's sample, key claims in a headed summary or conclusion (923 of 1,708 firm-report key claims; 925 of 1,002 in peer papers): a body sentence is linked above the cut for 34.9% of the firm-report claims and 36.6% of the peer-paper claims. The linked sentence has a number in 30% and 40%, a comparison in 11% and 11%, a citation in 3% and 15%, and none of the six kinds in 62% and 49%.
+- The second reading (the claim's step minus its linked sentence's step, hedge-aware scale): the claim is one step or more stronger in 14.3% of linked firm-report claims (43 of 300) and 16.2% of peer-paper claims (51 of 315). On the same claims the design gap is one step or more for 53% and 32%. The two readings correlate at 0.35 and 0.37: related, not the same.
+- Deletion check: with the linked sentence removed, the link changed in 1,848 of 1,848 cases. Replay: the same output hash four times.
+- What this supports: replacing position with word matching or both is a clear gain and needs no model for word matching alone (0.55 against 0.18). What it does not support: reporting "this claim has no evidence sentence" or the summary-against-results difference as a reading, at 45% precision.
+
+**Predictions against outcomes (Track G):**
+
+| Prediction | Outcome | Kyle's | Mine |
+|---|---|---|---|
+| V-P14 (on a substitute for SciFact) word matching finds the evidence sentence in its top three 60% to 75% of the time, and an encoder beats it by at least 0.05 | 55.2%; the encoder is 0.078 above | first half missed (below the range), second held | first half missed (I said 70% to 80%), second held (0.03 to 0.08) |
+| Mine: on the engine's own pairs word matching has top-three recall over 0.9 | 0.56 and 0.63 | | missed |
+| Mine: under half of firm-report key claims in a summary or conclusion have an evidence sentence; over 70% for peer papers | 34.9%; 36.6% | | first held, second missed |
+| Mine: where linked, the summary claim is a step or more stronger in 20% to 35% | 14.3% and 16.2% | | missed |
 
 ## Track H: small trained models that would ship as tables of weights
 

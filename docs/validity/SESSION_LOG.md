@@ -21,7 +21,7 @@ Read this first after a break. Each line is updated when its part finishes.
 | I scope | done, "Track I" below | `checks/reports/validity/track-i.json`; `checks/validity/scope-v2.mjs` |
 | J marketing rule | done, "Track J" below | `checks/reports/validity/track-j.json` |
 | K repeatability | done, "Track K" below | `checks/reports/validity/track-k.json` |
-| S scorecard and decision | mapping committed below; memo not written | |
+| S scorecard and decision | done: `SCORECARD.md`, `DECISION_MEMO.md`, `COMPLETION_REPORT.md` | |
 
 Background jobs started in the research repo (`validity/`), all cached on disk and safe to restart: `b1_fulltext.py <design>` (six, one per design), `d1_fetch.py` (eLife), `yu_predict.py` on `data/validity/c/statements.jsonl`, and GROBID on port 8070 (stop it at the end). Logs in `data/validity/logs/`.
 

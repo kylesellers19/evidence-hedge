@@ -154,3 +154,17 @@ if (process.argv.includes('--a6')) {
   out(join(F, `a6.shard-${k}-of-${n}.jsonl`), rows)
   console.log(`shard ${k}/${n}: ${rows.length} documents with markers added`)
 }
+
+if (process.argv.includes('--f4')) {
+  // F4: the strength reader's step for each sentence the research repo lists (citing statements and the cited abstracts' conclusion sentences), read alone.
+  const { measureClaim } = await import('../../src/engine/measure/index.js')
+  const { assertedOf } = await import('../../src/engine/gap.js')
+  const rows = lines(join(F, 'f4-sentences.jsonl')).map(({ id, text }) => {
+    const m = measureClaim({ text, citations: [] }, { design: 'none-reported', regulatory: false })
+    const advice = m.recommendation?.strength && m.recommendation.strength !== 'none'
+    const a = assertedOf({ text, ...m }, 'claim')
+    return { id, advice: advice ? 1 : 0, level: a.level, levelH: a.hedged ? Math.max(a.level - 1, 0) : a.level, register: m.register?.register || 'none' }
+  })
+  out(join(F, 'f4-engine.jsonl'), rows)
+  console.log('sentences read', rows.length)
+}

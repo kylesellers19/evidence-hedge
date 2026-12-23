@@ -115,12 +115,16 @@ if (process.argv.includes('--yu')) {
   console.log('rows', rows.length, 'abstracts', seen.size)
 }
 
+// Creative Commons BY, BY-SA, BY-ND and CC0 allow this use; no stated license is treated as the research repo treats it (read locally, never redistributed).
+const licenseAllows = (l) => { const t = (l || '').toLowerCase(); if (!t) return true; if (/publicdomain/.test(t)) return true; const m = t.match(/creativecommons\.org\/licenses\/([a-z-]+)/); return !!m && !/nc/.test(m[1]) }
 if (process.argv.includes('--fulltext')) {
-  const rows = []
+  const rows = []; const setAside = {}
   for (const design of DESIGNS) {
     const p = join(DATA, 'b1', `fulltext-${design}.jsonl`)
     if (!existsSync(p)) continue
     for (const r of lines(p)) {
+      // Decision D11: an article whose stated license bars commercial use, or points at a publisher's own terms, is set aside.
+      if (!licenseAllows(r.license)) { setAside[design] = (setAside[design] || 0) + 1; continue }
       const body = siteRun(r.body, '').result
       rows.push({
         pmid: r.pmid, design, words: words(r.body), methodsWords: words(r.methods || ''),
@@ -132,4 +136,6 @@ if (process.argv.includes('--fulltext')) {
     console.log(design, rows.length)
   }
   out(join(DATA, 'b1', 'engine-fulltext.jsonl'), rows)
+  writeFileSync(join(DATA, 'b1', 'fulltext-set-aside.json'), JSON.stringify({ setAsideForTheirLicense: setAside, read: rows.length }, null, 1) + '\n')
+  console.log('set aside for their license', JSON.stringify(setAside))
 }

@@ -15,12 +15,13 @@ export const LIST_FIELDS = [
   { key: 'reportType', label: 'Report type', type: 'text' },
   { key: 'reportName', label: 'Report name', type: 'text' },
   { key: 'publishedOn', label: 'Publication date', type: 'date' },
-  { key: 'score', label: 'Score', type: 'number' },
 ]
-// The score is the one column that reads a report: ten times the share of its
-// claims the engine did not flag (src/engine/scoreDocument.js). It was off
-// The List from Dec. 21 to Dec. 24, 2026 (docs/no-verdict.md, "The score on
-// The List").
+// These are the columns the table sorts by. The page adds one more that reads
+// a report, "Its method" (METHOD_COLUMN), from the report pages' index
+// (src/list/report/), not from the table. The 0–10 score was the last column
+// until Dec. 21, 2026 and again for part of Dec. 24; it is off The List
+// (docs/report-pages.md).
+export const METHOD_COLUMN = 'Its method'
 
 export const fieldByKey = Object.fromEntries(LIST_FIELDS.map((f) => [f.key, f]))
 

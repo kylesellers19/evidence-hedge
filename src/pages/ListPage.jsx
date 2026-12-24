@@ -1,24 +1,29 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { usePageTitle } from '../components/layout/SiteLayout.jsx'
-import { LIST_FIELDS, MAX_SORTS, DIR_WORDS, INDUSTRIES, REPORT_TYPES, fieldByKey } from '../list/fields.js'
+import { LIST_FIELDS, METHOD_COLUMN, MAX_SORTS, DIR_WORDS, INDUSTRIES, REPORT_TYPES, fieldByKey } from '../list/fields.js'
 import { clickHeading, setLevel, defaultDir } from '../list/sort.js'
 import { apDatePartial } from '../list/entry.js'
-import { NO_FILTERS, ORIGINS, SCORE_BANDS, isFiltered, readParams, writeParams, searchWords } from '../list/filter.js'
+import { NO_FILTERS, ORIGINS, METHODS, isFiltered, readParams, writeParams, searchWords } from '../list/filter.js'
 import { loadPage, loadFirm, LIST_IS_LIVE, PAGE_SIZE } from '../list/store.js'
 import ListViews from '../list/ListViews.jsx'
-import { METHOD, scoreAnchor } from '../components/results/briefTop.js'
+import { METHOD, ANCHORS } from '../components/results/briefTop.js'
+import { reportHref, METHOD_WORDS } from '../list/report/shape.js'
 
 /**
- * The List — every report weighed and added, with its score: the 0–10 score
- * (src/engine/scoreDocument.js) and, under it, the count of claims it comes
- * from. The score was off The List from Dec. 21 to Dec. 24, 2026, first for
- * the gap and then for nothing; Kyle put it back (docs/no-verdict.md, "The
- * score on The List"). The List shows no gap.
+ * The List — every report weighed and added. A row has one place to go: the
+ * report's own page here (/list/<firm>/<report>, src/pages/ReportPage.jsx),
+ * from its name and from anywhere on the row. No row links off the site; the
+ * firm's own copy is linked from the report's page (docs/report-pages.md).
+ *
+ * The last column says whether the report states how its work was done, from
+ * the report pages' index (src/list/report/). It is the one reading the
+ * validity battery found to read what it claims (docs/validity/). The List
+ * shows no score and no gap: the 0–10 score came off on Dec. 24, 2026.
  *
  * A Delgam data table: sans, tabular figures, a dark rule under the headings,
- * hairlines between rows, the score right-aligned with a grey bar beside it.
- * Search firm and report names, narrow by industry, report type, score and
+ * hairlines between rows.
+ * Search firm and report names, narrow by industry, report type, method and
  * who added the entry, or select a firm's name for that firm alone. Sort by up to three
  * columns, from the controls above the table or from the headings
  * (Shift-click adds a column as the next level). The address holds every
@@ -40,7 +45,8 @@ export default function ListPage() {
   const [loading, setLoading] = useState(true)
   const [failed, setFailed] = useState(false)
   const [more, setMore] = useState(false)
-  const [firm, setFirm] = useState(null) // { company, count, median } for a firm's view
+  const [firm, setFirm] = useState(null) // { company, count, read, stated } for a firm's view
+  const navigate = useNavigate()
   const [text, setText] = useState(filters.q)
   const findRef = useRef(null)
 
@@ -108,9 +114,10 @@ export default function ListPage() {
         <p className="eh-dek">
           Each entry is a report run through Evidence Hedge: by a reader who chose to add it, or by us, when we
           weighed every freely available report from the architecture, engineering and construction firms in
-          our corpus. The score runs from 1 to 10. It starts from ten times the share of a report’s claims
-          that are worded no more firmly than the evidence given for them allows. It is not a judgment of
-          whether a report’s conclusions are right.
+          our corpus. Select a report to read it claim by claim: what it says about its own work, how far
+          each key claim goes past its evidence, and what each statement stands on. The last column says
+          whether the report states how its work was done. Nothing here is a judgment of whether a report’s
+          conclusions are right.
         </p>
       </header>
 
@@ -138,8 +145,7 @@ export default function ListPage() {
               options={[['', 'Any industry'], ...INDUSTRIES.map((v) => [v, v])]} />
             <Filter label="Report type" value={filters.type} onChange={(v) => setFilter('type', v)}
               options={[['', 'Any type'], ...REPORT_TYPES.map((v) => [v, v])]} />
-            <Filter label="Score" value={filters.score} onChange={(v) => setFilter('score', v)}
-              options={[['', 'Any score'], ...SCORE_BANDS.map((b) => [b.key, b.label])]} />
+            <Filter label={METHOD_COLUMN} value={filters.method} onChange={(v) => setFilter('method', v)} options={METHODS} />
             <Filter label="Show" value={filters.show} onChange={(v) => setFilter('show', v)} options={ORIGINS} />
             {filtered && (
               <button type="button" className="eh-button is-quiet eh-listclear" onClick={clearFilters}>
@@ -155,7 +161,7 @@ export default function ListPage() {
             <strong>{filters.firm}</strong>
             {firm?.company === filters.firm && firm.count > 0 && (
               <>{` has ${num(firm.count)} ${firm.count === 1 ? 'report' : 'reports'} on The List`}
-                {firm.median != null && `, with a median score of ${firm.median.toFixed(1)}`}.</>
+                {firm.read > 0 && `; ${num(firm.stated)} of ${firm.read === firm.count ? 'them' : `the ${num(firm.read)} read here`} ${firm.stated === 1 ? 'states' : 'state'} how the work was done`}.</>
             )}{' '}
             <button type="button" className="eh-inlinebutton" onClick={() => setFilter('firm', '')}>Show every firm</button>
           </p>
@@ -214,11 +220,17 @@ export default function ListPage() {
                     </th>
                   )
                 })}
+                <th scope="col" className="eh-list-methodhead">{METHOD_COLUMN}</th>
               </tr>
             </thead>
             <tbody>
               {shown.map((r) => (
-                <tr key={r.id ?? `${r.company}|${r.reportName}`}>
+                <tr key={r.id ?? `${r.company}|${r.reportName}`} className={r.report ? 'is-link' : undefined}
+                  onClick={r.report ? (e) => {
+                    // Anywhere on the row opens the report's page, except a link or selected text.
+                    if (e.target.closest('a, button') || String(window.getSelection?.() || '')) return
+                    navigate(reportHref(r.report))
+                  } : undefined}>
                   <td className="eh-list-company">
                     {filters.firm
                       ? r.company
@@ -228,12 +240,12 @@ export default function ListPage() {
                   <td>{r.industry}</td>
                   <td>{r.reportType}</td>
                   <td className="eh-list-name">
-                    {r.sourceUrl ? <a href={r.sourceUrl} rel="noopener noreferrer">{r.reportName}</a> : r.reportName}
+                    {r.report ? <Link to={reportHref(r.report)}>{r.reportName}</Link> : r.reportName}
                     {r.origin === 'audit' && <span className="eh-list-origin">Corpus audit</span>}
                   </td>
                   <td className="eh-list-date">{apDatePartial(r.publishedOn, r.publishedPrecision)}</td>
-                  <td className="n eh-list-score" title={r.score != null && r.engine ? `Scored by engine ${r.engine}` : undefined}>
-                    <ScoreCell entry={r} />
+                  <td className="eh-list-method" data-method={r.method ?? undefined}>
+                    {r.method != null ? METHOD_WORDS[r.method] : <span className="eh-score-none">Not read</span>}
                   </td>
                 </tr>
               ))}
@@ -262,26 +274,26 @@ export default function ListPage() {
         {shown.length > 0 && (
           <>
             <p className="eh-small">
-              Under each score is the count it starts from: the claims that hold, of the claims weighed. A
-              problem with the report as a whole takes a point off, so a score can sit below its count. Point
-              at a score to see the engine build that produced it. The rules behind every score are
-              provisional, and the <Link to={`${METHOD}#score`}>Method</Link> page lists each one.
+              “States its method” means we found at least one sentence in the report that says how its own
+              work was done: a survey, an analysis of records, a trial. “No method found” means we matched
+              none; the report may say it in words we do not read. It does not say whether the method is a
+              good one. <Link to={`${METHOD}#${ANCHORS.ownWork}`}>How we read it</Link>
             </p>
             <p className="eh-small">
-              The score counts wording against the evidence a report gives. In our own tests it rose in about
-              three of four documents when citation marks were added and nothing else changed, so a report can
-              score higher by citing more. Read it as a first pass, and to see a report claim by
-              claim, <Link to="/">weigh it</Link>.
+              The List gives no score. We tested every number we could put here, and this reading was the only
+              one that changed when the thing it reads was taken out of a document and held still when it was
+              not. The 0–10 score that stood in this column rose in about three of four documents when
+              citation marks were added and nothing else changed. <Link to={`${METHOD}#testing`}>How we test it</Link>
             </p>
             <p className="eh-small">
-              A firm’s name shows only that firm’s reports, and a report’s name links to the report itself,
-              where we have a link.
+              A report’s name, or anywhere on its row, opens its page here, which links to the firm’s own copy.
+              A firm’s name shows only that firm’s reports.
               {LIST_IS_LIVE && <> To add a report, use the form at the bottom of its evidence brief.</>}
             </p>
             {filters.show !== 'reader' && (
               <p className="eh-small">
                 Reports marked “Corpus audit” were weighed as their PDFs upload, by the engine build named on
-                each score. How we collected them, read each one and checked the engine against them is
+                each report’s page. How we collected them, read each one and checked the engine against them is
                 in <a href={AUDIT_REPORT}>the audit report</a>.
               </p>
             )}
@@ -297,7 +309,7 @@ const num = (n) => Number(n).toLocaleString('en-US')
 // The filters a count line names by their column, joined as Delgam joins a
 // list: no serial comma.
 function narrowedBy(f) {
-  const names = [f.industry && 'industry', f.type && 'report type', f.score && 'score'].filter(Boolean)
+  const names = [f.industry && 'industry', f.type && 'report type', f.method && 'method'].filter(Boolean)
   if (!names.length) return ''
   return `, narrowed by ${names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0]}`
 }
@@ -362,28 +374,6 @@ function SortControls({ sorts, onChange }) {
         </button>
       )}
     </fieldset>
-  )
-}
-
-// The score, with the count it starts from under it. The figure links to
-// what it means on Method: a brief's scale is in whole numbers, so The List's
-// 2.5 links to the 3. An entry with fewer claims than the score needs has
-// none (scoreDocument.js MIN_CLAIMS), and says so.
-function ScoreCell({ entry }) {
-  const { score, claims, flagged } = entry
-  if (score == null) return <span className="eh-score-none">No score</span>
-  const pct = Math.max(0, Math.min(1, (score - 1) / 9)) * 100
-  const shown = Math.round(score)
-  return (
-    <span className="eh-score-cell">
-      <span className="eh-score">
-        <span className="eh-score-bar" aria-hidden="true"><span style={{ width: `${pct}%` }} /></span>
-        <Link className="eh-score-num eh-score-link" to={`${METHOD}#${scoreAnchor(shown)}`} aria-label={`Score ${score.toFixed(1)}: what a ${shown} means`}>{score.toFixed(1)}</Link>
-      </span>
-      {claims != null && flagged != null && claims > 0 && (
-        <span className="eh-score-count">{num(claims - flagged)} of {num(claims)} claims hold</span>
-      )}
-    </span>
   )
 }
 

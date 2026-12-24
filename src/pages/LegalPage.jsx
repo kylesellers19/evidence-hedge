@@ -146,11 +146,15 @@ export default function LegalPage() {
         <p>
           <Link to="/list">The List</Link> is public. It holds reports we weighed in our own audit and
           reports that readers added, each with its publisher’s name, the report’s name, type and date, and
-          its score. A score there describes one document as one build of the engine read it. It is not a
-          rating of the firm that published the report, of the people who wrote it or of the firm’s other
-          work. The database behind it also holds the one reading sent with a report a reader adds, how
-          far its furthest key claim goes past its evidence; The List does not show that. A comparison of
-          firms describes their reports on The List in the same way, not the firms.
+          whether we found a statement of how its work was done. A report we weighed has a page of its
+          own, which shows its evidence brief and quotes the report only in short excerpts, each of 25
+          words or fewer, beside a link to the publisher’s own copy. A page describes one document as one
+          build of the engine read it. It is not a rating of the firm that published the report, of the
+          people who wrote it or of the firm’s other work, and it does not say whether any claim is right.
+          The database behind The List also holds each report’s 0–10 score and counts, and the one reading
+          sent with a report a reader adds, how far its furthest key claim goes past its evidence; The
+          List shows none of those. A comparison of firms reads the scores and counts and describes the
+          firms’ reports, not the firms.
         </p>
         <p>
           Company names, report titles and trademarks belong to their owners, and we use them only to say
@@ -190,7 +194,8 @@ export default function LegalPage() {
         <h2 id="copyright">Copyright</h2>
         <p>
           The text, design and scores on this site are {COPYRIGHT}. The reports we weigh belong to their
-          publishers; The List holds a report’s details and a link to it, never its text. Code and data
+          publishers; The List holds a report’s details and a link to it, and a report’s page quotes it only
+          in short excerpts, never the whole text. Code and data
           taken from other projects keep their own licenses, set out in the{' '}
           <a href={`${import.meta.env.BASE_URL}THIRD_PARTY_NOTICES.md`}>third-party notices</a>.
         </p>

@@ -1,10 +1,11 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // The List (src/list/):
-//   · The List shows each report's 0–10 score and no gap (docs/no-verdict.md,
-//     "The score on The List"): six columns, the last the score; a page asks
-//     the table for the score and for no gap; the score narrows, sorts and
-//     gives a firm its median; an address from before, with a gap band or a
-//     sort by the gap, loads and is read without it
+//   · The List shows no score and no gap (docs/report-pages.md): five columns
+//     the table sorts by and a sixth, whether the report states its method,
+//     from the report pages' index; a page asks the table for no score, count
+//     or gap; the method reading narrows the list by the ids the index keeps;
+//     an address from before, with a gap band, a score range or a sort by
+//     either, loads and is read without it
 //   · sorting by up to three columns: each level breaks the ties of the one
 //     above, ties keep their arrival order, blanks sort last either way, a
 //     fourth level is never applied
@@ -35,10 +36,10 @@
 
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { LIST_FIELDS, INDUSTRIES, REPORT_TYPES, MAX_SORTS } from '../src/list/fields.js'
+import { LIST_FIELDS, METHOD_COLUMN, INDUSTRIES, REPORT_TYPES, MAX_SORTS } from '../src/list/fields.js'
 import { sortEntries, clickHeading, setLevel } from '../src/list/sort.js'
 import { draftEntry, validateEntry, buildEntry, docHash, apDate, apDatePartial, guessReportName, rowOf, countsHold, fromRow, countsFileMap, withFileCounts, requiredReadingOf, readingHolds } from '../src/list/entry.js'
-import { NO_FILTERS, RETIRED, SCORE_BANDS, median, searchWords, matches, restFilter, readParams, writeParams, isFiltered } from '../src/list/filter.js'
+import { NO_FILTERS, RETIRED, METHODS, methodKeeps, searchWords, matches, restFilter, readParams, writeParams, isFiltered } from '../src/list/filter.js'
 import * as filterModule from '../src/list/filter.js'
 import { GAP_REASONS } from '../src/engine/gapCopy.js'
 
@@ -65,9 +66,9 @@ log('a third level breaks the second level’s ties',
   ids(sortEntries(rows, [{ key: 'industry', dir: 'asc' }, { key: 'reportType', dir: 'asc' }, { key: 'publishedOn', dir: 'desc' }])) === '2,1,4,5,3')
 log('blank dates sort last, newest first', ids(sortEntries(rows, [{ key: 'publishedOn', dir: 'desc' }])) === '2,5,1,4,3')
 log('blank dates sort last, oldest first too', ids(sortEntries(rows, [{ key: 'publishedOn', dir: 'asc' }])) === '4,1,2,5,3')
-log('the score sorts high to low and low to high, and a report with none sorts last either way',
-  ids(sortEntries([{ id: 1, score: 2.8 }, { id: 2, score: null }, { id: 3, score: 9 }, { id: 4, score: 1 }], [{ key: 'score', dir: 'desc' }])) === '3,1,4,2' &&
-  ids(sortEntries([{ id: 1, score: 2.8 }, { id: 2, score: null }, { id: 3, score: 9 }, { id: 4, score: 1 }], [{ key: 'score', dir: 'asc' }])) === '4,1,3,2')
+log('a sort by the score, which The List no longer has, is not applied',
+  ids(sortEntries([{ id: 1, score: 2.8 }, { id: 2, score: null }, { id: 3, score: 9 }, { id: 4, score: 1 }], [{ key: 'score', dir: 'desc' }])) === '1,2,3,4' &&
+  ids(sortEntries([{ id: 1, score: 2.8 }, { id: 2, score: null }, { id: 3, score: 9 }, { id: 4, score: 1 }], [{ key: 'score', dir: 'asc' }])) === '1,2,3,4')
 log('a sort by the gap, which The List no longer has, is not applied',
   ids(sortEntries(rows, [{ key: 'gapWorst', dir: 'desc' }])) === '1,2,3,4,5' &&
   ids(sortEntries(rows, [{ key: 'gapWorst', dir: 'desc' }, { key: 'company', dir: 'asc' }])) === '2,4,1,5,3')
@@ -104,11 +105,11 @@ log('a search word is only letters and digits', same(searchWords('a,b(c)"d*e%f\\
 log('letters outside English stay letters', same(searchWords('Société Générale'), ['société', 'générale']))
 
 const found = [
-  { id: 1, company: 'Perkins&Will', industry: 'Professional services and consulting', reportType: 'Research report', reportName: 'Healthy Materials', gapStatus: 'scored', gapWorst: 2.5, origin: 'audit' },
-  { id: 2, company: 'Arup', industry: 'Professional services and consulting', reportType: 'White paper', reportName: 'Cities Alive', gapStatus: 'scored', gapWorst: 0, origin: 'audit' },
+  { id: 1, company: 'Perkins&Will', industry: 'Professional services and consulting', reportType: 'Research report', reportName: 'Healthy Materials', gapStatus: 'scored', gapWorst: 2.5, origin: 'audit', method: 1 },
+  { id: 2, company: 'Arup', industry: 'Professional services and consulting', reportType: 'White paper', reportName: 'Cities Alive', gapStatus: 'scored', gapWorst: 0, origin: 'audit', method: 0 },
   { id: 3, company: 'Turner & Townsend', industry: 'Industrials', reportType: 'Industry or market report', reportName: 'Will costs fall?', gapStatus: 'not-measured', gapReason: 'few-claims', gapWorst: null },
-  { id: 4, company: 'Arup', industry: 'Professional services and consulting', reportType: 'Research report', reportName: 'Perkins study', gapStatus: 'scored', gapWorst: 1, origin: 'reader' },
-  { id: 5, company: 'Gensler', industry: 'Professional services and consulting', reportType: 'Survey report', reportName: 'Workplace Survey', score: 6.1, gapStatus: null, gapWorst: null },
+  { id: 4, company: 'Arup', industry: 'Professional services and consulting', reportType: 'Research report', reportName: 'Perkins study', gapStatus: 'scored', gapWorst: 1, origin: 'reader', method: 1 },
+  { id: 5, company: 'Gensler', industry: 'Professional services and consulting', reportType: 'Survey report', reportName: 'Workplace Survey', score: 6.1, gapStatus: null, gapWorst: null, method: 0 },
 ]
 const keep = (f) => ids(found.filter((r) => matches(r, { ...NO_FILTERS, ...f })))
 log('no filters keep every report', keep({}) === '1,2,3,4,5' && !isFiltered(NO_FILTERS))
@@ -117,12 +118,15 @@ log('the search ignores case', keep({ q: 'GENSLER' }) === '5')
 log('a firm is its exact name', keep({ firm: 'Arup' }) === '2,4' && keep({ firm: 'arup' }) === '')
 log('industry, report type and who added it narrow the list',
   keep({ industry: 'Industrials' }) === '3' && keep({ type: 'Research report' }) === '1,4' && keep({ show: 'reader' }) === '3,4,5' && keep({ show: 'audit' }) === '1,2')
-// The score's ranges: each keeps the entries from its threshold up to the
-// next one's, and an entry with no score is in none.
-log('the score narrows the list by range, named by its numbers alone',
-  same(SCORE_BANDS.map((b) => b.label), ['9 to 10', '7 to 8', '5 to 6', '3 to 4', '1 to 2']) && same(SCORE_BANDS.map((b) => b.key), ['strong', 'carried', 'mixed', 'weak', 'failing']) &&
-  keep({ score: 'mixed' }) === '5' && keep({ score: 'weak' }) === '' && keep({ score: 'nonsense' }) === '1,2,3,4,5', SCORE_BANDS.map((b) => b.label).join(', '))
-log('a firm’s median is of the scores it has', median([2, 9, 4]) === 4 && median([2, 4]) === 3 && median([]) === null && median([NaN, 5]) === 5)
+// Whether a report states its method, from the report pages' index: an entry
+// with no page (id 3) is in neither choice.
+log('the method reading narrows the list: stated, none found, and an entry with no page is in neither',
+  same(METHODS.map(([v]) => v), ['', 'stated', 'none']) &&
+  keep({ method: 'stated' }) === '1,4' && keep({ method: 'none' }) === '2,5' && keep({ method: 'nonsense' }) === '1,2,3,4,5' &&
+  methodKeeps('stated', 1) && !methodKeeps('stated', null) && !methodKeeps('none', undefined) && methodKeeps('', null))
+log('a score range from before keeps every report: it is not a filter, and nothing computes a median of scores',
+  !('score' in NO_FILTERS) && !('SCORE_BANDS' in filterModule) && !('median' in filterModule) &&
+  ['strong', 'carried', 'mixed', 'weak', 'failing'].every((k) => keep({ score: k }) === '1,2,3,4,5' && restFilter({ ...NO_FILTERS, score: k }) === '' && !isFiltered({ ...NO_FILTERS, score: k })))
 // The gap's bands, as an address from before names them. None narrows The List now.
 const OLD_BANDS = ['within', 'one', 'two', 'three', 'four', 'not-measured']
 log('a gap band from before keeps every report: it is not a filter, on the static List or in the table’s query',
@@ -140,7 +144,10 @@ const tableRows = [
   id: i + 1, company: i % 3 ? 'Arup' : 'Turner & Townsend', industry: i % 2 ? 'Industrials' : 'Real estate', report_type: i % 4 ? 'White paper' : 'Research report',
   report_name: i % 5 ? 'Cities Alive' : 'Will costs fall?', origin: i % 2 ? 'audit' : 'reader', gap_status: null, gap_reason: null, gap_worst: null, gap_axis: null, gap_median: null, ...r,
 }))
-const tableEntries = tableRows.map(fromRow)
+// The method reading is not in the table: it comes from the report pages'
+// index, here one in three stated, one in three none found, the rest no page.
+const tableEntries = tableRows.map(fromRow).map((e) => ({ ...e, method: e.id % 3 === 0 ? null : e.id % 3 === 1 ? 1 : 0 }))
+const idsFor = (f) => (f.method ? tableEntries.filter((e) => methodKeeps(f.method, e.method)).map((e) => e.id) : null)
 log('an entry as the site reads it holds its score, and no gap and no count of claims that hold, whatever the table holds',
   tableEntries.every((e) => !Object.keys(e).some((k) => /gap|claimsHold|claimsOf/i.test(k))) && tableEntries.at(-1).score === 9.1 && tableEntries[0].score === null, Object.keys(tableEntries[0]).join(','))
 
@@ -158,6 +165,7 @@ function restKeeps(row, query) {
     const dot = cond.indexOf('.')
     const op = cond.slice(0, dot)
     const value = cond.slice(dot + 1)
+    if (op === 'in') return value.slice(1, -1).split(',').filter(Boolean).map(Number).includes(row[column])
     const x = row[column]
     if (x == null) return false
     const [l, r] = typeof x === 'number' ? [x, Number(value)] : [String(x), value]
@@ -167,8 +175,10 @@ function restKeeps(row, query) {
 const askedOf = [
   {}, { q: 'cities' }, { q: 'will turner' }, { firm: 'Turner & Townsend' }, { industry: 'Industrials' }, { type: 'Research report' },
   { show: 'audit' }, { show: 'reader' }, { type: 'White paper', show: 'audit' }, { firm: 'Arup', industry: 'Industrials' }, { q: 'turner', industry: 'Real estate' },
-  // Every range of the score, alone and with another filter.
-  ...SCORE_BANDS.map((b) => ({ score: b.key })), { score: 'mixed', show: 'reader' }, { score: 'strong', firm: 'Arup' },
+  // The method reading, alone and with another filter; and a score range left
+  // in an address from before, which narrows nothing.
+  { method: 'stated' }, { method: 'none' }, { method: 'stated', show: 'reader' }, { method: 'none', firm: 'Arup' }, { method: 'stated', q: 'cities' },
+  { score: 'mixed' }, { score: 'strong', firm: 'Arup' },
   // A gap band left in an address from before: both keep what they would without it.
   ...OLD_BANDS.map((gap) => ({ gap })), { gap: 'two', show: 'audit' }, { gap: 'not-measured', firm: 'Arup' }, { gap: 'within', q: 'turner', industry: 'Real estate' },
 ]
@@ -176,8 +186,8 @@ const parity = askedOf.filter((f) => {
   const filters = { ...NO_FILTERS, ...f }
   const kept = ids(tableEntries.filter((e) => matches(e, filters)))
   // A gap band changes neither side.
-  const { gap, ...rest } = filters
-  return kept !== ids(tableRows.filter((r) => restKeeps(r, restFilter(filters)))) || kept !== ids(tableEntries.filter((e) => matches(e, rest)))
+  const { gap, score, ...rest } = filters
+  return kept !== ids(tableRows.filter((r) => restKeeps(r, restFilter(filters, { ids: idsFor(filters) })))) || kept !== ids(tableEntries.filter((e) => matches(e, rest)))
 })
 log(`the static List and the table's query keep the same entries [${askedOf.length} searches and filters, ${tableRows.length} entries]`, parity.length === 0, parity.map((f) => JSON.stringify(f)).join(' · '))
 
@@ -186,35 +196,36 @@ log('the table is asked the same: every word in either name',
   rest.includes('&and=(or(company.ilike.*perkins*,report_name.ilike.*perkins*),or(company.ilike.*will*,report_name.ilike.*will*))'), rest)
 log('the table is asked the same: exact firm, industry, type and origin, and nothing about a gap',
   ['company=eq.Turner & Townsend', 'industry=eq.Industrials', 'report_type=eq.White paper', 'origin=eq.audit'].every((p) => rest.includes(`&${p}`)) && !/gap|score/.test(rest), rest)
-log('the table is asked for a range of the score by its two ends, and the top range by one',
-  restFilter({ ...NO_FILTERS, score: 'weak' }) === '&score=gte.2.5&score=lt.4.5' && restFilter({ ...NO_FILTERS, score: 'strong' }) === '&score=gte.8.5')
+log('the table is asked for a method reading by the ids the index keeps, and for none of them when there are none',
+  restFilter({ ...NO_FILTERS, method: 'stated' }, { ids: [4, 7, '12'] }) === '&id=in.(4,7,12)' && restFilter({ ...NO_FILTERS, method: 'none' }) === '&id=in.()' &&
+  restFilter({ ...NO_FILTERS, method: 'stated' }, { ids: ['1);drop', 3] }) === '&id=in.(3)' && restFilter(NO_FILTERS, { ids: [1, 2] }) === '')
 log('a firm name with an ampersand cannot split the query', restFilter({ firm: 'Turner & Townsend' }) === '&company=eq.Turner%20%26%20Townsend')
 log('a table without origins is not asked for one', !restFilter({ show: 'reader' }, { origin: false }).includes('origin'))
 const typed = restFilter({ q: 'a,b(c)"d*' })
 log('nothing typed reaches the query but a word', decodeURIComponent(typed) ===
   `&and=(${['a', 'b', 'c', 'd'].map((w) => `or(company.ilike.*${w}*,report_name.ilike.*${w}*)`).join(',')})`, typed)
 
-const address = new URLSearchParams('v=ae74748c&q=arup&firm=Turner+%26+Townsend&industry=industrials&type=white-paper&score=weak&show=audit&sort=score.desc,company.asc')
+const address = new URLSearchParams('v=ae74748c&q=arup&firm=Turner+%26+Townsend&industry=industrials&type=white-paper&method=stated&show=audit&sort=publishedOn.desc,company.asc')
 const back = readParams(address)
 log('an address gives back the filters and sort',
-  same(back.filters, { q: 'arup', firm: 'Turner & Townsend', industry: 'Industrials', type: 'White paper', score: 'weak', show: 'audit' }) &&
-  same(back.sorts, [{ key: 'score', dir: 'desc' }, { key: 'company', dir: 'asc' }]))
+  same(back.filters, { q: 'arup', firm: 'Turner & Townsend', industry: 'Industrials', type: 'White paper', method: 'stated', show: 'audit' }) &&
+  same(back.sorts, [{ key: 'publishedOn', dir: 'desc' }, { key: 'company', dir: 'asc' }]))
 log('writing them back gives the same address', writeParams(address, back).toString() === address.toString(), writeParams(address, back).toString())
-const odd = readParams(new URLSearchParams('industry=mining&type=memo&score=great&gap=great&show=everyone&sort=company.up,colour.asc,company.asc,industry.desc,company.desc,reportType.asc,reportName.asc'))
+const odd = readParams(new URLSearchParams('industry=mining&type=memo&method=maybe&score=great&gap=great&show=everyone&sort=company.up,colour.asc,company.asc,industry.desc,company.desc,reportType.asc,reportName.asc'))
 log('an address naming what The List lacks is ignored, and a column sorts once, three at most', same(odd.filters, NO_FILTERS) &&
   same(odd.sorts, [{ key: 'company', dir: 'asc' }, { key: 'industry', dir: 'desc' }, { key: 'reportType', dir: 'asc' }]), JSON.stringify(odd))
 const before = new URLSearchParams('v=1&score=weak&type=white-paper&sort=score.desc,company.asc')
 const old = readParams(before)
-log('an address from before Dec. 21 with a score range and a sort by the score works as it did',
-  same(old.filters, { ...NO_FILTERS, type: 'White paper', score: 'weak' }) && same(old.sorts, [{ key: 'score', dir: 'desc' }, { key: 'company', dir: 'asc' }]) &&
-  writeParams(before, old).toString() === 'v=1&type=white-paper&score=weak&sort=score.desc%2Ccompany.asc', writeParams(before, old).toString())
+log('an address from before with a score range and a sort by the score loads and is read without them, and the next address written drops both',
+  same(old.filters, { ...NO_FILTERS, type: 'White paper' }) && same(old.sorts, [{ key: 'company', dir: 'asc' }]) &&
+  writeParams(before, old).toString() === 'v=1&type=white-paper&sort=company.asc', writeParams(before, old).toString())
 // An address shared while The List had the gap: every band, alone and with a
 // sort by the gap. It loads, the band and the sort are read as nothing, and
 // the next address written drops them.
 const gapAddresses = OLD_BANDS.map((k) => new URLSearchParams(`v=1&gap=${k}&type=white-paper&sort=gapWorst.desc,company.asc`))
 const gapRead = gapAddresses.map((a) => readParams(a))
 log(`an address with a gap band or a sort by the gap loads and is read without them [${gapAddresses.length} bands]`,
-  same(RETIRED, ['gap']) &&
+  same(RETIRED, ['gap', 'score']) &&
   gapRead.every((r) => same(r.filters, { ...NO_FILTERS, type: 'White paper' }) && same(r.sorts, [{ key: 'company', dir: 'asc' }])) &&
   same(readParams(new URLSearchParams('gap=two&sort=gapWorst.asc')), { filters: NO_FILTERS, sorts: [] }) &&
   !isFiltered(readParams(new URLSearchParams('gap=two&sort=gapWorst.asc')).filters))
@@ -342,19 +353,19 @@ log('every column the add form sends is in the table', missingColumns.length ===
 
 const store = readFileSync(new URL('../src/list/store.js', import.meta.url), 'utf8')
 const columns = (store.match(/const COLUMNS = '([^']+)'/) || [])[1] || ''
-log('a page of The List asks for the score and the counts under it, and for no document text and no gap', columns.split(',').length > 8 && !/text|body|content|doc_hash|gap|claims_hold|claims_of/.test(columns) &&
-  ['score', 'engine', 'claims', 'flagged'].every((c) => columns.split(',').includes(c)), columns)
+log('a page of The List asks for no score, count, gap, document text or off-site address', columns.split(',').length > 8 && !/text|body|content|doc_hash|gap|claims|flagged|score|source_url/.test(columns) &&
+  ['id', 'company', 'report_name', 'origin'].every((c) => columns.split(',').includes(c)), columns)
 // loadPage and loadFirm: nothing in them names a gap column or the gap sort.
 const pageLoaders = store.slice(store.indexOf('export async function loadPage'), store.indexOf('export const COMPARE_COLUMNS'))
 log('The List asks the table nothing about a gap: not a column, a filter, a sort or a firm’s median; blank values still sort last either way',
   pageLoaders.length > 500 && !/gap/i.test(pageLoaders) && !/gap_|gapWorst|firmGap/.test(store) && /\.nullslast/.test(pageLoaders) &&
-  /select=score&company=eq\./.test(pageLoaders))
+  /select=id&company=eq\./.test(pageLoaders) && !/score|median/.test(pageLoaders))
 const compareColumns = ((store.match(/COMPARE_COLUMNS = `([^`]+)`/) || [])[1] || '').replace('${FLAG_COLUMNS}', 'unsupported,overconfident,overreach')
 log('the compare tool asks for no document text or fingerprint, and for the three counts',
   compareColumns && !/text|body|content|doc_hash/.test(compareColumns) && ['unsupported', 'overconfident', 'overreach', 'claims', 'flagged', 'engine', 'origin'].every((c) => compareColumns.split(',').includes(c)), compareColumns)
-log('The List has six columns: the last is the score, and none is a gap',
-  same(LIST_FIELDS.map((f) => f.label), ['Company', 'Industry', 'Report type', 'Report name', 'Publication date', 'Score']) &&
-  same(LIST_FIELDS.map((f) => f.key), ['company', 'industry', 'reportType', 'reportName', 'publishedOn', 'score']) && LIST_FIELDS.at(-1).type === 'number')
+log('The List sorts by five columns: none is a score or a gap, and the sixth it shows is the method reading',
+  same(LIST_FIELDS.map((f) => f.label), ['Company', 'Industry', 'Report type', 'Report name', 'Publication date']) &&
+  same(LIST_FIELDS.map((f) => f.key), ['company', 'industry', 'reportType', 'reportName', 'publishedOn']) && METHOD_COLUMN === 'Its method')
 
 // What is sent is said in three places, and they have to agree with each other
 // and with the row: the form's note, Method's "Your document" and /legal's

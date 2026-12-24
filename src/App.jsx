@@ -16,6 +16,7 @@ import LegalPage from './pages/LegalPage.jsx'
 import PrivacyPage from './pages/PrivacyPage.jsx'
 
 // Research data and its reader load only when a conference page is opened.
+const ReportPage = lazy(() => import('./pages/ReportPage.jsx'))
 const ConferenceRoutes = lazy(() => import('./conferences/ConferenceRoutes.jsx'))
 // The Record's fonts, styles and reader load only when /record is opened.
 const RecordPage = lazy(() => import('./record/RecordPage.jsx'))
@@ -100,6 +101,7 @@ export default function App() {
         <Route path="/branch" element={<BranchRoute />} />
         <Route path="/results" element={<ResultsRoute />} />
         <Route path="/list" element={<ListPage />} />
+        <Route path="/list/:firm/:report" element={<Suspense fallback={<main className="eh-page"><p className="eh-col" role="status">Loading the report…</p></main>}><ReportPage /></Suspense>} />
         <Route path="/list/compare" element={<Suspense fallback={<main className="eh-page"><p className="eh-col" role="status">Loading the comparison…</p></main>}><ComparePage /></Suspense>} />
         <Route path="/conferences/*" element={<Suspense fallback={<main className="eh-page"><p className="eh-col" role="status">Loading conference research…</p></main>}><ConferenceRoutes /></Suspense>} />
         <Route path="/record" element={<Suspense fallback={<main className="eh-page"><p className="eh-col" role="status">Loading the record…</p></main>}><RecordPage /></Suspense>} />

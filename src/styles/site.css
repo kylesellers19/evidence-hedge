@@ -665,41 +665,31 @@
   white-space: nowrap;
 }
 
-/* The score: a grey bar for its place on 1 to 10, then the figure, and under
-   them the count the score starts from. */
-.eh-score-cell {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
-}
-.eh-score {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.eh-score-bar {
-  display: inline-block;
-  width: 48px;
-  height: 6px;
-  background: var(--eh-hairline);
-}
-.eh-score-bar > span {
-  display: block;
-  height: 100%;
-  background: var(--eh-dot);
-}
-.eh-score-num {
-  font-weight: 600;
-  min-width: 2.2em;
-  text-align: right;
-}
-.eh-score-count,
+/* A row opens its report's page from anywhere on it. */
+.eh-list-table tr.is-link { cursor: pointer; }
+.eh-list-table tr.is-link:hover td { background: var(--eh-wash, rgba(0, 0, 0, 0.025)); }
+.eh-list-name a { font-weight: 600; }
+
+/* Its method: whether the report states how its work was done. */
+.eh-list-methodhead { white-space: nowrap; }
+.eh-list-method { white-space: nowrap; color: var(--eh-ink-soft); }
+.eh-list-method[data-method='1'] { color: var(--eh-ink); font-weight: 600; }
 .eh-score-none {
   font: 400 12px/1.3 var(--eh-sans);
   color: var(--eh-ink-soft);
   white-space: nowrap;
 }
+
+/* A report's page (/list/<firm>/<report>): the brief's own styles, plus these. */
+.eh-report-id { font: 400 15px/1.5 var(--eh-sans); color: var(--eh-ink-soft); margin: 10px 0 0; }
+.eh-report-id a { color: var(--eh-ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--eh-hairline); text-underline-offset: 3px; }
+.eh-report-where { font: 400 12.5px/1.4 var(--eh-sans); color: var(--eh-ink-faint, var(--eh-ink-soft)); white-space: nowrap; }
+.eh-report-where a, .eh-report .es-where a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.eh-report .eh-gap-list q { display: inline; }
+.eh-report-bar { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font: 400 13px/1.45 var(--eh-sans); color: var(--eh-ink-soft); }
+.eh-report-bar b { color: var(--eh-ink); font-variant-numeric: tabular-nums; }
+.eh-report-sources { margin-top: 8px; }
+.eh-custody code { font: 400 12.5px/1.5 var(--eh-mono, ui-monospace, monospace); overflow-wrap: anywhere; }
 
 .eh-list-empty {
   border-bottom: 1px solid var(--eh-hairline);

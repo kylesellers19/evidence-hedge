@@ -631,6 +631,21 @@ export default function MethodPage() {
             tested a single yes or no made from them, it mostly followed how long the report was.
           </p>
           <p className="eh-note">Every phrase list is provisional.</p>
+          <p id="method-stated">
+            The List’s last column, “Its method”, is a separate and narrower reading. It asks one thing: did we
+            find a sentence in which the report says how its own work was done (a survey, an analysis of
+            records, a trial, a review of studies)? It is read by the same step that reads a study’s design
+            for <a href={`#${ANCHORS.gap}`}>the gap</a>. Of every reading we tested, it is the only one that did what it says: it fell
+            in 93 of 100 documents when their method sentences were taken out, moved in at most 2 or 3 of 100
+            under changes that should not matter, and did not move when citation marks were added. It says a
+            method is stated, not that the method is sound, and “No method found” can mean we did not read
+            the words a report used.
+          </p>
+          <p>
+            A report’s page on The List is its brief as one build of the engine read it, kept as a file. It
+            quotes the report only in excerpts of up to 25 words, at most 500 words a page and never more
+            than a tenth of the report, each beside its page number, and it links to the publisher’s own copy.
+          </p>
 
           {/* ── The gap, claim by claim ─────────────────────────────────────── */}
           <h2 id={ANCHORS.gap}>How far each claim goes past its evidence</h2>
@@ -727,8 +742,9 @@ export default function MethodPage() {
             no study of its own”).
           </p>
           <p className="eh-note">
-            <Link to="/list">The List</Link> shows the 0–10 score below for every report on it. A brief
-            shows no score and no verdict: it shows the counts and each key claim. In our own tests the
+            Neither a brief nor <Link to="/list">The List</Link> shows the 0–10 score below; Compare firms
+            still reads it. A brief shows the counts and each key claim, and so does a report’s page on
+            The List. In our own tests the
             score rose in about three of four documents when citation marks were added and nothing else
             changed, and on research papers whose editors had graded the strength of their evidence it did
             not follow the grades. So it is a count of wording against the evidence given, and a first pass.

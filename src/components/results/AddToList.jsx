@@ -68,7 +68,7 @@ export default function AddToList({ text, meta, result }) {
       <p className="label-tag">The List</p>
       <h2 id="addlist-h" className="eh-addlist-h">Add this report to The List</h2>
       <p className="eh-addlist-dek">
-        The List shows every report added with its score, firm, industry, type and publication date, so
+        The List shows every report added with its firm, industry, type and publication date, so
         anyone can find and sort them. Fill in who published it and when; the engine cannot read those
         reliably.
       </p>

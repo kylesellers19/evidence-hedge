@@ -144,3 +144,7 @@ What the validity battery found about this score, which is why the brief does no
 | S6 | Entries keep the score the audit gave them, from engine `5b40af6` | Scoring all 1,809 again on today's engine. That is a corpus run and a write to the table, which needs his word |
 
 `check:list` and `check:brieftop` hold the six columns, the filter, the sort, the firm's median, the query, what an entry sends and the three texts that say so.
+
+## After the score: report pages
+
+Kyle rejected the 0–10 score on The List the day it went back (Dec. 24, 2026): it is the count of claims in another form, and the battery failed it. He also found the row still linked a report's name to the firm's PDF and the score to a definition. Branch `report-page` gives every report a page of its own and takes the score off The List; the last column now says whether the report states its method. Decisions S1 to S6 above are superseded where they keep the score on the row. Record: `docs/report-pages.md`.

@@ -297,6 +297,8 @@ Not used, because the license bars or does not grant this use: SciFact (non-comm
 
 - **D18. The quote under each of the eight items no longer takes a heading (Dec. 24, 2026, on Kyle's word: "Fix it on a branch", then "Merge and deploy").** Branch `own-work-quote`, merged to `main` and deployed at `4ab4464`. An item quotes the first match that is a sentence; when a heading is all that matched, the brief shows it under "Named in a heading only:". Seen on the live site: the same sample report now quotes the sentence under "Methodology". Left as it was: which sentence is quoted when several match (D17's second point). Record: `docs/no-verdict.md` on `main`.
 
+- **D19. The score is back on The List, and every unmerged branch is merged or retired (Dec. 24, 2026, on Kyle's word).** On seeing the live List with no reading of any report, Kyle would not have it: a list of firms' reports with a link to each is marketing for the firms. The 0–10 score the corpus audit gave each of the 1,809 entries was still in the table, and The List shows it again (branch `list-score`, live at `6559cae`; record in `docs/no-verdict.md`, "The score on The List"). This reverses the List half of D14's first item and leaves the brief as it was: no verdict. The page and Method state this battery's finding that the score rose in 74% of documents when citation marks were added. He then asked that anything unmerged be merged and the rest retired. This record, `docs/validity/` and `checks/reports/validity/`, moves to `main` with that pass, and this branch ends at tag `validity-battery-final`: its harness (`checks/validity/`) reads the lane code that was retired, so it stays at the tag. The full list of what was merged and what was retired is `docs/retired.md` on `main`. From here this log is kept on `main`.
+
 ## 8. Tracks that stopped at their minimum, and why
 
 | Track | Where it stopped | Why |
@@ -325,7 +327,7 @@ Decisions only. Nothing below asks anyone to read documents or label anything.
 **What is left for a person**
 
 1. (answered: `no-verdict` was merged to `main` and deployed on Dec. 23 at `ff79d28`, decision D15. The live page was not seen from this machine, whose network does not let it load; look at it once from another.)
-2. (answered: The List without the gap was merged to `main` and deployed on Dec. 23 at `af5a369`, decision D16.) What remains of it: a new entry still sends the furthest key claim's distance, unshown, because the table refuses an entry with neither a score nor a gap. Whether to change the table so nothing of the gap is sent is a decision, and the SQL would be his to run.
+2. (answered twice: The List without the gap was merged to `main` and deployed on Dec. 23 at `af5a369`, decision D16; on Dec. 24 Kyle had the 0–10 score put back on it, decision D19, live at `6559cae`.) What remains of it: a new entry still sends the furthest key claim's distance, unshown, because the table refuses an entry with neither a score nor a gap. Whether to change the table so nothing of the gap is sent is a decision, and the SQL would be his to run.
 3. Who labels a set of firm-report sentences for claim strength, if anyone. Without such a set no strength reader can be checked on the documents the product reads.
 4. Any of the eighteen decisions he would have made differently; each can be reversed.
 

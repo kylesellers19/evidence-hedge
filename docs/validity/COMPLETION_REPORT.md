@@ -295,6 +295,8 @@ Not used, because the license bars or does not grant this use: SciFact (non-comm
 
 - **D17. The live site was looked at on Dec. 24, 2026**, when it loaded from this machine. Its bundle is the `af5a369` build. The List shows five columns, 1,809 reports, no gap filter and no "Earlier build" mark, and an address from before with `gap=` loads every report. The Method page says the brief gives no verdict. A sample report run through the live brief shows the fixed headline, no mark or box, the eight items, and each key claim's line. Seen there and not yet changed: the eight-item reader quoted a one-word heading ("Methodology") as the sentence that says how the work was done, and for "what was asked" it quoted the first sentence with "questionnaire" in it, not the later one that states the question.
 
+- **D18. The quote under each of the eight items no longer takes a heading (Dec. 24, 2026, on Kyle's word: "Fix it on a branch", then "Merge and deploy").** Branch `own-work-quote`, merged to `main` and deployed at `4ab4464`. An item quotes the first match that is a sentence; when a heading is all that matched, the brief shows it under "Named in a heading only:". Seen on the live site: the same sample report now quotes the sentence under "Methodology". Left as it was: which sentence is quoted when several match (D17's second point). Record: `docs/no-verdict.md` on `main`.
+
 ## 8. Tracks that stopped at their minimum, and why
 
 | Track | Where it stopped | Why |

@@ -46,6 +46,8 @@ The run of Dec. 24, 2026, engine build `38991ce` (the last commit that changed w
 | Reports whose key claims could not be measured | 762 |
 | Size of the files | 14 MB |
 
+The build copies the app's shell to every report's address (`vite.config.js`, from the index), so an address opened directly, shared or reloaded answers with a 200. The first deploy (`6ec7fec`) lacked this: a report opened from The List worked, and the same address opened directly showed the page but answered 404, which keeps search engines from indexing it and can break link previews.
+
 `npm run check:reportpages` holds the counts, the caps, the addresses and the row's links.
 
 ## What the row shows

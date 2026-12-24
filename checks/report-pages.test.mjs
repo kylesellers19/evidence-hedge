@@ -12,7 +12,8 @@
 //   · the index's method reading is the page's
 //   · no line the engine wrote on a page says a claim is true or false
 //   · the address and excerpt helpers
-//   · a row of The List has one place to go: the report's page
+//   · a row of The List has one place to go: the report's page, and the build
+//     gives that address a copy of the app shell
 // The document's own text is not in this repository, so the test that nothing
 // outside the excerpts repeats it runs when the pages are made
 // (scripts/report-pages.mjs --index prints the count).
@@ -123,6 +124,7 @@ const listPage = src('src/pages/ListPage.jsx')
 const body = listPage.slice(listPage.indexOf('<tbody>'), listPage.indexOf('</tbody>'))
 log('a row of The List links to the firm’s filter and the report’s page, and to nothing off the site',
   /<Link to=\{reportHref\(r\.report\)\}>/.test(body) && /<Link to=\{firmHref\(r\.company\)\}/.test(body) && !/<a\s|href=/.test(body) && /navigate\(reportHref\(r\.report\)\)/.test(body))
+log('the build gives every report’s address a copy of the app shell, so a direct visit answers 200', /reportIndex\.reports/.test(src('vite.config.js')) && /\.\.\.reportPages\]/.test(src('vite.config.js')))
 log('the route /list/:firm/:report renders the report page, beside /list/compare', /path="\/list\/:firm\/:report"/.test(src('src/App.jsx')) && /path="\/list\/compare"/.test(src('src/App.jsx')))
 const reportPage = src('src/pages/ReportPage.jsx')
 log('a report’s page links to the publisher’s own copy, The List, the firm’s other reports and Method, and prints no score',

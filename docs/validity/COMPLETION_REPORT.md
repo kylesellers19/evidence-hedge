@@ -293,6 +293,8 @@ Not used, because the license bars or does not grant this use: SciFact (non-comm
 
 - **D16. The List without the gap is merged to `main` and deployed (Dec. 23, 2026, on Kyle's word: "Merge and deploy").** The change set was built in its own session on branch `no-verdict-list` (record in `docs/no-verdict.md`, section "The List"). That session made the fast-forward to `af5a369` and pushed it; when this session went to do the same, `main` was already there, so nothing was pushed twice. Checked here: `npm run check` on that tree passes (1,183 lines pass, none fail), the Pages run for `af5a369` finished, and GitHub records the deployment as a success. As with D15, the live page could not be loaded from this machine. A new entry on The List still sends the furthest key claim's distance, unshown, because the table refuses an entry with neither a score nor a gap; changing that needs a change to the table, which is Kyle's to make.
 
+- **D17. The live site was looked at on Dec. 24, 2026**, when it loaded from this machine. Its bundle is the `af5a369` build. The List shows five columns, 1,809 reports, no gap filter and no "Earlier build" mark, and an address from before with `gap=` loads every report. The Method page says the brief gives no verdict. A sample report run through the live brief shows the fixed headline, no mark or box, the eight items, and each key claim's line. Seen there and not yet changed: the eight-item reader quoted a one-word heading ("Methodology") as the sentence that says how the work was done, and for "what was asked" it quoted the first sentence with "questionnaire" in it, not the later one that states the question.
+
 ## 8. Tracks that stopped at their minimum, and why
 
 | Track | Where it stopped | Why |

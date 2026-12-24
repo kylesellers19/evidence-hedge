@@ -1,0 +1,431 @@
+{
+ "_comment": "Validity battery Track C on firm reports and peer papers (research repo validity/c_swap.py): the published model's strength reading in the lexicon's place. Counts only. The model's labels are model-made.",
+ "aec": {
+  "documents": 1854,
+  "hedgeAware:engineChangeKept": {
+   "boundsAfter": [
+    1.0175,
+    2.7263
+   ],
+   "boundsBefore": [
+    1.0677,
+    2.7764
+   ],
+   "higher": 192,
+   "lower": 245,
+   "meanAfter": 1.7764,
+   "meanBefore": 1.8639,
+   "strengthReaderIsNotTheBottleneck(under 10% change)": false,
+   "verdictChanged": {
+    "interval": [
+     0.3823,
+     0.4414
+    ],
+    "k": 437,
+    "n": 1062,
+    "share": 0.4115
+   },
+   "worstGapAfter": {
+    "0": 237,
+    "0.5": 5,
+    "1": 292,
+    "1.5": 24,
+    "2": 151,
+    "2.5": 18,
+    "3": 131,
+    "4": 204
+   },
+   "worstGapBefore": {
+    "0": 197,
+    "0.5": 4,
+    "1": 270,
+    "1.5": 23,
+    "2": 207,
+    "2.5": 20,
+    "3": 155,
+    "4": 186
+   }
+  },
+  "hedgeAware:modelOnly": {
+   "boundsAfter": [
+    0.9822,
+    2.6909
+   ],
+   "boundsBefore": [
+    1.0677,
+    2.7764
+   ],
+   "higher": 195,
+   "lower": 290,
+   "meanAfter": 1.7147,
+   "meanBefore": 1.8639,
+   "strengthReaderIsNotTheBottleneck(under 10% change)": false,
+   "verdictChanged": {
+    "interval": [
+     0.4269,
+     0.4867
+    ],
+    "k": 485,
+    "n": 1062,
+    "share": 0.4567
+   },
+   "worstGapAfter": {
+    "0": 248,
+    "0.5": 19,
+    "1": 306,
+    "1.5": 4,
+    "2": 153,
+    "2.5": 19,
+    "3": 106,
+    "4": 207
+   },
+   "worstGapBefore": {
+    "0": 197,
+    "0.5": 4,
+    "1": 270,
+    "1.5": 23,
+    "2": 207,
+    "2.5": 20,
+    "3": 155,
+    "4": 186
+   }
+  },
+  "scored": 1062,
+  "statementAgreement": {
+   "engineByModel": {
+    "conditional-causal": {
+     "conditional-causal": 25,
+     "correlational": 6,
+     "direct-causal": 1,
+     "none": 13
+    },
+    "correlational": {
+     "conditional-causal": 4,
+     "correlational": 177,
+     "direct-causal": 71,
+     "none": 131
+    },
+    "direct-causal": {
+     "conditional-causal": 88,
+     "correlational": 108,
+     "direct-causal": 293,
+     "none": 244
+    },
+    "none": {
+     "conditional-causal": 107,
+     "correlational": 471,
+     "direct-causal": 468,
+     "none": 3522
+    }
+   },
+   "sameRegister": {
+    "interval": [
+     0.6892,
+     0.7129
+    ],
+    "k": 4017,
+    "n": 5729,
+    "share": 0.7012
+   },
+   "statements": 5729
+  },
+  "today:engineChangeKept": {
+   "boundsAfter": [
+    1.0245,
+    2.7333
+   ],
+   "boundsBefore": [
+    1.1321,
+    2.8409
+   ],
+   "higher": 144,
+   "lower": 267,
+   "meanAfter": 1.7886,
+   "meanBefore": 1.9765,
+   "strengthReaderIsNotTheBottleneck(under 10% change)": false,
+   "verdictChanged": {
+    "interval": [
+     0.3582,
+     0.4167
+    ],
+    "k": 411,
+    "n": 1062,
+    "share": 0.387
+   },
+   "worstGapAfter": {
+    "0": 236,
+    "0.5": 5,
+    "1": 292,
+    "1.5": 24,
+    "2": 146,
+    "2.5": 18,
+    "3": 132,
+    "4": 209
+   },
+   "worstGapBefore": {
+    "0": 180,
+    "0.5": 6,
+    "1": 262,
+    "1.5": 18,
+    "2": 205,
+    "2.5": 24,
+    "3": 131,
+    "4": 236
+   }
+  },
+  "today:modelOnly": {
+   "boundsAfter": [
+    0.9898,
+    2.6985
+   ],
+   "boundsBefore": [
+    1.1321,
+    2.8409
+   ],
+   "higher": 148,
+   "lower": 309,
+   "meanAfter": 1.7279,
+   "meanBefore": 1.9765,
+   "strengthReaderIsNotTheBottleneck(under 10% change)": false,
+   "verdictChanged": {
+    "interval": [
+     0.4008,
+     0.4603
+    ],
+    "k": 457,
+    "n": 1062,
+    "share": 0.4303
+   },
+   "worstGapAfter": {
+    "0": 247,
+    "0.5": 19,
+    "1": 306,
+    "1.5": 4,
+    "2": 147,
+    "2.5": 19,
+    "3": 108,
+    "4": 212
+   },
+   "worstGapBefore": {
+    "0": 180,
+    "0.5": 6,
+    "1": 262,
+    "1.5": 18,
+    "2": 205,
+    "2.5": 24,
+    "3": 131,
+    "4": 236
+   }
+  }
+ },
+ "peer": {
+  "documents": 150,
+  "hedgeAware:engineChangeKept": {
+   "boundsAfter": [
+    1.6867,
+    2.3
+   ],
+   "boundsBefore": [
+    1.7233,
+    2.3367
+   ],
+   "higher": 21,
+   "lower": 21,
+   "meanAfter": 1.9921,
+   "meanBefore": 2.0354,
+   "strengthReaderIsNotTheBottleneck(under 10% change)": false,
+   "verdictChanged": {
+    "interval": [
+     0.2549,
+     0.4164
+    ],
+    "k": 42,
+    "n": 127,
+    "share": 0.3307
+   },
+   "worstGapAfter": {
+    "0": 26,
+    "0.5": 1,
+    "1": 6,
+    "2": 47,
+    "2.5": 7,
+    "3": 25,
+    "4": 15
+   },
+   "worstGapBefore": {
+    "0": 16,
+    "0.5": 2,
+    "1": 19,
+    "2": 43,
+    "2.5": 5,
+    "3": 28,
+    "4": 14
+   }
+  },
+  "hedgeAware:modelOnly": {
+   "boundsAfter": [
+    1.6733,
+    2.2867
+   ],
+   "boundsBefore": [
+    1.7233,
+    2.3367
+   ],
+   "higher": 21,
+   "lower": 22,
+   "meanAfter": 1.9764,
+   "meanBefore": 2.0354,
+   "strengthReaderIsNotTheBottleneck(under 10% change)": false,
+   "verdictChanged": {
+    "interval": [
+     0.2621,
+     0.4245
+    ],
+    "k": 43,
+    "n": 127,
+    "share": 0.3386
+   },
+   "worstGapAfter": {
+    "0": 27,
+    "0.5": 1,
+    "1": 6,
+    "2": 46,
+    "2.5": 7,
+    "3": 25,
+    "4": 15
+   },
+   "worstGapBefore": {
+    "0": 16,
+    "0.5": 2,
+    "1": 19,
+    "2": 43,
+    "2.5": 5,
+    "3": 28,
+    "4": 14
+   }
+  },
+  "scored": 127,
+  "statementAgreement": {
+   "engineByModel": {
+    "conditional-causal": {
+     "conditional-causal": 7,
+     "correlational": 2,
+     "direct-causal": 1,
+     "none": 2
+    },
+    "correlational": {
+     "conditional-causal": 2,
+     "correlational": 90,
+     "direct-causal": 19,
+     "none": 48
+    },
+    "direct-causal": {
+     "conditional-causal": 26,
+     "correlational": 37,
+     "direct-causal": 110,
+     "none": 59
+    },
+    "none": {
+     "conditional-causal": 16,
+     "correlational": 65,
+     "direct-causal": 100,
+     "none": 459
+    }
+   },
+   "sameRegister": {
+    "interval": [
+     0.6089,
+     0.6671
+    ],
+    "k": 666,
+    "n": 1043,
+    "share": 0.6385
+   },
+   "statements": 1043
+  },
+  "today:engineChangeKept": {
+   "boundsAfter": [
+    1.7067,
+    2.32
+   ],
+   "boundsBefore": [
+    1.81,
+    2.4233
+   ],
+   "higher": 11,
+   "lower": 20,
+   "meanAfter": 2.0157,
+   "meanBefore": 2.1378,
+   "strengthReaderIsNotTheBottleneck(under 10% change)": false,
+   "verdictChanged": {
+    "interval": [
+     0.1776,
+     0.3256
+    ],
+    "k": 31,
+    "n": 127,
+    "share": 0.2441
+   },
+   "worstGapAfter": {
+    "0": 26,
+    "0.5": 1,
+    "1": 6,
+    "2": 45,
+    "2.5": 7,
+    "3": 26,
+    "4": 16
+   },
+   "worstGapBefore": {
+    "0": 15,
+    "0.5": 2,
+    "1": 13,
+    "2": 47,
+    "2.5": 7,
+    "3": 26,
+    "4": 17
+   }
+  },
+  "today:modelOnly": {
+   "boundsAfter": [
+    1.6933,
+    2.3067
+   ],
+   "boundsBefore": [
+    1.81,
+    2.4233
+   ],
+   "higher": 11,
+   "lower": 21,
+   "meanAfter": 2.0,
+   "meanBefore": 2.1378,
+   "strengthReaderIsNotTheBottleneck(under 10% change)": false,
+   "verdictChanged": {
+    "interval": [
+     0.1845,
+     0.334
+    ],
+    "k": 32,
+    "n": 127,
+    "share": 0.252
+   },
+   "worstGapAfter": {
+    "0": 27,
+    "0.5": 1,
+    "1": 6,
+    "2": 44,
+    "2.5": 7,
+    "3": 26,
+    "4": 16
+   },
+   "worstGapBefore": {
+    "0": 15,
+    "0.5": 2,
+    "1": 13,
+    "2": 47,
+    "2.5": 7,
+    "3": 26,
+    "4": 17
+   }
+  }
+ }
+}

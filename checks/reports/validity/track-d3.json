@@ -1,0 +1,2083 @@
+{
+ "_comment": "Validity battery Track D3 (research repo validity/d3_analysis.py): the strength reader, the pair comparison, the design reader and the gap against InSciOut's hand codes. Counts only; the release has no stated license, so nothing of it is redistributed.",
+ "designOnPressReleases": {
+  "byCodedDesign": {
+   "0": 15,
+   "1": 163,
+   "2": 51,
+   "3": 43,
+   "4": 171,
+   "5": 19
+  },
+  "describedDesign": {
+   "byCodedDesign": {
+    "case_single_site": {
+     "coverage": {
+      "interval": [
+       0.0,
+       0.2039
+      ],
+      "k": 0,
+      "n": 15,
+      "share": 0.0
+     },
+     "readAs": {
+      "not read": 15
+     },
+     "right": {
+      "interval": [
+       null,
+       null
+      ],
+      "k": 0,
+      "n": 0,
+      "share": null
+     }
+    },
+    "cohort_longitudinal": {
+     "coverage": {
+      "interval": [
+       0.0,
+       0.07
+      ],
+      "k": 0,
+      "n": 51,
+      "share": 0.0
+     },
+     "readAs": {
+      "not read": 51
+     },
+     "right": {
+      "interval": [
+       null,
+       null
+      ],
+      "k": 0,
+      "n": 0,
+      "share": null
+     }
+    },
+    "cross_sectional_survey": {
+     "coverage": {
+      "interval": [
+       0.0,
+       0.023
+      ],
+      "k": 0,
+      "n": 163,
+      "share": 0.0
+     },
+     "readAs": {
+      "not read": 163
+     },
+     "right": {
+      "interval": [
+       null,
+       null
+      ],
+      "k": 0,
+      "n": 0,
+      "share": null
+     }
+    },
+    "quasi_experimental": {
+     "coverage": {
+      "interval": [
+       0.0,
+       0.082
+      ],
+      "k": 0,
+      "n": 43,
+      "share": 0.0
+     },
+     "readAs": {
+      "not read": 43
+     },
+     "right": {
+      "interval": [
+       null,
+       null
+      ],
+      "k": 0,
+      "n": 0,
+      "share": null
+     }
+    },
+    "rct": {
+     "coverage": {
+      "interval": [
+       0.0,
+       0.022
+      ],
+      "k": 0,
+      "n": 171,
+      "share": 0.0
+     },
+     "readAs": {
+      "not read": 171
+     },
+     "right": {
+      "interval": [
+       null,
+       null
+      ],
+      "k": 0,
+      "n": 0,
+      "share": null
+     }
+    },
+    "simulation_model": {
+     "coverage": {
+      "interval": [
+       0.0,
+       0.1682
+      ],
+      "k": 0,
+      "n": 19,
+      "share": 0.0
+     },
+     "readAs": {
+      "not read": 19
+     },
+     "right": {
+      "interval": [
+       null,
+       null
+      ],
+      "k": 0,
+      "n": 0,
+      "share": null
+     }
+    }
+   },
+   "byReaderClass": {},
+   "coverage": {
+    "interval": [
+     0.0,
+     0.0082
+    ],
+    "k": 0,
+    "n": 462,
+    "share": 0.0
+   },
+   "rightAmongRead": {
+    "interval": [
+     null,
+     null
+    ],
+    "k": 0,
+    "n": 0,
+    "share": null
+   }
+  },
+  "documentsOwnDesign": {
+   "byCodedDesign": {
+    "case_single_site": {
+     "coverage": {
+      "interval": [
+       0.0374,
+       0.3788
+      ],
+      "k": 2,
+      "n": 15,
+      "share": 0.1333
+     },
+     "readAs": {
+      "case_single_site": 2,
+      "not read": 13
+     },
+     "right": {
+      "interval": [
+       0.3424,
+       1.0
+      ],
+      "k": 2,
+      "n": 2,
+      "share": 1.0
+     }
+    },
+    "cohort_longitudinal": {
+     "coverage": {
+      "interval": [
+       0.055,
+       0.2338
+      ],
+      "k": 6,
+      "n": 51,
+      "share": 0.1176
+     },
+     "readAs": {
+      "cohort_longitudinal": 3,
+      "cross_sectional_survey": 3,
+      "not read": 45
+     },
+     "right": {
+      "interval": [
+       0.1876,
+       0.8124
+      ],
+      "k": 3,
+      "n": 6,
+      "share": 0.5
+     }
+    },
+    "cross_sectional_survey": {
+     "coverage": {
+      "interval": [
+       0.0759,
+       0.1749
+      ],
+      "k": 19,
+      "n": 163,
+      "share": 0.1166
+     },
+     "readAs": {
+      "case_single_site": 2,
+      "cohort_longitudinal": 6,
+      "cross_sectional_survey": 6,
+      "not read": 144,
+      "quasi_experimental": 2,
+      "rct": 1,
+      "review_synthesis": 1,
+      "simulation_model": 1
+     },
+     "right": {
+      "interval": [
+       0.1536,
+       0.5399
+      ],
+      "k": 6,
+      "n": 19,
+      "share": 0.3158
+     }
+    },
+    "quasi_experimental": {
+     "coverage": {
+      "interval": [
+       0.0812,
+       0.2997
+      ],
+      "k": 7,
+      "n": 43,
+      "share": 0.1628
+     },
+     "readAs": {
+      "case_single_site": 1,
+      "cohort_longitudinal": 3,
+      "cross_sectional_survey": 2,
+      "not read": 36,
+      "simulation_model": 1
+     },
+     "right": {
+      "interval": [
+       0.0,
+       0.3543
+      ],
+      "k": 0,
+      "n": 7,
+      "share": 0.0
+     }
+    },
+    "rct": {
+     "coverage": {
+      "interval": [
+       0.0363,
+       0.1115
+      ],
+      "k": 11,
+      "n": 171,
+      "share": 0.0643
+     },
+     "readAs": {
+      "case_single_site": 2,
+      "cohort_longitudinal": 1,
+      "cross_sectional_survey": 3,
+      "not read": 160,
+      "quasi_experimental": 1,
+      "rct": 4
+     },
+     "right": {
+      "interval": [
+       0.1517,
+       0.6462
+      ],
+      "k": 4,
+      "n": 11,
+      "share": 0.3636
+     }
+    },
+    "simulation_model": {
+     "coverage": {
+      "interval": [
+       0.0,
+       0.1682
+      ],
+      "k": 0,
+      "n": 19,
+      "share": 0.0
+     },
+     "readAs": {
+      "not read": 19
+     },
+     "right": {
+      "interval": [
+       null,
+       null
+      ],
+      "k": 0,
+      "n": 0,
+      "share": null
+     }
+    }
+   },
+   "byReaderClass": {
+    "case_single_site": {
+     "interval": [
+      0.0822,
+      0.6411
+     ],
+     "k": 2,
+     "n": 7,
+     "share": 0.2857
+    },
+    "cohort_longitudinal": {
+     "interval": [
+      0.0818,
+      0.5026
+     ],
+     "k": 3,
+     "n": 13,
+     "share": 0.2308
+    },
+    "cross_sectional_survey": {
+     "interval": [
+      0.2138,
+      0.6741
+     ],
+     "k": 6,
+     "n": 14,
+     "share": 0.4286
+    },
+    "quasi_experimental": {
+     "interval": [
+      0.0,
+      0.5615
+     ],
+     "k": 0,
+     "n": 3,
+     "share": 0.0
+    },
+    "rct": {
+     "interval": [
+      0.3755,
+      0.9638
+     ],
+     "k": 4,
+     "n": 5,
+     "share": 0.8
+    },
+    "review_synthesis": {
+     "interval": [
+      0.0,
+      0.7935
+     ],
+     "k": 0,
+     "n": 1,
+     "share": 0.0
+    },
+    "simulation_model": {
+     "interval": [
+      0.0,
+      0.6576
+     ],
+     "k": 0,
+     "n": 2,
+     "share": 0.0
+    }
+   },
+   "coverage": {
+    "interval": [
+     0.0736,
+     0.1279
+    ],
+    "k": 45,
+    "n": 462,
+    "share": 0.0974
+   },
+   "rightAmongRead": {
+    "interval": [
+     0.2136,
+     0.4793
+    ],
+    "k": 15,
+    "n": 45,
+    "share": 0.3333
+   }
+  },
+  "either(own first)": {
+   "byCodedDesign": {
+    "case_single_site": {
+     "coverage": {
+      "interval": [
+       0.0374,
+       0.3788
+      ],
+      "k": 2,
+      "n": 15,
+      "share": 0.1333
+     },
+     "readAs": {
+      "case_single_site": 2,
+      "not read": 13
+     },
+     "right": {
+      "interval": [
+       0.3424,
+       1.0
+      ],
+      "k": 2,
+      "n": 2,
+      "share": 1.0
+     }
+    },
+    "cohort_longitudinal": {
+     "coverage": {
+      "interval": [
+       0.055,
+       0.2338
+      ],
+      "k": 6,
+      "n": 51,
+      "share": 0.1176
+     },
+     "readAs": {
+      "cohort_longitudinal": 3,
+      "cross_sectional_survey": 3,
+      "not read": 45
+     },
+     "right": {
+      "interval": [
+       0.1876,
+       0.8124
+      ],
+      "k": 3,
+      "n": 6,
+      "share": 0.5
+     }
+    },
+    "cross_sectional_survey": {
+     "coverage": {
+      "interval": [
+       0.0759,
+       0.1749
+      ],
+      "k": 19,
+      "n": 163,
+      "share": 0.1166
+     },
+     "readAs": {
+      "case_single_site": 2,
+      "cohort_longitudinal": 6,
+      "cross_sectional_survey": 6,
+      "not read": 144,
+      "quasi_experimental": 2,
+      "rct": 1,
+      "review_synthesis": 1,
+      "simulation_model": 1
+     },
+     "right": {
+      "interval": [
+       0.1536,
+       0.5399
+      ],
+      "k": 6,
+      "n": 19,
+      "share": 0.3158
+     }
+    },
+    "quasi_experimental": {
+     "coverage": {
+      "interval": [
+       0.0812,
+       0.2997
+      ],
+      "k": 7,
+      "n": 43,
+      "share": 0.1628
+     },
+     "readAs": {
+      "case_single_site": 1,
+      "cohort_longitudinal": 3,
+      "cross_sectional_survey": 2,
+      "not read": 36,
+      "simulation_model": 1
+     },
+     "right": {
+      "interval": [
+       0.0,
+       0.3543
+      ],
+      "k": 0,
+      "n": 7,
+      "share": 0.0
+     }
+    },
+    "rct": {
+     "coverage": {
+      "interval": [
+       0.0363,
+       0.1115
+      ],
+      "k": 11,
+      "n": 171,
+      "share": 0.0643
+     },
+     "readAs": {
+      "case_single_site": 2,
+      "cohort_longitudinal": 1,
+      "cross_sectional_survey": 3,
+      "not read": 160,
+      "quasi_experimental": 1,
+      "rct": 4
+     },
+     "right": {
+      "interval": [
+       0.1517,
+       0.6462
+      ],
+      "k": 4,
+      "n": 11,
+      "share": 0.3636
+     }
+    },
+    "simulation_model": {
+     "coverage": {
+      "interval": [
+       0.0,
+       0.1682
+      ],
+      "k": 0,
+      "n": 19,
+      "share": 0.0
+     },
+     "readAs": {
+      "not read": 19
+     },
+     "right": {
+      "interval": [
+       null,
+       null
+      ],
+      "k": 0,
+      "n": 0,
+      "share": null
+     }
+    }
+   },
+   "byReaderClass": {
+    "case_single_site": {
+     "interval": [
+      0.0822,
+      0.6411
+     ],
+     "k": 2,
+     "n": 7,
+     "share": 0.2857
+    },
+    "cohort_longitudinal": {
+     "interval": [
+      0.0818,
+      0.5026
+     ],
+     "k": 3,
+     "n": 13,
+     "share": 0.2308
+    },
+    "cross_sectional_survey": {
+     "interval": [
+      0.2138,
+      0.6741
+     ],
+     "k": 6,
+     "n": 14,
+     "share": 0.4286
+    },
+    "quasi_experimental": {
+     "interval": [
+      0.0,
+      0.5615
+     ],
+     "k": 0,
+     "n": 3,
+     "share": 0.0
+    },
+    "rct": {
+     "interval": [
+      0.3755,
+      0.9638
+     ],
+     "k": 4,
+     "n": 5,
+     "share": 0.8
+    },
+    "review_synthesis": {
+     "interval": [
+      0.0,
+      0.7935
+     ],
+     "k": 0,
+     "n": 1,
+     "share": 0.0
+    },
+    "simulation_model": {
+     "interval": [
+      0.0,
+      0.6576
+     ],
+     "k": 0,
+     "n": 2,
+     "share": 0.0
+    }
+   },
+   "coverage": {
+    "interval": [
+     0.0736,
+     0.1279
+    ],
+    "k": 45,
+    "n": 462,
+    "share": 0.0974
+   },
+   "rightAmongRead": {
+    "interval": [
+     0.2136,
+     0.4793
+    ],
+    "k": 15,
+    "n": 45,
+    "share": 0.3333
+   }
+  },
+  "gapScored": {
+   "interval": [
+    0.1975,
+    0.2745
+   ],
+   "k": 108,
+   "n": 462,
+   "share": 0.2338
+  },
+  "pressReleases": 462
+ },
+ "gapOnPressReleases": {
+  "documentFurthestGapAgainstMainStatementGoldGap": {
+   "n": 83,
+   "rankCorrelation": 0.0938
+  },
+  "hedgeAware": {
+   "exact": {
+    "interval": [
+     0.1893,
+     0.3224
+    ],
+    "k": 40,
+    "n": 160,
+    "share": 0.25
+   },
+   "goldPastLimit": {
+    "interval": [
+     0.2862,
+     0.433
+    ],
+    "k": 57,
+    "n": 160,
+    "share": 0.3563
+   },
+   "notRead": {
+    "its claim has no gap": 165,
+    "read as advice": 6,
+    "the engine did not keep the statement": 39
+   },
+   "pastLimitFound": {
+    "interval": [
+     0.5194,
+     0.76
+    ],
+    "k": 37,
+    "n": 57,
+    "share": 0.6491
+   },
+   "pastLimitRight": {
+    "interval": [
+     0.2704,
+     0.4514
+    ],
+    "k": 37,
+    "n": 104,
+    "share": 0.3558
+   },
+   "rankCorrelation": 0.0129,
+   "read": {
+    "interval": [
+     0.3829,
+     0.4834
+    ],
+    "k": 160,
+    "n": 370,
+    "share": 0.4324
+   },
+   "readerStrengthWithCodedDesign": {
+    "goldPastLimit": {
+     "interval": [
+      0.3148,
+      0.4123
+     ],
+     "k": 134,
+     "n": 370,
+     "share": 0.3622
+    },
+    "n": 370,
+    "pastLimitFound": {
+     "interval": [
+      0.3805,
+      0.547
+     ],
+     "k": 62,
+     "n": 134,
+     "share": 0.4627
+    },
+    "pastLimitRight": {
+     "interval": [
+      0.7257,
+      0.8958
+     ],
+     "k": 62,
+     "n": 75,
+     "share": 0.8267
+    },
+    "rankCorrelation": 0.5313,
+    "withinOneStep": {
+     "interval": [
+      0.8263,
+      0.896
+     ],
+     "k": 320,
+     "n": 370,
+     "share": 0.8649
+    },
+    "withinOneStepIfAlwaysZero": {
+     "interval": [
+      0.7219,
+      0.8077
+     ],
+     "k": 284,
+     "n": 370,
+     "share": 0.7676
+    }
+   },
+   "statements": 370,
+   "withinOneStep": {
+    "interval": [
+     0.4603,
+     0.613
+    ],
+    "k": 86,
+    "n": 160,
+    "share": 0.5375
+   },
+   "withinOneStepIfAlwaysZero": {
+    "interval": [
+     0.6976,
+     0.8273
+    ],
+    "k": 123,
+    "n": 160,
+    "share": 0.7688
+   }
+  },
+  "today": {
+   "exact": {
+    "interval": [
+     0.1694,
+     0.2993
+    ],
+    "k": 36,
+    "n": 158,
+    "share": 0.2278
+   },
+   "goldPastLimit": {
+    "interval": [
+     0.3018,
+     0.451
+    ],
+    "k": 59,
+    "n": 158,
+    "share": 0.3734
+   },
+   "notRead": {
+    "its claim has no gap": 167,
+    "read as advice": 6,
+    "the engine did not keep the statement": 39
+   },
+   "pastLimitFound": {
+    "interval": [
+     0.622,
+     0.8394
+    ],
+    "k": 44,
+    "n": 59,
+    "share": 0.7458
+   },
+   "pastLimitRight": {
+    "interval": [
+     0.3017,
+     0.4777
+    ],
+    "k": 44,
+    "n": 114,
+    "share": 0.386
+   },
+   "rankCorrelation": 0.0501,
+   "read": {
+    "interval": [
+     0.3776,
+     0.4779
+    ],
+    "k": 158,
+    "n": 370,
+    "share": 0.427
+   },
+   "readerStrengthWithCodedDesign": {
+    "goldPastLimit": {
+     "interval": [
+      0.3409,
+      0.4398
+     ],
+     "k": 144,
+     "n": 370,
+     "share": 0.3892
+    },
+    "n": 370,
+    "pastLimitFound": {
+     "interval": [
+      0.3791,
+      0.5397
+     ],
+     "k": 66,
+     "n": 144,
+     "share": 0.4583
+    },
+    "pastLimitRight": {
+     "interval": [
+      0.7274,
+      0.8928
+     ],
+     "k": 66,
+     "n": 80,
+     "share": 0.825
+    },
+    "rankCorrelation": 0.5122,
+    "withinOneStep": {
+     "interval": [
+      0.7649,
+      0.845
+     ],
+     "k": 299,
+     "n": 370,
+     "share": 0.8081
+    },
+    "withinOneStepIfAlwaysZero": {
+     "interval": [
+      0.6375,
+      0.7316
+     ],
+     "k": 254,
+     "n": 370,
+     "share": 0.6865
+    }
+   },
+   "statements": 370,
+   "withinOneStep": {
+    "interval": [
+     0.3983,
+     0.5522
+    ],
+    "k": 75,
+    "n": 158,
+    "share": 0.4747
+   },
+   "withinOneStepIfAlwaysZero": {
+    "interval": [
+     0.6205,
+     0.7626
+    ],
+    "k": 110,
+    "n": 158,
+    "share": 0.6962
+   }
+  }
+ },
+ "pairComparison": {
+  "newsAgainstItsPressRelease": {
+   "publishedModel": {
+    "codersSayMore": {
+     "interval": [
+      0.2483,
+      0.3264
+     ],
+     "k": 146,
+     "n": 511,
+     "share": 0.2857
+    },
+    "confusion(coders by reader)": {
+     "-1": {
+      "-1": 43,
+      "0": 38,
+      "1": 6
+     },
+     "0": {
+      "-1": 60,
+      "0": 193,
+      "1": 25
+     },
+     "1": {
+      "-1": 39,
+      "0": 33,
+      "1": 74
+     }
+    },
+    "kappaSaysMore": 0.4607,
+    "kappaThreeWay": 0.3582,
+    "n": 511,
+    "readerSaysMore": {
+     "interval": [
+      0.1727,
+      0.2426
+     ],
+     "k": 105,
+     "n": 511,
+     "share": 0.2055
+    },
+    "saysMoreFound": {
+     "interval": [
+      0.4266,
+      0.5867
+     ],
+     "k": 74,
+     "n": 146,
+     "share": 0.5068
+    },
+    "saysMoreRight": {
+     "interval": [
+      0.6115,
+      0.7835
+     ],
+     "k": 74,
+     "n": 105,
+     "share": 0.7048
+    },
+    "threeWayAgreement": {
+     "interval": [
+      0.5637,
+      0.6481
+     ],
+     "k": 310,
+     "n": 511,
+     "share": 0.6067
+    }
+   },
+   "strengthReader:hedgeAware": {
+    "codersSayMore": {
+     "interval": [
+      0.2483,
+      0.3264
+     ],
+     "k": 146,
+     "n": 511,
+     "share": 0.2857
+    },
+    "confusion(coders by reader)": {
+     "-1": {
+      "-1": 37,
+      "0": 34,
+      "1": 16
+     },
+     "0": {
+      "-1": 67,
+      "0": 178,
+      "1": 33
+     },
+     "1": {
+      "-1": 41,
+      "0": 55,
+      "1": 50
+     }
+    },
+    "kappaSaysMore": 0.2305,
+    "kappaThreeWay": 0.2135,
+    "n": 511,
+    "readerSaysMore": {
+     "interval": [
+      0.1618,
+      0.2302
+     ],
+     "k": 99,
+     "n": 511,
+     "share": 0.1937
+    },
+    "saysMoreFound": {
+     "interval": [
+      0.2704,
+      0.4226
+     ],
+     "k": 50,
+     "n": 146,
+     "share": 0.3425
+    },
+    "saysMoreRight": {
+     "interval": [
+      0.4082,
+      0.6015
+     ],
+     "k": 50,
+     "n": 99,
+     "share": 0.5051
+    },
+    "threeWayAgreement": {
+     "interval": [
+      0.4753,
+      0.5616
+     ],
+     "k": 265,
+     "n": 511,
+     "share": 0.5186
+    }
+   },
+   "strengthReader:today": {
+    "codersSayMore": {
+     "interval": [
+      0.2483,
+      0.3264
+     ],
+     "k": 146,
+     "n": 511,
+     "share": 0.2857
+    },
+    "confusion(coders by reader)": {
+     "-1": {
+      "-1": 18,
+      "0": 51,
+      "1": 18
+     },
+     "0": {
+      "-1": 65,
+      "0": 179,
+      "1": 34
+     },
+     "1": {
+      "-1": 42,
+      "0": 62,
+      "1": 42
+     }
+    },
+    "kappaSaysMore": 0.1626,
+    "kappaThreeWay": 0.1053,
+    "n": 511,
+    "readerSaysMore": {
+     "interval": [
+      0.1528,
+      0.2199
+     ],
+     "k": 94,
+     "n": 511,
+     "share": 0.184
+    },
+    "saysMoreFound": {
+     "interval": [
+      0.2204,
+      0.3658
+     ],
+     "k": 42,
+     "n": 146,
+     "share": 0.2877
+    },
+    "saysMoreRight": {
+     "interval": [
+      0.3504,
+      0.5474
+     ],
+     "k": 42,
+     "n": 94,
+     "share": 0.4468
+    },
+    "threeWayAgreement": {
+     "interval": [
+      0.4249,
+      0.5111
+     ],
+     "k": 239,
+     "n": 511,
+     "share": 0.4677
+    }
+   }
+  },
+  "pressReleaseAgainstItsArticle": {
+   "comparedWith": {
+    "abstract": 353,
+    "paper": 10
+   },
+   "publishedModel": {
+    "codersSayMore": {
+     "interval": [
+      0.2789,
+      0.3749
+     ],
+     "k": 118,
+     "n": 363,
+     "share": 0.3251
+    },
+    "confusion(coders by reader)": {
+     "-1": {
+      "-1": 27,
+      "0": 22,
+      "1": 10
+     },
+     "0": {
+      "-1": 35,
+      "0": 120,
+      "1": 31
+     },
+     "1": {
+      "-1": 16,
+      "0": 42,
+      "1": 60
+     }
+    },
+    "kappaSaysMore": 0.3544,
+    "kappaThreeWay": 0.3011,
+    "n": 363,
+    "readerSaysMore": {
+     "interval": [
+      0.2346,
+      0.3265
+     ],
+     "k": 101,
+     "n": 363,
+     "share": 0.2782
+    },
+    "saysMoreFound": {
+     "interval": [
+      0.4194,
+      0.597
+     ],
+     "k": 60,
+     "n": 118,
+     "share": 0.5085
+    },
+    "saysMoreRight": {
+     "interval": [
+      0.4965,
+      0.6847
+     ],
+     "k": 60,
+     "n": 101,
+     "share": 0.5941
+    },
+    "threeWayAgreement": {
+     "interval": [
+      0.5188,
+      0.6202
+     ],
+     "k": 207,
+     "n": 363,
+     "share": 0.5702
+    }
+   },
+   "strengthReader:hedgeAware": {
+    "codersSayMore": {
+     "interval": [
+      0.2789,
+      0.3749
+     ],
+     "k": 118,
+     "n": 363,
+     "share": 0.3251
+    },
+    "confusion(coders by reader)": {
+     "-1": {
+      "-1": 32,
+      "0": 18,
+      "1": 9
+     },
+     "0": {
+      "-1": 54,
+      "0": 94,
+      "1": 38
+     },
+     "1": {
+      "-1": 37,
+      "0": 35,
+      "1": 46
+     }
+    },
+    "kappaSaysMore": 0.2095,
+    "kappaThreeWay": 0.1956,
+    "n": 363,
+    "readerSaysMore": {
+     "interval": [
+      0.214,
+      0.3035
+     ],
+     "k": 93,
+     "n": 363,
+     "share": 0.2562
+    },
+    "saysMoreFound": {
+     "interval": [
+      0.3066,
+      0.48
+     ],
+     "k": 46,
+     "n": 118,
+     "share": 0.3898
+    },
+    "saysMoreRight": {
+     "interval": [
+      0.3953,
+      0.5944
+     ],
+     "k": 46,
+     "n": 93,
+     "share": 0.4946
+    },
+    "threeWayAgreement": {
+     "interval": [
+      0.423,
+      0.5252
+     ],
+     "k": 172,
+     "n": 363,
+     "share": 0.4738
+    }
+   },
+   "strengthReader:today": {
+    "codersSayMore": {
+     "interval": [
+      0.2789,
+      0.3749
+     ],
+     "k": 118,
+     "n": 363,
+     "share": 0.3251
+    },
+    "confusion(coders by reader)": {
+     "-1": {
+      "-1": 25,
+      "0": 23,
+      "1": 11
+     },
+     "0": {
+      "-1": 51,
+      "0": 99,
+      "1": 36
+     },
+     "1": {
+      "-1": 36,
+      "0": 45,
+      "1": 37
+     }
+    },
+    "kappaSaysMore": 0.1315,
+    "kappaThreeWay": 0.129,
+    "n": 363,
+    "readerSaysMore": {
+     "interval": [
+      0.191,
+      0.2775
+     ],
+     "k": 84,
+     "n": 363,
+     "share": 0.2314
+    },
+    "saysMoreFound": {
+     "interval": [
+      0.2368,
+      0.402
+     ],
+     "k": 37,
+     "n": 118,
+     "share": 0.3136
+    },
+    "saysMoreRight": {
+     "interval": [
+      0.3392,
+      0.5469
+     ],
+     "k": 37,
+     "n": 84,
+     "share": 0.4405
+    },
+    "threeWayAgreement": {
+     "interval": [
+      0.3933,
+      0.495
+     ],
+     "k": 161,
+     "n": 363,
+     "share": 0.4435
+    }
+   }
+  }
+ },
+ "parse": {
+  "advicePerSource": {
+   "abstract": {
+    "0": 379,
+    "1": 52,
+    "2": 27,
+    "3": 2
+   },
+   "news": {
+    "0": 442,
+    "1": 93,
+    "2": 62,
+    "3": 71
+   },
+   "paper": {
+    "0": 329,
+    "1": 81,
+    "2": 46,
+    "3": 6
+   },
+   "press_release": {
+    "0": 291,
+    "1": 87,
+    "2": 48,
+    "3": 36
+   }
+  },
+  "designPerPressRelease": {
+   "0": 15,
+   "1": 163,
+   "2": 51,
+   "3": 43,
+   "4": 171,
+   "5": 19
+  },
+  "gee": {
+   "advice": {
+    "flags attached: news = 0": 230,
+    "flags attached: news = 1": 130,
+    "flags attached: press_release = 0": 66,
+    "flags attached: press_release = 1": 50,
+    "joined": 116,
+    "press releases in the table": 116
+   },
+   "humanInference": {
+    "flags attached: news = 0": 59,
+    "flags attached: news = 1": 53,
+    "flags attached: press_release = 0": 24,
+    "flags attached: press_release = 1": 23,
+    "joined": 47,
+    "press releases in the table": 47
+   },
+   "statement": {
+    "flags attached: news = 0": 137,
+    "flags attached: news = 1": 109,
+    "flags attached: press_release = 0": 60,
+    "flags attached: press_release = 1": 34,
+    "joined": 94,
+    "press releases in the table": 94
+   },
+   "statement2": {
+    "flags attached: news = 0": 95,
+    "flags attached: news = 1": 28,
+    "flags attached: press_release = 0": 39,
+    "flags attached: press_release = 1": 10,
+    "joined": 49,
+    "press releases in the table": 49
+   }
+  },
+  "input": {
+   "sha256": "a0f1d7da935cb016c97208c83fe36146d36defa3d4c1a0c62a8d71055e8ee31e",
+   "zip": "data/validity/insciout/insciout.zip"
+  },
+  "matCheck": {
+   "advice abstract: equal": 460,
+   "advice news: equal": 668,
+   "advice paper: equal": 462,
+   "advice press_release: equal": 462,
+   "design: equal": 462,
+   "news count equal": 462,
+   "strength abstract: equal": 460,
+   "strength news: equal": 668,
+   "strength paper: equal": 462,
+   "strength press_release: equal": 462
+  },
+  "notes": {
+   "abstract row dropped: coded -9 (not applicable)": 2,
+   "reference cell differs from the file name (file name kept)": 5,
+   "row 127 label differs, field left null": 16,
+   "row 131 label differs, field left null": 1,
+   "row 132 label differs, field left null": 2
+  },
+  "packages": {
+   "python": "3.11.15",
+   "xlrd": "2.0.2"
+  },
+  "pressReleasesWithNews": 230,
+  "rows": 2052,
+  "rowsPerSource": {
+   "abstract": 460,
+   "news": 668,
+   "paper": 462,
+   "press_release": 462
+  },
+  "rowsWithBoldedWords": {
+   "abstract": 370,
+   "news": 535,
+   "paper": 367,
+   "press_release": 335
+  },
+  "rowsWithStatementText": {
+   "abstract": 412,
+   "news": 567,
+   "paper": 410,
+   "press_release": 370
+  },
+  "samplePerSource": {
+   "abstract": {
+    "-9": 11,
+    "1": 290,
+    "2": 8,
+    "4": 41,
+    "5": 11,
+    "6": 60,
+    "7": 5,
+    "8": 34
+   },
+   "news": {
+    "-9": 61,
+    "1": 470,
+    "2": 61,
+    "4": 15,
+    "5": 16,
+    "6": 27,
+    "8": 18
+   },
+   "paper": {
+    "1": 301,
+    "4": 47,
+    "5": 9,
+    "6": 60,
+    "7": 8,
+    "8": 37
+   },
+   "press_release": {
+    "-9": 36,
+    "1": 321,
+    "2": 30,
+    "4": 7,
+    "5": 9,
+    "6": 38,
+    "7": 3,
+    "8": 18
+   }
+  },
+  "sheetFiles": 462,
+  "sheetsFailed": {},
+  "sheetsRead": 462,
+  "statementFoundInText": {
+   "news": {
+    "found once punctuation at its ends is taken off": 241,
+    "found word for word": 257,
+    "not found (retyped, shortened or joined from pieces)": 55,
+    "same words in order, punctuation differs": 14
+   },
+   "press_release": {
+    "found once punctuation at its ends is taken off": 140,
+    "found word for word": 190,
+    "not found (retyped, shortened or joined from pieces)": 30,
+    "same words in order, punctuation differs": 10
+   }
+  },
+  "statementTextAgainstCode": {
+   "strength 0 with text": 3,
+   "strength 1-6 without text": 0
+  },
+  "strengthPerSource": {
+   "abstract": {
+    "0": 49,
+    "1": 18,
+    "2": 126,
+    "3": 37,
+    "4": 25,
+    "5": 16,
+    "6": 189
+   },
+   "news": {
+    "0": 101,
+    "1": 26,
+    "2": 74,
+    "3": 39,
+    "4": 73,
+    "5": 53,
+    "6": 302
+   },
+   "paper": {
+    "0": 53,
+    "1": 20,
+    "2": 126,
+    "3": 39,
+    "4": 16,
+    "5": 18,
+    "6": 190
+   },
+   "press_release": {
+    "0": 93,
+    "1": 18,
+    "2": 48,
+    "3": 39,
+    "4": 52,
+    "5": 29,
+    "6": 183
+   }
+  },
+  "texts": {
+   "news: .doc converted by textutil": 1,
+   "news: written": 231,
+   "press_release: written": 462
+  },
+  "vsAbstractPerSource": {
+   "news": {
+    "0": 245,
+    "1": 83,
+    "2": 213,
+    "3": 123,
+    "None": 4
+   },
+   "press_release": {
+    "0": 180,
+    "1": 55,
+    "2": 110,
+    "3": 114,
+    "None": 3
+   }
+  },
+  "vsPaperPerSource": {
+   "news": {
+    "0": 225,
+    "1": 80,
+    "2": 218,
+    "3": 143,
+    "None": 2
+   },
+   "press_release": {
+    "0": 178,
+    "1": 57,
+    "2": 113,
+    "3": 113,
+    "None": 1
+   }
+  }
+ },
+ "strength": {
+  "abstract": {
+   "byCode": {
+    "0": 1,
+    "1": 18,
+    "2": 126,
+    "3": 37,
+    "4": 25,
+    "5": 16,
+    "6": 189
+   },
+   "publishedModel": {
+    "agreement": {
+     "interval": [
+      0.6456,
+      0.7344
+     ],
+     "k": 285,
+     "n": 412,
+     "share": 0.6917
+    },
+    "confusion(coders by reader)": {
+     "conditional-causal": {
+      "conditional-causal": 19,
+      "correlational": 2,
+      "direct-causal": 12,
+      "none": 8
+     },
+     "correlational": {
+      "conditional-causal": 3,
+      "correlational": 120,
+      "direct-causal": 13,
+      "none": 27
+     },
+     "direct-causal": {
+      "conditional-causal": 1,
+      "correlational": 18,
+      "direct-causal": 141,
+      "none": 29
+     },
+     "none": {
+      "correlational": 5,
+      "direct-causal": 9,
+      "none": 5
+     }
+    },
+    "macroF1": 0.5653,
+    "rankCorrelationWithSevenLevels(label order)": 0.4609
+   },
+   "statements": 412,
+   "strengthReader": {
+    "agreement": {
+     "interval": [
+      0.4833,
+      0.5792
+     ],
+     "k": 219,
+     "n": 412,
+     "share": 0.5316
+    },
+    "confusion(coders by reader)": {
+     "conditional-causal": {
+      "conditional-causal": 24,
+      "correlational": 8,
+      "none": 9
+     },
+     "correlational": {
+      "conditional-causal": 3,
+      "correlational": 102,
+      "direct-causal": 22,
+      "none": 36
+     },
+     "direct-causal": {
+      "conditional-causal": 6,
+      "correlational": 33,
+      "direct-causal": 84,
+      "none": 66
+     },
+     "none": {
+      "correlational": 2,
+      "direct-causal": 8,
+      "none": 9
+     }
+    },
+    "macroF1": 0.4987,
+    "meanStepByCode(hedgeAware)": {
+     "0": 0.0,
+     "1": 1.444,
+     "2": 1.071,
+     "3": 0.622,
+     "4": 1.28,
+     "5": 1.25,
+     "6": 1.571
+    },
+    "rankCorrelationWithSevenLevels(label order)": 0.1088,
+    "rankCorrelationWithSevenLevels(step, hedgeAware)": 0.1399,
+    "rankCorrelationWithSevenLevels(step, today)": 0.0994
+   }
+  },
+  "all": {
+   "byCode": {
+    "0": 3,
+    "1": 82,
+    "2": 374,
+    "3": 154,
+    "4": 166,
+    "5": 116,
+    "6": 864
+   },
+   "publishedModel": {
+    "agreement": {
+     "interval": [
+      0.61,
+      0.655
+     ],
+     "k": 1113,
+     "n": 1759,
+     "share": 0.6327
+    },
+    "confusion(coders by reader)": {
+     "conditional-causal": {
+      "conditional-causal": 119,
+      "correlational": 10,
+      "direct-causal": 93,
+      "none": 60
+     },
+     "correlational": {
+      "conditional-causal": 9,
+      "correlational": 370,
+      "direct-causal": 41,
+      "none": 108
+     },
+     "direct-causal": {
+      "conditional-causal": 13,
+      "correlational": 61,
+      "direct-causal": 600,
+      "none": 190
+     },
+     "none": {
+      "conditional-causal": 2,
+      "correlational": 27,
+      "direct-causal": 32,
+      "none": 24
+     }
+    },
+    "macroF1": 0.5355,
+    "rankCorrelationWithSevenLevels(label order)": 0.395
+   },
+   "statements": 1759,
+   "strengthReader": {
+    "agreement": {
+     "interval": [
+      0.4424,
+      0.489
+     ],
+     "k": 819,
+     "n": 1759,
+     "share": 0.4656
+    },
+    "confusion(coders by reader)": {
+     "conditional-causal": {
+      "conditional-causal": 125,
+      "correlational": 44,
+      "direct-causal": 2,
+      "none": 111
+     },
+     "correlational": {
+      "conditional-causal": 17,
+      "correlational": 304,
+      "direct-causal": 51,
+      "none": 156
+     },
+     "direct-causal": {
+      "conditional-causal": 27,
+      "correlational": 138,
+      "direct-causal": 353,
+      "none": 346
+     },
+     "none": {
+      "conditional-causal": 2,
+      "correlational": 12,
+      "direct-causal": 34,
+      "none": 37
+     }
+    },
+    "macroF1": 0.4466,
+    "meanStepByCode(hedgeAware)": {
+     "0": 1.0,
+     "1": 1.415,
+     "2": 0.845,
+     "3": 0.727,
+     "4": 0.964,
+     "5": 0.983,
+     "6": 1.426
+    },
+    "rankCorrelationWithSevenLevels(label order)": 0.1054,
+    "rankCorrelationWithSevenLevels(step, hedgeAware)": 0.1417,
+    "rankCorrelationWithSevenLevels(step, today)": 0.0727
+   }
+  },
+  "news": {
+   "byCode": {
+    "1": 26,
+    "2": 74,
+    "3": 39,
+    "4": 73,
+    "5": 53,
+    "6": 302
+   },
+   "publishedModel": {
+    "agreement": {
+     "interval": [
+      0.5481,
+      0.6288
+     ],
+     "k": 334,
+     "n": 567,
+     "share": 0.5891
+    },
+    "confusion(coders by reader)": {
+     "conditional-causal": {
+      "conditional-causal": 56,
+      "correlational": 2,
+      "direct-causal": 41,
+      "none": 27
+     },
+     "correlational": {
+      "conditional-causal": 1,
+      "correlational": 73,
+      "direct-causal": 10,
+      "none": 29
+     },
+     "direct-causal": {
+      "conditional-causal": 2,
+      "correlational": 11,
+      "direct-causal": 193,
+      "none": 96
+     },
+     "none": {
+      "correlational": 6,
+      "direct-causal": 8,
+      "none": 12
+     }
+    },
+    "macroF1": 0.5352,
+    "rankCorrelationWithSevenLevels(label order)": 0.2972
+   },
+   "statements": 567,
+   "strengthReader": {
+    "agreement": {
+     "interval": [
+      0.3419,
+      0.4216
+     ],
+     "k": 216,
+     "n": 567,
+     "share": 0.381
+    },
+    "confusion(coders by reader)": {
+     "conditional-causal": {
+      "conditional-causal": 53,
+      "correlational": 14,
+      "direct-causal": 1,
+      "none": 58
+     },
+     "correlational": {
+      "conditional-causal": 7,
+      "correlational": 59,
+      "direct-causal": 5,
+      "none": 42
+     },
+     "direct-causal": {
+      "conditional-causal": 6,
+      "correlational": 53,
+      "direct-causal": 92,
+      "none": 151
+     },
+     "none": {
+      "correlational": 4,
+      "direct-causal": 10,
+      "none": 12
+     }
+    },
+    "macroF1": 0.3924,
+    "meanStepByCode(hedgeAware)": {
+     "1": 1.385,
+     "2": 0.405,
+     "3": 0.923,
+     "4": 0.849,
+     "5": 0.943,
+     "6": 1.109
+    },
+    "rankCorrelationWithSevenLevels(label order)": 0.0314,
+    "rankCorrelationWithSevenLevels(step, hedgeAware)": 0.107,
+    "rankCorrelationWithSevenLevels(step, today)": -0.0226
+   }
+  },
+  "paper": {
+   "byCode": {
+    "0": 1,
+    "1": 20,
+    "2": 126,
+    "3": 39,
+    "4": 16,
+    "5": 18,
+    "6": 190
+   },
+   "publishedModel": {
+    "agreement": {
+     "interval": [
+      0.5989,
+      0.6911
+     ],
+     "k": 265,
+     "n": 410,
+     "share": 0.6463
+    },
+    "confusion(coders by reader)": {
+     "conditional-causal": {
+      "conditional-causal": 8,
+      "correlational": 3,
+      "direct-causal": 16,
+      "none": 7
+     },
+     "correlational": {
+      "conditional-causal": 3,
+      "correlational": 120,
+      "direct-causal": 12,
+      "none": 30
+     },
+     "direct-causal": {
+      "conditional-causal": 8,
+      "correlational": 21,
+      "direct-causal": 134,
+      "none": 27
+     },
+     "none": {
+      "conditional-causal": 1,
+      "correlational": 8,
+      "direct-causal": 9,
+      "none": 3
+     }
+    },
+    "macroF1": 0.466,
+    "rankCorrelationWithSevenLevels(label order)": 0.4503
+   },
+   "statements": 410,
+   "strengthReader": {
+    "agreement": {
+     "interval": [
+      0.4712,
+      0.5675
+     ],
+     "k": 213,
+     "n": 410,
+     "share": 0.5195
+    },
+    "confusion(coders by reader)": {
+     "conditional-causal": {
+      "conditional-causal": 14,
+      "correlational": 7,
+      "direct-causal": 1,
+      "none": 12
+     },
+     "correlational": {
+      "conditional-causal": 5,
+      "correlational": 99,
+      "direct-causal": 18,
+      "none": 43
+     },
+     "direct-causal": {
+      "conditional-causal": 9,
+      "correlational": 32,
+      "direct-causal": 92,
+      "none": 57
+     },
+     "none": {
+      "conditional-causal": 1,
+      "correlational": 2,
+      "direct-causal": 10,
+      "none": 8
+     }
+    },
+    "macroF1": 0.4497,
+    "meanStepByCode(hedgeAware)": {
+     "0": 2.0,
+     "1": 1.6,
+     "2": 0.976,
+     "3": 0.59,
+     "4": 0.938,
+     "5": 1.167,
+     "6": 1.658
+    },
+    "rankCorrelationWithSevenLevels(label order)": 0.1793,
+    "rankCorrelationWithSevenLevels(step, hedgeAware)": 0.1772,
+    "rankCorrelationWithSevenLevels(step, today)": 0.1653
+   }
+  },
+  "press_release": {
+   "byCode": {
+    "0": 1,
+    "1": 18,
+    "2": 48,
+    "3": 39,
+    "4": 52,
+    "5": 29,
+    "6": 183
+   },
+   "publishedModel": {
+    "agreement": {
+     "interval": [
+      0.5685,
+      0.6669
+     ],
+     "k": 229,
+     "n": 370,
+     "share": 0.6189
+    },
+    "confusion(coders by reader)": {
+     "conditional-causal": {
+      "conditional-causal": 36,
+      "correlational": 3,
+      "direct-causal": 24,
+      "none": 18
+     },
+     "correlational": {
+      "conditional-causal": 2,
+      "correlational": 57,
+      "direct-causal": 6,
+      "none": 22
+     },
+     "direct-causal": {
+      "conditional-causal": 2,
+      "correlational": 11,
+      "direct-causal": 132,
+      "none": 38
+     },
+     "none": {
+      "conditional-causal": 1,
+      "correlational": 8,
+      "direct-causal": 6,
+      "none": 4
+     }
+    },
+    "macroF1": 0.5271,
+    "rankCorrelationWithSevenLevels(label order)": 0.428
+   },
+   "statements": 370,
+   "strengthReader": {
+    "agreement": {
+     "interval": [
+      0.412,
+      0.5131
+     ],
+     "k": 171,
+     "n": 370,
+     "share": 0.4622
+    },
+    "confusion(coders by reader)": {
+     "conditional-causal": {
+      "conditional-causal": 34,
+      "correlational": 15,
+      "none": 32
+     },
+     "correlational": {
+      "conditional-causal": 2,
+      "correlational": 44,
+      "direct-causal": 6,
+      "none": 35
+     },
+     "direct-causal": {
+      "conditional-causal": 6,
+      "correlational": 20,
+      "direct-causal": 85,
+      "none": 72
+     },
+     "none": {
+      "conditional-causal": 1,
+      "correlational": 4,
+      "direct-causal": 6,
+      "none": 8
+     }
+    },
+    "macroF1": 0.4424,
+    "meanStepByCode(hedgeAware)": {
+     "0": 1.0,
+     "1": 1.222,
+     "2": 0.583,
+     "3": 0.769,
+     "4": 0.981,
+     "5": 0.793,
+     "6": 1.557
+    },
+    "rankCorrelationWithSevenLevels(label order)": 0.2028,
+    "rankCorrelationWithSevenLevels(step, hedgeAware)": 0.2442,
+    "rankCorrelationWithSevenLevels(step, today)": 0.1471
+   }
+  }
+ }
+}

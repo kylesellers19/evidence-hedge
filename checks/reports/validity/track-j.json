@@ -1,0 +1,825 @@
+{
+ "_comment": "Validity battery Track J (checks/validity/track-j.mjs): the marketing rule's requirement table on the Federal Trade Commission's worked examples. Counts only. The set is small; every share has its interval.",
+ "parse": {
+  "patternOrder": [
+   "Q0",
+   "N1",
+   "N2",
+   "N3",
+   "N4",
+   "N5",
+   "D1",
+   "D2",
+   "D3",
+   "Q1",
+   "S1",
+   "S2"
+  ],
+  "sources": {
+   "green-guides": {
+    "path": "data/validity/ftc/part260.xml",
+    "bytes": 73696,
+    "sha256": "cd6279e2c73fb247ea87cc0c413347eb1a9f6ea0beef57173d506686c74bec2a",
+    "examples": 71,
+    "perSection": {
+     "260.3": 8,
+     "260.4": 5,
+     "260.5": 2,
+     "260.6": 8,
+     "260.7": 6,
+     "260.8": 5,
+     "260.9": 2,
+     "260.10": 1,
+     "260.11": 2,
+     "260.12": 10,
+     "260.13": 12,
+     "260.14": 2,
+     "260.15": 5,
+     "260.16": 2,
+     "260.17": 1
+    },
+    "perView": {
+     "deceptive": 36,
+     "not deceptive": 24,
+     "needs qualifying": 6,
+     "needs support": 3,
+     "unread": 2
+    },
+    "unread": 2,
+    "unreadByReason": {
+     "no pattern": 2
+    },
+    "unreadIds": [
+     "green-guides:260.4:5",
+     "green-guides:260.8:4"
+    ],
+    "perPattern": {
+     "D1": 33,
+     "D2": 3,
+     "N1": 22,
+     "N2": 2,
+     "Q0": 2,
+     "Q1": 4,
+     "S1": 3
+    },
+    "conditional": 22,
+    "withViewIfChanged": 18,
+    "withQuotedClaim": 62,
+    "unnumbered": 2
+   },
+   "health-products-guidance": {
+    "officialUrl": "https://www.ftc.gov/system/files/ftc_gov/pdf/Health-Products-Compliance-Guidance.pdf",
+    "fetchedFrom": "https://web.archive.org/web/20221220164556id_/https://www.ftc.gov/system/files/ftc_gov/pdf/Health-Products-Compliance-Guidance.pdf",
+    "path": "data/validity/ftc/health/Health-Products-Compliance-Guidance.pdf",
+    "bytes": 647900,
+    "sha256": "51426afde08eaf0cef5ed81ff31928b5b5af8142312844f61be85c26a2c19fb7",
+    "pages": 42,
+    "examples": 52,
+    "perSection": {
+     "III.A.1": 6,
+     "III.A.2": 5,
+     "III.A.3": 4,
+     "III.B.1": 3,
+     "III.B.2": 4,
+     "III.B.3": 6,
+     "III.B.4": 4,
+     "III.B.5": 6,
+     "III.C.1": 5,
+     "III.C.2": 3,
+     "III.C.3": 1,
+     "III.C.4": 2,
+     "III.C.5": 3
+    },
+    "perView": {
+     "deceptive": 15,
+     "not deceptive": 2,
+     "needs qualifying": 6,
+     "needs support": 22,
+     "unread": 7
+    },
+    "unread": 7,
+    "unreadByReason": {
+     "no pattern": 7
+    },
+    "unreadIds": [
+     "health-products-guidance:1",
+     "health-products-guidance:2",
+     "health-products-guidance:3",
+     "health-products-guidance:4",
+     "health-products-guidance:5",
+     "health-products-guidance:6",
+     "health-products-guidance:44"
+    ],
+    "perPattern": {
+     "D1": 7,
+     "D2": 4,
+     "D3": 4,
+     "N3": 2,
+     "Q1": 6,
+     "S1": 5,
+     "S2": 17
+    },
+    "conditional": 3,
+    "withViewIfChanged": 3,
+    "withQuotedClaim": 19,
+    "unnumbered": 0
+   }
+  },
+  "all": {
+   "examples": 123,
+   "perSection": {
+    "260.3": 8,
+    "260.4": 5,
+    "260.5": 2,
+    "260.6": 8,
+    "260.7": 6,
+    "260.8": 5,
+    "260.9": 2,
+    "260.10": 1,
+    "260.11": 2,
+    "260.12": 10,
+    "260.13": 12,
+    "260.14": 2,
+    "260.15": 5,
+    "260.16": 2,
+    "260.17": 1,
+    "III.A.1": 6,
+    "III.A.2": 5,
+    "III.A.3": 4,
+    "III.B.1": 3,
+    "III.B.2": 4,
+    "III.B.3": 6,
+    "III.B.4": 4,
+    "III.B.5": 6,
+    "III.C.1": 5,
+    "III.C.2": 3,
+    "III.C.3": 1,
+    "III.C.4": 2,
+    "III.C.5": 3
+   },
+   "perView": {
+    "deceptive": 51,
+    "not deceptive": 26,
+    "needs qualifying": 12,
+    "needs support": 25,
+    "unread": 9
+   },
+   "unread": 9,
+   "unreadByReason": {
+    "no pattern": 9
+   },
+   "unreadIds": [
+    "green-guides:260.4:5",
+    "green-guides:260.8:4",
+    "health-products-guidance:1",
+    "health-products-guidance:2",
+    "health-products-guidance:3",
+    "health-products-guidance:4",
+    "health-products-guidance:5",
+    "health-products-guidance:6",
+    "health-products-guidance:44"
+   ],
+   "perPattern": {
+    "D1": 40,
+    "D2": 7,
+    "D3": 4,
+    "N1": 22,
+    "N2": 2,
+    "N3": 2,
+    "Q0": 2,
+    "Q1": 10,
+    "S1": 8,
+    "S2": 17
+   },
+   "conditional": 25,
+   "withViewIfChanged": 21,
+   "withQuotedClaim": 81,
+   "unnumbered": 2
+  }
+ },
+ "examples": 123,
+ "praise": {
+  "examplesTheCommissionTreatsAsPraise": 0,
+  "note": "neither source has an example the Commission treats as praise, so the exemption cannot be tested on them; what is counted instead is how many of these claims, all of which the Commission treats as claims needing support, the table exempts as praise"
+ },
+ "quotedClaims": {
+  "units": 133,
+  "examplesWithAUnit": 81,
+  "bySource": {
+   "green-guides": {
+    "units": 93,
+    "rightRow": {
+     "k": 3,
+     "n": 93,
+     "share": 0.032,
+     "interval": [
+      0.011,
+      0.091
+     ]
+    },
+    "rightRowOrNamesItsSupport": {
+     "k": 3,
+     "n": 93,
+     "share": 0.032,
+     "interval": [
+      0.011,
+      0.091
+     ]
+    },
+    "rows": {
+     "objective": 87,
+     "quantified": 2,
+     "puffery": 1,
+     "environmental": 3
+    },
+    "exemptedAsPraise": {
+     "k": 1,
+     "n": 93,
+     "share": 0.011,
+     "interval": [
+      0.002,
+      0.058
+     ]
+    },
+    "topicWordFound": {
+     "k": 64,
+     "n": 93,
+     "share": 0.688,
+     "interval": [
+      0.588,
+      0.773
+     ]
+    },
+    "readAsABenefit": {
+     "k": 8,
+     "n": 93,
+     "share": 0.086,
+     "interval": [
+      0.044,
+      0.161
+     ]
+    },
+    "benefitVerbV1": {
+     "k": 5,
+     "n": 93,
+     "share": 0.054,
+     "interval": [
+      0.023,
+      0.12
+     ]
+    },
+    "benefitVerbV2": {
+     "k": 8,
+     "n": 93,
+     "share": 0.086,
+     "interval": [
+      0.044,
+      0.161
+     ]
+    },
+    "rightRowWithV2": {
+     "k": 4,
+     "n": 93,
+     "share": 0.043,
+     "interval": [
+      0.017,
+      0.105
+     ]
+    },
+    "rightRowByView": {
+     "deceptive": {
+      "k": 3,
+      "n": 56,
+      "share": 0.054,
+      "interval": [
+       0.018,
+       0.146
+      ]
+     },
+     "not deceptive": {
+      "k": 0,
+      "n": 27,
+      "share": 0,
+      "interval": [
+       0,
+       0.125
+      ]
+     },
+     "needs qualifying": {
+      "k": 0,
+      "n": 4,
+      "share": 0,
+      "interval": [
+       0,
+       0.49
+      ]
+     },
+     "needs support": {
+      "k": 0,
+      "n": 5,
+      "share": 0,
+      "interval": [
+       0,
+       0.434
+      ]
+     },
+     "unread": {
+      "k": 0,
+      "n": 1,
+      "share": 0,
+      "interval": [
+       0,
+       0.793
+      ]
+     }
+    },
+    "generalClaims": {
+     "section 260.4 units": 10,
+     "markedGeneral": {
+      "k": 0,
+      "n": 10,
+      "share": 0,
+      "interval": [
+       0,
+       0.278
+      ]
+     },
+     "markedGeneralElsewhere": {
+      "k": 0,
+      "n": 83,
+      "share": 0,
+      "interval": [
+       0,
+       0.044
+      ]
+     }
+    }
+   },
+   "health-products-guidance": {
+    "units": 40,
+    "rightRow": {
+     "k": 3,
+     "n": 40,
+     "share": 0.075,
+     "interval": [
+      0.026,
+      0.199
+     ]
+    },
+    "rightRowOrNamesItsSupport": {
+     "k": 8,
+     "n": 40,
+     "share": 0.2,
+     "interval": [
+      0.105,
+      0.348
+     ]
+    },
+    "rows": {
+     "objective": 32,
+     "health-safety": 3,
+     "establishment": 5
+    },
+    "exemptedAsPraise": {
+     "k": 0,
+     "n": 40,
+     "share": 0,
+     "interval": [
+      0,
+      0.088
+     ]
+    },
+    "topicWordFound": {
+     "k": 10,
+     "n": 40,
+     "share": 0.25,
+     "interval": [
+      0.142,
+      0.402
+     ]
+    },
+    "readAsABenefit": {
+     "k": 7,
+     "n": 40,
+     "share": 0.175,
+     "interval": [
+      0.087,
+      0.32
+     ]
+    },
+    "benefitVerbV1": {
+     "k": 3,
+     "n": 40,
+     "share": 0.075,
+     "interval": [
+      0.026,
+      0.199
+     ]
+    },
+    "benefitVerbV2": {
+     "k": 7,
+     "n": 40,
+     "share": 0.175,
+     "interval": [
+      0.087,
+      0.32
+     ]
+    },
+    "rightRowWithV2": {
+     "k": 3,
+     "n": 40,
+     "share": 0.075,
+     "interval": [
+      0.026,
+      0.199
+     ]
+    },
+    "rightRowByView": {
+     "deceptive": {
+      "k": 2,
+      "n": 25,
+      "share": 0.08,
+      "interval": [
+       0.022,
+       0.25
+      ]
+     },
+     "not deceptive": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "interval": [
+       null,
+       null
+      ]
+     },
+     "needs qualifying": {
+      "k": 1,
+      "n": 2,
+      "share": 0.5,
+      "interval": [
+       0.095,
+       0.905
+      ]
+     },
+     "needs support": {
+      "k": 0,
+      "n": 7,
+      "share": 0,
+      "interval": [
+       0,
+       0.354
+      ]
+     },
+     "unread": {
+      "k": 0,
+      "n": 6,
+      "share": 0,
+      "interval": [
+       0,
+       0.39
+      ]
+     }
+    }
+   }
+  }
+ },
+ "firstSentence": {
+  "units": 123,
+  "examplesWithAUnit": 123,
+  "bySource": {
+   "green-guides": {
+    "units": 71,
+    "rightRow": {
+     "k": 11,
+     "n": 71,
+     "share": 0.155,
+     "interval": [
+      0.089,
+      0.257
+     ]
+    },
+    "rightRowOrNamesItsSupport": {
+     "k": 12,
+     "n": 71,
+     "share": 0.169,
+     "interval": [
+      0.099,
+      0.273
+     ]
+    },
+    "rows": {
+     "objective": 58,
+     "environmental": 11,
+     "establishment": 1,
+     "quantified": 1
+    },
+    "exemptedAsPraise": {
+     "k": 0,
+     "n": 71,
+     "share": 0,
+     "interval": [
+      0,
+      0.051
+     ]
+    },
+    "topicWordFound": {
+     "k": 43,
+     "n": 71,
+     "share": 0.606,
+     "interval": [
+      0.489,
+      0.711
+     ]
+    },
+    "readAsABenefit": {
+     "k": 20,
+     "n": 71,
+     "share": 0.282,
+     "interval": [
+      0.19,
+      0.395
+     ]
+    },
+    "benefitVerbV1": {
+     "k": 12,
+     "n": 71,
+     "share": 0.169,
+     "interval": [
+      0.099,
+      0.273
+     ]
+    },
+    "benefitVerbV2": {
+     "k": 14,
+     "n": 71,
+     "share": 0.197,
+     "interval": [
+      0.121,
+      0.304
+     ]
+    },
+    "rightRowWithV2": {
+     "k": 7,
+     "n": 71,
+     "share": 0.099,
+     "interval": [
+      0.049,
+      0.19
+     ]
+    },
+    "rightRowByView": {
+     "deceptive": {
+      "k": 6,
+      "n": 36,
+      "share": 0.167,
+      "interval": [
+       0.079,
+       0.319
+      ]
+     },
+     "not deceptive": {
+      "k": 1,
+      "n": 24,
+      "share": 0.042,
+      "interval": [
+       0.007,
+       0.202
+      ]
+     },
+     "needs qualifying": {
+      "k": 2,
+      "n": 6,
+      "share": 0.333,
+      "interval": [
+       0.097,
+       0.7
+      ]
+     },
+     "needs support": {
+      "k": 2,
+      "n": 3,
+      "share": 0.667,
+      "interval": [
+       0.208,
+       0.939
+      ]
+     },
+     "unread": {
+      "k": 0,
+      "n": 2,
+      "share": 0,
+      "interval": [
+       0,
+       0.658
+      ]
+     }
+    },
+    "generalClaims": {
+     "section 260.4 units": 5,
+     "markedGeneral": {
+      "k": 1,
+      "n": 5,
+      "share": 0.2,
+      "interval": [
+       0.036,
+       0.624
+      ]
+     },
+     "markedGeneralElsewhere": {
+      "k": 0,
+      "n": 66,
+      "share": 0,
+      "interval": [
+       0,
+       0.055
+      ]
+     }
+    }
+   },
+   "health-products-guidance": {
+    "units": 52,
+    "rightRow": {
+     "k": 13,
+     "n": 52,
+     "share": 0.25,
+     "interval": [
+      0.152,
+      0.382
+     ]
+    },
+    "rightRowOrNamesItsSupport": {
+     "k": 15,
+     "n": 52,
+     "share": 0.288,
+     "interval": [
+      0.183,
+      0.423
+     ]
+    },
+    "rows": {
+     "objective": 35,
+     "health-safety": 13,
+     "quantified": 2,
+     "establishment": 2
+    },
+    "exemptedAsPraise": {
+     "k": 0,
+     "n": 52,
+     "share": 0,
+     "interval": [
+      0,
+      0.069
+     ]
+    },
+    "topicWordFound": {
+     "k": 18,
+     "n": 52,
+     "share": 0.346,
+     "interval": [
+      0.232,
+      0.482
+     ]
+    },
+    "readAsABenefit": {
+     "k": 30,
+     "n": 52,
+     "share": 0.577,
+     "interval": [
+      0.442,
+      0.701
+     ]
+    },
+    "benefitVerbV1": {
+     "k": 17,
+     "n": 52,
+     "share": 0.327,
+     "interval": [
+      0.215,
+      0.462
+     ]
+    },
+    "benefitVerbV2": {
+     "k": 26,
+     "n": 52,
+     "share": 0.5,
+     "interval": [
+      0.369,
+      0.631
+     ]
+    },
+    "rightRowWithV2": {
+     "k": 10,
+     "n": 52,
+     "share": 0.192,
+     "interval": [
+      0.108,
+      0.319
+     ]
+    },
+    "rightRowByView": {
+     "deceptive": {
+      "k": 4,
+      "n": 15,
+      "share": 0.267,
+      "interval": [
+       0.109,
+       0.52
+      ]
+     },
+     "not deceptive": {
+      "k": 0,
+      "n": 2,
+      "share": 0,
+      "interval": [
+       0,
+       0.658
+      ]
+     },
+     "needs qualifying": {
+      "k": 3,
+      "n": 6,
+      "share": 0.5,
+      "interval": [
+       0.188,
+       0.812
+      ]
+     },
+     "needs support": {
+      "k": 5,
+      "n": 22,
+      "share": 0.227,
+      "interval": [
+       0.101,
+       0.434
+      ]
+     },
+     "unread": {
+      "k": 1,
+      "n": 7,
+      "share": 0.143,
+      "interval": [
+       0.026,
+       0.513
+      ]
+     }
+    }
+   }
+  }
+ },
+ "benefitVerbs": {
+  "v1Patterns": 73,
+  "v2Patterns": 210,
+  "v2Source": "causal-register.js: rated roots at or above the causal cut, the unrated causal verbs, the change verbs",
+  "onFirmReportStatements": {
+   "documents": 100,
+   "statements": 24379,
+   "v1": {
+    "k": 6158,
+    "n": 24379,
+    "share": 0.253,
+    "interval": [
+     0.247,
+     0.258
+    ]
+   },
+   "v2": {
+    "k": 6091,
+    "n": 24379,
+    "share": 0.25,
+    "interval": [
+     0.244,
+     0.255
+    ]
+   },
+   "both": {
+    "k": 2997,
+    "n": 24379,
+    "share": 0.123,
+    "interval": [
+     0.119,
+     0.127
+    ]
+   },
+   "withAHealthOrEnvironmentWord": 5006,
+   "of those, v1": {
+    "k": 1721,
+    "n": 5006,
+    "share": 0.344,
+    "interval": [
+     0.331,
+     0.357
+    ]
+   },
+   "of those, v2": {
+    "k": 1843,
+    "n": 5006,
+    "share": 0.368,
+    "interval": [
+     0.355,
+     0.382
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,2916 @@
+{
+ "_comment": "Consolidation Parts B, C, D and F, gate 3, and F2 (the citation-habit test) (scripts/consolidation-read.mjs). Counts only, no text, no document ids.",
+ "tag": "cl-A",
+ "shipped": "ed-lead",
+ "before": "gs-A",
+ "seed": 20261220,
+ "bootstrap": 2000,
+ "engine": "252baca",
+ "constants": {
+  "BOUND_WIDTH_UNREPORTABLE": 0.2,
+  "NULL_MARGIN": 0.05,
+  "CALIPER": 0.1,
+  "KIND": {
+   "minDocs": 30,
+   "points": 0.15,
+   "length": 0.25
+  }
+ },
+ "rows": {
+  "aec": 1854,
+  "peer": 150,
+  "unreadable": 24
+ },
+ "partB": {
+  "aec": {
+   "documents": 1854,
+   "scored": 1062,
+   "unscoreable": 792,
+   "unscoreableShare": 0.427,
+   "categories": {
+    "documentType": {
+     "hybrid:firm-research": {
+      "scored": 427,
+      "unscoreable": 159,
+      "short": 0,
+      "documents": 586,
+      "unscoreableShare": 0.271
+     },
+     "corporate": {
+      "scored": 185,
+      "unscoreable": 380,
+      "short": 3,
+      "documents": 565,
+      "unscoreableShare": 0.673
+     },
+     "research": {
+      "scored": 153,
+      "unscoreable": 74,
+      "short": 1,
+      "documents": 227,
+      "unscoreableShare": 0.326
+     },
+     "general": {
+      "scored": 96,
+      "unscoreable": 112,
+      "short": 19,
+      "documents": 208,
+      "unscoreableShare": 0.538
+     },
+     "hybrid:firm-research+vendor-study": {
+      "scored": 75,
+      "unscoreable": 0,
+      "short": 0,
+      "documents": 75,
+      "unscoreableShare": 0
+     },
+     "journalism": {
+      "scored": 20,
+      "unscoreable": 54,
+      "short": 0,
+      "documents": 74,
+      "unscoreableShare": 0.73
+     },
+     "hybrid:vendor-study": {
+      "scored": 57,
+      "unscoreable": 0,
+      "short": 0,
+      "documents": 57,
+      "unscoreableShare": 0
+     },
+     "hybrid:science-news": {
+      "scored": 19,
+      "unscoreable": 4,
+      "short": 0,
+      "documents": 23,
+      "unscoreableShare": 0.174
+     },
+     "hybrid:mixed": {
+      "scored": 16,
+      "unscoreable": 2,
+      "short": 0,
+      "documents": 18,
+      "unscoreableShare": 0.111
+     },
+     "hybrid:brand-journalism": {
+      "scored": 5,
+      "unscoreable": 5,
+      "short": 0,
+      "documents": 10,
+      "unscoreableShare": 0.5
+     },
+     "hybrid:press-release-study": {
+      "scored": 4,
+      "unscoreable": 1,
+      "short": 0,
+      "documents": 5,
+      "unscoreableShare": 0.2
+     },
+     "hybrid:firm-sourced-news": {
+      "scored": 1,
+      "unscoreable": 1,
+      "short": 0,
+      "documents": 2,
+      "unscoreableShare": 0.5
+     },
+     "hybrid:sponsored-content": {
+      "scored": 2,
+      "unscoreable": 0,
+      "short": 0,
+      "documents": 2,
+      "unscoreableShare": 0
+     },
+     "hybrid:brand-journalism+vendor-study+science-news": {
+      "scored": 1,
+      "unscoreable": 0,
+      "short": 0,
+      "documents": 1,
+      "unscoreableShare": 0
+     },
+     "hybrid:brand-journalism+firm-research+science-news": {
+      "scored": 1,
+      "unscoreable": 0,
+      "short": 0,
+      "documents": 1,
+      "unscoreableShare": 0
+     }
+    },
+    "publisherClass": {
+     "Design": {
+      "scored": 650,
+      "unscoreable": 468,
+      "short": 9,
+      "documents": 1118,
+      "unscoreableShare": 0.419
+     },
+     "Construction": {
+      "scored": 269,
+      "unscoreable": 263,
+      "short": 11,
+      "documents": 532,
+      "unscoreableShare": 0.494
+     },
+     "Architecture": {
+      "scored": 89,
+      "unscoreable": 35,
+      "short": 2,
+      "documents": 124,
+      "unscoreableShare": 0.282
+     },
+     "Engineering": {
+      "scored": 27,
+      "unscoreable": 14,
+      "short": 0,
+      "documents": 41,
+      "unscoreableShare": 0.341
+     },
+     "AEC technology": {
+      "scored": 21,
+      "unscoreable": 8,
+      "short": 1,
+      "documents": 29,
+      "unscoreableShare": 0.276
+     },
+     "Construction data": {
+      "scored": 6,
+      "unscoreable": 4,
+      "short": 0,
+      "documents": 10,
+      "unscoreableShare": 0.4
+     }
+    },
+    "year": {
+     "2020": {
+      "scored": 61,
+      "unscoreable": 52,
+      "short": 1,
+      "documents": 113,
+      "unscoreableShare": 0.46
+     },
+     "2021": {
+      "scored": 62,
+      "unscoreable": 51,
+      "short": 1,
+      "documents": 113,
+      "unscoreableShare": 0.451
+     },
+     "2022": {
+      "scored": 102,
+      "unscoreable": 117,
+      "short": 8,
+      "documents": 219,
+      "unscoreableShare": 0.534
+     },
+     "2023": {
+      "scored": 138,
+      "unscoreable": 96,
+      "short": 2,
+      "documents": 234,
+      "unscoreableShare": 0.41
+     },
+     "2024": {
+      "scored": 106,
+      "unscoreable": 54,
+      "short": 2,
+      "documents": 160,
+      "unscoreableShare": 0.338
+     },
+     "2025": {
+      "scored": 96,
+      "unscoreable": 53,
+      "short": 4,
+      "documents": 149,
+      "unscoreableShare": 0.356
+     },
+     "2026": {
+      "scored": 75,
+      "unscoreable": 43,
+      "short": 0,
+      "documents": 118,
+      "unscoreableShare": 0.364
+     },
+     "≤2015": {
+      "scored": 52,
+      "unscoreable": 26,
+      "short": 0,
+      "documents": 78,
+      "unscoreableShare": 0.333
+     },
+     "2016–2017": {
+      "scored": 40,
+      "unscoreable": 36,
+      "short": 1,
+      "documents": 76,
+      "unscoreableShare": 0.474
+     },
+     "2018–2019": {
+      "scored": 89,
+      "unscoreable": 50,
+      "short": 1,
+      "documents": 139,
+      "unscoreableShare": 0.36
+     },
+     "none": {
+      "scored": 241,
+      "unscoreable": 214,
+      "short": 3,
+      "documents": 455,
+      "unscoreableShare": 0.47
+     }
+    },
+    "engine": {
+     "252baca": {
+      "scored": 1062,
+      "unscoreable": 792,
+      "short": 23,
+      "documents": 1854,
+      "unscoreableShare": 0.427
+     }
+    }
+   },
+   "lengths": {
+    "statements": {
+     "scored": {
+      "n": 1062,
+      "p10": 26,
+      "p25": 45,
+      "median": 127,
+      "p75": 368,
+      "p90": 774.0999999999998,
+      "mean": 284.992
+     },
+     "unscoreable": {
+      "n": 792,
+      "p10": 28.10000000000001,
+      "p25": 56.75,
+      "median": 108,
+      "p75": 197,
+      "p90": 416.4999999999999,
+      "mean": 189.926
+     },
+     "undeterminedOnly": {
+      "n": 769,
+      "p10": 34,
+      "p25": 62,
+      "median": 111,
+      "p75": 200,
+      "p90": 434.20000000000005,
+      "mean": 195.59
+     },
+     "bins": {
+      "100–199": {
+       "scored": 177,
+       "unscoreable": 219
+      },
+      "400–799": {
+       "scored": 149,
+       "unscoreable": 56
+      },
+      "800+": {
+       "scored": 99,
+       "unscoreable": 30
+      },
+      "50–99": {
+       "scored": 185,
+       "unscoreable": 210
+      },
+      "200–399": {
+       "scored": 163,
+       "unscoreable": 107
+      },
+      "0–49": {
+       "scored": 289,
+       "unscoreable": 170
+      }
+     }
+    },
+    "claims": {
+     "scored": {
+      "n": 1062,
+      "p10": 22.10000000000001,
+      "p25": 37,
+      "median": 96.5,
+      "p75": 288,
+      "p90": 638.8,
+      "mean": 229.493
+     },
+     "unscoreable": {
+      "n": 792,
+      "p10": 24,
+      "p25": 44,
+      "median": 81.5,
+      "p75": 155,
+      "p90": 338.4999999999999,
+      "mean": 152.769
+     },
+     "undeterminedOnly": {
+      "n": 769,
+      "p10": 28,
+      "p25": 48,
+      "median": 84,
+      "p75": 157,
+      "p90": 345.4000000000001,
+      "mean": 157.325
+     },
+     "bins": {
+      "100–199": {
+       "scored": 176,
+       "unscoreable": 200
+      },
+      "200–399": {
+       "scored": 148,
+       "unscoreable": 77
+      },
+      "400+": {
+       "scored": 204,
+       "unscoreable": 62
+      },
+      "50–99": {
+       "scored": 199,
+       "unscoreable": 230
+      },
+      "25–49": {
+       "scored": 208,
+       "unscoreable": 140
+      },
+      "0–24": {
+       "scored": 127,
+       "unscoreable": 83
+      }
+     }
+    }
+   }
+  },
+  "peer": {
+   "documents": 150,
+   "scored": 127,
+   "unscoreable": 23,
+   "unscoreableShare": 0.153,
+   "categories": {
+    "documentType": {
+     "research": {
+      "scored": 120,
+      "unscoreable": 22,
+      "short": 0,
+      "documents": 142,
+      "unscoreableShare": 0.155
+     },
+     "hybrid:firm-research+vendor-study": {
+      "scored": 3,
+      "unscoreable": 0,
+      "short": 0,
+      "documents": 3,
+      "unscoreableShare": 0
+     },
+     "hybrid:mixed": {
+      "scored": 2,
+      "unscoreable": 0,
+      "short": 0,
+      "documents": 2,
+      "unscoreableShare": 0
+     },
+     "general": {
+      "scored": 0,
+      "unscoreable": 1,
+      "short": 0,
+      "documents": 1,
+      "unscoreableShare": 1
+     },
+     "hybrid:vendor-study": {
+      "scored": 1,
+      "unscoreable": 0,
+      "short": 0,
+      "documents": 1,
+      "unscoreableShare": 0
+     },
+     "hybrid:science-news": {
+      "scored": 1,
+      "unscoreable": 0,
+      "short": 0,
+      "documents": 1,
+      "unscoreableShare": 0
+     }
+    },
+    "publisherClass": {
+     "unknown": {
+      "scored": 127,
+      "unscoreable": 23,
+      "short": 0,
+      "documents": 150,
+      "unscoreableShare": 0.153
+     }
+    },
+    "year": {
+     "none": {
+      "scored": 127,
+      "unscoreable": 23,
+      "short": 0,
+      "documents": 150,
+      "unscoreableShare": 0.153
+     }
+    },
+    "engine": {
+     "252baca": {
+      "scored": 127,
+      "unscoreable": 23,
+      "short": 0,
+      "documents": 150,
+      "unscoreableShare": 0.153
+     }
+    }
+   },
+   "lengths": {
+    "statements": {
+     "scored": {
+      "n": 127,
+      "p10": 189.6,
+      "p25": 238,
+      "median": 297,
+      "p75": 368.5,
+      "p90": 478.6000000000001,
+      "mean": 315.039
+     },
+     "unscoreable": {
+      "n": 23,
+      "p10": 158.20000000000002,
+      "p25": 227.5,
+      "median": 262,
+      "p75": 288,
+      "p90": 368.20000000000005,
+      "mean": 262.087
+     },
+     "undeterminedOnly": {
+      "n": 23,
+      "p10": 158.20000000000002,
+      "p25": 227.5,
+      "median": 262,
+      "p75": 288,
+      "p90": 368.20000000000005,
+      "mean": 262.087
+     },
+     "bins": {
+      "100–199": {
+       "scored": 16,
+       "unscoreable": 4
+      },
+      "200–399": {
+       "scored": 84,
+       "unscoreable": 16
+      },
+      "400–799": {
+       "scored": 27,
+       "unscoreable": 2
+      },
+      "0–49": {
+       "scored": 0,
+       "unscoreable": 1
+      }
+     }
+    },
+    "claims": {
+     "scored": {
+      "n": 127,
+      "p10": 143.6,
+      "p25": 172.5,
+      "median": 228,
+      "p75": 288.5,
+      "p90": 379.4000000000001,
+      "mean": 246.496
+     },
+     "unscoreable": {
+      "n": 23,
+      "p10": 128.20000000000002,
+      "p25": 197,
+      "median": 231,
+      "p75": 264,
+      "p90": 325.40000000000003,
+      "mean": 228.652
+     },
+     "undeterminedOnly": {
+      "n": 23,
+      "p10": 128.20000000000002,
+      "p25": 197,
+      "median": 231,
+      "p75": 264,
+      "p90": 325.40000000000003,
+      "mean": 228.652
+     },
+     "bins": {
+      "100–199": {
+       "scored": 41,
+       "unscoreable": 4
+      },
+      "200–399": {
+       "scored": 72,
+       "unscoreable": 16
+      },
+      "0–24": {
+       "scored": 0,
+       "unscoreable": 1
+      },
+      "50–99": {
+       "scored": 3,
+       "unscoreable": 1
+      },
+      "400+": {
+       "scored": 11,
+       "unscoreable": 1
+      }
+     }
+    }
+   }
+  },
+  "unreadable": {
+   "documents": 24,
+   "byStatus": {
+    "empty": 21,
+    "not-english": 3
+   },
+   "publisherClass": {
+    "Construction": 4,
+    "Architecture": 3,
+    "Design": 17
+   },
+   "year": {
+    "2020": 1,
+    "2021": 2,
+    "2022": 1,
+    "2024": 3,
+    "2025": 4,
+    "2026": 3,
+    "none": 7,
+    "2016–2017": 2,
+    "2018–2019": 1
+   }
+  },
+  "call": {
+   "rule": {
+    "minDocs": 30,
+    "points": 0.15,
+    "length": 0.25
+   },
+   "flaggedCategories": [
+    {
+     "field": "documentType",
+     "category": "hybrid:firm-research",
+     "documents": 586,
+     "unscoreableShare": 0.271
+    },
+    {
+     "field": "documentType",
+     "category": "corporate",
+     "documents": 565,
+     "unscoreableShare": 0.673
+    },
+    {
+     "field": "documentType",
+     "category": "hybrid:firm-research+vendor-study",
+     "documents": 75,
+     "unscoreableShare": 0
+    },
+    {
+     "field": "documentType",
+     "category": "journalism",
+     "documents": 74,
+     "unscoreableShare": 0.73
+    },
+    {
+     "field": "documentType",
+     "category": "hybrid:vendor-study",
+     "documents": 57,
+     "unscoreableShare": 0
+    }
+   ],
+   "lengths": [
+    {
+     "length": "statements",
+     "scoredMedian": 127,
+     "unscoreableMedian": 108,
+     "relative": -0.15,
+     "differs": false
+    },
+    {
+     "length": "claims",
+     "scoredMedian": 96.5,
+     "unscoreableMedian": 81.5,
+     "relative": -0.155,
+     "differs": false
+    }
+   ],
+   "particularKind": true
+  }
+ },
+ "partC": {
+  "headline": {
+   "rows": [
+    {
+     "id": "H1",
+     "label": "AEC: share near the maximum gap (P1)",
+     "point": 0.385,
+     "lower": 0.221,
+     "upper": 0.459,
+     "scored": 1062,
+     "unscoreable": 792,
+     "scale": 1,
+     "width": 0.238,
+     "withheld": true,
+     "landmark": 0.5,
+     "straddles": false
+    },
+    {
+     "id": "H2",
+     "label": "Peer: share near the maximum gap",
+     "point": 0.339,
+     "lower": 0.287,
+     "upper": 0.387,
+     "scored": 127,
+     "unscoreable": 23,
+     "scale": 1,
+     "width": 0.1,
+     "withheld": false,
+     "landmark": 0.5,
+     "straddles": false
+    },
+    {
+     "id": "H3",
+     "label": "AEC: median worst gap",
+     "point": 2,
+     "lower": 0,
+     "upper": 2,
+     "scale": 4,
+     "width": 0.5,
+     "withheld": true,
+     "landmark": null,
+     "straddles": null
+    },
+    {
+     "id": "H4",
+     "label": "Peer: median worst gap",
+     "point": 2,
+     "lower": 2,
+     "upper": 2,
+     "scale": 4,
+     "width": 0,
+     "withheld": false,
+     "landmark": null,
+     "straddles": null
+    },
+    {
+     "id": "H5",
+     "label": "AEC: median of the median key-claim gap",
+     "point": 1,
+     "lower": 0,
+     "upper": 1,
+     "scale": 4,
+     "width": 0.25,
+     "withheld": true,
+     "landmark": null,
+     "straddles": null
+    },
+    {
+     "id": "H6",
+     "label": "Peer: median of the median key-claim gap",
+     "point": 0,
+     "lower": 0,
+     "upper": 0.75,
+     "scale": 4,
+     "width": 0.188,
+     "withheld": false,
+     "landmark": null,
+     "straddles": null
+    },
+    {
+     "id": "H7",
+     "label": "P2b: share of steps, descriptions with nothing behind them",
+     "point": 0.16,
+     "scoredOnly": 0.163,
+     "lower": 0.16,
+     "upper": 0.223,
+     "scale": 1,
+     "width": 0.063,
+     "withheld": false,
+     "landmark": "largest",
+     "straddles": true
+    },
+    {
+     "id": "H8",
+     "label": "P2b: share of steps, causal claims with nothing behind them",
+     "point": 0.149,
+     "scoredOnly": 0.153,
+     "lower": 0.149,
+     "upper": 0.265,
+     "scale": 1,
+     "width": 0.116,
+     "withheld": false,
+     "landmark": "largest",
+     "straddles": true
+    },
+    {
+     "id": "H9",
+     "label": "P2b: share of steps, causal claims on a one-time survey",
+     "point": 0.028,
+     "scoredOnly": 0.029,
+     "lower": 0.016,
+     "upper": 0.028,
+     "scale": 1,
+     "width": 0.012,
+     "withheld": false,
+     "landmark": "largest",
+     "straddles": true
+    },
+    {
+     "id": "H10",
+     "label": "P4: worst-gap AUC",
+     "point": 0.4576,
+     "lower": 0.2737,
+     "upper": 0.5796,
+     "literal": {
+      "allWorst": 0.4911,
+      "allBest": 0.3551
+     },
+     "scale": 1,
+     "width": 0.306,
+     "withheld": true,
+     "landmark": 0.5,
+     "straddles": true
+    },
+    {
+     "id": "H11",
+     "label": "Median key-claim gap AUC",
+     "point": 0.5675,
+     "lower": 0.3953,
+     "upper": 0.6928,
+     "literal": {
+      "allWorst": 0.6098,
+      "allBest": 0.4758
+     },
+     "scale": 1,
+     "width": 0.298,
+     "withheld": true,
+     "landmark": 0.5,
+     "straddles": true
+    },
+    {
+     "id": "H12",
+     "label": "Argument share AUC, on the scored documents",
+     "point": 0.6864,
+     "lower": 0.3583,
+     "upper": 0.8203,
+     "literal": {
+      "allWorst": 0.7214,
+      "allBest": 0.4572
+     },
+     "scale": 1,
+     "width": 0.462,
+     "withheld": true,
+     "landmark": 0.5,
+     "straddles": true
+    },
+    {
+     "id": "H13",
+     "label": "Retired all-claims share AUC, on the scored documents",
+     "point": 0.9006,
+     "lower": 0.4378,
+     "upper": 0.9518,
+     "literal": {
+      "allWorst": 0.8322,
+      "allBest": 0.5573
+     },
+     "scale": 1,
+     "width": 0.514,
+     "withheld": true,
+     "landmark": 0.5,
+     "straddles": true
+    }
+   ],
+   "withheld": 7,
+   "of": 13,
+   "moreThanHalf": true,
+   "atOtherWidths": {
+    "0.1": 9,
+    "0.3": 4
+   },
+   "straddleReading": {
+    "withheld": 7,
+    "undecided": 4
+   },
+   "p2b": {
+    "note": "The report computed these over every tally, unread claims at 0 steps: that is the best reading. The scored documents alone are shown beside it.",
+    "cells": {
+     "describe | none": {
+      "point": 0.16,
+      "scoredOnly": 0.163,
+      "lower": 0.16,
+      "upper": 0.223
+     },
+     "cause | none": {
+      "point": 0.149,
+      "scoredOnly": 0.153,
+      "lower": 0.149,
+      "upper": 0.265
+     },
+     "cause | cross_sectional_survey": {
+      "point": 0.028,
+      "scoredOnly": 0.029,
+      "lower": 0.016,
+      "upper": 0.028
+     }
+    },
+    "largest": {
+     "reported": "describe | none",
+     "scoredOnly": "describe | none",
+     "worst": "cause | none"
+    }
+   },
+   "scaleReading": {
+    "note": "C4 secondary: every unscoreable document at the scale maximum, whatever it asserts.",
+    "H1": {
+     "point": 0.385,
+     "lower": 0.221,
+     "upper": 0.648,
+     "scored": 1062,
+     "unscoreable": 792
+    },
+    "H2": {
+     "point": 0.339,
+     "lower": 0.287,
+     "upper": 0.44,
+     "scored": 127,
+     "unscoreable": 23
+    },
+    "H3": {
+     "point": 2,
+     "lower": 0,
+     "upper": 4
+    },
+    "H5": {
+     "point": 1,
+     "lower": 0,
+     "upper": 2
+    },
+    "H10": {
+     "point": 0.4576,
+     "lower": 0.2595,
+     "upper": 0.7002,
+     "literal": {
+      "allWorst": 0.6019,
+      "allBest": 0.3551
+     }
+    },
+    "H11": {
+     "point": 0.5675,
+     "lower": 0.3742,
+     "upper": 0.7698,
+     "literal": {
+      "allWorst": 0.6683,
+      "allBest": 0.4758
+     }
+    }
+   }
+  },
+  "variants": {
+   "primary": {
+    "aecNearMax": {
+     "point": 0.385,
+     "lower": 0.221,
+     "upper": 0.459,
+     "scored": 1062,
+     "unscoreable": 792,
+     "width": 0.238,
+     "withheld": true
+    },
+    "aecMedianWorst": {
+     "point": 2,
+     "lower": 0,
+     "upper": 2,
+     "width": 0.5,
+     "withheld": true
+    },
+    "peerNearMax": {
+     "point": 0.339,
+     "lower": 0.287,
+     "upper": 0.387,
+     "scored": 127,
+     "unscoreable": 23,
+     "width": 0.1,
+     "withheld": false
+    },
+    "auc": {
+     "point": 0.4576,
+     "lower": 0.2737,
+     "upper": 0.5796,
+     "width": 0.306,
+     "withheld": true
+    }
+   },
+   "secondaryDesign": {
+    "aecNearMax": {
+     "point": 0.387,
+     "lower": 0.222,
+     "upper": 0.46,
+     "scored": 1063,
+     "unscoreable": 791,
+     "width": 0.238,
+     "withheld": true
+    },
+    "aecMedianWorst": {
+     "point": 2,
+     "lower": 1,
+     "upper": 2,
+     "width": 0.25,
+     "withheld": true
+    },
+    "peerNearMax": {
+     "point": 0.341,
+     "lower": 0.287,
+     "upper": 0.387,
+     "scored": 126,
+     "unscoreable": 24,
+     "width": 0.1,
+     "withheld": false
+    },
+    "auc": {
+     "point": 0.4689,
+     "lower": 0.2789,
+     "upper": 0.5879,
+     "width": 0.309,
+     "withheld": true
+    }
+   },
+   "unattributedNone": {
+    "aecNearMax": {
+     "point": 0.534,
+     "lower": 0.488,
+     "upper": 0.544,
+     "scored": 1062,
+     "unscoreable": 792,
+     "width": 0.056,
+     "withheld": false
+    },
+    "aecMedianWorst": {
+     "point": 2.5,
+     "lower": 2,
+     "upper": 2.5,
+     "width": 0.125,
+     "withheld": false
+    },
+    "peerNearMax": {
+     "point": 0.622,
+     "lower": 0.627,
+     "upper": 0.627,
+     "scored": 127,
+     "unscoreable": 23,
+     "width": 0,
+     "withheld": false
+    },
+    "auc": {
+     "point": 0.409,
+     "lower": 0.3909,
+     "upper": 0.4125,
+     "width": 0.022,
+     "withheld": false
+    }
+   },
+   "hedgeLowered": {
+    "aecNearMax": {
+     "point": 0.362,
+     "lower": 0.208,
+     "upper": 0.446,
+     "scored": 1062,
+     "unscoreable": 792,
+     "width": 0.238,
+     "withheld": true
+    },
+    "aecMedianWorst": {
+     "point": 2,
+     "lower": 0,
+     "upper": 2,
+     "width": 0.5,
+     "withheld": true
+    },
+    "peerNearMax": {
+     "point": 0.331,
+     "lower": 0.28,
+     "upper": 0.38,
+     "scored": 127,
+     "unscoreable": 23,
+     "width": 0.1,
+     "withheld": false
+    },
+    "auc": {
+     "point": 0.4548,
+     "lower": 0.2708,
+     "upper": 0.5872,
+     "width": 0.316,
+     "withheld": true
+    }
+   },
+   "literalMax": {
+    "aecNearMax": {
+     "point": 0.564,
+     "lower": 0.324,
+     "upper": 0.561,
+     "scored": 1062,
+     "unscoreable": 792,
+     "width": 0.237,
+     "withheld": true
+    },
+    "aecMedianWorst": {
+     "point": 3,
+     "lower": 0,
+     "upper": 3,
+     "width": 0.75,
+     "withheld": true
+    },
+    "peerNearMax": {
+     "point": 0.354,
+     "lower": 0.3,
+     "upper": 0.4,
+     "scored": 127,
+     "unscoreable": 23,
+     "width": 0.1,
+     "withheld": false
+    },
+    "auc": {
+     "point": 0.5869,
+     "lower": 0.3465,
+     "upper": 0.6404,
+     "width": 0.294,
+     "withheld": true
+    }
+   },
+   "unnamedNone": {
+    "aecNearMax": {
+     "point": 0.386,
+     "lower": 0.223,
+     "upper": 0.46,
+     "scored": 1062,
+     "unscoreable": 792,
+     "width": 0.237,
+     "withheld": true
+    },
+    "aecMedianWorst": {
+     "point": 2,
+     "lower": 0,
+     "upper": 2,
+     "width": 0.5,
+     "withheld": true
+    },
+    "peerNearMax": {
+     "point": 0.37,
+     "lower": 0.32,
+     "upper": 0.413,
+     "scored": 127,
+     "unscoreable": 23,
+     "width": 0.093,
+     "withheld": false
+    },
+    "auc": {
+     "point": 0.4506,
+     "lower": 0.271,
+     "upper": 0.5703,
+     "width": 0.299,
+     "withheld": true
+    }
+   },
+   "discount0": {
+    "aecNearMax": {
+     "point": 0.385,
+     "lower": 0.221,
+     "upper": 0.46,
+     "scored": 1062,
+     "unscoreable": 792,
+     "width": 0.239,
+     "withheld": true
+    },
+    "aecMedianWorst": {
+     "point": 2,
+     "lower": 0,
+     "upper": 2,
+     "width": 0.5,
+     "withheld": true
+    },
+    "peerNearMax": {
+     "point": 0.339,
+     "lower": 0.287,
+     "upper": 0.387,
+     "scored": 127,
+     "unscoreable": 23,
+     "width": 0.1,
+     "withheld": false
+    },
+    "auc": {
+     "point": 0.4589,
+     "lower": 0.2743,
+     "upper": 0.5805,
+     "width": 0.306,
+     "withheld": true
+    }
+   },
+   "discount1": {
+    "aecNearMax": {
+     "point": 0.41,
+     "lower": 0.246,
+     "upper": 0.494,
+     "scored": 1062,
+     "unscoreable": 792,
+     "width": 0.248,
+     "withheld": true
+    },
+    "aecMedianWorst": {
+     "point": 2,
+     "lower": 0,
+     "upper": 2,
+     "width": 0.5,
+     "withheld": true
+    },
+    "peerNearMax": {
+     "point": 0.394,
+     "lower": 0.347,
+     "upper": 0.433,
+     "scored": 127,
+     "unscoreable": 23,
+     "width": 0.086,
+     "withheld": false
+    },
+    "auc": {
+     "point": 0.458,
+     "lower": 0.2758,
+     "upper": 0.5804,
+     "width": 0.305,
+     "withheld": true
+    }
+   }
+  },
+  "byDocumentType": {
+   "hybrid:firm-research": {
+    "documents": 586,
+    "scored": 427,
+    "nearMax": {
+     "point": 0.258,
+     "lower": 0.188,
+     "upper": 0.346,
+     "scored": 427,
+     "unscoreable": 159,
+     "width": 0.158,
+     "withheld": false
+    },
+    "medianWorst": {
+     "point": 1,
+     "lower": 1,
+     "upper": 2,
+     "width": 0.25,
+     "withheld": true
+    }
+   },
+   "corporate": {
+    "documents": 565,
+    "scored": 185,
+    "nearMax": {
+     "point": 0.443,
+     "lower": 0.145,
+     "upper": 0.504,
+     "scored": 185,
+     "unscoreable": 380,
+     "width": 0.359,
+     "withheld": true
+    },
+    "medianWorst": {
+     "point": 2,
+     "lower": 0,
+     "upper": 2,
+     "width": 0.5,
+     "withheld": true
+    }
+   },
+   "research": {
+    "documents": 227,
+    "scored": 153,
+    "nearMax": {
+     "point": 0.418,
+     "lower": 0.282,
+     "upper": 0.493,
+     "scored": 153,
+     "unscoreable": 74,
+     "width": 0.211,
+     "withheld": true
+    },
+    "medianWorst": {
+     "point": 2,
+     "lower": 1,
+     "upper": 2,
+     "width": 0.25,
+     "withheld": true
+    }
+   },
+   "general": {
+    "documents": 208,
+    "scored": 96,
+    "nearMax": {
+     "point": 0.49,
+     "lower": 0.226,
+     "upper": 0.514,
+     "scored": 96,
+     "unscoreable": 112,
+     "width": 0.288,
+     "withheld": true
+    },
+    "medianWorst": {
+     "point": 2,
+     "lower": 0,
+     "upper": 2,
+     "width": 0.5,
+     "withheld": true
+    }
+   },
+   "hybrid:firm-research+vendor-study": {
+    "documents": 75,
+    "scored": 75,
+    "nearMax": {
+     "point": 0.653,
+     "lower": 0.653,
+     "upper": 0.653,
+     "scored": 75,
+     "unscoreable": 0,
+     "width": 0,
+     "withheld": false
+    },
+    "medianWorst": {
+     "point": 4,
+     "lower": 4,
+     "upper": 4,
+     "width": 0,
+     "withheld": false
+    }
+   },
+   "journalism": {
+    "documents": 74,
+    "scored": 20,
+    "nearMax": {
+     "point": 0.35,
+     "lower": 0.108,
+     "upper": 0.527,
+     "scored": 20,
+     "unscoreable": 54,
+     "width": 0.419,
+     "withheld": true
+    },
+    "medianWorst": {
+     "point": 2,
+     "lower": 0,
+     "upper": 3,
+     "width": 0.75,
+     "withheld": true
+    }
+   },
+   "hybrid:vendor-study": {
+    "documents": 57,
+    "scored": 57,
+    "nearMax": {
+     "point": 0.561,
+     "lower": 0.561,
+     "upper": 0.561,
+     "scored": 57,
+     "unscoreable": 0,
+     "width": 0,
+     "withheld": false
+    },
+    "medianWorst": {
+     "point": 4,
+     "lower": 4,
+     "upper": 4,
+     "width": 0,
+     "withheld": false
+    }
+   },
+   "hybrid:science-news": {
+    "documents": 23,
+    "scored": 19,
+    "nearMax": {
+     "point": 0.421,
+     "lower": 0.348,
+     "upper": 0.391,
+     "scored": 19,
+     "unscoreable": 4,
+     "width": 0.043,
+     "withheld": false
+    },
+    "medianWorst": {
+     "point": 2.5,
+     "lower": 1,
+     "upper": 2,
+     "width": 0.25,
+     "withheld": true
+    }
+   },
+   "hybrid:mixed": {
+    "documents": 18,
+    "scored": 16,
+    "nearMax": {
+     "point": 0.375,
+     "lower": 0.333,
+     "upper": 0.333,
+     "scored": 16,
+     "unscoreable": 2,
+     "width": 0,
+     "withheld": false
+    },
+    "medianWorst": {
+     "point": 2,
+     "lower": 2,
+     "upper": 2,
+     "width": 0,
+     "withheld": false
+    }
+   },
+   "hybrid:brand-journalism": {
+    "documents": 10,
+    "scored": 5,
+    "nearMax": {
+     "point": 0.4,
+     "lower": 0.2,
+     "upper": 0.5,
+     "scored": 5,
+     "unscoreable": 5,
+     "width": 0.3,
+     "withheld": true
+    },
+    "medianWorst": {
+     "point": 2,
+     "lower": 0.5,
+     "upper": 2,
+     "width": 0.375,
+     "withheld": true
+    }
+   },
+   "hybrid:press-release-study": {
+    "documents": 5,
+    "scored": 4,
+    "nearMax": {
+     "point": 0.25,
+     "lower": 0.2,
+     "upper": 0.4,
+     "scored": 4,
+     "unscoreable": 1,
+     "width": 0.2,
+     "withheld": false
+    },
+    "medianWorst": {
+     "point": 1.75,
+     "lower": 2.5,
+     "upper": 2.5,
+     "width": 0,
+     "withheld": false
+    }
+   },
+   "hybrid:firm-sourced-news": {
+    "documents": 2,
+    "scored": 1,
+    "nearMax": {
+     "point": 0,
+     "lower": 0,
+     "upper": 0.5,
+     "scored": 1,
+     "unscoreable": 1,
+     "width": 0.5,
+     "withheld": true
+    },
+    "medianWorst": {
+     "point": 1,
+     "lower": 0.5,
+     "upper": 2.5,
+     "width": 0.5,
+     "withheld": true
+    }
+   },
+   "hybrid:sponsored-content": {
+    "documents": 2,
+    "scored": 2,
+    "nearMax": {
+     "point": 0,
+     "lower": 0,
+     "upper": 0,
+     "scored": 2,
+     "unscoreable": 0,
+     "width": 0,
+     "withheld": false
+    },
+    "medianWorst": {
+     "point": 1.5,
+     "lower": 1.5,
+     "upper": 1.5,
+     "width": 0,
+     "withheld": false
+    }
+   },
+   "hybrid:brand-journalism+vendor-study+science-news": {
+    "documents": 1,
+    "scored": 1,
+    "nearMax": {
+     "point": 1,
+     "lower": 1,
+     "upper": 1,
+     "scored": 1,
+     "unscoreable": 0,
+     "width": 0,
+     "withheld": false
+    },
+    "medianWorst": {
+     "point": 4,
+     "lower": 4,
+     "upper": 4,
+     "width": 0,
+     "withheld": false
+    }
+   },
+   "hybrid:brand-journalism+firm-research+science-news": {
+    "documents": 1,
+    "scored": 1,
+    "nearMax": {
+     "point": 0,
+     "lower": 0,
+     "upper": 0,
+     "scored": 1,
+     "unscoreable": 0,
+     "width": 0,
+     "withheld": false
+    },
+    "medianWorst": {
+     "point": 2,
+     "lower": 2,
+     "upper": 2,
+     "width": 0,
+     "withheld": false
+    }
+   }
+  },
+  "byPublisherClass": {
+   "Design": {
+    "documents": 1118,
+    "scored": 650,
+    "nearMax": {
+     "point": 0.446,
+     "lower": 0.26,
+     "upper": 0.488,
+     "scored": 650,
+     "unscoreable": 468,
+     "width": 0.228,
+     "withheld": true
+    },
+    "medianWorst": {
+     "point": 2,
+     "lower": 1,
+     "upper": 2,
+     "width": 0.25,
+     "withheld": true
+    }
+   },
+   "Construction": {
+    "documents": 532,
+    "scored": 269,
+    "nearMax": {
+     "point": 0.19,
+     "lower": 0.096,
+     "upper": 0.374,
+     "scored": 269,
+     "unscoreable": 263,
+     "width": 0.278,
+     "withheld": true
+    },
+    "medianWorst": {
+     "point": 1,
+     "lower": 0,
+     "upper": 2,
+     "width": 0.5,
+     "withheld": true
+    }
+   },
+   "Architecture": {
+    "documents": 124,
+    "scored": 89,
+    "nearMax": {
+     "point": 0.573,
+     "lower": 0.411,
+     "upper": 0.581,
+     "scored": 89,
+     "unscoreable": 35,
+     "width": 0.17,
+     "withheld": false
+    },
+    "medianWorst": {
+     "point": 3,
+     "lower": 2,
+     "upper": 3,
+     "width": 0.25,
+     "withheld": true
+    }
+   },
+   "Engineering": {
+    "documents": 41,
+    "scored": 27,
+    "nearMax": {
+     "point": 0.407,
+     "lower": 0.268,
+     "upper": 0.463,
+     "scored": 27,
+     "unscoreable": 14,
+     "width": 0.195,
+     "withheld": false
+    },
+    "medianWorst": {
+     "point": 2,
+     "lower": 1,
+     "upper": 2,
+     "width": 0.25,
+     "withheld": true
+    }
+   },
+   "AEC technology": {
+    "documents": 29,
+    "scored": 21,
+    "nearMax": {
+     "point": 0.238,
+     "lower": 0.172,
+     "upper": 0.379,
+     "scored": 21,
+     "unscoreable": 8,
+     "width": 0.207,
+     "withheld": true
+    },
+    "medianWorst": {
+     "point": 2,
+     "lower": 1,
+     "upper": 2,
+     "width": 0.25,
+     "withheld": true
+    }
+   },
+   "Construction data": {
+    "documents": 10,
+    "scored": 6,
+    "nearMax": {
+     "point": 0.167,
+     "lower": 0.1,
+     "upper": 0.4,
+     "scored": 6,
+     "unscoreable": 4,
+     "width": 0.3,
+     "withheld": true
+    },
+    "medianWorst": {
+     "point": 2,
+     "lower": 0.75,
+     "upper": 2.5,
+     "width": 0.438,
+     "withheld": true
+    }
+   }
+  },
+  "sharesOnTheirOwnDocuments": {
+   "retiredShare": 0.9097,
+   "argumentShare": 0.6693
+  }
+ },
+ "partD": {
+  "documents": {
+   "peer": 127,
+   "aec": 1062
+  },
+  "length": {
+   "statements": {
+    "shorterReadsWorse": 0.6991,
+    "best": 0.6991,
+    "direction": "shorter reads worse",
+    "interval": [
+     0.6709,
+     0.7285
+    ],
+    "allDocuments": 0.7473
+   },
+   "claims": {
+    "shorterReadsWorse": 0.6899,
+    "best": 0.6899,
+    "direction": "shorter reads worse",
+    "interval": [
+     0.6603,
+     0.7208
+    ],
+    "allDocuments": 0.7418
+   }
+  },
+  "candidates": {
+   "worstGap": {
+    "auc": 0.4576,
+    "interval": [
+     0.4124,
+     0.5041
+    ]
+   },
+   "medianKeyGap": {
+    "auc": 0.5675,
+    "interval": [
+     0.5163,
+     0.6176
+    ]
+   },
+   "argumentShare": {
+    "auc": 0.6864,
+    "interval": [
+     0.6406,
+     0.7344
+    ]
+   },
+   "retiredShare": {
+    "auc": 0.9006,
+    "interval": [
+     0.8775,
+     0.9242
+    ]
+   }
+  },
+  "versusLength": {
+   "statements": {
+    "worstGap": {
+     "difference": -0.2416,
+     "interval": [
+      -0.2989,
+      -0.1853
+     ],
+     "withinMargin": true,
+     "pairedIncludesZero": false
+    },
+    "medianKeyGap": {
+     "difference": -0.1316,
+     "interval": [
+      -0.1905,
+      -0.0767
+     ],
+     "withinMargin": true,
+     "pairedIncludesZero": false
+    },
+    "argumentShare": {
+     "difference": -0.0127,
+     "interval": [
+      -0.0711,
+      0.045
+     ],
+     "withinMargin": true,
+     "pairedIncludesZero": true
+    },
+    "retiredShare": {
+     "difference": 0.2014,
+     "interval": [
+      0.1613,
+      0.239
+     ],
+     "withinMargin": false,
+     "pairedIncludesZero": false
+    }
+   },
+   "claims": {
+    "worstGap": {
+     "difference": -0.2323,
+     "interval": [
+      -0.2881,
+      -0.1758
+     ],
+     "withinMargin": true,
+     "pairedIncludesZero": false
+    },
+    "medianKeyGap": {
+     "difference": -0.1224,
+     "interval": [
+      -0.1829,
+      -0.0675
+     ],
+     "withinMargin": true,
+     "pairedIncludesZero": false
+    },
+    "argumentShare": {
+     "difference": -0.0035,
+     "interval": [
+      -0.0635,
+      0.0565
+     ],
+     "withinMargin": true,
+     "pairedIncludesZero": true
+    },
+    "retiredShare": {
+     "difference": 0.2107,
+     "interval": [
+      0.1685,
+      0.2515
+     ],
+     "withinMargin": false,
+     "pairedIncludesZero": false
+    }
+   }
+  },
+  "gate2": {
+   "statements": false,
+   "claims": false
+  },
+  "matched": {
+   "statements": {
+    "pairs": 127,
+    "ofPapers": 127,
+    "lengthAfter": 0.4979,
+    "sameDocuments": {
+     "worstGap": {
+      "auc": 0.5047,
+      "interval": [
+       0.4219,
+       0.5864
+      ]
+     },
+     "medianKeyGap": {
+      "auc": 0.5148,
+      "interval": [
+       0.4495,
+       0.5784
+      ]
+     },
+     "argumentShare": {
+      "auc": 0.7176,
+      "interval": [
+       0.6554,
+       0.7788
+      ]
+     },
+     "retiredShare": {
+      "auc": 0.9227,
+      "interval": [
+       0.8921,
+       0.9504
+      ]
+     }
+    },
+    "ownDocuments": {
+     "worstGap": {
+      "pairs": 127,
+      "auc": 0.5047,
+      "interval": [
+       0.4219,
+       0.5864
+      ]
+     },
+     "medianKeyGap": {
+      "pairs": 127,
+      "auc": 0.5148,
+      "interval": [
+       0.4495,
+       0.5784
+      ]
+     },
+     "argumentShare": {
+      "pairs": 150,
+      "auc": 0.731,
+      "interval": [
+       0.6742,
+       0.7833
+      ]
+     },
+     "retiredShare": {
+      "pairs": 150,
+      "auc": 0.9194,
+      "interval": [
+       0.888,
+       0.9453
+      ]
+     }
+    }
+   },
+   "claims": {
+    "pairs": 127,
+    "ofPapers": 127,
+    "lengthAfter": 0.4987,
+    "sameDocuments": {
+     "worstGap": {
+      "auc": 0.4366,
+      "interval": [
+       0.3622,
+       0.5105
+      ]
+     },
+     "medianKeyGap": {
+      "auc": 0.4882,
+      "interval": [
+       0.4231,
+       0.5538
+      ]
+     },
+     "argumentShare": {
+      "auc": 0.7125,
+      "interval": [
+       0.6451,
+       0.7773
+      ]
+     },
+     "retiredShare": {
+      "auc": 0.9204,
+      "interval": [
+       0.8889,
+       0.949
+      ]
+     }
+    },
+    "ownDocuments": {
+     "worstGap": {
+      "pairs": 127,
+      "auc": 0.4366,
+      "interval": [
+       0.3622,
+       0.5105
+      ]
+     },
+     "medianKeyGap": {
+      "pairs": 127,
+      "auc": 0.4882,
+      "interval": [
+       0.4231,
+       0.5538
+      ]
+     },
+     "argumentShare": {
+      "pairs": 150,
+      "auc": 0.705,
+      "interval": [
+       0.6438,
+       0.7633
+      ]
+     },
+     "retiredShare": {
+      "pairs": 150,
+      "auc": 0.9133,
+      "interval": [
+       0.8801,
+       0.9418
+      ]
+     }
+    }
+   }
+  },
+  "restatement": {
+   "note": "computed for Part G after Part D was read; decides nothing",
+   "alone": {
+    "moreRestatementReadsWorse": 0.382,
+    "best": 0.618
+   },
+   "medians": {
+    "peer": 1.266,
+    "aec": 1.211
+   },
+   "matched": {
+    "pairs": 127,
+    "restatementAfter": 0.5002,
+    "worstGap": {
+     "auc": 0.4486,
+     "interval": [
+      0.379,
+      0.517
+     ]
+    },
+    "medianKeyGap": {
+     "auc": 0.5549,
+     "interval": [
+      0.4926,
+      0.6171
+     ]
+    },
+    "argumentShare": {
+     "auc": 0.6825,
+     "interval": [
+      0.6189,
+      0.7451
+     ]
+    },
+    "retiredShare": {
+     "auc": 0.9088,
+     "interval": [
+      0.871,
+      0.9423
+     ]
+    }
+   }
+  },
+  "correlation": {
+   "worstGap": {
+    "statements": {
+     "aec": {
+      "rho": 0.079,
+      "n": 1062,
+      "interval": [
+       0.023,
+       0.14
+      ]
+     },
+     "peer": {
+      "rho": 0.043,
+      "n": 127,
+      "interval": [
+       -0.124,
+       0.209
+      ]
+     },
+     "pooled": {
+      "rho": 0.093,
+      "n": 1189
+     }
+    },
+    "claims": {
+     "aec": {
+      "rho": 0.063,
+      "n": 1062,
+      "interval": [
+       0.008,
+       0.125
+      ]
+     },
+     "peer": {
+      "rho": 0.029,
+      "n": 127,
+      "interval": [
+       -0.146,
+       0.199
+      ]
+     },
+     "pooled": {
+      "rho": 0.078,
+      "n": 1189
+     }
+    }
+   },
+   "medianKeyGap": {
+    "statements": {
+     "aec": {
+      "rho": -0.104,
+      "n": 1062,
+      "interval": [
+       -0.159,
+       -0.044
+      ]
+     },
+     "peer": {
+      "rho": 0.023,
+      "n": 127,
+      "interval": [
+       -0.145,
+       0.192
+      ]
+     },
+     "pooled": {
+      "rho": -0.105,
+      "n": 1189
+     }
+    },
+    "claims": {
+     "aec": {
+      "rho": -0.122,
+      "n": 1062,
+      "interval": [
+       -0.176,
+       -0.062
+      ]
+     },
+     "peer": {
+      "rho": 0.013,
+      "n": 127,
+      "interval": [
+       -0.159,
+       0.19
+      ]
+     },
+     "pooled": {
+      "rho": -0.122,
+      "n": 1189
+     }
+    }
+   },
+   "argumentShare": {
+    "statements": {
+     "aec": {
+      "rho": -0.027,
+      "n": 1826,
+      "interval": [
+       -0.074,
+       0.018
+      ]
+     },
+     "peer": {
+      "rho": 0.168,
+      "n": 150,
+      "interval": [
+       0.016,
+       0.314
+      ]
+     },
+     "pooled": {
+      "rho": -0.061,
+      "n": 1976
+     }
+    },
+    "claims": {
+     "aec": {
+      "rho": -0.032,
+      "n": 1826,
+      "interval": [
+       -0.078,
+       0.014
+      ]
+     },
+     "peer": {
+      "rho": 0.262,
+      "n": 150,
+      "interval": [
+       0.109,
+       0.405
+      ]
+     },
+     "pooled": {
+      "rho": -0.062,
+      "n": 1976
+     }
+    }
+   },
+   "retiredShare": {
+    "statements": {
+     "aec": {
+      "rho": -0.042,
+      "n": 1831,
+      "interval": [
+       -0.092,
+       0.007
+      ]
+     },
+     "peer": {
+      "rho": 0.285,
+      "n": 150,
+      "interval": [
+       0.117,
+       0.435
+      ]
+     },
+     "pooled": {
+      "rho": -0.115,
+      "n": 1981
+     }
+    },
+    "claims": {
+     "aec": {
+      "rho": -0.043,
+      "n": 1831,
+      "interval": [
+       -0.093,
+       0.007
+      ]
+     },
+     "peer": {
+      "rho": 0.371,
+      "n": 150,
+      "interval": [
+       0.21,
+       0.511
+      ]
+     },
+     "pooled": {
+      "rho": -0.113,
+      "n": 1981
+     }
+    }
+   }
+  }
+ },
+ "partF": {
+  "aec": {
+   "k": 1067,
+   "n": 1854,
+   "share": 0.576,
+   "interval": [
+    0.553,
+    0.598
+   ]
+  },
+  "peer": {
+   "k": 18,
+   "n": 150,
+   "share": 0.12,
+   "interval": [
+    0.077,
+    0.182
+   ]
+  },
+  "byDocumentType": {
+   "hybrid:firm-research": {
+    "k": 167,
+    "n": 586,
+    "share": 0.285,
+    "interval": [
+     0.25,
+     0.323
+    ]
+   },
+   "corporate": {
+    "k": 517,
+    "n": 565,
+    "share": 0.915,
+    "interval": [
+     0.889,
+     0.935
+    ]
+   },
+   "research": {
+    "k": 88,
+    "n": 227,
+    "share": 0.388,
+    "interval": [
+     0.327,
+     0.452
+    ]
+   },
+   "general": {
+    "k": 192,
+    "n": 208,
+    "share": 0.923,
+    "interval": [
+     0.879,
+     0.952
+    ]
+   },
+   "hybrid:firm-research+vendor-study": {
+    "k": 10,
+    "n": 75,
+    "share": 0.133,
+    "interval": [
+     0.074,
+     0.228
+    ]
+   },
+   "journalism": {
+    "k": 70,
+    "n": 74,
+    "share": 0.946,
+    "interval": [
+     0.869,
+     0.979
+    ]
+   },
+   "hybrid:vendor-study": {
+    "k": 5,
+    "n": 57,
+    "share": 0.088,
+    "interval": [
+     0.038,
+     0.189
+    ]
+   },
+   "hybrid:science-news": {
+    "k": 3,
+    "n": 23,
+    "share": 0.13,
+    "interval": [
+     0.045,
+     0.321
+    ]
+   },
+   "hybrid:mixed": {
+    "k": 3,
+    "n": 18,
+    "share": 0.167,
+    "interval": [
+     0.058,
+     0.392
+    ]
+   },
+   "hybrid:brand-journalism": {
+    "k": 8,
+    "n": 10,
+    "share": 0.8,
+    "interval": [
+     0.49,
+     0.943
+    ]
+   },
+   "hybrid:press-release-study": {
+    "k": 1,
+    "n": 5,
+    "share": 0.2,
+    "interval": [
+     0.036,
+     0.624
+    ]
+   },
+   "hybrid:firm-sourced-news": {
+    "k": 2,
+    "n": 2,
+    "share": 1,
+    "interval": [
+     0.342,
+     1
+    ]
+   },
+   "hybrid:sponsored-content": {
+    "k": 1,
+    "n": 2,
+    "share": 0.5,
+    "interval": [
+     0.095,
+     0.905
+    ]
+   },
+   "hybrid:brand-journalism+vendor-study+science-news": {
+    "k": 0,
+    "n": 1,
+    "share": 0,
+    "interval": [
+     0,
+     0.793
+    ]
+   },
+   "hybrid:brand-journalism+firm-research+science-news": {
+    "k": 0,
+    "n": 1,
+    "share": 0,
+    "interval": [
+     0,
+     0.793
+    ]
+   }
+  },
+  "byPublisherClass": {
+   "Design": {
+    "k": 674,
+    "n": 1118,
+    "share": 0.603,
+    "interval": [
+     0.574,
+     0.631
+    ]
+   },
+   "Construction": {
+    "k": 322,
+    "n": 532,
+    "share": 0.605,
+    "interval": [
+     0.563,
+     0.646
+    ]
+   },
+   "Architecture": {
+    "k": 41,
+    "n": 124,
+    "share": 0.331,
+    "interval": [
+     0.254,
+     0.417
+    ]
+   },
+   "Engineering": {
+    "k": 17,
+    "n": 41,
+    "share": 0.415,
+    "interval": [
+     0.278,
+     0.566
+    ]
+   },
+   "AEC technology": {
+    "k": 9,
+    "n": 29,
+    "share": 0.31,
+    "interval": [
+     0.173,
+     0.492
+    ]
+   },
+   "Construction data": {
+    "k": 4,
+    "n": 10,
+    "share": 0.4,
+    "interval": [
+     0.168,
+     0.687
+    ]
+   }
+  },
+  "byYear": {
+   "2020": {
+    "k": 63,
+    "n": 113,
+    "share": 0.558,
+    "interval": [
+     0.466,
+     0.646
+    ]
+   },
+   "2021": {
+    "k": 66,
+    "n": 113,
+    "share": 0.584,
+    "interval": [
+     0.492,
+     0.671
+    ]
+   },
+   "2022": {
+    "k": 126,
+    "n": 219,
+    "share": 0.575,
+    "interval": [
+     0.509,
+     0.639
+    ]
+   },
+   "2023": {
+    "k": 112,
+    "n": 234,
+    "share": 0.479,
+    "interval": [
+     0.415,
+     0.542
+    ]
+   },
+   "2024": {
+    "k": 64,
+    "n": 160,
+    "share": 0.4,
+    "interval": [
+     0.327,
+     0.477
+    ]
+   },
+   "2025": {
+    "k": 62,
+    "n": 149,
+    "share": 0.416,
+    "interval": [
+     0.34,
+     0.496
+    ]
+   },
+   "2026": {
+    "k": 65,
+    "n": 118,
+    "share": 0.551,
+    "interval": [
+     0.461,
+     0.638
+    ]
+   },
+   "≤2015": {
+    "k": 30,
+    "n": 78,
+    "share": 0.385,
+    "interval": [
+     0.284,
+     0.496
+    ]
+   },
+   "2016–2017": {
+    "k": 49,
+    "n": 76,
+    "share": 0.645,
+    "interval": [
+     0.533,
+     0.743
+    ]
+   },
+   "2018–2019": {
+    "k": 71,
+    "n": 139,
+    "share": 0.511,
+    "interval": [
+     0.429,
+     0.592
+    ]
+   },
+   "none": {
+    "k": 359,
+    "n": 455,
+    "share": 0.789,
+    "interval": [
+     0.749,
+     0.824
+    ]
+   }
+  },
+  "peerByDocumentType": {
+   "research": {
+    "k": 16,
+    "n": 142,
+    "share": 0.113,
+    "interval": [
+     0.071,
+     0.175
+    ]
+   },
+   "hybrid:firm-research+vendor-study": {
+    "k": 0,
+    "n": 3,
+    "share": 0,
+    "interval": [
+     0,
+     0.562
+    ]
+   },
+   "hybrid:mixed": {
+    "k": 0,
+    "n": 2,
+    "share": 0,
+    "interval": [
+     0,
+     0.658
+    ]
+   },
+   "general": {
+    "k": 1,
+    "n": 1,
+    "share": 1,
+    "interval": [
+     0.207,
+     1
+    ]
+   },
+   "hybrid:vendor-study": {
+    "k": 1,
+    "n": 1,
+    "share": 1,
+    "interval": [
+     0.207,
+     1
+    ]
+   },
+   "hybrid:science-news": {
+    "k": 0,
+    "n": 1,
+    "share": 0,
+    "interval": [
+     0,
+     0.793
+    ]
+   }
+  },
+  "bySet": {
+   "scored": {
+    "k": 310,
+    "n": 1062,
+    "share": 0.292,
+    "interval": [
+     0.265,
+     0.32
+    ]
+   },
+   "unscoreable": {
+    "k": 757,
+    "n": 792,
+    "share": 0.956,
+    "interval": [
+     0.939,
+     0.968
+    ]
+   }
+  },
+  "bounds": {
+   "missing": 24,
+   "lower": 0.568,
+   "upper": 0.581,
+   "width": 0.013,
+   "withheld": false
+  }
+ },
+ "gate3": {
+  "moved": {
+   "aec": 249,
+   "peer": 4
+  },
+  "figures": {
+   "noOwnStudy": {
+    "before": 710,
+    "after": 461
+   },
+   "undetermined": {
+    "before": 520,
+    "after": 769,
+    "n": 1854
+   },
+   "coverage": {
+    "aec": {
+     "before": 1311,
+     "after": 1062
+    },
+    "peer": {
+     "before": 131,
+     "after": 127
+    }
+   },
+   "nearMaxAEC": {
+    "before": {
+     "k": 532,
+     "n": 1311,
+     "share": 0.406
+    },
+    "after": 0.385
+   },
+   "nearMaxPeer": {
+    "before": {
+     "k": 45,
+     "n": 131,
+     "share": 0.344
+    },
+    "after": 0.339
+   },
+   "medianWorstAEC": {
+    "before": 2,
+    "after": 2
+   },
+   "medianKeyAEC": {
+    "before": 1,
+    "after": 1
+   },
+   "medianKeyPeer": {
+    "before": 0,
+    "after": 0
+   },
+   "aucWorst": {
+    "before": 0.469,
+    "after": 0.4576
+   },
+   "aucMedian": {
+    "before": 0.5928,
+    "after": 0.5675
+   },
+   "aucArgumentSameDocs": {
+    "before": 0.6936,
+    "after": 0.6864
+   },
+   "aucRetiredSameDocs": {
+    "before": 0.9091,
+    "after": 0.9006
+   },
+   "p2b": {
+    "note": "approximate: unread claims cited to works of unknown design stay at 0 steps",
+    "before": {
+     "describe | none": 0.186,
+     "cause | none": 0.179,
+     "cause | cross_sectional_survey": 0.025
+    },
+    "after": {
+     "describe | none": 0.16,
+     "cause | none": 0.149,
+     "cause | cross_sectional_survey": 0.028
+    }
+   }
+  }
+ },
+ "citationHabit": {
+  "note": "F2: rule, readings and predictions committed before this ran (a4421a4); the primary decides R1, the second readings decide nothing",
+  "constants": {
+   "CITE_CALIPER": 0.02,
+   "CITE_CALIPER_INFO": [
+    0.01,
+    0.05
+   ],
+   "MIN_PAIRS": 30,
+   "NULL_MARGIN": 0.05,
+   "LENGTH_ALONE_BAR": 0.7
+  },
+  "primary": {
+   "documents": {
+    "peer": 150,
+    "aec": 1831
+   },
+   "rate": {
+    "peer": {
+     "n": 150,
+     "median": 0.223,
+     "p25": 0.171,
+     "p75": 0.282,
+     "zero": 1
+    },
+    "aec": {
+     "n": 1831,
+     "median": 0.046,
+     "p25": 0.018,
+     "p75": 0.106,
+     "zero": 243
+    }
+   },
+   "share": {
+    "auc": 0.9097,
+    "interval": [
+     0.8888,
+     0.9291
+    ]
+   },
+   "alone": {
+    "papersCiteMore": 0.9046,
+    "best": 0.9046,
+    "interval": [
+     0.885,
+     0.9223
+    ]
+   },
+   "matched": {
+    "pairs": 144,
+    "ofPapers": 150,
+    "auc": 0.7423,
+    "interval": [
+     0.6972,
+     0.7866
+    ],
+    "rateAfter": 0.5024,
+    "matchedRate": {
+     "peer": {
+      "n": 144,
+      "median": 0.218,
+      "p25": 0.169,
+      "p75": 0.277,
+      "zero": 1
+     },
+     "aec": {
+      "n": 144,
+      "median": 0.218,
+      "p25": 0.169,
+      "p75": 0.274,
+      "zero": 1
+     }
+    },
+    "matchedShare": {
+     "peer": 0.45,
+     "aec": 0.344
+    }
+   },
+   "atOtherCalipers": {
+    "0.01": {
+     "pairs": 138,
+     "auc": 0.7454,
+     "interval": [
+      0.6962,
+      0.7915
+     ]
+    },
+    "0.05": {
+     "pairs": 146,
+     "auc": 0.7423,
+     "interval": [
+      0.6981,
+      0.7871
+     ]
+    }
+   },
+   "rule": {
+    "enoughPairs": true,
+    "separatesMatched": true,
+    "aloneOutsideMargin": false,
+    "verdict": "R1 withdrawn"
+   },
+   "withinGroupSpearman": {
+    "peer": 0.343,
+    "aec": 0.586
+   }
+  },
+  "anySource": {
+   "documents": {
+    "peer": 150,
+    "aec": 1831
+   },
+   "rate": {
+    "peer": {
+     "n": 150,
+     "median": 0.369,
+     "p25": 0.259,
+     "p75": 0.525,
+     "zero": 0
+    },
+    "aec": {
+     "n": 1831,
+     "median": 0.098,
+     "p25": 0.05,
+     "p75": 0.196,
+     "zero": 83
+    }
+   },
+   "share": {
+    "auc": 0.9097,
+    "interval": [
+     0.8888,
+     0.9291
+    ]
+   },
+   "alone": {
+    "papersCiteMore": 0.9055,
+    "best": 0.9055,
+    "interval": [
+     0.8869,
+     0.9237
+    ]
+   },
+   "matched": {
+    "pairs": 133,
+    "ofPapers": 150,
+    "auc": 0.598,
+    "interval": [
+     0.5657,
+     0.6351
+    ],
+    "rateAfter": 0.5,
+    "matchedRate": {
+     "peer": {
+      "n": 133,
+      "median": 0.337,
+      "p25": 0.247,
+      "p75": 0.479,
+      "zero": 0
+     },
+     "aec": {
+      "n": 133,
+      "median": 0.337,
+      "p25": 0.245,
+      "p75": 0.486,
+      "zero": 0
+     }
+    },
+    "matchedShare": {
+     "peer": 0.426,
+     "aec": 0.383
+    }
+   },
+   "atOtherCalipers": {
+    "0.01": {
+     "pairs": 128,
+     "auc": 0.5968,
+     "interval": [
+      0.5633,
+      0.6328
+     ]
+    },
+    "0.05": {
+     "pairs": 135,
+     "auc": 0.5984,
+     "interval": [
+      0.5687,
+      0.6335
+     ]
+    }
+   },
+   "rule": {
+    "enoughPairs": true,
+    "separatesMatched": false,
+    "aloneOutsideMargin": false,
+    "verdict": "R1 withdrawn"
+   },
+   "withinGroupSpearman": {
+    "peer": 0.919,
+    "aec": 0.723
+   }
+  },
+  "sameDocuments": {
+   "documents": {
+    "peer": 127,
+    "aec": 1062
+   },
+   "rate": {
+    "peer": {
+     "n": 127,
+     "median": 0.222,
+     "p25": 0.168,
+     "p75": 0.279,
+     "zero": 0
+    },
+    "aec": {
+     "n": 1062,
+     "median": 0.047,
+     "p25": 0.017,
+     "p75": 0.112,
+     "zero": 139
+    }
+   },
+   "share": {
+    "auc": 0.9006,
+    "interval": [
+     0.8775,
+     0.9242
+    ]
+   },
+   "alone": {
+    "papersCiteMore": 0.9009,
+    "best": 0.9009,
+    "interval": [
+     0.8801,
+     0.9194
+    ]
+   },
+   "matched": {
+    "pairs": 114,
+    "ofPapers": 127,
+    "auc": 0.7323,
+    "interval": [
+     0.6799,
+     0.7873
+    ],
+    "rateAfter": 0.5044,
+    "matchedRate": {
+     "peer": {
+      "n": 114,
+      "median": 0.209,
+      "p25": 0.162,
+      "p75": 0.261,
+      "zero": 0
+     },
+     "aec": {
+      "n": 114,
+      "median": 0.208,
+      "p25": 0.161,
+      "p75": 0.251,
+      "zero": 0
+     }
+    },
+    "matchedShare": {
+     "peer": 0.462,
+     "aec": 0.346
+    }
+   },
+   "atOtherCalipers": {
+    "0.01": {
+     "pairs": 107,
+     "auc": 0.7404,
+     "interval": [
+      0.6854,
+      0.7948
+     ]
+    },
+    "0.05": {
+     "pairs": 119,
+     "auc": 0.7241,
+     "interval": [
+      0.6717,
+      0.7789
+     ]
+    }
+   },
+   "rule": {
+    "enoughPairs": true,
+    "separatesMatched": true,
+    "aloneOutsideMargin": false,
+    "verdict": "R1 withdrawn"
+   },
+   "withinGroupSpearman": {
+    "peer": 0.342,
+    "aec": 0.593
+   }
+  }
+ },
+ "gates": {
+  "gate1": {
+   "particularKind": true,
+   "moreThanHalfWithheld": true,
+   "tripped": true
+  },
+  "gate2": {
+   "tripped": false,
+   "byLength": {
+    "statements": false,
+    "claims": false
+   }
+  }
+ }
+}

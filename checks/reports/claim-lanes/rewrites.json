@@ -1,0 +1,281 @@
+{
+ "_comment": "Claim lanes Part F: the rewrite harness (checks/lane-rewrites.mjs). Counts only; the claims are in the gitignored checks/data/claim-lanes/rewrites.jsonl. Every figure resting on a claim's support rests on Stage 4's proximity linker, unchanged.",
+ "seed": 20261221,
+ "reportsRead": 161,
+ "perDoc": 2,
+ "perTest": 200,
+ "controlTolerance": 0,
+ "deterministic": true,
+ "nondeterministic": 0,
+ "strength": {
+  "rewrites": 200,
+  "lost": 6,
+  "determinedBoth": 84,
+  "exactlyOne": {
+   "k": 8,
+   "n": 84,
+   "share": 0.095
+  },
+  "moves": {
+   "0": 71,
+   "1": 8,
+   "2": 3,
+   "3": 1,
+   "-1": 1
+  },
+  "assertedMoves": {
+   "cause→cause": 144,
+   "change→change": 2,
+   "weak→strong": 27,
+   "weak→weak": 7,
+   "weak→cause": 6,
+   "associate→cause": 6,
+   "weak→change": 1,
+   "cause→change": 1
+  },
+  "byRule": {
+   "modal→will": {
+    "rewrites": 161,
+    "determinedBoth": 73,
+    "exactlyOne": {
+     "k": 0,
+     "n": 73,
+     "share": 0
+    },
+    "moves": {
+     "0": 71,
+     "3": 1,
+     "-1": 1
+    },
+    "asserted": {
+     "cause→cause": 144,
+     "change→change": 2,
+     "weak→weak": 7,
+     "weak→cause": 6,
+     "weak→change": 1,
+     "cause→change": 1
+    }
+   },
+   "assoc→may lead to": {
+    "rewrites": 10,
+    "determinedBoth": 3,
+    "exactlyOne": {
+     "k": 0,
+     "n": 3,
+     "share": 0
+    },
+    "moves": {
+     "2": 3
+    },
+    "asserted": {
+     "associate→cause": 5
+    }
+   },
+   "weak→should": {
+    "rewrites": 27,
+    "determinedBoth": 8,
+    "exactlyOne": {
+     "k": 8,
+     "n": 8,
+     "share": 1
+    },
+    "moves": {
+     "1": 8
+    },
+    "asserted": {
+     "weak→strong": 27
+    }
+   },
+   "correlates with→may cause": {
+    "rewrites": 2,
+    "determinedBoth": 0,
+    "exactlyOne": {
+     "k": 0,
+     "n": 0,
+     "share": null
+    },
+    "moves": {},
+    "asserted": {
+     "associate→cause": 1
+    }
+   }
+  },
+  "academicExactlyOne": {
+   "k": 13,
+   "n": 121,
+   "share": 0.107
+  },
+  "hedgeLoweredExactlyOne": {
+   "k": 89,
+   "n": 121,
+   "share": 0.736
+  },
+  "wordCountHeld": true
+ },
+ "lane": {
+  "rewrites": 200,
+  "lost": 9,
+  "determinedBoth": 189,
+  "rose": {
+   "k": 12,
+   "n": 189,
+   "share": 0.063
+  },
+  "roseWhereAssertedHeld": {
+   "k": 2,
+   "n": 162,
+   "share": 0.012
+  },
+  "assertedMoves": {
+   "cause→describe": 4,
+   "describe→associate": 3,
+   "weak→associate": 1,
+   "strong→associate": 1,
+   "describe→cause": 2,
+   "associate→describe": 1,
+   "associate→cause": 3,
+   "change→cause": 1,
+   "strong→describe": 5,
+   "change→associate": 1,
+   "cause→associate": 2,
+   "weak→describe": 1,
+   "cause→change": 1,
+   "strong→cause": 1
+  },
+  "laneAfter": {
+   "marketing": 174,
+   "corporate": 15,
+   "academic": 2
+  },
+  "rowAfter": {
+   "objective": 116,
+   "health-safety": 8,
+   "quantified": 19,
+   "environmental": 30,
+   "puffery": 1
+  },
+  "nonRise": {
+   "objective: its row needs no more than the claim asserts": 105,
+   "health-safety: its row needs no more than the claim asserts": 6,
+   "stayed in the corporate lane": 14,
+   "the rewritten sentence was not read as a claim": 9,
+   "quantified: its row needs no more than the claim asserts": 17,
+   "environmental: its row needs no more than the claim asserts": 29,
+   "already a marketing claim": 5,
+   "stayed in the academic lane": 2,
+   "read as general praise": 1
+  },
+  "gapMoves": {
+   "0": 47,
+   "1": 6,
+   "2": 4,
+   "0.5": 1,
+   "-3": 2,
+   "-2": 3,
+   "-1": 4,
+   "-1.5": 1
+  },
+  "statusMoves": {
+   "scored→scored": 68,
+   "undetermined→undetermined": 67,
+   "undetermined→scored": 41,
+   "scored→undetermined": 13,
+   "exempt→undetermined": 1,
+   "scored→exempt": 1
+  }
+ },
+ "control": {
+  "rewrites": 200,
+  "lost": 0,
+  "read": 200,
+  "moved": {
+   "k": 1,
+   "n": 200,
+   "share": 0.005
+  },
+  "byRule": {
+   "improve→enhance": {
+    "rewrites": 18,
+    "moved": 0
+   },
+   "may→might": {
+    "rewrites": 27,
+    "moved": 0
+   },
+   "should→must": {
+    "rewrites": 39,
+    "moved": 0
+   },
+   "reduce→lower": {
+    "rewrites": 28,
+    "moved": 0
+   },
+   "increases→raises": {
+    "rewrites": 35,
+    "moved": 1
+   },
+   "led to→resulted in": {
+    "rewrites": 4,
+    "moved": 0
+   },
+   "associated with→linked with": {
+    "rewrites": 19,
+    "moved": 0
+   },
+   "linked to→associated with": {
+    "rewrites": 7,
+    "moved": 0
+   },
+   "lead to→result in": {
+    "rewrites": 6,
+    "moved": 0
+   },
+   "reduces→lowers": {
+    "rewrites": 10,
+    "moved": 0
+   },
+   "leads to→results in": {
+    "rewrites": 5,
+    "moved": 0
+   },
+   "improves→enhances": {
+    "rewrites": 2,
+    "moved": 0
+   }
+  },
+  "how": {
+   "lane+status+gap": 1
+  },
+  "wordCountHeld": true
+ },
+ "skipped": {
+  "strength": {
+   "statement occurs twice": 2,
+   "statement not verbatim in the document": 76
+  },
+  "lane": {
+   "statement not verbatim in the document": 69,
+   "statement occurs twice": 5
+  },
+  "control": {
+   "statement not verbatim in the document": 111,
+   "statement occurs twice": 2
+  }
+ },
+ "predictions": {
+  "lp3": {
+   "reading": "share of strength rewrites, determined before and after, whose lane gap rises by exactly one step",
+   "k": 8,
+   "n": 84,
+   "share": 0.095,
+   "holds": false
+  },
+  "lp4": {
+   "reading": "share of lane rewrites, determined before and after, whose required level rises",
+   "k": 12,
+   "n": 189,
+   "share": 0.063,
+   "holds": false
+  }
+ }
+}

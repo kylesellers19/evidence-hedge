@@ -1,0 +1,4565 @@
+{
+ "track": "I: scope",
+ "seed": 20261222,
+ "readingsFixedIn": "docs/validity/SESSION_LOG.md, \"Track I, readings fixed before its run\"",
+ "sample": {
+  "documents": {
+   "all": 550,
+   "aec": 400,
+   "peer": 150
+  },
+  "keyClaims": {
+   "all": 2667,
+   "aec": 1698,
+   "peer": 969
+  },
+  "keyClaimsWithoutGapEntry": 43,
+  "statements": {
+   "all": 148030,
+   "aec": 101992,
+   "peer": 46038
+  }
+ },
+ "version1": {
+  "reader": "src/engine/lanes/scope.js scopeOf (src/engine/claimRecord.js scopeMarkers), unchanged",
+  "wiring": {
+   "claimsWithLaneRecord": 121942,
+   "sameAsLaneRecord": 121942
+  }
+ },
+ "version2": {
+  "reader": "checks/validity/scope-v2.mjs",
+  "wordList": {
+   "source": "spaCy model en_core_web_lg 3.8.0 (spaCy 3.8.4), lemmatizer/lookups tables lemma_exc and lemma_index, verb entries",
+   "license": "MIT (the model); the tables derive from WordNet 3.0, WordNet 3.0 License",
+   "sha256": "eb64f40c0f8396d1762730c0ddf4dad2a52d138f5a389f71a1a1d088173b7737",
+   "counts": {
+    "past": 1278,
+    "past_of": 1232,
+    "verbs": 8430,
+    "participle_only_left_out": 154
+   }
+  },
+  "writtenBeforeAnyResult": true,
+  "revisedAfterResults": false
+ },
+ "knownGapShownOnAMadeUpSentence": true,
+ "marksBefore": {
+  "general truth": {
+   "version1": {
+    "all": 365,
+    "aec": 232,
+    "peer": 133
+   },
+   "version2": {
+    "all": 1688,
+    "aec": 1146,
+    "peer": 542
+   },
+   "both": {
+    "all": 283,
+    "aec": 178,
+    "peer": 105
+   }
+  },
+  "present tense over a past study": {
+   "version1": {
+    "all": 270,
+    "aec": 143,
+    "peer": 127
+   },
+   "version2": {
+    "all": 1116,
+    "aec": 617,
+    "peer": 499
+   },
+   "both": {
+    "all": 228,
+    "aec": 124,
+    "peer": 104
+   }
+  },
+  "present tense": {
+   "version1": {
+    "all": 425,
+    "aec": 270,
+    "peer": 155
+   },
+   "version2": {
+    "all": 1931,
+    "aec": 1314,
+    "peer": 617
+   },
+   "both": {
+    "all": 357,
+    "aec": 228,
+    "peer": 129
+   }
+  }
+ },
+ "rewriteTest": {
+  "passAt": 0.9,
+  "template": {
+   "prefix": "In this study, ",
+   "auxiliaries": {
+    "is": "was",
+    "are": "were",
+    "am": "was",
+    "has": "had",
+    "have": "had",
+    "does": "did",
+    "do": "did"
+   },
+   "modalReadings": [
+    "modal dropped",
+    "could and would"
+   ],
+   "couldAndWould": {
+    "can": "could",
+    "will": "would",
+    "may": "might",
+    "shall": "should",
+    "must": "had to"
+   },
+   "primary": "verb placed by version 2's reader; modal dropped"
+  },
+  "generatedTwice": {
+   "same": true,
+   "hash": "e96ee27c01f86ab00bfd78575ced4355"
+  },
+  "firstFiniteVerbOfMarkedKeyClaims": {
+   "lexical -s": 611,
+   "lexical base": 210,
+   "modal": 218,
+   "auxiliary": 906,
+   "lexical past": 40,
+   "none": 14
+  },
+  "readings": {
+   "verb placed by version 2's reader; modal dropped": {
+    "made": 1915,
+    "notMade": {
+     "first finite verb already past": 588,
+     "no finite verb found": 148,
+     "no base verb after the modal": 16
+    },
+    "marks": {
+     "general truth": {
+      "all": {
+       "claimsVersion1Marks": 365,
+       "rewritten": 311,
+       "notRewritten": {
+        "first finite verb already past": 40,
+        "no finite verb found": 14
+       },
+       "version1": {
+        "k": 311,
+        "n": 311,
+        "share": 1,
+        "interval": [
+         0.988,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 283,
+        "n": 283,
+        "share": 1,
+        "interval": [
+         0.987,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 28,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 311,
+        "n": 311,
+        "share": 1,
+        "interval": [
+         0.988,
+         1
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1688,
+        "k": 1677,
+        "n": 1677,
+        "share": 1,
+        "interval": [
+         0.998,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      },
+      "aec": {
+       "claimsVersion1Marks": 232,
+       "rewritten": 200,
+       "notRewritten": {
+        "first finite verb already past": 21,
+        "no finite verb found": 11
+       },
+       "version1": {
+        "k": 200,
+        "n": 200,
+        "share": 1,
+        "interval": [
+         0.981,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 178,
+        "n": 178,
+        "share": 1,
+        "interval": [
+         0.979,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 22,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 200,
+        "n": 200,
+        "share": 1,
+        "interval": [
+         0.981,
+         1
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1146,
+        "k": 1137,
+        "n": 1137,
+        "share": 1,
+        "interval": [
+         0.997,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      },
+      "peer": {
+       "claimsVersion1Marks": 133,
+       "rewritten": 111,
+       "notRewritten": {
+        "first finite verb already past": 19,
+        "no finite verb found": 3
+       },
+       "version1": {
+        "k": 111,
+        "n": 111,
+        "share": 1,
+        "interval": [
+         0.967,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 105,
+        "n": 105,
+        "share": 1,
+        "interval": [
+         0.965,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 6,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 111,
+        "n": 111,
+        "share": 1,
+        "interval": [
+         0.967,
+         1
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 542,
+        "k": 540,
+        "n": 540,
+        "share": 1,
+        "interval": [
+         0.993,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      }
+     },
+     "present tense over a past study": {
+      "all": {
+       "claimsVersion1Marks": 270,
+       "rewritten": 228,
+       "notRewritten": {
+        "no finite verb found": 8,
+        "first finite verb already past": 34
+       },
+       "version1": {
+        "k": 81,
+        "n": 228,
+        "share": 0.355,
+        "interval": [
+         0.296,
+         0.419
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 220,
+        "n": 228,
+        "share": 0.965,
+        "interval": [
+         0.932,
+         0.982
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 220,
+        "n": 228,
+        "share": 0.965,
+        "interval": [
+         0.932,
+         0.982
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1116,
+        "k": 1093,
+        "n": 1108,
+        "share": 0.986,
+        "interval": [
+         0.978,
+         0.992
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      },
+      "aec": {
+       "claimsVersion1Marks": 143,
+       "rewritten": 124,
+       "notRewritten": {
+        "no finite verb found": 5,
+        "first finite verb already past": 14
+       },
+       "version1": {
+        "k": 33,
+        "n": 124,
+        "share": 0.266,
+        "interval": [
+         0.196,
+         0.35
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 118,
+        "n": 124,
+        "share": 0.952,
+        "interval": [
+         0.898,
+         0.978
+        ],
+        "pass": true,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 118,
+        "n": 124,
+        "share": 0.952,
+        "interval": [
+         0.898,
+         0.978
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 617,
+        "k": 600,
+        "n": 610,
+        "share": 0.984,
+        "interval": [
+         0.97,
+         0.991
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      },
+      "peer": {
+       "claimsVersion1Marks": 127,
+       "rewritten": 104,
+       "notRewritten": {
+        "first finite verb already past": 20,
+        "no finite verb found": 3
+       },
+       "version1": {
+        "k": 48,
+        "n": 104,
+        "share": 0.462,
+        "interval": [
+         0.369,
+         0.557
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 102,
+        "n": 104,
+        "share": 0.981,
+        "interval": [
+         0.933,
+         0.995
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 102,
+        "n": 104,
+        "share": 0.981,
+        "interval": [
+         0.933,
+         0.995
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 499,
+        "k": 493,
+        "n": 498,
+        "share": 0.99,
+        "interval": [
+         0.977,
+         0.996
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      }
+     },
+     "present tense": {
+      "all": {
+       "claimsVersion1Marks": 425,
+       "rewritten": 356,
+       "notRewritten": {
+        "first finite verb already past": 54,
+        "no finite verb found": 14,
+        "no base verb after the modal": 1
+       },
+       "version1": {
+        "k": 123,
+        "n": 356,
+        "share": 0.346,
+        "interval": [
+         0.298,
+         0.396
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 344,
+        "n": 356,
+        "share": 0.966,
+        "interval": [
+         0.942,
+         0.981
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 344,
+        "n": 356,
+        "share": 0.966,
+        "interval": [
+         0.942,
+         0.981
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1931,
+        "k": 1887,
+        "n": 1915,
+        "share": 0.985,
+        "interval": [
+         0.979,
+         0.99
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      },
+      "aec": {
+       "claimsVersion1Marks": 270,
+       "rewritten": 227,
+       "notRewritten": {
+        "first finite verb already past": 31,
+        "no finite verb found": 11,
+        "no base verb after the modal": 1
+       },
+       "version1": {
+        "k": 67,
+        "n": 227,
+        "share": 0.295,
+        "interval": [
+         0.24,
+         0.358
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 219,
+        "n": 227,
+        "share": 0.965,
+        "interval": [
+         0.932,
+         0.982
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 219,
+        "n": 227,
+        "share": 0.965,
+        "interval": [
+         0.932,
+         0.982
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1314,
+        "k": 1281,
+        "n": 1301,
+        "share": 0.985,
+        "interval": [
+         0.976,
+         0.99
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      },
+      "peer": {
+       "claimsVersion1Marks": 155,
+       "rewritten": 129,
+       "notRewritten": {
+        "first finite verb already past": 23,
+        "no finite verb found": 3
+       },
+       "version1": {
+        "k": 56,
+        "n": 129,
+        "share": 0.434,
+        "interval": [
+         0.352,
+         0.52
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 125,
+        "n": 129,
+        "share": 0.969,
+        "interval": [
+         0.923,
+         0.988
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 125,
+        "n": 129,
+        "share": 0.969,
+        "interval": [
+         0.923,
+         0.988
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 617,
+        "k": 606,
+        "n": 614,
+        "share": 0.987,
+        "interval": [
+         0.975,
+         0.993
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      }
+     }
+    }
+   },
+   "verb placed by version 2's reader; could and would": {
+    "made": 1890,
+    "notMade": {
+     "modal with no further past form": 41,
+     "first finite verb already past": 588,
+     "no finite verb found": 148
+    },
+    "marks": {
+     "general truth": {
+      "all": {
+       "claimsVersion1Marks": 365,
+       "rewritten": 300,
+       "notRewritten": {
+        "first finite verb already past": 40,
+        "no finite verb found": 14,
+        "modal with no further past form": 11
+       },
+       "version1": {
+        "k": 300,
+        "n": 300,
+        "share": 1,
+        "interval": [
+         0.987,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 273,
+        "n": 273,
+        "share": 1,
+        "interval": [
+         0.986,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 27,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 300,
+        "n": 300,
+        "share": 1,
+        "interval": [
+         0.987,
+         1
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1688,
+        "k": 1652,
+        "n": 1652,
+        "share": 1,
+        "interval": [
+         0.998,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      },
+      "aec": {
+       "claimsVersion1Marks": 232,
+       "rewritten": 194,
+       "notRewritten": {
+        "first finite verb already past": 21,
+        "no finite verb found": 11,
+        "modal with no further past form": 6
+       },
+       "version1": {
+        "k": 194,
+        "n": 194,
+        "share": 1,
+        "interval": [
+         0.981,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 173,
+        "n": 173,
+        "share": 1,
+        "interval": [
+         0.978,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 21,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 194,
+        "n": 194,
+        "share": 1,
+        "interval": [
+         0.981,
+         1
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1146,
+        "k": 1120,
+        "n": 1120,
+        "share": 1,
+        "interval": [
+         0.997,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      },
+      "peer": {
+       "claimsVersion1Marks": 133,
+       "rewritten": 106,
+       "notRewritten": {
+        "first finite verb already past": 19,
+        "modal with no further past form": 5,
+        "no finite verb found": 3
+       },
+       "version1": {
+        "k": 106,
+        "n": 106,
+        "share": 1,
+        "interval": [
+         0.965,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 100,
+        "n": 100,
+        "share": 1,
+        "interval": [
+         0.963,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 6,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 106,
+        "n": 106,
+        "share": 1,
+        "interval": [
+         0.965,
+         1
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 542,
+        "k": 532,
+        "n": 532,
+        "share": 1,
+        "interval": [
+         0.993,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      }
+     },
+     "present tense over a past study": {
+      "all": {
+       "claimsVersion1Marks": 270,
+       "rewritten": 218,
+       "notRewritten": {
+        "no finite verb found": 8,
+        "first finite verb already past": 34,
+        "modal with no further past form": 10
+       },
+       "version1": {
+        "k": 67,
+        "n": 218,
+        "share": 0.307,
+        "interval": [
+         0.25,
+         0.371
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 190,
+        "n": 218,
+        "share": 0.872,
+        "interval": [
+         0.821,
+         0.91
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 190,
+        "n": 218,
+        "share": 0.872,
+        "interval": [
+         0.821,
+         0.91
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1116,
+        "k": 989,
+        "n": 1093,
+        "share": 0.905,
+        "interval": [
+         0.886,
+         0.921
+        ],
+        "pass": true,
+        "lowerBoundPass": false
+       }
+      },
+      "aec": {
+       "claimsVersion1Marks": 143,
+       "rewritten": 119,
+       "notRewritten": {
+        "no finite verb found": 5,
+        "first finite verb already past": 14,
+        "modal with no further past form": 5
+       },
+       "version1": {
+        "k": 26,
+        "n": 119,
+        "share": 0.218,
+        "interval": [
+         0.154,
+         0.301
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 104,
+        "n": 119,
+        "share": 0.874,
+        "interval": [
+         0.802,
+         0.922
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 104,
+        "n": 119,
+        "share": 0.874,
+        "interval": [
+         0.802,
+         0.922
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 617,
+        "k": 544,
+        "n": 603,
+        "share": 0.902,
+        "interval": [
+         0.876,
+         0.923
+        ],
+        "pass": true,
+        "lowerBoundPass": false
+       }
+      },
+      "peer": {
+       "claimsVersion1Marks": 127,
+       "rewritten": 99,
+       "notRewritten": {
+        "first finite verb already past": 20,
+        "modal with no further past form": 5,
+        "no finite verb found": 3
+       },
+       "version1": {
+        "k": 41,
+        "n": 99,
+        "share": 0.414,
+        "interval": [
+         0.322,
+         0.513
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 86,
+        "n": 99,
+        "share": 0.869,
+        "interval": [
+         0.788,
+         0.922
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 86,
+        "n": 99,
+        "share": 0.869,
+        "interval": [
+         0.788,
+         0.922
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 499,
+        "k": 445,
+        "n": 490,
+        "share": 0.908,
+        "interval": [
+         0.879,
+         0.931
+        ],
+        "pass": true,
+        "lowerBoundPass": false
+       }
+      }
+     },
+     "present tense": {
+      "all": {
+       "claimsVersion1Marks": 425,
+       "rewritten": 344,
+       "notRewritten": {
+        "first finite verb already past": 54,
+        "no finite verb found": 14,
+        "modal with no further past form": 13
+       },
+       "version1": {
+        "k": 103,
+        "n": 344,
+        "share": 0.299,
+        "interval": [
+         0.253,
+         0.35
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 296,
+        "n": 344,
+        "share": 0.86,
+        "interval": [
+         0.82,
+         0.893
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 296,
+        "n": 344,
+        "share": 0.86,
+        "interval": [
+         0.82,
+         0.893
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1931,
+        "k": 1707,
+        "n": 1890,
+        "share": 0.903,
+        "interval": [
+         0.889,
+         0.916
+        ],
+        "pass": true,
+        "lowerBoundPass": false
+       }
+      },
+      "aec": {
+       "claimsVersion1Marks": 270,
+       "rewritten": 221,
+       "notRewritten": {
+        "first finite verb already past": 31,
+        "no finite verb found": 11,
+        "modal with no further past form": 7
+       },
+       "version1": {
+        "k": 55,
+        "n": 221,
+        "share": 0.249,
+        "interval": [
+         0.196,
+         0.31
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 189,
+        "n": 221,
+        "share": 0.855,
+        "interval": [
+         0.803,
+         0.896
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 189,
+        "n": 221,
+        "share": 0.855,
+        "interval": [
+         0.803,
+         0.896
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1314,
+        "k": 1157,
+        "n": 1285,
+        "share": 0.9,
+        "interval": [
+         0.883,
+         0.916
+        ],
+        "pass": true,
+        "lowerBoundPass": false
+       }
+      },
+      "peer": {
+       "claimsVersion1Marks": 155,
+       "rewritten": 123,
+       "notRewritten": {
+        "first finite verb already past": 23,
+        "modal with no further past form": 6,
+        "no finite verb found": 3
+       },
+       "version1": {
+        "k": 48,
+        "n": 123,
+        "share": 0.39,
+        "interval": [
+         0.309,
+         0.479
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 107,
+        "n": 123,
+        "share": 0.87,
+        "interval": [
+         0.799,
+         0.918
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 107,
+        "n": 123,
+        "share": 0.87,
+        "interval": [
+         0.799,
+         0.918
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 617,
+        "k": 550,
+        "n": 605,
+        "share": 0.909,
+        "interval": [
+         0.884,
+         0.929
+        ],
+        "pass": true,
+        "lowerBoundPass": false
+       }
+      }
+     }
+    }
+   },
+   "verb placed by the tagger; modal dropped": {
+    "made": 1911,
+    "notMade": {
+     "first finite verb already past": 531,
+     "no finite verb found": 206,
+     "no base verb after the modal": 19
+    },
+    "marks": {
+     "general truth": {
+      "all": {
+       "claimsVersion1Marks": 365,
+       "rewritten": 308,
+       "notRewritten": {
+        "first finite verb already past": 35,
+        "no finite verb found": 20,
+        "no base verb after the modal": 2
+       },
+       "version1": {
+        "k": 308,
+        "n": 308,
+        "share": 1,
+        "interval": [
+         0.988,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 261,
+        "n": 261,
+        "share": 1,
+        "interval": [
+         0.985,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 47,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 308,
+        "n": 308,
+        "share": 1,
+        "interval": [
+         0.988,
+         1
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1688,
+        "k": 1577,
+        "n": 1577,
+        "share": 1,
+        "interval": [
+         0.998,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      },
+      "aec": {
+       "claimsVersion1Marks": 232,
+       "rewritten": 189,
+       "notRewritten": {
+        "first finite verb already past": 24,
+        "no finite verb found": 17,
+        "no base verb after the modal": 2
+       },
+       "version1": {
+        "k": 189,
+        "n": 189,
+        "share": 1,
+        "interval": [
+         0.98,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 158,
+        "n": 158,
+        "share": 1,
+        "interval": [
+         0.976,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 31,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 189,
+        "n": 189,
+        "share": 1,
+        "interval": [
+         0.98,
+         1
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1146,
+        "k": 1069,
+        "n": 1069,
+        "share": 1,
+        "interval": [
+         0.996,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      },
+      "peer": {
+       "claimsVersion1Marks": 133,
+       "rewritten": 119,
+       "notRewritten": {
+        "first finite verb already past": 11,
+        "no finite verb found": 3
+       },
+       "version1": {
+        "k": 119,
+        "n": 119,
+        "share": 1,
+        "interval": [
+         0.969,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 103,
+        "n": 103,
+        "share": 1,
+        "interval": [
+         0.964,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 16,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 119,
+        "n": 119,
+        "share": 1,
+        "interval": [
+         0.969,
+         1
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 542,
+        "k": 508,
+        "n": 508,
+        "share": 1,
+        "interval": [
+         0.992,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      }
+     },
+     "present tense over a past study": {
+      "all": {
+       "claimsVersion1Marks": 270,
+       "rewritten": 226,
+       "notRewritten": {
+        "first finite verb already past": 27,
+        "no finite verb found": 17
+       },
+       "version1": {
+        "k": 104,
+        "n": 226,
+        "share": 0.46,
+        "interval": [
+         0.396,
+         0.525
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 166,
+        "n": 209,
+        "share": 0.794,
+        "interval": [
+         0.734,
+         0.844
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 17,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 183,
+        "n": 226,
+        "share": 0.81,
+        "interval": [
+         0.754,
+         0.856
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1116,
+        "k": 863,
+        "n": 1022,
+        "share": 0.844,
+        "interval": [
+         0.821,
+         0.865
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      },
+      "aec": {
+       "claimsVersion1Marks": 143,
+       "rewritten": 115,
+       "notRewritten": {
+        "first finite verb already past": 16,
+        "no finite verb found": 12
+       },
+       "version1": {
+        "k": 42,
+        "n": 115,
+        "share": 0.365,
+        "interval": [
+         0.283,
+         0.456
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 80,
+        "n": 109,
+        "share": 0.734,
+        "interval": [
+         0.644,
+         0.808
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 6,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 86,
+        "n": 115,
+        "share": 0.748,
+        "interval": [
+         0.661,
+         0.818
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 617,
+        "k": 458,
+        "n": 564,
+        "share": 0.812,
+        "interval": [
+         0.778,
+         0.842
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      },
+      "peer": {
+       "claimsVersion1Marks": 127,
+       "rewritten": 111,
+       "notRewritten": {
+        "first finite verb already past": 11,
+        "no finite verb found": 5
+       },
+       "version1": {
+        "k": 62,
+        "n": 111,
+        "share": 0.559,
+        "interval": [
+         0.466,
+         0.647
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 86,
+        "n": 100,
+        "share": 0.86,
+        "interval": [
+         0.779,
+         0.915
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 11,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 97,
+        "n": 111,
+        "share": 0.874,
+        "interval": [
+         0.799,
+         0.923
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 499,
+        "k": 405,
+        "n": 458,
+        "share": 0.884,
+        "interval": [
+         0.852,
+         0.91
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      }
+     },
+     "present tense": {
+      "all": {
+       "claimsVersion1Marks": 425,
+       "rewritten": 354,
+       "notRewritten": {
+        "first finite verb already past": 45,
+        "no finite verb found": 24,
+        "no base verb after the modal": 2
+       },
+       "version1": {
+        "k": 155,
+        "n": 354,
+        "share": 0.438,
+        "interval": [
+         0.387,
+         0.49
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 265,
+        "n": 330,
+        "share": 0.803,
+        "interval": [
+         0.757,
+         0.842
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 24,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 289,
+        "n": 354,
+        "share": 0.816,
+        "interval": [
+         0.773,
+         0.853
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1931,
+        "k": 1488,
+        "n": 1788,
+        "share": 0.832,
+        "interval": [
+         0.814,
+         0.849
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      },
+      "aec": {
+       "claimsVersion1Marks": 270,
+       "rewritten": 217,
+       "notRewritten": {
+        "first finite verb already past": 32,
+        "no finite verb found": 19,
+        "no base verb after the modal": 2
+       },
+       "version1": {
+        "k": 81,
+        "n": 217,
+        "share": 0.373,
+        "interval": [
+         0.312,
+         0.439
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 159,
+        "n": 205,
+        "share": 0.776,
+        "interval": [
+         0.714,
+         0.827
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 12,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 171,
+        "n": 217,
+        "share": 0.788,
+        "interval": [
+         0.729,
+         0.837
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1314,
+        "k": 991,
+        "n": 1219,
+        "share": 0.813,
+        "interval": [
+         0.79,
+         0.834
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      },
+      "peer": {
+       "claimsVersion1Marks": 155,
+       "rewritten": 137,
+       "notRewritten": {
+        "first finite verb already past": 13,
+        "no finite verb found": 5
+       },
+       "version1": {
+        "k": 74,
+        "n": 137,
+        "share": 0.54,
+        "interval": [
+         0.457,
+         0.621
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 106,
+        "n": 125,
+        "share": 0.848,
+        "interval": [
+         0.775,
+         0.9
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 12,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 118,
+        "n": 137,
+        "share": 0.861,
+        "interval": [
+         0.794,
+         0.909
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 617,
+        "k": 497,
+        "n": 569,
+        "share": 0.873,
+        "interval": [
+         0.844,
+         0.898
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      }
+     }
+    }
+   },
+   "verb placed by the tagger; could and would": {
+    "made": 1880,
+    "notMade": {
+     "modal with no further past form": 50,
+     "first finite verb already past": 531,
+     "no finite verb found": 206
+    },
+    "marks": {
+     "general truth": {
+      "all": {
+       "claimsVersion1Marks": 365,
+       "rewritten": 297,
+       "notRewritten": {
+        "first finite verb already past": 35,
+        "no finite verb found": 20,
+        "modal with no further past form": 13
+       },
+       "version1": {
+        "k": 297,
+        "n": 297,
+        "share": 1,
+        "interval": [
+         0.987,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 250,
+        "n": 250,
+        "share": 1,
+        "interval": [
+         0.985,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 47,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 297,
+        "n": 297,
+        "share": 1,
+        "interval": [
+         0.987,
+         1
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1688,
+        "k": 1546,
+        "n": 1546,
+        "share": 1,
+        "interval": [
+         0.998,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      },
+      "aec": {
+       "claimsVersion1Marks": 232,
+       "rewritten": 185,
+       "notRewritten": {
+        "first finite verb already past": 24,
+        "no finite verb found": 17,
+        "modal with no further past form": 6
+       },
+       "version1": {
+        "k": 185,
+        "n": 185,
+        "share": 1,
+        "interval": [
+         0.98,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 152,
+        "n": 152,
+        "share": 1,
+        "interval": [
+         0.975,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 33,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 185,
+        "n": 185,
+        "share": 1,
+        "interval": [
+         0.98,
+         1
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1146,
+        "k": 1045,
+        "n": 1045,
+        "share": 1,
+        "interval": [
+         0.996,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      },
+      "peer": {
+       "claimsVersion1Marks": 133,
+       "rewritten": 112,
+       "notRewritten": {
+        "first finite verb already past": 11,
+        "modal with no further past form": 7,
+        "no finite verb found": 3
+       },
+       "version1": {
+        "k": 112,
+        "n": 112,
+        "share": 1,
+        "interval": [
+         0.967,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 98,
+        "n": 98,
+        "share": 1,
+        "interval": [
+         0.962,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 14,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 112,
+        "n": 112,
+        "share": 1,
+        "interval": [
+         0.967,
+         1
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 542,
+        "k": 501,
+        "n": 501,
+        "share": 1,
+        "interval": [
+         0.992,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      }
+     },
+     "present tense over a past study": {
+      "all": {
+       "claimsVersion1Marks": 270,
+       "rewritten": 215,
+       "notRewritten": {
+        "first finite verb already past": 27,
+        "no finite verb found": 17,
+        "modal with no further past form": 11
+       },
+       "version1": {
+        "k": 86,
+        "n": 215,
+        "share": 0.4,
+        "interval": [
+         0.337,
+         0.467
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 141,
+        "n": 200,
+        "share": 0.705,
+        "interval": [
+         0.638,
+         0.764
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 15,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 156,
+        "n": 215,
+        "share": 0.726,
+        "interval": [
+         0.662,
+         0.781
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1116,
+        "k": 769,
+        "n": 1005,
+        "share": 0.765,
+        "interval": [
+         0.738,
+         0.79
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      },
+      "aec": {
+       "claimsVersion1Marks": 143,
+       "rewritten": 110,
+       "notRewritten": {
+        "first finite verb already past": 16,
+        "no finite verb found": 12,
+        "modal with no further past form": 5
+       },
+       "version1": {
+        "k": 32,
+        "n": 110,
+        "share": 0.291,
+        "interval": [
+         0.214,
+         0.382
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 69,
+        "n": 104,
+        "share": 0.663,
+        "interval": [
+         0.568,
+         0.747
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 6,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 75,
+        "n": 110,
+        "share": 0.682,
+        "interval": [
+         0.59,
+         0.761
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 617,
+        "k": 407,
+        "n": 553,
+        "share": 0.736,
+        "interval": [
+         0.698,
+         0.771
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      },
+      "peer": {
+       "claimsVersion1Marks": 127,
+       "rewritten": 105,
+       "notRewritten": {
+        "first finite verb already past": 11,
+        "no finite verb found": 5,
+        "modal with no further past form": 6
+       },
+       "version1": {
+        "k": 54,
+        "n": 105,
+        "share": 0.514,
+        "interval": [
+         0.42,
+         0.608
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 72,
+        "n": 96,
+        "share": 0.75,
+        "interval": [
+         0.655,
+         0.826
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 9,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 81,
+        "n": 105,
+        "share": 0.771,
+        "interval": [
+         0.682,
+         0.841
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 499,
+        "k": 362,
+        "n": 452,
+        "share": 0.801,
+        "interval": [
+         0.762,
+         0.835
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      }
+     },
+     "present tense": {
+      "all": {
+       "claimsVersion1Marks": 425,
+       "rewritten": 343,
+       "notRewritten": {
+        "first finite verb already past": 45,
+        "no finite verb found": 24,
+        "modal with no further past form": 13
+       },
+       "version1": {
+        "k": 130,
+        "n": 343,
+        "share": 0.379,
+        "interval": [
+         0.329,
+         0.431
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 225,
+        "n": 319,
+        "share": 0.705,
+        "interval": [
+         0.653,
+         0.753
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 24,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 249,
+        "n": 343,
+        "share": 0.726,
+        "interval": [
+         0.676,
+         0.77
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1931,
+        "k": 1323,
+        "n": 1755,
+        "share": 0.754,
+        "interval": [
+         0.733,
+         0.773
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      },
+      "aec": {
+       "claimsVersion1Marks": 270,
+       "rewritten": 213,
+       "notRewritten": {
+        "first finite verb already past": 32,
+        "no finite verb found": 19,
+        "modal with no further past form": 6
+       },
+       "version1": {
+        "k": 65,
+        "n": 213,
+        "share": 0.305,
+        "interval": [
+         0.247,
+         0.37
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 135,
+        "n": 199,
+        "share": 0.678,
+        "interval": [
+         0.611,
+         0.739
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 14,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 149,
+        "n": 213,
+        "share": 0.7,
+        "interval": [
+         0.635,
+         0.757
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1314,
+        "k": 877,
+        "n": 1194,
+        "share": 0.735,
+        "interval": [
+         0.709,
+         0.759
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      },
+      "peer": {
+       "claimsVersion1Marks": 155,
+       "rewritten": 130,
+       "notRewritten": {
+        "first finite verb already past": 13,
+        "no finite verb found": 5,
+        "modal with no further past form": 7
+       },
+       "version1": {
+        "k": 65,
+        "n": 130,
+        "share": 0.5,
+        "interval": [
+         0.415,
+         0.585
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 90,
+        "n": 120,
+        "share": 0.75,
+        "interval": [
+         0.666,
+         0.819
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 10,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 100,
+        "n": 130,
+        "share": 0.769,
+        "interval": [
+         0.69,
+         0.833
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 617,
+        "k": 446,
+        "n": 561,
+        "share": 0.795,
+        "interval": [
+         0.76,
+         0.826
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      }
+     }
+    }
+   }
+  },
+  "whatMakesTheMarkDrop": {
+   "prefix only, verb unchanged": {
+    "made": 1915,
+    "notMade": {
+     "first finite verb already past": 588,
+     "no finite verb found": 148,
+     "no base verb after the modal": 16
+    },
+    "marks": {
+     "general truth": {
+      "all": {
+       "claimsVersion1Marks": 365,
+       "rewritten": 311,
+       "notRewritten": {
+        "first finite verb already past": 40,
+        "no finite verb found": 14
+       },
+       "version1": {
+        "k": 311,
+        "n": 311,
+        "share": 1,
+        "interval": [
+         0.988,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 283,
+        "n": 283,
+        "share": 1,
+        "interval": [
+         0.987,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 28,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 311,
+        "n": 311,
+        "share": 1,
+        "interval": [
+         0.988,
+         1
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1688,
+        "k": 1677,
+        "n": 1677,
+        "share": 1,
+        "interval": [
+         0.998,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      },
+      "aec": {
+       "claimsVersion1Marks": 232,
+       "rewritten": 200,
+       "notRewritten": {
+        "first finite verb already past": 21,
+        "no finite verb found": 11
+       },
+       "version1": {
+        "k": 200,
+        "n": 200,
+        "share": 1,
+        "interval": [
+         0.981,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 178,
+        "n": 178,
+        "share": 1,
+        "interval": [
+         0.979,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 22,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 200,
+        "n": 200,
+        "share": 1,
+        "interval": [
+         0.981,
+         1
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1146,
+        "k": 1137,
+        "n": 1137,
+        "share": 1,
+        "interval": [
+         0.997,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      },
+      "peer": {
+       "claimsVersion1Marks": 133,
+       "rewritten": 111,
+       "notRewritten": {
+        "first finite verb already past": 19,
+        "no finite verb found": 3
+       },
+       "version1": {
+        "k": 111,
+        "n": 111,
+        "share": 1,
+        "interval": [
+         0.967,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 105,
+        "n": 105,
+        "share": 1,
+        "interval": [
+         0.965,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 6,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 111,
+        "n": 111,
+        "share": 1,
+        "interval": [
+         0.967,
+         1
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 542,
+        "k": 540,
+        "n": 540,
+        "share": 1,
+        "interval": [
+         0.993,
+         1
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      }
+     },
+     "present tense over a past study": {
+      "all": {
+       "claimsVersion1Marks": 270,
+       "rewritten": 228,
+       "notRewritten": {
+        "no finite verb found": 8,
+        "first finite verb already past": 34
+       },
+       "version1": {
+        "k": 0,
+        "n": 228,
+        "share": 0,
+        "interval": [
+         0,
+         0.017
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 0,
+        "n": 228,
+        "share": 0,
+        "interval": [
+         0,
+         0.017
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 0,
+        "n": 228,
+        "share": 0,
+        "interval": [
+         0,
+         0.017
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1116,
+        "k": 0,
+        "n": 1108,
+        "share": 0,
+        "interval": [
+         0,
+         0.003
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      },
+      "aec": {
+       "claimsVersion1Marks": 143,
+       "rewritten": 124,
+       "notRewritten": {
+        "no finite verb found": 5,
+        "first finite verb already past": 14
+       },
+       "version1": {
+        "k": 0,
+        "n": 124,
+        "share": 0,
+        "interval": [
+         0,
+         0.03
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 0,
+        "n": 124,
+        "share": 0,
+        "interval": [
+         0,
+         0.03
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 0,
+        "n": 124,
+        "share": 0,
+        "interval": [
+         0,
+         0.03
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 617,
+        "k": 0,
+        "n": 610,
+        "share": 0,
+        "interval": [
+         0,
+         0.006
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      },
+      "peer": {
+       "claimsVersion1Marks": 127,
+       "rewritten": 104,
+       "notRewritten": {
+        "first finite verb already past": 20,
+        "no finite verb found": 3
+       },
+       "version1": {
+        "k": 0,
+        "n": 104,
+        "share": 0,
+        "interval": [
+         0,
+         0.036
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 0,
+        "n": 104,
+        "share": 0,
+        "interval": [
+         0,
+         0.036
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 0,
+        "n": 104,
+        "share": 0,
+        "interval": [
+         0,
+         0.036
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 499,
+        "k": 0,
+        "n": 498,
+        "share": 0,
+        "interval": [
+         0,
+         0.008
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      }
+     },
+     "present tense": {
+      "all": {
+       "claimsVersion1Marks": 425,
+       "rewritten": 356,
+       "notRewritten": {
+        "first finite verb already past": 54,
+        "no finite verb found": 14,
+        "no base verb after the modal": 1
+       },
+       "version1": {
+        "k": 0,
+        "n": 356,
+        "share": 0,
+        "interval": [
+         0,
+         0.011
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 0,
+        "n": 356,
+        "share": 0,
+        "interval": [
+         0,
+         0.011
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 0,
+        "n": 356,
+        "share": 0,
+        "interval": [
+         0,
+         0.011
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1931,
+        "k": 0,
+        "n": 1915,
+        "share": 0,
+        "interval": [
+         0,
+         0.002
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      },
+      "aec": {
+       "claimsVersion1Marks": 270,
+       "rewritten": 227,
+       "notRewritten": {
+        "first finite verb already past": 31,
+        "no finite verb found": 11,
+        "no base verb after the modal": 1
+       },
+       "version1": {
+        "k": 0,
+        "n": 227,
+        "share": 0,
+        "interval": [
+         0,
+         0.017
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 0,
+        "n": 227,
+        "share": 0,
+        "interval": [
+         0,
+         0.017
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 0,
+        "n": 227,
+        "share": 0,
+        "interval": [
+         0,
+         0.017
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1314,
+        "k": 0,
+        "n": 1301,
+        "share": 0,
+        "interval": [
+         0,
+         0.003
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      },
+      "peer": {
+       "claimsVersion1Marks": 155,
+       "rewritten": 129,
+       "notRewritten": {
+        "first finite verb already past": 23,
+        "no finite verb found": 3
+       },
+       "version1": {
+        "k": 0,
+        "n": 129,
+        "share": 0,
+        "interval": [
+         0,
+         0.029
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 0,
+        "n": 129,
+        "share": 0,
+        "interval": [
+         0,
+         0.029
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 0,
+        "n": 129,
+        "share": 0,
+        "interval": [
+         0,
+         0.029
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 617,
+        "k": 0,
+        "n": 614,
+        "share": 0,
+        "interval": [
+         0,
+         0.006
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      }
+     }
+    }
+   },
+   "verb in the past only, no prefix": {
+    "made": 1915,
+    "notMade": {
+     "first finite verb already past": 588,
+     "no finite verb found": 148,
+     "no base verb after the modal": 16
+    },
+    "marks": {
+     "general truth": {
+      "all": {
+       "claimsVersion1Marks": 365,
+       "rewritten": 311,
+       "notRewritten": {
+        "first finite verb already past": 40,
+        "no finite verb found": 14
+       },
+       "version1": {
+        "k": 110,
+        "n": 311,
+        "share": 0.354,
+        "interval": [
+         0.303,
+         0.408
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 274,
+        "n": 283,
+        "share": 0.968,
+        "interval": [
+         0.941,
+         0.983
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 28,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 302,
+        "n": 311,
+        "share": 0.971,
+        "interval": [
+         0.946,
+         0.985
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1688,
+        "k": 1658,
+        "n": 1677,
+        "share": 0.989,
+        "interval": [
+         0.982,
+         0.993
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      },
+      "aec": {
+       "claimsVersion1Marks": 232,
+       "rewritten": 200,
+       "notRewritten": {
+        "first finite verb already past": 21,
+        "no finite verb found": 11
+       },
+       "version1": {
+        "k": 60,
+        "n": 200,
+        "share": 0.3,
+        "interval": [
+         0.241,
+         0.367
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 172,
+        "n": 178,
+        "share": 0.966,
+        "interval": [
+         0.928,
+         0.984
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 22,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 194,
+        "n": 200,
+        "share": 0.97,
+        "interval": [
+         0.936,
+         0.986
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1146,
+        "k": 1123,
+        "n": 1137,
+        "share": 0.988,
+        "interval": [
+         0.979,
+         0.993
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      },
+      "peer": {
+       "claimsVersion1Marks": 133,
+       "rewritten": 111,
+       "notRewritten": {
+        "first finite verb already past": 19,
+        "no finite verb found": 3
+       },
+       "version1": {
+        "k": 50,
+        "n": 111,
+        "share": 0.45,
+        "interval": [
+         0.361,
+         0.543
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 102,
+        "n": 105,
+        "share": 0.971,
+        "interval": [
+         0.919,
+         0.99
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 6,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 108,
+        "n": 111,
+        "share": 0.973,
+        "interval": [
+         0.924,
+         0.991
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 542,
+        "k": 535,
+        "n": 540,
+        "share": 0.991,
+        "interval": [
+         0.979,
+         0.996
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      }
+     },
+     "present tense over a past study": {
+      "all": {
+       "claimsVersion1Marks": 270,
+       "rewritten": 228,
+       "notRewritten": {
+        "no finite verb found": 8,
+        "first finite verb already past": 34
+       },
+       "version1": {
+        "k": 81,
+        "n": 228,
+        "share": 0.355,
+        "interval": [
+         0.296,
+         0.419
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 220,
+        "n": 228,
+        "share": 0.965,
+        "interval": [
+         0.932,
+         0.982
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 220,
+        "n": 228,
+        "share": 0.965,
+        "interval": [
+         0.932,
+         0.982
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1116,
+        "k": 1093,
+        "n": 1108,
+        "share": 0.986,
+        "interval": [
+         0.978,
+         0.992
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      },
+      "aec": {
+       "claimsVersion1Marks": 143,
+       "rewritten": 124,
+       "notRewritten": {
+        "no finite verb found": 5,
+        "first finite verb already past": 14
+       },
+       "version1": {
+        "k": 33,
+        "n": 124,
+        "share": 0.266,
+        "interval": [
+         0.196,
+         0.35
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 118,
+        "n": 124,
+        "share": 0.952,
+        "interval": [
+         0.898,
+         0.978
+        ],
+        "pass": true,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 118,
+        "n": 124,
+        "share": 0.952,
+        "interval": [
+         0.898,
+         0.978
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 617,
+        "k": 600,
+        "n": 610,
+        "share": 0.984,
+        "interval": [
+         0.97,
+         0.991
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      },
+      "peer": {
+       "claimsVersion1Marks": 127,
+       "rewritten": 104,
+       "notRewritten": {
+        "first finite verb already past": 20,
+        "no finite verb found": 3
+       },
+       "version1": {
+        "k": 48,
+        "n": 104,
+        "share": 0.462,
+        "interval": [
+         0.369,
+         0.557
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 102,
+        "n": 104,
+        "share": 0.981,
+        "interval": [
+         0.933,
+         0.995
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 102,
+        "n": 104,
+        "share": 0.981,
+        "interval": [
+         0.933,
+         0.995
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 499,
+        "k": 493,
+        "n": 498,
+        "share": 0.99,
+        "interval": [
+         0.977,
+         0.996
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      }
+     },
+     "present tense": {
+      "all": {
+       "claimsVersion1Marks": 425,
+       "rewritten": 356,
+       "notRewritten": {
+        "first finite verb already past": 54,
+        "no finite verb found": 14,
+        "no base verb after the modal": 1
+       },
+       "version1": {
+        "k": 123,
+        "n": 356,
+        "share": 0.346,
+        "interval": [
+         0.298,
+         0.396
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 344,
+        "n": 356,
+        "share": 0.966,
+        "interval": [
+         0.942,
+         0.981
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 344,
+        "n": 356,
+        "share": 0.966,
+        "interval": [
+         0.942,
+         0.981
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1931,
+        "k": 1887,
+        "n": 1915,
+        "share": 0.985,
+        "interval": [
+         0.979,
+         0.99
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      },
+      "aec": {
+       "claimsVersion1Marks": 270,
+       "rewritten": 227,
+       "notRewritten": {
+        "first finite verb already past": 31,
+        "no finite verb found": 11,
+        "no base verb after the modal": 1
+       },
+       "version1": {
+        "k": 67,
+        "n": 227,
+        "share": 0.295,
+        "interval": [
+         0.24,
+         0.358
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 219,
+        "n": 227,
+        "share": 0.965,
+        "interval": [
+         0.932,
+         0.982
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 219,
+        "n": 227,
+        "share": 0.965,
+        "interval": [
+         0.932,
+         0.982
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1314,
+        "k": 1281,
+        "n": 1301,
+        "share": 0.985,
+        "interval": [
+         0.976,
+         0.99
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      },
+      "peer": {
+       "claimsVersion1Marks": 155,
+       "rewritten": 129,
+       "notRewritten": {
+        "first finite verb already past": 23,
+        "no finite verb found": 3
+       },
+       "version1": {
+        "k": 56,
+        "n": 129,
+        "share": 0.434,
+        "interval": [
+         0.352,
+         0.52
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 125,
+        "n": 129,
+        "share": 0.969,
+        "interval": [
+         0.923,
+         0.988
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       },
+       "version2NotMarkedBefore": 0,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 125,
+        "n": 129,
+        "share": 0.969,
+        "interval": [
+         0.923,
+         0.988
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 617,
+        "k": 606,
+        "n": 614,
+        "share": 0.987,
+        "interval": [
+         0.975,
+         0.993
+        ],
+        "pass": true,
+        "lowerBoundPass": true
+       }
+      }
+     }
+    }
+   },
+   "verb in the past only, no prefix; verb placed by the tagger": {
+    "made": 1911,
+    "notMade": {
+     "first finite verb already past": 531,
+     "no finite verb found": 206,
+     "no base verb after the modal": 19
+    },
+    "marks": {
+     "general truth": {
+      "all": {
+       "claimsVersion1Marks": 365,
+       "rewritten": 308,
+       "notRewritten": {
+        "first finite verb already past": 35,
+        "no finite verb found": 20,
+        "no base verb after the modal": 2
+       },
+       "version1": {
+        "k": 134,
+        "n": 308,
+        "share": 0.435,
+        "interval": [
+         0.381,
+         0.491
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 212,
+        "n": 261,
+        "share": 0.812,
+        "interval": [
+         0.76,
+         0.855
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 47,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 259,
+        "n": 308,
+        "share": 0.841,
+        "interval": [
+         0.796,
+         0.878
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1688,
+        "k": 1319,
+        "n": 1577,
+        "share": 0.836,
+        "interval": [
+         0.817,
+         0.854
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      },
+      "aec": {
+       "claimsVersion1Marks": 232,
+       "rewritten": 189,
+       "notRewritten": {
+        "first finite verb already past": 24,
+        "no finite verb found": 17,
+        "no base verb after the modal": 2
+       },
+       "version1": {
+        "k": 70,
+        "n": 189,
+        "share": 0.37,
+        "interval": [
+         0.305,
+         0.441
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 124,
+        "n": 158,
+        "share": 0.785,
+        "interval": [
+         0.714,
+         0.842
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 31,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 155,
+        "n": 189,
+        "share": 0.82,
+        "interval": [
+         0.759,
+         0.868
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1146,
+        "k": 871,
+        "n": 1069,
+        "share": 0.815,
+        "interval": [
+         0.79,
+         0.837
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      },
+      "peer": {
+       "claimsVersion1Marks": 133,
+       "rewritten": 119,
+       "notRewritten": {
+        "first finite verb already past": 11,
+        "no finite verb found": 3
+       },
+       "version1": {
+        "k": 64,
+        "n": 119,
+        "share": 0.538,
+        "interval": [
+         0.448,
+         0.625
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 88,
+        "n": 103,
+        "share": 0.854,
+        "interval": [
+         0.774,
+         0.91
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 16,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 104,
+        "n": 119,
+        "share": 0.874,
+        "interval": [
+         0.802,
+         0.922
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 542,
+        "k": 448,
+        "n": 508,
+        "share": 0.882,
+        "interval": [
+         0.851,
+         0.907
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      }
+     },
+     "present tense over a past study": {
+      "all": {
+       "claimsVersion1Marks": 270,
+       "rewritten": 226,
+       "notRewritten": {
+        "first finite verb already past": 27,
+        "no finite verb found": 17
+       },
+       "version1": {
+        "k": 104,
+        "n": 226,
+        "share": 0.46,
+        "interval": [
+         0.396,
+         0.525
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 166,
+        "n": 209,
+        "share": 0.794,
+        "interval": [
+         0.734,
+         0.844
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 17,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 183,
+        "n": 226,
+        "share": 0.81,
+        "interval": [
+         0.754,
+         0.856
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1116,
+        "k": 863,
+        "n": 1022,
+        "share": 0.844,
+        "interval": [
+         0.821,
+         0.865
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      },
+      "aec": {
+       "claimsVersion1Marks": 143,
+       "rewritten": 115,
+       "notRewritten": {
+        "first finite verb already past": 16,
+        "no finite verb found": 12
+       },
+       "version1": {
+        "k": 42,
+        "n": 115,
+        "share": 0.365,
+        "interval": [
+         0.283,
+         0.456
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 80,
+        "n": 109,
+        "share": 0.734,
+        "interval": [
+         0.644,
+         0.808
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 6,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 86,
+        "n": 115,
+        "share": 0.748,
+        "interval": [
+         0.661,
+         0.818
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 617,
+        "k": 458,
+        "n": 564,
+        "share": 0.812,
+        "interval": [
+         0.778,
+         0.842
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      },
+      "peer": {
+       "claimsVersion1Marks": 127,
+       "rewritten": 111,
+       "notRewritten": {
+        "first finite verb already past": 11,
+        "no finite verb found": 5
+       },
+       "version1": {
+        "k": 62,
+        "n": 111,
+        "share": 0.559,
+        "interval": [
+         0.466,
+         0.647
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 86,
+        "n": 100,
+        "share": 0.86,
+        "interval": [
+         0.779,
+         0.915
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 11,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 97,
+        "n": 111,
+        "share": 0.874,
+        "interval": [
+         0.799,
+         0.923
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 499,
+        "k": 405,
+        "n": 458,
+        "share": 0.884,
+        "interval": [
+         0.852,
+         0.91
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      }
+     },
+     "present tense": {
+      "all": {
+       "claimsVersion1Marks": 425,
+       "rewritten": 354,
+       "notRewritten": {
+        "first finite verb already past": 45,
+        "no finite verb found": 24,
+        "no base verb after the modal": 2
+       },
+       "version1": {
+        "k": 155,
+        "n": 354,
+        "share": 0.438,
+        "interval": [
+         0.387,
+         0.49
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 265,
+        "n": 330,
+        "share": 0.803,
+        "interval": [
+         0.757,
+         0.842
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 24,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 289,
+        "n": 354,
+        "share": 0.816,
+        "interval": [
+         0.773,
+         0.853
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1931,
+        "k": 1488,
+        "n": 1788,
+        "share": 0.832,
+        "interval": [
+         0.814,
+         0.849
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      },
+      "aec": {
+       "claimsVersion1Marks": 270,
+       "rewritten": 217,
+       "notRewritten": {
+        "first finite verb already past": 32,
+        "no finite verb found": 19,
+        "no base verb after the modal": 2
+       },
+       "version1": {
+        "k": 81,
+        "n": 217,
+        "share": 0.373,
+        "interval": [
+         0.312,
+         0.439
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 159,
+        "n": 205,
+        "share": 0.776,
+        "interval": [
+         0.714,
+         0.827
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 12,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 171,
+        "n": 217,
+        "share": 0.788,
+        "interval": [
+         0.729,
+         0.837
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 1314,
+        "k": 991,
+        "n": 1219,
+        "share": 0.813,
+        "interval": [
+         0.79,
+         0.834
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      },
+      "peer": {
+       "claimsVersion1Marks": 155,
+       "rewritten": 137,
+       "notRewritten": {
+        "first finite verb already past": 13,
+        "no finite verb found": 5
+       },
+       "version1": {
+        "k": 74,
+        "n": 137,
+        "share": 0.54,
+        "interval": [
+         0.457,
+         0.621
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2WhereItAlsoMarkedBefore": {
+        "k": 106,
+        "n": 125,
+        "share": 0.848,
+        "interval": [
+         0.775,
+         0.9
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       },
+       "version2NotMarkedBefore": 12,
+       "version2NotMarkedAfterOfAllRewritten": {
+        "k": 118,
+        "n": 137,
+        "share": 0.861,
+        "interval": [
+         0.794,
+         0.909
+        ]
+       },
+       "version2OwnSet": {
+        "claimsVersion2Marks": 617,
+        "k": 497,
+        "n": 569,
+        "share": 0.873,
+        "interval": [
+         0.844,
+         0.898
+        ],
+        "pass": false,
+        "lowerBoundPass": false
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "leadingQuantity": {
+  "every statement": {
+   "all": {
+    "version1GeneralTruth": 16840,
+    "opensWithPercentage": {
+     "k": 41,
+     "n": 16840,
+     "share": 0.002,
+     "interval": [
+      0.002,
+      0.003
+     ]
+    },
+    "opensWithPercentageOrNumeral": {
+     "k": 278,
+     "n": 16840,
+     "share": 0.017,
+     "interval": [
+      0.015,
+      0.019
+     ]
+    },
+    "anyVersion2QuantifierBeforeTheVerb": {
+     "k": 1701,
+     "n": 16840,
+     "share": 0.101,
+     "interval": [
+      0.097,
+      0.106
+     ]
+    },
+    "firstVersion2QuantifierBeforeTheVerbByKind": {
+     "percent": 115,
+     "numeral": 809,
+     "fraction": 1,
+     "determiner": 776
+    },
+    "alsoGeneralTruthInVersion2": {
+     "k": 12685,
+     "n": 16840,
+     "share": 0.753,
+     "interval": [
+      0.747,
+      0.76
+     ]
+    }
+   },
+   "aec": {
+    "version1GeneralTruth": 11980,
+    "opensWithPercentage": {
+     "k": 38,
+     "n": 11980,
+     "share": 0.003,
+     "interval": [
+      0.002,
+      0.004
+     ]
+    },
+    "opensWithPercentageOrNumeral": {
+     "k": 227,
+     "n": 11980,
+     "share": 0.019,
+     "interval": [
+      0.017,
+      0.022
+     ]
+    },
+    "anyVersion2QuantifierBeforeTheVerb": {
+     "k": 1234,
+     "n": 11980,
+     "share": 0.103,
+     "interval": [
+      0.098,
+      0.109
+     ]
+    },
+    "firstVersion2QuantifierBeforeTheVerbByKind": {
+     "percent": 92,
+     "numeral": 566,
+     "fraction": 1,
+     "determiner": 575
+    },
+    "alsoGeneralTruthInVersion2": {
+     "k": 9140,
+     "n": 11980,
+     "share": 0.763,
+     "interval": [
+      0.755,
+      0.77
+     ]
+    }
+   },
+   "peer": {
+    "version1GeneralTruth": 4860,
+    "opensWithPercentage": {
+     "k": 3,
+     "n": 4860,
+     "share": 0.001,
+     "interval": [
+      0,
+      0.002
+     ]
+    },
+    "opensWithPercentageOrNumeral": {
+     "k": 51,
+     "n": 4860,
+     "share": 0.01,
+     "interval": [
+      0.008,
+      0.014
+     ]
+    },
+    "anyVersion2QuantifierBeforeTheVerb": {
+     "k": 467,
+     "n": 4860,
+     "share": 0.096,
+     "interval": [
+      0.088,
+      0.105
+     ]
+    },
+    "firstVersion2QuantifierBeforeTheVerbByKind": {
+     "percent": 23,
+     "numeral": 243,
+     "fraction": 0,
+     "determiner": 201
+    },
+    "alsoGeneralTruthInVersion2": {
+     "k": 3545,
+     "n": 4860,
+     "share": 0.729,
+     "interval": [
+      0.717,
+      0.742
+     ]
+    }
+   }
+  },
+  "key claims": {
+   "all": {
+    "version1GeneralTruth": 365,
+    "opensWithPercentage": {
+     "k": 1,
+     "n": 365,
+     "share": 0.003,
+     "interval": [
+      0,
+      0.015
+     ]
+    },
+    "opensWithPercentageOrNumeral": {
+     "k": 6,
+     "n": 365,
+     "share": 0.016,
+     "interval": [
+      0.008,
+      0.035
+     ]
+    },
+    "anyVersion2QuantifierBeforeTheVerb": {
+     "k": 31,
+     "n": 365,
+     "share": 0.085,
+     "interval": [
+      0.06,
+      0.118
+     ]
+    },
+    "firstVersion2QuantifierBeforeTheVerbByKind": {
+     "percent": 3,
+     "numeral": 11,
+     "fraction": 0,
+     "determiner": 17
+    },
+    "alsoGeneralTruthInVersion2": {
+     "k": 283,
+     "n": 365,
+     "share": 0.775,
+     "interval": [
+      0.73,
+      0.815
+     ]
+    }
+   },
+   "aec": {
+    "version1GeneralTruth": 232,
+    "opensWithPercentage": {
+     "k": 1,
+     "n": 232,
+     "share": 0.004,
+     "interval": [
+      0.001,
+      0.024
+     ]
+    },
+    "opensWithPercentageOrNumeral": {
+     "k": 2,
+     "n": 232,
+     "share": 0.009,
+     "interval": [
+      0.002,
+      0.031
+     ]
+    },
+    "anyVersion2QuantifierBeforeTheVerb": {
+     "k": 22,
+     "n": 232,
+     "share": 0.095,
+     "interval": [
+      0.063,
+      0.139
+     ]
+    },
+    "firstVersion2QuantifierBeforeTheVerbByKind": {
+     "percent": 3,
+     "numeral": 5,
+     "fraction": 0,
+     "determiner": 14
+    },
+    "alsoGeneralTruthInVersion2": {
+     "k": 178,
+     "n": 232,
+     "share": 0.767,
+     "interval": [
+      0.709,
+      0.817
+     ]
+    }
+   },
+   "peer": {
+    "version1GeneralTruth": 133,
+    "opensWithPercentage": {
+     "k": 0,
+     "n": 133,
+     "share": 0,
+     "interval": [
+      0,
+      0.028
+     ]
+    },
+    "opensWithPercentageOrNumeral": {
+     "k": 4,
+     "n": 133,
+     "share": 0.03,
+     "interval": [
+      0.012,
+      0.075
+     ]
+    },
+    "anyVersion2QuantifierBeforeTheVerb": {
+     "k": 9,
+     "n": 133,
+     "share": 0.068,
+     "interval": [
+      0.036,
+      0.124
+     ]
+    },
+    "firstVersion2QuantifierBeforeTheVerbByKind": {
+     "percent": 0,
+     "numeral": 6,
+     "fraction": 0,
+     "determiner": 3
+    },
+    "alsoGeneralTruthInVersion2": {
+     "k": 105,
+     "n": 133,
+     "share": 0.789,
+     "interval": [
+      0.713,
+      0.85
+     ]
+    }
+   }
+  }
+ },
+ "export": {
+  "file": "checks/data/validity/track-i/statements.jsonl (gitignored)",
+  "keyClaimStatements": 2667,
+  "otherStatements": 5000,
+  "byCorpus": {
+   "aec": 5165,
+   "peer": 2502
+  },
+  "sha256": "910eaa99d299c29217e0cf1871d9ab2b0aa886255f24383163940ef89632bf6e"
+ },
+ "tagger": {
+  "model": "en_core_web_lg",
+  "modelVersion": "3.8.0",
+  "spacy": "3.8.4",
+  "pipeline": [
+   "tok2vec",
+   "tagger",
+   "parser",
+   "attribute_ruler",
+   "lemmatizer"
+  ],
+  "statements": 7667,
+  "keyClaimStatements": 2667,
+  "otherStatements": 5000,
+  "exportSha256": "910eaa99d299c29217e0cf1871d9ab2b0aa886255f24383163940ef89632bf6e",
+  "exportReadByTagger": "910eaa99d299c29217e0cf1871d9ab2b0aa886255f24383163940ef89632bf6e",
+  "taggerOutputSha256": "c3c647e69a26aa042c92eeb2d24ffdbf9a626ca35bdd9e3bcadb1a196f101e4a",
+  "primary": {
+   "tense": "the tagger reads present or past",
+   "quantifier": "the tagger finds a subject"
+  },
+  "whatTheTaggerRead": {
+   "all": {
+    "present": 4245,
+    "past": 1555,
+    "modal": 929,
+    "none": 938,
+    "statements": 7667,
+    "subjectFound": 6260,
+    "subjectHasQuantifier": 509
+   },
+   "aec": {
+    "present": 2984,
+    "past": 836,
+    "modal": 725,
+    "none": 620,
+    "statements": 5165,
+    "subjectFound": 4202,
+    "subjectHasQuantifier": 315
+   },
+   "peer": {
+    "present": 1261,
+    "past": 719,
+    "modal": 204,
+    "none": 318,
+    "statements": 2502,
+    "subjectFound": 2058,
+    "subjectHasQuantifier": 194
+   }
+  },
+  "agreement": {
+   "tense": {
+    "the tagger reads present or past": {
+     "all": {
+      "version1": {
+       "n": 5800,
+       "agree": 2123,
+       "agreement": 0.366,
+       "agreementInterval": [
+        0.354,
+        0.379
+       ],
+       "kappa": 0.048,
+       "table": {
+        "bothYes": 697,
+        "versionOnly": 129,
+        "taggerOnly": 3548,
+        "bothNo": 1426
+       }
+      },
+      "version2": {
+       "n": 5800,
+       "agree": 5295,
+       "agreement": 0.913,
+       "agreementInterval": [
+        0.905,
+        0.92
+       ],
+       "kappa": 0.784,
+       "table": {
+        "bothYes": 3925,
+        "versionOnly": 185,
+        "taggerOnly": 320,
+        "bothNo": 1370
+       }
+      }
+     },
+     "aec": {
+      "version1": {
+       "n": 3820,
+       "agree": 1207,
+       "agreement": 0.316,
+       "agreementInterval": [
+        0.301,
+        0.331
+       ],
+       "kappa": 0.025,
+       "table": {
+        "bothYes": 456,
+        "versionOnly": 85,
+        "taggerOnly": 2528,
+        "bothNo": 751
+       }
+      },
+      "version2": {
+       "n": 3820,
+       "agree": 3481,
+       "agreement": 0.911,
+       "agreementInterval": [
+        0.902,
+        0.92
+       ],
+       "kappa": 0.753,
+       "table": {
+        "bothYes": 2757,
+        "versionOnly": 112,
+        "taggerOnly": 227,
+        "bothNo": 724
+       }
+      }
+     },
+     "peer": {
+      "version1": {
+       "n": 1980,
+       "agree": 916,
+       "agreement": 0.463,
+       "agreementInterval": [
+        0.441,
+        0.485
+       ],
+       "kappa": 0.101,
+       "table": {
+        "bothYes": 241,
+        "versionOnly": 44,
+        "taggerOnly": 1020,
+        "bothNo": 675
+       }
+      },
+      "version2": {
+       "n": 1980,
+       "agree": 1814,
+       "agreement": 0.916,
+       "agreementInterval": [
+        0.903,
+        0.928
+       ],
+       "kappa": 0.82,
+       "table": {
+        "bothYes": 1168,
+        "versionOnly": 73,
+        "taggerOnly": 93,
+        "bothNo": 646
+       }
+      }
+     }
+    },
+    "every statement; a modal or no finite verb is not present": {
+     "all": {
+      "version1": {
+       "n": 7667,
+       "agree": 3726,
+       "agreement": 0.486,
+       "agreementInterval": [
+        0.475,
+        0.497
+       ],
+       "kappa": 0.045,
+       "table": {
+        "bothYes": 697,
+        "versionOnly": 393,
+        "taggerOnly": 3548,
+        "bothNo": 3029
+       }
+      },
+      "version2": {
+       "n": 7667,
+       "agree": 6013,
+       "agreement": 0.784,
+       "agreementInterval": [
+        0.775,
+        0.793
+       ],
+       "kappa": 0.551,
+       "table": {
+        "bothYes": 3925,
+        "versionOnly": 1334,
+        "taggerOnly": 320,
+        "bothNo": 2088
+       }
+      }
+     },
+     "aec": {
+      "version1": {
+       "n": 5165,
+       "agree": 2354,
+       "agreement": 0.456,
+       "agreementInterval": [
+        0.442,
+        0.469
+       ],
+       "kappa": 0.02,
+       "table": {
+        "bothYes": 456,
+        "versionOnly": 283,
+        "taggerOnly": 2528,
+        "bothNo": 1898
+       }
+      },
+      "version2": {
+       "n": 5165,
+       "agree": 3938,
+       "agreement": 0.762,
+       "agreementInterval": [
+        0.751,
+        0.774
+       ],
+       "kappa": 0.489,
+       "table": {
+        "bothYes": 2757,
+        "versionOnly": 1000,
+        "taggerOnly": 227,
+        "bothNo": 1181
+       }
+      }
+     },
+     "peer": {
+      "version1": {
+       "n": 2502,
+       "agree": 1372,
+       "agreement": 0.548,
+       "agreementInterval": [
+        0.529,
+        0.568
+       ],
+       "kappa": 0.102,
+       "table": {
+        "bothYes": 241,
+        "versionOnly": 110,
+        "taggerOnly": 1020,
+        "bothNo": 1131
+       }
+      },
+      "version2": {
+       "n": 2502,
+       "agree": 2075,
+       "agreement": 0.829,
+       "agreementInterval": [
+        0.814,
+        0.844
+       ],
+       "kappa": 0.658,
+       "table": {
+        "bothYes": 1168,
+        "versionOnly": 334,
+        "taggerOnly": 93,
+        "bothNo": 907
+       }
+      }
+     }
+    },
+    "every statement; a modal counts as present": {
+     "all": {
+      "version1": {
+       "n": 7667,
+       "agree": 3167,
+       "agreement": 0.413,
+       "agreementInterval": [
+        0.402,
+        0.424
+       ],
+       "kappa": 0.061,
+       "table": {
+        "bothYes": 882,
+        "versionOnly": 208,
+        "taggerOnly": 4292,
+        "bothNo": 2285
+       }
+      },
+      "version2": {
+       "n": 7667,
+       "agree": 6786,
+       "agreement": 0.885,
+       "agreementInterval": [
+        0.878,
+        0.892
+       ],
+       "kappa": 0.736,
+       "table": {
+        "bothYes": 4776,
+        "versionOnly": 483,
+        "taggerOnly": 398,
+        "bothNo": 2010
+       }
+      }
+     },
+     "aec": {
+      "version1": {
+       "n": 5165,
+       "agree": 1909,
+       "agreement": 0.37,
+       "agreementInterval": [
+        0.357,
+        0.383
+       ],
+       "kappa": 0.039,
+       "table": {
+        "bothYes": 596,
+        "versionOnly": 143,
+        "taggerOnly": 3113,
+        "bothNo": 1313
+       }
+      },
+      "version2": {
+       "n": 5165,
+       "agree": 4551,
+       "agreement": 0.881,
+       "agreementInterval": [
+        0.872,
+        0.89
+       ],
+       "kappa": 0.703,
+       "table": {
+        "bothYes": 3426,
+        "versionOnly": 331,
+        "taggerOnly": 283,
+        "bothNo": 1125
+       }
+      }
+     },
+     "peer": {
+      "version1": {
+       "n": 2502,
+       "agree": 1258,
+       "agreement": 0.503,
+       "agreementInterval": [
+        0.483,
+        0.522
+       ],
+       "kappa": 0.115,
+       "table": {
+        "bothYes": 286,
+        "versionOnly": 65,
+        "taggerOnly": 1179,
+        "bothNo": 972
+       }
+      },
+      "version2": {
+       "n": 2502,
+       "agree": 2235,
+       "agreement": 0.893,
+       "agreementInterval": [
+        0.881,
+        0.905
+       ],
+       "kappa": 0.779,
+       "table": {
+        "bothYes": 1350,
+        "versionOnly": 152,
+        "taggerOnly": 115,
+        "bothNo": 885
+       }
+      }
+     }
+    }
+   },
+   "quantifier": {
+    "the tagger finds a subject": {
+     "all": {
+      "version1": {
+       "n": 6260,
+       "agree": 5292,
+       "agreement": 0.845,
+       "agreementInterval": [
+        0.836,
+        0.854
+       ],
+       "kappa": 0.194,
+       "table": {
+        "bothYes": 184,
+        "versionOnly": 643,
+        "taggerOnly": 325,
+        "bothNo": 5108
+       }
+      },
+      "version2": {
+       "n": 6260,
+       "agree": 5704,
+       "agreement": 0.911,
+       "agreementInterval": [
+        0.904,
+        0.918
+       ],
+       "kappa": 0.544,
+       "table": {
+        "bothYes": 401,
+        "versionOnly": 448,
+        "taggerOnly": 108,
+        "bothNo": 5303
+       }
+      }
+     },
+     "aec": {
+      "version1": {
+       "n": 4202,
+       "agree": 3541,
+       "agreement": 0.843,
+       "agreementInterval": [
+        0.831,
+        0.853
+       ],
+       "kappa": 0.182,
+       "table": {
+        "bothYes": 117,
+        "versionOnly": 463,
+        "taggerOnly": 198,
+        "bothNo": 3424
+       }
+      },
+      "version2": {
+       "n": 4202,
+       "agree": 3828,
+       "agreement": 0.911,
+       "agreementInterval": [
+        0.902,
+        0.919
+       ],
+       "kappa": 0.519,
+       "table": {
+        "bothYes": 243,
+        "versionOnly": 302,
+        "taggerOnly": 72,
+        "bothNo": 3585
+       }
+      }
+     },
+     "peer": {
+      "version1": {
+       "n": 2058,
+       "agree": 1751,
+       "agreement": 0.851,
+       "agreementInterval": [
+        0.835,
+        0.866
+       ],
+       "kappa": 0.222,
+       "table": {
+        "bothYes": 67,
+        "versionOnly": 180,
+        "taggerOnly": 127,
+        "bothNo": 1684
+       }
+      },
+      "version2": {
+       "n": 2058,
+       "agree": 1876,
+       "agreement": 0.912,
+       "agreementInterval": [
+        0.899,
+        0.923
+       ],
+       "kappa": 0.587,
+       "table": {
+        "bothYes": 158,
+        "versionOnly": 146,
+        "taggerOnly": 36,
+        "bothNo": 1718
+       }
+      }
+     }
+    },
+    "every statement": {
+     "all": {
+      "version1": {
+       "n": 7667,
+       "agree": 6585,
+       "agreement": 0.859,
+       "agreementInterval": [
+        0.851,
+        0.866
+       ],
+       "kappa": 0.183,
+       "table": {
+        "bothYes": 184,
+        "versionOnly": 757,
+        "taggerOnly": 325,
+        "bothNo": 6401
+       }
+      },
+      "version2": {
+       "n": 7667,
+       "agree": 6765,
+       "agreement": 0.882,
+       "agreementInterval": [
+        0.875,
+        0.889
+       ],
+       "kappa": 0.416,
+       "table": {
+        "bothYes": 401,
+        "versionOnly": 794,
+        "taggerOnly": 108,
+        "bothNo": 6364
+       }
+      }
+     },
+     "aec": {
+      "version1": {
+       "n": 5165,
+       "agree": 4432,
+       "agreement": 0.858,
+       "agreementInterval": [
+        0.848,
+        0.867
+       ],
+       "kappa": 0.174,
+       "table": {
+        "bothYes": 117,
+        "versionOnly": 535,
+        "taggerOnly": 198,
+        "bothNo": 4315
+       }
+      },
+      "version2": {
+       "n": 5165,
+       "agree": 4549,
+       "agreement": 0.881,
+       "agreementInterval": [
+        0.872,
+        0.889
+       ],
+       "kappa": 0.388,
+       "table": {
+        "bothYes": 243,
+        "versionOnly": 544,
+        "taggerOnly": 72,
+        "bothNo": 4306
+       }
+      }
+     },
+     "peer": {
+      "version1": {
+       "n": 2502,
+       "agree": 2153,
+       "agreement": 0.861,
+       "agreementInterval": [
+        0.846,
+        0.874
+       ],
+       "kappa": 0.204,
+       "table": {
+        "bothYes": 67,
+        "versionOnly": 222,
+        "taggerOnly": 127,
+        "bothNo": 2086
+       }
+      },
+      "version2": {
+       "n": 2502,
+       "agree": 2216,
+       "agreement": 0.886,
+       "agreementInterval": [
+        0.873,
+        0.898
+       ],
+       "kappa": 0.469,
+       "table": {
+        "bothYes": 158,
+        "versionOnly": 250,
+        "taggerOnly": 36,
+        "bothNo": 2058
+       }
+      }
+     }
+    }
+   }
+  },
+  "version2TenseBesideTagger": {
+   "version 2 none | tagger modal": 23,
+   "version 2 none | tagger none": 503,
+   "version 2 none | tagger past": 24,
+   "version 2 none | tagger present": 129,
+   "version 2 past | tagger modal": 55,
+   "version 2 past | tagger none": 137,
+   "version 2 past | tagger past": 1346,
+   "version 2 past | tagger present": 191,
+   "version 2 present | tagger modal": 851,
+   "version 2 present | tagger none": 298,
+   "version 2 present | tagger past": 185,
+   "version 2 present | tagger present": 3925
+  },
+  "verbPlace": {
+   "bothFoundAVerb": 6553,
+   "sameWord": 4872,
+   "share": 0.743,
+   "interval": [
+    0.733,
+    0.754
+   ]
+  }
+ },
+ "osf": {
+  "checked": true,
+  "looked": "2026-12-23",
+  "api": "https://api.osf.io/v2",
+  "projects": [
+   {
+    "id": "q936d",
+    "kind": "nodes",
+    "status": 200,
+    "public": true,
+    "license": null,
+    "files": 13,
+    "filesByExtension": {
+     ".xlsx": 9,
+     "(none)": 1,
+     ".pdf": 3
+    },
+    "dataFiles": 9,
+    "listingErrors": 0,
+    "usable": false,
+    "notUsableBecause": [
+     "the project states no license"
+    ]
+   },
+   {
+    "id": "25ct6",
+    "kind": "registrations",
+    "status": 200,
+    "public": true,
+    "license": "CC-By Attribution-ShareAlike 4.0 International",
+    "files": 1,
+    "filesByExtension": {
+     ".pdf": 1
+    },
+    "dataFiles": 0,
+    "listingErrors": 0,
+    "usable": false,
+    "notUsableBecause": [
+     "no data file (only documents)"
+    ]
+   },
+   {
+    "id": "9cs23",
+    "kind": "preprints",
+    "status": 200,
+    "public": true,
+    "license": "CC-By Attribution 4.0 International",
+    "files": 1,
+    "filesByExtension": {
+     ".pdf": 1
+    },
+    "dataFiles": 0,
+    "listingErrors": 0,
+    "usable": false,
+    "notUsableBecause": [
+     "no data file (only documents)"
+    ]
+   }
+  ],
+  "used": false,
+  "filesDownloaded": 0,
+  "rule": "used only if a file with sentence text and codes is public and its project states a license that allows the use",
+  "note": "no file was opened, so whether the spreadsheets hold sentence text with codes was not checked"
+ },
+ "decision": {
+  "computed": true,
+  "rule": "proposed only if the mark passes the rewrite test and version 2 agrees with the tagger better than version 1",
+  "marks": {
+   "general truth": {
+    "rewritePassPrimary": true,
+    "rewritePassEveryReading": true,
+    "rewriteReadingsThatFail": [],
+    "tenseKappaHigherPooledPrimary": true,
+    "tenseKappaHigherEachCorpusEachReading": true,
+    "quantifierKappaHigherPooledPrimary": true,
+    "quantifierKappaHigherEachCorpusEachReading": true,
+    "proposedUnderThePrimaryReadings": true,
+    "byTheLetterOfTheRule": true,
+    "passComesFromThePrefixAlone": true,
+    "verbChangeAlonePassesWhereverTheVerbIsPlaced": false,
+    "proposed": false
+   },
+   "present tense over a past study": {
+    "rewritePassPrimary": true,
+    "rewritePassEveryReading": false,
+    "rewriteReadingsThatFail": [
+     "verb placed by version 2's reader; could and would",
+     "verb placed by the tagger; modal dropped",
+     "verb placed by the tagger; could and would"
+    ],
+    "tenseKappaHigherPooledPrimary": true,
+    "tenseKappaHigherEachCorpusEachReading": true,
+    "proposedUnderThePrimaryReadings": true,
+    "byTheLetterOfTheRule": false,
+    "passComesFromThePrefixAlone": false,
+    "verbChangeAlonePassesWhereverTheVerbIsPlaced": false,
+    "proposed": false
+   },
+   "present tense": {
+    "rewritePassPrimary": true,
+    "rewritePassEveryReading": false,
+    "rewriteReadingsThatFail": [
+     "verb placed by version 2's reader; could and would",
+     "verb placed by the tagger; modal dropped",
+     "verb placed by the tagger; could and would"
+    ],
+    "tenseKappaHigherPooledPrimary": true,
+    "tenseKappaHigherEachCorpusEachReading": true,
+    "proposedUnderThePrimaryReadings": true,
+    "byTheLetterOfTheRule": false,
+    "passComesFromThePrefixAlone": false,
+    "verbChangeAlonePassesWhereverTheVerbIsPlaced": false,
+    "proposed": false
+   }
+  }
+ }
+}

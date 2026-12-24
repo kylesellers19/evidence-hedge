@@ -1,0 +1,2761 @@
+{
+ "_comment": "Validity battery Track G (research repo validity/g_link.py; app repo checks/validity/track-g-export.mjs): linking a claim to an evidence sentence by deterministic rules. Counts and statistics only: no sentence, statement or quotation. Readings fixed in the app repo's session log before the run. Every constant is PROVISIONAL - not ratified.",
+ "applied": {
+  "byCorpus": {
+   "aec": {
+    "inAHeadedSummaryOrConclusion": {
+     "bySectionGroup": {
+      "conclusion": {
+       "interval": [
+        0.2053,
+        0.3118
+       ],
+       "k": 65,
+       "n": 255,
+       "share": 0.2549
+      },
+      "summary": {
+       "interval": [
+        0.3486,
+        0.4222
+       ],
+       "k": 257,
+       "n": 668,
+       "share": 0.3847
+      }
+     },
+     "keyClaims": 1708,
+     "keyClaimsInThisKindOfSection": 923,
+     "kindOfTheLinkedSentence": {
+      "citation": {
+       "interval": [
+        0.017,
+        0.0562
+       ],
+       "k": 10,
+       "n": 322,
+       "share": 0.0311
+      },
+      "comparison": {
+       "interval": [
+        0.0765,
+        0.1439
+       ],
+       "k": 34,
+       "n": 322,
+       "share": 0.1056
+      },
+      "number": {
+       "interval": [
+        0.2479,
+        0.347
+       ],
+       "k": 95,
+       "n": 322,
+       "share": 0.295
+      },
+      "quotation": {
+       "interval": [
+        0.0261,
+        0.0716
+       ],
+       "k": 14,
+       "n": 322,
+       "share": 0.0435
+      },
+      "sample": {
+       "interval": [
+        0.0106,
+        0.0442
+       ],
+       "k": 7,
+       "n": 322,
+       "share": 0.0217
+      },
+      "test": {
+       "interval": [
+        0.0192,
+        0.0601
+       ],
+       "k": 11,
+       "n": 322,
+       "share": 0.0342
+      }
+     },
+     "linkedSentenceFunctionAsTheEngineReadsIt": {
+      "background": 25,
+      "interpretation": 14,
+      "method": 7,
+      "other": 220,
+      "own-result": 24,
+      "recommendation": 32
+     },
+     "linkedSentenceOfNoListedKind": {
+      "interval": [
+       0.5638,
+       0.6694
+      ],
+      "k": 199,
+      "n": 322,
+      "share": 0.618
+     },
+     "ofThoseTheLinkedSentenceRepeatsTheClaimWordForWord": {
+      "interval": [
+       0.0455,
+       0.1013
+      ],
+      "k": 22,
+      "n": 322,
+      "share": 0.0683
+     },
+     "stepDifference": {
+      "claimStepMinusLinkedSentenceStep": {
+       "byScale": {
+        "advice": {
+         "interval": [
+          0.0,
+          0.1546
+         ],
+         "k": 0,
+         "n": 21,
+         "share": 0.0
+        },
+        "claim": {
+         "interval": [
+          0.1165,
+          0.2012
+         ],
+         "k": 43,
+         "n": 279,
+         "share": 0.1541
+        }
+       },
+       "claimAtLeastOneStepStronger": {
+        "interval": [
+         0.1082,
+         0.1875
+        ],
+        "k": 43,
+        "n": 300,
+        "share": 0.1433
+       },
+       "claimAtLeastOneStepStrongerLeavingOutRepeats": {
+        "interval": [
+         0.1138,
+         0.1979
+        ],
+        "k": 42,
+        "n": 278,
+        "share": 0.1511
+       },
+       "distribution": {
+        "-1": 12,
+        "-2": 10,
+        "-3": 13,
+        "0": 222,
+        "1": 16,
+        "2": 9,
+        "3": 18
+       },
+       "n": 300
+      },
+      "designGapHedgeAware": {
+       "bothAtLeastOne": 30,
+       "claimsWithAScoredGap": 248,
+       "gapAtLeastOne": {
+        "interval": [
+         0.4701,
+         0.5934
+        ],
+        "k": 132,
+        "n": 248,
+        "share": 0.5323
+       },
+       "rankCorrelationWithTheStepDifference": {
+        "n": 248,
+        "p": 1.05e-08,
+        "rho": 0.3534
+       },
+       "stepDifferenceAtLeastOneOnTheSameClaims": {
+        "interval": [
+         0.1067,
+         0.1944
+        ],
+        "k": 36,
+        "n": 248,
+        "share": 0.1452
+       }
+      },
+      "designGapToday": {
+       "bothAtLeastOne": 31,
+       "claimsWithAScoredGap": 248,
+       "gapAtLeastOne": {
+        "interval": [
+         0.4902,
+         0.613
+        ],
+        "k": 137,
+        "n": 248,
+        "share": 0.5524
+       },
+       "rankCorrelationWithTheStepDifference": {
+        "n": 248,
+        "p": 5.6e-10,
+        "rho": 0.3808
+       },
+       "stepDifferenceAtLeastOneOnTheSameClaims": {
+        "interval": [
+         0.1067,
+         0.1944
+        ],
+        "k": 36,
+        "n": 248,
+        "share": 0.1452
+       }
+      },
+      "leftOut": {
+       "the claim and the sentence are on different scales (advice against claim)": 22,
+       "the engine gives the claim no step": 0
+      },
+      "linked": 322,
+      "theClaimsOwnStatementInTheSectionMinusLinkedSentenceStep": {
+       "byScale": {
+        "advice": {
+         "interval": [
+          0.0,
+          0.1546
+         ],
+         "k": 0,
+         "n": 21,
+         "share": 0.0
+        },
+        "claim": {
+         "interval": [
+          0.104,
+          0.1854
+         ],
+         "k": 39,
+         "n": 279,
+         "share": 0.1398
+        }
+       },
+       "claimAtLeastOneStepStronger": {
+        "interval": [
+         0.0966,
+         0.1728
+        ],
+        "k": 39,
+        "n": 300,
+        "share": 0.13
+       },
+       "claimAtLeastOneStepStrongerLeavingOutRepeats": {
+        "interval": [
+         0.1044,
+         0.186
+        ],
+        "k": 39,
+        "n": 278,
+        "share": 0.1403
+       },
+       "distribution": {
+        "-1": 13,
+        "-2": 11,
+        "-3": 14,
+        "0": 223,
+        "1": 15,
+        "2": 8,
+        "3": 16
+       },
+       "n": 300
+      }
+     },
+     "takeTheLinkedSentenceOutAndLinkAgain": {
+      "anotherSentence": 923,
+      "noSentenceLeft": 0,
+      "ofThoseAboveTheCut": {
+       "anotherSentenceAboveTheCut": 56,
+       "nothingAboveTheCutNow": 266,
+       "tested": 322,
+       "theLinkDidNotChange": 0,
+       "theNewSentenceHasTheSameWordsAsTheOneTakenOut": 0
+      },
+      "tested": 923,
+      "theLinkDidNotChange": 0
+     },
+     "withAnEvidenceSentenceAboveTheCut": {
+      "interval": [
+       0.3188,
+       0.3802
+      ],
+      "k": 322,
+      "n": 923,
+      "share": 0.3489
+     },
+     "withAnEvidenceSentenceAboveTheCutThatIsNotTheClaimRepeated": {
+      "interval": [
+       0.2956,
+       0.3559
+      ],
+      "k": 300,
+      "n": 923,
+      "share": 0.325
+     },
+     "withNoBodyStatement": 0
+    },
+    "inTheOpeningOrClosingParagraphsOnly": {
+     "bySectionGroup": {
+      "conclusion": {
+       "interval": [
+        0.3161,
+        0.5071
+       ],
+       "k": 40,
+       "n": 98,
+       "share": 0.4082
+      },
+      "summary": {
+       "interval": [
+        0.2203,
+        0.2893
+       ],
+       "k": 154,
+       "n": 608,
+       "share": 0.2533
+      }
+     },
+     "keyClaims": 1708,
+     "keyClaimsInThisKindOfSection": 706,
+     "kindOfTheLinkedSentence": {
+      "citation": {
+       "interval": [
+        0.0009,
+        0.0286
+       ],
+       "k": 1,
+       "n": 194,
+       "share": 0.0052
+      },
+      "comparison": {
+       "interval": [
+        0.0282,
+        0.0923
+       ],
+       "k": 10,
+       "n": 194,
+       "share": 0.0515
+      },
+      "number": {
+       "interval": [
+        0.3603,
+        0.4982
+       ],
+       "k": 83,
+       "n": 194,
+       "share": 0.4278
+      },
+      "quotation": {
+       "interval": [
+        0.0142,
+        0.0658
+       ],
+       "k": 6,
+       "n": 194,
+       "share": 0.0309
+      },
+      "sample": {
+       "interval": [
+        0.0053,
+        0.0445
+       ],
+       "k": 3,
+       "n": 194,
+       "share": 0.0155
+      },
+      "test": {
+       "interval": [
+        0.0142,
+        0.0658
+       ],
+       "k": 6,
+       "n": 194,
+       "share": 0.0309
+      }
+     },
+     "linkedSentenceFunctionAsTheEngineReadsIt": {
+      "background": 3,
+      "method": 3,
+      "other": 170,
+      "own-result": 4,
+      "recommendation": 14
+     },
+     "linkedSentenceOfNoListedKind": {
+      "interval": [
+       0.4405,
+       0.5798
+      ],
+      "k": 99,
+      "n": 194,
+      "share": 0.5103
+     },
+     "ofThoseTheLinkedSentenceRepeatsTheClaimWordForWord": {
+      "interval": [
+       0.0357,
+       0.105
+      ],
+      "k": 12,
+      "n": 194,
+      "share": 0.0619
+     },
+     "stepDifference": {
+      "claimStepMinusLinkedSentenceStep": {
+       "byScale": {
+        "advice": {
+         "interval": [
+          0.0,
+          0.2992
+         ],
+         "k": 0,
+         "n": 9,
+         "share": 0.0
+        },
+        "claim": {
+         "interval": [
+          0.1516,
+          0.2701
+         ],
+         "k": 36,
+         "n": 176,
+         "share": 0.2045
+        }
+       },
+       "claimAtLeastOneStepStronger": {
+        "interval": [
+         0.144,
+         0.2576
+        ],
+        "k": 36,
+        "n": 185,
+        "share": 0.1946
+       },
+       "claimAtLeastOneStepStrongerLeavingOutRepeats": {
+        "interval": [
+         0.1543,
+         0.2746
+        ],
+        "k": 36,
+        "n": 173,
+        "share": 0.2081
+       },
+       "distribution": {
+        "-1": 17,
+        "-2": 8,
+        "-3": 11,
+        "0": 113,
+        "1": 18,
+        "2": 11,
+        "3": 7
+       },
+       "n": 185
+      },
+      "designGapHedgeAware": {
+       "bothAtLeastOne": 13,
+       "claimsWithAScoredGap": 114,
+       "gapAtLeastOne": {
+        "interval": [
+         0.4785,
+         0.6573
+        ],
+        "k": 65,
+        "n": 114,
+        "share": 0.5702
+       },
+       "rankCorrelationWithTheStepDifference": {
+        "n": 114,
+        "p": 0.0216,
+        "rho": 0.2149
+       },
+       "stepDifferenceAtLeastOneOnTheSameClaims": {
+        "interval": [
+         0.1238,
+         0.2653
+        ],
+        "k": 21,
+        "n": 114,
+        "share": 0.1842
+       }
+      },
+      "designGapToday": {
+       "bothAtLeastOne": 13,
+       "claimsWithAScoredGap": 114,
+       "gapAtLeastOne": {
+        "interval": [
+         0.4872,
+         0.6656
+        ],
+        "k": 66,
+        "n": 114,
+        "share": 0.5789
+       },
+       "rankCorrelationWithTheStepDifference": {
+        "n": 114,
+        "p": 0.0193,
+        "rho": 0.2189
+       },
+       "stepDifferenceAtLeastOneOnTheSameClaims": {
+        "interval": [
+         0.1238,
+         0.2653
+        ],
+        "k": 21,
+        "n": 114,
+        "share": 0.1842
+       }
+      },
+      "leftOut": {
+       "the claim and the sentence are on different scales (advice against claim)": 9,
+       "the engine gives the claim no step": 0
+      },
+      "linked": 194,
+      "theClaimsOwnStatementInTheSectionMinusLinkedSentenceStep": {
+       "byScale": {
+        "advice": {
+         "interval": [
+          0.0,
+          0.2992
+         ],
+         "k": 0,
+         "n": 9,
+         "share": 0.0
+        },
+        "claim": {
+         "interval": [
+          0.1516,
+          0.2701
+         ],
+         "k": 36,
+         "n": 176,
+         "share": 0.2045
+        }
+       },
+       "claimAtLeastOneStepStronger": {
+        "interval": [
+         0.144,
+         0.2576
+        ],
+        "k": 36,
+        "n": 185,
+        "share": 0.1946
+       },
+       "claimAtLeastOneStepStrongerLeavingOutRepeats": {
+        "interval": [
+         0.1543,
+         0.2746
+        ],
+        "k": 36,
+        "n": 173,
+        "share": 0.2081
+       },
+       "distribution": {
+        "-1": 17,
+        "-2": 11,
+        "-3": 12,
+        "0": 109,
+        "1": 18,
+        "2": 11,
+        "3": 7
+       },
+       "n": 185
+      }
+     },
+     "takeTheLinkedSentenceOutAndLinkAgain": {
+      "anotherSentence": 665,
+      "noSentenceLeft": 8,
+      "ofThoseAboveTheCut": {
+       "anotherSentenceAboveTheCut": 51,
+       "nothingAboveTheCutNow": 143,
+       "tested": 194,
+       "theLinkDidNotChange": 0,
+       "theNewSentenceHasTheSameWordsAsTheOneTakenOut": 5
+      },
+      "tested": 673,
+      "theLinkDidNotChange": 0
+     },
+     "withAnEvidenceSentenceAboveTheCut": {
+      "interval": [
+       0.2431,
+       0.3089
+      ],
+      "k": 194,
+      "n": 706,
+      "share": 0.2748
+     },
+     "withAnEvidenceSentenceAboveTheCutThatIsNotTheClaimRepeated": {
+      "interval": [
+       0.2269,
+       0.2913
+      ],
+      "k": 182,
+      "n": 706,
+      "share": 0.2578
+     },
+     "withNoBodyStatement": 33
+    },
+    "keyClaims": 1708,
+    "keyClaimsWithNoSectionBySalience": 63,
+    "regionOfKeyClaims": {
+     "headed": 923,
+     "none": 79,
+     "opening or closing paragraphs": 706
+    }
+   },
+   "peer": {
+    "inAHeadedSummaryOrConclusion": {
+     "bySectionGroup": {
+      "conclusion": {
+       "interval": [
+        0.2021,
+        0.3363
+       ],
+       "k": 43,
+       "n": 163,
+       "share": 0.2638
+      },
+      "summary": {
+       "interval": [
+        0.3545,
+        0.4235
+       ],
+       "k": 296,
+       "n": 762,
+       "share": 0.3885
+      }
+     },
+     "keyClaims": 1002,
+     "keyClaimsInThisKindOfSection": 925,
+     "kindOfTheLinkedSentence": {
+      "citation": {
+       "interval": [
+        0.1163,
+        0.1924
+       ],
+       "k": 51,
+       "n": 339,
+       "share": 0.1504
+      },
+      "comparison": {
+       "interval": [
+        0.0828,
+        0.1501
+       ],
+       "k": 38,
+       "n": 339,
+       "share": 0.1121
+      },
+      "number": {
+       "interval": [
+        0.3475,
+        0.4512
+       ],
+       "k": 135,
+       "n": 339,
+       "share": 0.3982
+      },
+      "quotation": {
+       "interval": [
+        0.0081,
+        0.0381
+       ],
+       "k": 6,
+       "n": 339,
+       "share": 0.0177
+      },
+      "sample": {
+       "interval": [
+        0.014,
+        0.0497
+       ],
+       "k": 9,
+       "n": 339,
+       "share": 0.0265
+      },
+      "test": {
+       "interval": [
+        0.0602,
+        0.1202
+       ],
+       "k": 29,
+       "n": 339,
+       "share": 0.0855
+      }
+     },
+     "linkedSentenceFunctionAsTheEngineReadsIt": {
+      "background": 95,
+      "interpretation": 29,
+      "method": 31,
+      "other": 114,
+      "own-result": 47,
+      "recommendation": 23
+     },
+     "linkedSentenceOfNoListedKind": {
+      "interval": [
+       0.4398,
+       0.5456
+      ],
+      "k": 167,
+      "n": 339,
+      "share": 0.4926
+     },
+     "ofThoseTheLinkedSentenceRepeatsTheClaimWordForWord": {
+      "interval": [
+       0.0063,
+       0.0341
+      ],
+      "k": 5,
+      "n": 339,
+      "share": 0.0147
+     },
+     "stepDifference": {
+      "claimStepMinusLinkedSentenceStep": {
+       "byScale": {
+        "advice": {
+         "interval": [
+          0.0,
+          0.2992
+         ],
+         "k": 0,
+         "n": 9,
+         "share": 0.0
+        },
+        "claim": {
+         "interval": [
+          0.1291,
+          0.2125
+         ],
+         "k": 51,
+         "n": 306,
+         "share": 0.1667
+        }
+       },
+       "claimAtLeastOneStepStronger": {
+        "interval": [
+         0.1253,
+         0.2066
+        ],
+        "k": 51,
+        "n": 315,
+        "share": 0.1619
+       },
+       "claimAtLeastOneStepStrongerLeavingOutRepeats": {
+        "interval": [
+         0.1274,
+         0.2098
+        ],
+        "k": 51,
+        "n": 310,
+        "share": 0.1645
+       },
+       "distribution": {
+        "-1": 17,
+        "-2": 13,
+        "-3": 15,
+        "0": 219,
+        "1": 31,
+        "2": 5,
+        "3": 15
+       },
+       "n": 315
+      },
+      "designGapHedgeAware": {
+       "bothAtLeastOne": 30,
+       "claimsWithAScoredGap": 274,
+       "gapAtLeastOne": {
+        "interval": [
+         0.2721,
+         0.3824
+        ],
+        "k": 89,
+        "n": 274,
+        "share": 0.3248
+       },
+       "rankCorrelationWithTheStepDifference": {
+        "n": 274,
+        "p": 4.65e-10,
+        "rho": 0.365
+       },
+       "stepDifferenceAtLeastOneOnTheSameClaims": {
+        "interval": [
+         0.1154,
+         0.2007
+        ],
+        "k": 42,
+        "n": 274,
+        "share": 0.1533
+       }
+      },
+      "designGapToday": {
+       "bothAtLeastOne": 30,
+       "claimsWithAScoredGap": 274,
+       "gapAtLeastOne": {
+        "interval": [
+         0.2756,
+         0.3861
+        ],
+        "k": 90,
+        "n": 274,
+        "share": 0.3285
+       },
+       "rankCorrelationWithTheStepDifference": {
+        "n": 274,
+        "p": 9.54e-10,
+        "rho": 0.3588
+       },
+       "stepDifferenceAtLeastOneOnTheSameClaims": {
+        "interval": [
+         0.1154,
+         0.2007
+        ],
+        "k": 42,
+        "n": 274,
+        "share": 0.1533
+       }
+      },
+      "leftOut": {
+       "the claim and the sentence are on different scales (advice against claim)": 24,
+       "the engine gives the claim no step": 0
+      },
+      "linked": 339,
+      "theClaimsOwnStatementInTheSectionMinusLinkedSentenceStep": {
+       "byScale": {
+        "advice": {
+         "interval": [
+          0.0,
+          0.2992
+         ],
+         "k": 0,
+         "n": 9,
+         "share": 0.0
+        },
+        "claim": {
+         "interval": [
+          0.1146,
+          0.1947
+         ],
+         "k": 46,
+         "n": 306,
+         "share": 0.1503
+        }
+       },
+       "claimAtLeastOneStepStronger": {
+        "interval": [
+         0.1113,
+         0.1893
+        ],
+        "k": 46,
+        "n": 315,
+        "share": 0.146
+       },
+       "claimAtLeastOneStepStrongerLeavingOutRepeats": {
+        "interval": [
+         0.1131,
+         0.1923
+        ],
+        "k": 46,
+        "n": 310,
+        "share": 0.1484
+       },
+       "distribution": {
+        "-1": 21,
+        "-2": 15,
+        "-3": 16,
+        "0": 217,
+        "1": 27,
+        "2": 6,
+        "3": 13
+       },
+       "n": 315
+      }
+     },
+     "takeTheLinkedSentenceOutAndLinkAgain": {
+      "anotherSentence": 925,
+      "noSentenceLeft": 0,
+      "ofThoseAboveTheCut": {
+       "anotherSentenceAboveTheCut": 76,
+       "nothingAboveTheCutNow": 263,
+       "tested": 339,
+       "theLinkDidNotChange": 0,
+       "theNewSentenceHasTheSameWordsAsTheOneTakenOut": 1
+      },
+      "tested": 925,
+      "theLinkDidNotChange": 0
+     },
+     "withAnEvidenceSentenceAboveTheCut": {
+      "interval": [
+       0.336,
+       0.398
+      ],
+      "k": 339,
+      "n": 925,
+      "share": 0.3665
+     },
+     "withAnEvidenceSentenceAboveTheCutThatIsNotTheClaimRepeated": {
+      "interval": [
+       0.3308,
+       0.3926
+      ],
+      "k": 334,
+      "n": 925,
+      "share": 0.3611
+     },
+     "withNoBodyStatement": 0
+    },
+    "inTheOpeningOrClosingParagraphsOnly": {
+     "bySectionGroup": {
+      "conclusion": {
+       "interval": [
+        0.2065,
+        1.0
+       ],
+       "k": 1,
+       "n": 1,
+       "share": 1.0
+      },
+      "summary": {
+       "interval": [
+        0.2075,
+        0.5912
+       ],
+       "k": 8,
+       "n": 21,
+       "share": 0.381
+      }
+     },
+     "keyClaims": 1002,
+     "keyClaimsInThisKindOfSection": 22,
+     "kindOfTheLinkedSentence": {
+      "citation": {
+       "interval": [
+        0.0632,
+        0.5474
+       ],
+       "k": 2,
+       "n": 9,
+       "share": 0.2222
+      },
+      "comparison": {
+       "interval": [
+        0.0199,
+        0.435
+       ],
+       "k": 1,
+       "n": 9,
+       "share": 0.1111
+      },
+      "number": {
+       "interval": [
+        0.1206,
+        0.6458
+       ],
+       "k": 3,
+       "n": 9,
+       "share": 0.3333
+      },
+      "quotation": {
+       "interval": [
+        0.0199,
+        0.435
+       ],
+       "k": 1,
+       "n": 9,
+       "share": 0.1111
+      },
+      "sample": {
+       "interval": [
+        0.0,
+        0.2992
+       ],
+       "k": 0,
+       "n": 9,
+       "share": 0.0
+      },
+      "test": {
+       "interval": [
+        0.0,
+        0.2992
+       ],
+       "k": 0,
+       "n": 9,
+       "share": 0.0
+      }
+     },
+     "linkedSentenceFunctionAsTheEngineReadsIt": {
+      "background": 3,
+      "method": 1,
+      "other": 4,
+      "own-result": 1
+     },
+     "linkedSentenceOfNoListedKind": {
+      "interval": [
+       0.2666,
+       0.8112
+      ],
+      "k": 5,
+      "n": 9,
+      "share": 0.5556
+     },
+     "ofThoseTheLinkedSentenceRepeatsTheClaimWordForWord": {
+      "interval": [
+       0.0,
+       0.2992
+      ],
+      "k": 0,
+      "n": 9,
+      "share": 0.0
+     },
+     "stepDifference": {
+      "claimStepMinusLinkedSentenceStep": {
+       "byScale": {
+        "advice": {
+         "interval": [
+          null,
+          null
+         ],
+         "k": 0,
+         "n": 0,
+         "share": null
+        },
+        "claim": {
+         "interval": [
+          0.0,
+          0.2992
+         ],
+         "k": 0,
+         "n": 9,
+         "share": 0.0
+        }
+       },
+       "claimAtLeastOneStepStronger": {
+        "interval": [
+         0.0,
+         0.2992
+        ],
+        "k": 0,
+        "n": 9,
+        "share": 0.0
+       },
+       "claimAtLeastOneStepStrongerLeavingOutRepeats": {
+        "interval": [
+         0.0,
+         0.2992
+        ],
+        "k": 0,
+        "n": 9,
+        "share": 0.0
+       },
+       "distribution": {
+        "0": 9
+       },
+       "n": 9
+      },
+      "designGapHedgeAware": {
+       "bothAtLeastOne": 0,
+       "claimsWithAScoredGap": 8,
+       "gapAtLeastOne": {
+        "interval": [
+         0.1368,
+         0.6943
+        ],
+        "k": 3,
+        "n": 8,
+        "share": 0.375
+       },
+       "rankCorrelationWithTheStepDifference": {
+        "n": 8,
+        "rho": null
+       },
+       "stepDifferenceAtLeastOneOnTheSameClaims": {
+        "interval": [
+         0.0,
+         0.3244
+        ],
+        "k": 0,
+        "n": 8,
+        "share": 0.0
+       }
+      },
+      "designGapToday": {
+       "bothAtLeastOne": 0,
+       "claimsWithAScoredGap": 8,
+       "gapAtLeastOne": {
+        "interval": [
+         0.1368,
+         0.6943
+        ],
+        "k": 3,
+        "n": 8,
+        "share": 0.375
+       },
+       "rankCorrelationWithTheStepDifference": {
+        "n": 8,
+        "rho": null
+       },
+       "stepDifferenceAtLeastOneOnTheSameClaims": {
+        "interval": [
+         0.0,
+         0.3244
+        ],
+        "k": 0,
+        "n": 8,
+        "share": 0.0
+       }
+      },
+      "leftOut": {
+       "the claim and the sentence are on different scales (advice against claim)": 0,
+       "the engine gives the claim no step": 0
+      },
+      "linked": 9,
+      "theClaimsOwnStatementInTheSectionMinusLinkedSentenceStep": {
+       "byScale": {
+        "advice": {
+         "interval": [
+          null,
+          null
+         ],
+         "k": 0,
+         "n": 0,
+         "share": null
+        },
+        "claim": {
+         "interval": [
+          0.0,
+          0.2992
+         ],
+         "k": 0,
+         "n": 9,
+         "share": 0.0
+        }
+       },
+       "claimAtLeastOneStepStronger": {
+        "interval": [
+         0.0,
+         0.2992
+        ],
+        "k": 0,
+        "n": 9,
+        "share": 0.0
+       },
+       "claimAtLeastOneStepStrongerLeavingOutRepeats": {
+        "interval": [
+         0.0,
+         0.2992
+        ],
+        "k": 0,
+        "n": 9,
+        "share": 0.0
+       },
+       "distribution": {
+        "0": 9
+       },
+       "n": 9
+      }
+     },
+     "takeTheLinkedSentenceOutAndLinkAgain": {
+      "anotherSentence": 19,
+      "noSentenceLeft": 0,
+      "ofThoseAboveTheCut": {
+       "anotherSentenceAboveTheCut": 2,
+       "nothingAboveTheCutNow": 7,
+       "tested": 9,
+       "theLinkDidNotChange": 0,
+       "theNewSentenceHasTheSameWordsAsTheOneTakenOut": 0
+      },
+      "tested": 19,
+      "theLinkDidNotChange": 0
+     },
+     "withAnEvidenceSentenceAboveTheCut": {
+      "interval": [
+       0.2326,
+       0.6127
+      ],
+      "k": 9,
+      "n": 22,
+      "share": 0.4091
+     },
+     "withAnEvidenceSentenceAboveTheCutThatIsNotTheClaimRepeated": {
+      "interval": [
+       0.2326,
+       0.6127
+      ],
+      "k": 9,
+      "n": 22,
+      "share": 0.4091
+     },
+     "withNoBodyStatement": 3
+    },
+    "keyClaims": 1002,
+    "keyClaimsWithNoSectionBySalience": 1,
+    "regionOfKeyClaims": {
+     "headed": 925,
+     "none": 55,
+     "opening or closing paragraphs": 22
+    }
+   }
+  },
+  "candidate": "both",
+  "cut": -1.0,
+  "cutBelowTheBar": true,
+  "documents": {
+   "aec": 400,
+   "peer": 150
+  },
+  "replay": {
+   "anEarlierRunInAnotherProcess": {
+    "identical": true,
+    "outputSha256": "09b387ae802407b4ebe9e0a06226aea770847cf243013215663dd22b718a6bd0"
+   },
+   "identical": true,
+   "note": "Both runs start from the exported statements; an encoder's vectors, when a candidate uses them, are read from disk on the second run.",
+   "outputSha256": [
+    "09b387ae802407b4ebe9e0a06226aea770847cf243013215663dd22b718a6bd0",
+    "09b387ae802407b4ebe9e0a06226aea770847cf243013215663dd22b718a6bd0"
+   ],
+   "runs": 2
+  },
+  "statements": {
+   "aec": {
+    "all": 101992,
+    "body": 93941,
+    "placedBetweenItsNeighbors": 7730,
+    "sectionNotKnown": 217
+   },
+   "peer": {
+    "all": 46038,
+    "body": 42928,
+    "placedBetweenItsNeighbors": 1871,
+    "sectionNotKnown": 67
+   }
+  }
+ },
+ "best": {
+  "candidate": "both",
+  "highest": 0.6438,
+  "name": "both (mean of the word-matching rank and the encoder rank)",
+  "tieWithinTwoPointsWentToWordMatching": false,
+  "topThreeRecallByCandidate": {
+   "both": 0.6438,
+   "encoder": 0.6301,
+   "nearness": 0.1784,
+   "word": 0.5519
+  }
+ },
+ "candidates": {
+  "both": "both (mean of the word-matching rank and the encoder rank)",
+  "encoder": "the pinned sentence encoder",
+  "nearness": "nearness (same relative position, then neighbors)",
+  "word": "word matching (BM25 over stems plus bonuses)"
+ },
+ "constants": {
+  "bestTie": 0.02,
+  "bm25": {
+   "b": 0.75,
+   "idf": "ln(1 + (N - df + 0.5) / (df + 0.5)), N the sentences of the window",
+   "k1": 1.2,
+   "stems": "Porter (nltk), lower-cased"
+  },
+  "bonus": {
+   "sharedCapitalizedTerm": 0.5,
+   "sharedNumber": 1.0,
+   "sharedUnit": 0.5
+  },
+  "bootstrapResamples": 2000,
+  "elifeDocumentsForTheEncoder": 1000,
+  "goldWordShare": 0.8,
+  "kindPatterns": [
+   "citation",
+   "comparison",
+   "number",
+   "quotation",
+   "sample",
+   "test"
+  ],
+  "precisionBar": 0.8,
+  "scoreDecimals": 6,
+  "topN": 3,
+  "vP14": {
+   "encoderMargin": 0.05,
+   "high": 0.75,
+   "low": 0.6
+  },
+  "windowTokens": 1000
+ },
+ "cut": {
+  "bar": 0.8,
+  "belowTheBar": true,
+  "pairs": 511,
+  "pairsAtOrAboveTheCut": 214,
+  "score": -1.0,
+  "scoreIs": "for word matching its BM25-plus-bonus score, for the encoder its cosine, for both minus the mean of the two ranks (so -1.0 is: word matching and the encoder put the same sentence first)",
+  "topOnePrecisionAtOrAboveTheCut": {
+   "interval": [
+    0.388,
+    0.5202
+   ],
+   "k": 97,
+   "n": 214,
+   "share": 0.4533
+  },
+  "topOnePrecisionWithNoCut": {
+   "interval": [
+    0.2932,
+    0.3746
+   ],
+   "k": 170,
+   "n": 511,
+   "share": 0.3327
+  }
+ },
+ "encoder": {
+  "model": "copenlu/spiced",
+  "offline": true,
+  "revision": "c32c33ade11aea83eab9e69f0683840a885f28d7",
+  "textsEncodedThisRun": 0,
+  "threads": 1,
+  "vectorsKeptOnDisk": 15965,
+  "weightsSha256": "278771ac10f3d2e77faa86b065dc9183795fc7e9fafddf6f50b4d9d1dfaf59be"
+ },
+ "goldSets": {
+  "engineRestatementPairs": {
+   "elife": {
+    "claimInAHeadedSectionOnly": {
+     "pairs": 257,
+     "rightAnswerIsTheOneStatementSharingMost": {
+      "both": {
+       "n": 257,
+       "topOnePrecision": {
+        "interval": [
+         0.2982,
+         0.4143
+        ],
+        "k": 91,
+        "n": 257,
+        "share": 0.3541
+       },
+       "topThreeRecall": {
+        "interval": [
+         0.5619,
+         0.6796
+        ],
+        "k": 160,
+        "n": 257,
+        "share": 0.6226
+       }
+      },
+      "encoder": {
+       "n": 257,
+       "topOnePrecision": {
+        "interval": [
+         0.2578,
+         0.3703
+        ],
+        "k": 80,
+        "n": 257,
+        "share": 0.3113
+       },
+       "topThreeRecall": {
+        "interval": [
+         0.4914,
+         0.6121
+        ],
+        "k": 142,
+        "n": 257,
+        "share": 0.5525
+       }
+      },
+      "nearness": {
+       "n": 257,
+       "topOnePrecision": {
+        "interval": [
+         0.0007,
+         0.0217
+        ],
+        "k": 1,
+        "n": 257,
+        "share": 0.0039
+       },
+       "topThreeRecall": {
+        "interval": [
+         0.0007,
+         0.0217
+        ],
+        "k": 1,
+        "n": 257,
+        "share": 0.0039
+       }
+      },
+      "word": {
+       "n": 257,
+       "topOnePrecision": {
+        "interval": [
+         0.2908,
+         0.4064
+        ],
+        "k": 89,
+        "n": 257,
+        "share": 0.3463
+       },
+       "topThreeRecall": {
+        "interval": [
+         0.558,
+         0.6759
+        ],
+        "k": 159,
+        "n": 257,
+        "share": 0.6187
+       }
+      }
+     }
+    },
+    "documents": 1631,
+    "documentsWithAPair": 206,
+    "documentsWithARestatement": 388,
+    "leftOut": {
+     "the own-result statement it shares most with is not in the body": 14,
+     "the restatement is itself in the body (not a summary-to-body pair)": 2261,
+     "the restatement's section is not known": 2
+    },
+    "onTheDocumentsTheEncoderRead": {
+     "documents": 206,
+     "pairs": 334,
+     "rightAnswerIsTheOneStatementSharingMost": {
+      "both": {
+       "n": 334,
+       "topOnePrecision": {
+        "interval": [
+         0.3529,
+         0.4576
+        ],
+        "k": 135,
+        "n": 334,
+        "share": 0.4042
+       },
+       "topThreeRecall": {
+        "interval": [
+         0.6094,
+         0.7103
+        ],
+        "k": 221,
+        "n": 334,
+        "share": 0.6617
+       }
+      },
+      "encoder": {
+       "n": 334,
+       "topOnePrecision": {
+        "interval": [
+         0.3126,
+         0.4151
+        ],
+        "k": 121,
+        "n": 334,
+        "share": 0.3623
+       },
+       "topThreeRecall": {
+        "interval": [
+         0.5333,
+         0.6384
+        ],
+        "k": 196,
+        "n": 334,
+        "share": 0.5868
+       }
+      },
+      "nearness": {
+       "n": 334,
+       "topOnePrecision": {
+        "interval": [
+         0.0005,
+         0.0168
+        ],
+        "k": 1,
+        "n": 334,
+        "share": 0.003
+       },
+       "topThreeRecall": {
+        "interval": [
+         0.0005,
+         0.0168
+        ],
+        "k": 1,
+        "n": 334,
+        "share": 0.003
+       }
+      },
+      "word": {
+       "n": 334,
+       "topOnePrecision": {
+        "interval": [
+         0.3385,
+         0.4425
+        ],
+        "k": 130,
+        "n": 334,
+        "share": 0.3892
+       },
+       "topThreeRecall": {
+        "interval": [
+         0.5788,
+         0.6817
+        ],
+        "k": 211,
+        "n": 334,
+        "share": 0.6317
+       }
+      }
+     }
+    },
+    "pairs": 334,
+    "restatements": 2611,
+    "rightAnswerIsAnyStatementMeetingTheRule": {
+     "both": {
+      "n": 334,
+      "topOnePrecision": {
+       "interval": [
+        0.3704,
+        0.4757
+       ],
+       "k": 141,
+       "n": 334,
+       "share": 0.4222
+      },
+      "topThreeRecall": {
+       "interval": [
+        0.6371,
+        0.7359
+       ],
+       "k": 230,
+       "n": 334,
+       "share": 0.6886
+      }
+     },
+     "encoder": {
+      "n": 334,
+      "topOnePrecision": {
+       "interval": [
+        0.3385,
+        0.4425
+       ],
+       "k": 130,
+       "n": 334,
+       "share": 0.3892
+      },
+      "topThreeRecall": {
+       "interval": [
+        0.5818,
+        0.6846
+       ],
+       "k": 212,
+       "n": 334,
+       "share": 0.6347
+      }
+     },
+     "nearness": {
+      "n": 334,
+      "topOnePrecision": {
+       "interval": [
+        0.0016,
+        0.0216
+       ],
+       "k": 2,
+       "n": 334,
+       "share": 0.006
+      },
+      "topThreeRecall": {
+       "interval": [
+        0.0016,
+        0.0216
+       ],
+       "k": 2,
+       "n": 334,
+       "share": 0.006
+      }
+     },
+     "word": {
+      "n": 334,
+      "topOnePrecision": {
+       "interval": [
+        0.3645,
+        0.4697
+       ],
+       "k": 139,
+       "n": 334,
+       "share": 0.4162
+      },
+      "topThreeRecall": {
+       "interval": [
+        0.6094,
+        0.7103
+       ],
+       "k": 221,
+       "n": 334,
+       "share": 0.6617
+      }
+     }
+    },
+    "rightAnswerIsTheOneStatementSharingMost": {
+     "both": {
+      "n": 334,
+      "topOnePrecision": {
+       "interval": [
+        0.3529,
+        0.4576
+       ],
+       "k": 135,
+       "n": 334,
+       "share": 0.4042
+      },
+      "topThreeRecall": {
+       "interval": [
+        0.6094,
+        0.7103
+       ],
+       "k": 221,
+       "n": 334,
+       "share": 0.6617
+      }
+     },
+     "encoder": {
+      "n": 334,
+      "topOnePrecision": {
+       "interval": [
+        0.3126,
+        0.4151
+       ],
+       "k": 121,
+       "n": 334,
+       "share": 0.3623
+      },
+      "topThreeRecall": {
+       "interval": [
+        0.5333,
+        0.6384
+       ],
+       "k": 196,
+       "n": 334,
+       "share": 0.5868
+      }
+     },
+     "nearness": {
+      "n": 334,
+      "topOnePrecision": {
+       "interval": [
+        0.0005,
+        0.0168
+       ],
+       "k": 1,
+       "n": 334,
+       "share": 0.003
+      },
+      "topThreeRecall": {
+       "interval": [
+        0.0005,
+        0.0168
+       ],
+       "k": 1,
+       "n": 334,
+       "share": 0.003
+      }
+     },
+     "word": {
+      "n": 334,
+      "topOnePrecision": {
+       "interval": [
+        0.3385,
+        0.4425
+       ],
+       "k": 130,
+       "n": 334,
+       "share": 0.3892
+      },
+      "topThreeRecall": {
+       "interval": [
+        0.5788,
+        0.6817
+       ],
+       "k": 211,
+       "n": 334,
+       "share": 0.6317
+      }
+     }
+    }
+   },
+   "encoder": {
+    "textsEncodedThisRun": 0
+   },
+   "note": "These pairs are made by shared words (the engine's restatement rule: 60% of the shorter statement's content words, at least four), so they favor word matching. The right answer is taken as the one own-result statement that shares most words (the reading that claims less); the engine itself does not keep which statement matched.",
+   "peer": {
+    "claimInAHeadedSectionOnly": {
+     "pairs": 122,
+     "rightAnswerIsTheOneStatementSharingMost": {
+      "both": {
+       "n": 122,
+       "topOnePrecision": {
+        "interval": [
+         0.1996,
+         0.3554
+        ],
+        "k": 33,
+        "n": 122,
+        "share": 0.2705
+       },
+       "topThreeRecall": {
+        "interval": [
+         0.4366,
+         0.6111
+        ],
+        "k": 64,
+        "n": 122,
+        "share": 0.5246
+       }
+      },
+      "encoder": {
+       "n": 122,
+       "topOnePrecision": {
+        "interval": [
+         0.1924,
+         0.3467
+        ],
+        "k": 32,
+        "n": 122,
+        "share": 0.2623
+       },
+       "topThreeRecall": {
+        "interval": [
+         0.3576,
+         0.5312
+        ],
+        "k": 54,
+        "n": 122,
+        "share": 0.4426
+       }
+      },
+      "nearness": {
+       "n": 122,
+       "topOnePrecision": {
+        "interval": [
+         0.0014,
+         0.045
+        ],
+        "k": 1,
+        "n": 122,
+        "share": 0.0082
+       },
+       "topThreeRecall": {
+        "interval": [
+         0.0045,
+         0.0578
+        ],
+        "k": 2,
+        "n": 122,
+        "share": 0.0164
+       }
+      },
+      "word": {
+       "n": 122,
+       "topOnePrecision": {
+        "interval": [
+         0.1568,
+         0.3028
+        ],
+        "k": 27,
+        "n": 122,
+        "share": 0.2213
+       },
+       "topThreeRecall": {
+        "interval": [
+         0.4607,
+         0.6346
+        ],
+        "k": 67,
+        "n": 122,
+        "share": 0.5492
+       }
+      }
+     }
+    },
+    "documents": 150,
+    "documentsWithAPair": 44,
+    "documentsWithARestatement": 67,
+    "leftOut": {
+     "the own-result statement it shares most with is not in the body": 14,
+     "the restatement is itself in the body (not a summary-to-body pair)": 401,
+     "the restatement's section is not known": 4
+    },
+    "onTheDocumentsTheEncoderRead": {
+     "documents": 44,
+     "pairs": 131,
+     "rightAnswerIsTheOneStatementSharingMost": {
+      "both": {
+       "n": 131,
+       "topOnePrecision": {
+        "interval": [
+         0.2056,
+         0.3568
+        ],
+        "k": 36,
+        "n": 131,
+        "share": 0.2748
+       },
+       "topThreeRecall": {
+        "interval": [
+         0.4417,
+         0.6102
+        ],
+        "k": 69,
+        "n": 131,
+        "share": 0.5267
+       }
+      },
+      "encoder": {
+       "n": 131,
+       "topOnePrecision": {
+        "interval": [
+         0.1854,
+         0.3326
+        ],
+        "k": 33,
+        "n": 131,
+        "share": 0.2519
+       },
+       "topThreeRecall": {
+        "interval": [
+         0.3751,
+         0.5433
+        ],
+        "k": 60,
+        "n": 131,
+        "share": 0.458
+       }
+      },
+      "nearness": {
+       "n": 131,
+       "topOnePrecision": {
+        "interval": [
+         0.0013,
+         0.042
+        ],
+        "k": 1,
+        "n": 131,
+        "share": 0.0076
+       },
+       "topThreeRecall": {
+        "interval": [
+         0.0042,
+         0.054
+        ],
+        "k": 2,
+        "n": 131,
+        "share": 0.0153
+       }
+      },
+      "word": {
+       "n": 131,
+       "topOnePrecision": {
+        "interval": [
+         0.1654,
+         0.3081
+        ],
+        "k": 30,
+        "n": 131,
+        "share": 0.229
+       },
+       "topThreeRecall": {
+        "interval": [
+         0.4718,
+         0.6395
+        ],
+        "k": 73,
+        "n": 131,
+        "share": 0.5573
+       }
+      }
+     }
+    },
+    "pairs": 131,
+    "restatements": 550,
+    "rightAnswerIsAnyStatementMeetingTheRule": {
+     "both": {
+      "n": 131,
+      "topOnePrecision": {
+       "interval": [
+        0.2468,
+        0.4047
+       ],
+       "k": 42,
+       "n": 131,
+       "share": 0.3206
+      },
+      "topThreeRecall": {
+       "interval": [
+        0.4718,
+        0.6395
+       ],
+       "k": 73,
+       "n": 131,
+       "share": 0.5573
+      }
+     },
+     "encoder": {
+      "n": 131,
+      "topOnePrecision": {
+       "interval": [
+        0.2399,
+        0.3968
+       ],
+       "k": 41,
+       "n": 131,
+       "share": 0.313
+      },
+      "topThreeRecall": {
+       "interval": [
+        0.4119,
+        0.5807
+       ],
+       "k": 65,
+       "n": 131,
+       "share": 0.4962
+      }
+     },
+     "nearness": {
+      "n": 131,
+      "topOnePrecision": {
+       "interval": [
+        0.0013,
+        0.042
+       ],
+       "k": 1,
+       "n": 131,
+       "share": 0.0076
+      },
+      "topThreeRecall": {
+       "interval": [
+        0.0042,
+        0.054
+       ],
+       "k": 2,
+       "n": 131,
+       "share": 0.0153
+      }
+     },
+     "word": {
+      "n": 131,
+      "topOnePrecision": {
+       "interval": [
+        0.2261,
+        0.3809
+       ],
+       "k": 39,
+       "n": 131,
+       "share": 0.2977
+      },
+      "topThreeRecall": {
+       "interval": [
+        0.5098,
+        0.6756
+       ],
+       "k": 78,
+       "n": 131,
+       "share": 0.5954
+      }
+     }
+    },
+    "rightAnswerIsTheOneStatementSharingMost": {
+     "both": {
+      "n": 131,
+      "topOnePrecision": {
+       "interval": [
+        0.2056,
+        0.3568
+       ],
+       "k": 36,
+       "n": 131,
+       "share": 0.2748
+      },
+      "topThreeRecall": {
+       "interval": [
+        0.4417,
+        0.6102
+       ],
+       "k": 69,
+       "n": 131,
+       "share": 0.5267
+      }
+     },
+     "encoder": {
+      "n": 131,
+      "topOnePrecision": {
+       "interval": [
+        0.1854,
+        0.3326
+       ],
+       "k": 33,
+       "n": 131,
+       "share": 0.2519
+      },
+      "topThreeRecall": {
+       "interval": [
+        0.3751,
+        0.5433
+       ],
+       "k": 60,
+       "n": 131,
+       "share": 0.458
+      }
+     },
+     "nearness": {
+      "n": 131,
+      "topOnePrecision": {
+       "interval": [
+        0.0013,
+        0.042
+       ],
+       "k": 1,
+       "n": 131,
+       "share": 0.0076
+      },
+      "topThreeRecall": {
+       "interval": [
+        0.0042,
+        0.054
+       ],
+       "k": 2,
+       "n": 131,
+       "share": 0.0153
+      }
+     },
+     "word": {
+      "n": 131,
+      "topOnePrecision": {
+       "interval": [
+        0.1654,
+        0.3081
+       ],
+       "k": 30,
+       "n": 131,
+       "share": 0.229
+      },
+      "topThreeRecall": {
+       "interval": [
+        0.4718,
+        0.6395
+       ],
+       "k": 73,
+       "n": 131,
+       "share": 0.5573
+      }
+     }
+    }
+   }
+  },
+  "inscioutNewsStatementIntoThePressRelease": {
+   "bothMinusWordMatching": {
+    "topThreeRecall": {
+     "clusters": 184,
+     "difference": 0.092,
+     "interval": [
+      0.056,
+      0.129
+     ],
+     "pairs": 511,
+     "resamples": 2000
+    }
+   },
+   "candidates": {
+    "both": {
+     "n": 511,
+     "topOnePrecision": {
+      "interval": [
+       0.2932,
+       0.3746
+      ],
+      "k": 170,
+      "n": 511,
+      "share": 0.3327
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.6014,
+       0.6841
+      ],
+      "k": 329,
+      "n": 511,
+      "share": 0.6438
+     }
+    },
+    "encoder": {
+     "n": 511,
+     "topOnePrecision": {
+      "interval": [
+       0.2632,
+       0.3425
+      ],
+      "k": 154,
+      "n": 511,
+      "share": 0.3014
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.5875,
+       0.6709
+      ],
+      "k": 322,
+      "n": 511,
+      "share": 0.6301
+     }
+    },
+    "nearness": {
+     "leftOut": {
+      "the claim's own place could not be found in its text": 12
+     },
+     "n": 499,
+     "topOnePrecision": {
+      "interval": [
+       0.0441,
+       0.0868
+      ],
+      "k": 31,
+      "n": 499,
+      "share": 0.0621
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.1473,
+       0.2144
+      ],
+      "k": 89,
+      "n": 499,
+      "share": 0.1784
+     }
+    },
+    "word": {
+     "n": 511,
+     "topOnePrecision": {
+      "interval": [
+       0.252,
+       0.3304
+      ],
+      "k": 148,
+      "n": 511,
+      "share": 0.2896
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.5085,
+       0.5944
+      ],
+      "k": 282,
+      "n": 511,
+      "share": 0.5519
+     }
+    }
+   },
+   "encoderMinusWordMatching": {
+    "topOnePrecision": {
+     "clusters": 184,
+     "difference": 0.0117,
+     "interval": [
+      -0.0354,
+      0.057
+     ],
+     "pairs": 511,
+     "resamples": 2000
+    },
+    "topThreeRecall": {
+     "clusters": 184,
+     "difference": 0.0783,
+     "interval": [
+      0.0211,
+      0.1359
+     ],
+     "pairs": 511,
+     "resamples": 2000
+    }
+   },
+   "leftOutAndLocated": {
+    "(of the located) more than one sentence holds the statement; the first is taken": 7,
+    "located: exact": 460,
+    "located: words": 51,
+    "no news statement coded": 101,
+    "no press-release statement coded": 56
+   },
+   "onPressReleasesWithOneNewsStory": {
+    "both": {
+     "n": 61,
+     "topOnePrecision": {
+      "interval": [
+       0.2661,
+       0.5025
+      ],
+      "k": 23,
+      "n": 61,
+      "share": 0.377
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.5811,
+       0.8045
+      ],
+      "k": 43,
+      "n": 61,
+      "share": 0.7049
+     }
+    },
+    "encoder": {
+     "n": 61,
+     "topOnePrecision": {
+      "interval": [
+       0.2807,
+       0.5188
+      ],
+      "k": 24,
+      "n": 61,
+      "share": 0.3934
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.5811,
+       0.8045
+      ],
+      "k": 43,
+      "n": 61,
+      "share": 0.7049
+     }
+    },
+    "nearness": {
+     "n": 60,
+     "topOnePrecision": {
+      "interval": [
+       0.0466,
+       0.2015
+      ],
+      "k": 6,
+      "n": 60,
+      "share": 0.1
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.1312,
+       0.3362
+      ],
+      "k": 13,
+      "n": 60,
+      "share": 0.2167
+     }
+    },
+    "word": {
+     "n": 61,
+     "topOnePrecision": {
+      "interval": [
+       0.2094,
+       0.4359
+      ],
+      "k": 19,
+      "n": 61,
+      "share": 0.3115
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.4975,
+       0.7339
+      ],
+      "k": 38,
+      "n": 61,
+      "share": 0.623
+     }
+    }
+   },
+   "onThePairsNearnessCouldRead": {
+    "both": {
+     "n": 499,
+     "topOnePrecision": {
+      "interval": [
+       0.2947,
+       0.3772
+      ],
+      "k": 167,
+      "n": 499,
+      "share": 0.3347
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.6044,
+       0.6879
+      ],
+      "k": 323,
+      "n": 499,
+      "share": 0.6473
+     }
+    },
+    "encoder": {
+     "n": 499,
+     "topOnePrecision": {
+      "interval": [
+       0.2639,
+       0.3443
+      ],
+      "k": 151,
+      "n": 499,
+      "share": 0.3026
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.5901,
+       0.6744
+      ],
+      "k": 316,
+      "n": 499,
+      "share": 0.6333
+     }
+    },
+    "nearness": {
+     "n": 499,
+     "topOnePrecision": {
+      "interval": [
+       0.0441,
+       0.0868
+      ],
+      "k": 31,
+      "n": 499,
+      "share": 0.0621
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.1473,
+       0.2144
+      ],
+      "k": 89,
+      "n": 499,
+      "share": 0.1784
+     }
+    },
+    "word": {
+     "n": 499,
+     "topOnePrecision": {
+      "interval": [
+       0.2525,
+       0.3319
+      ],
+      "k": 145,
+      "n": 499,
+      "share": 0.2906
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.5153,
+       0.6021
+      ],
+      "k": 279,
+      "n": 499,
+      "share": 0.5591
+     }
+    }
+   },
+   "pairs": 511,
+   "pressReleases": 184,
+   "searchedTextsOverOneWindow": 84,
+   "storiesCoded": 668
+  },
+  "inscioutPressReleaseStatementIntoTheNewsFile": {
+   "candidates": {
+    "both": {
+     "n": 499,
+     "topOnePrecision": {
+      "interval": [
+       0.118,
+       0.18
+      ],
+      "k": 73,
+      "n": 499,
+      "share": 0.1463
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.2889,
+       0.371
+      ],
+      "k": 164,
+      "n": 499,
+      "share": 0.3287
+     }
+    },
+    "encoder": {
+     "n": 499,
+     "topOnePrecision": {
+      "interval": [
+       0.1234,
+       0.1865
+      ],
+      "k": 76,
+      "n": 499,
+      "share": 0.1523
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.2812,
+       0.3628
+      ],
+      "k": 160,
+      "n": 499,
+      "share": 0.3206
+     }
+    },
+    "nearness": {
+     "leftOut": {
+      "the claim's own place could not be found in its text": 0
+     },
+     "n": 499,
+     "topOnePrecision": {
+      "interval": [
+       0.0183,
+       0.049
+      ],
+      "k": 15,
+      "n": 499,
+      "share": 0.0301
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.0821,
+       0.1363
+      ],
+      "k": 53,
+      "n": 499,
+      "share": 0.1062
+     }
+    },
+    "word": {
+     "n": 499,
+     "topOnePrecision": {
+      "interval": [
+       0.1071,
+       0.167
+      ],
+      "k": 67,
+      "n": 499,
+      "share": 0.1343
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.2582,
+       0.3381
+      ],
+      "k": 148,
+      "n": 499,
+      "share": 0.2966
+     }
+    }
+   },
+   "leftOutAndLocated": {
+    "(of the located) more than one sentence holds the statement; the first is taken": 18,
+    "located: exact": 443,
+    "located: words": 56,
+    "no news statement coded": 44,
+    "no press-release statement coded": 113,
+    "the news statement was not located in the news file": 12
+   },
+   "onPressReleasesWithOneNewsStory": {
+    "both": {
+     "n": 60,
+     "topOnePrecision": {
+      "interval": [
+       0.2857,
+       0.5263
+      ],
+      "k": 24,
+      "n": 60,
+      "share": 0.4
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.6277,
+       0.8422
+      ],
+      "k": 45,
+      "n": 60,
+      "share": 0.75
+     }
+    },
+    "encoder": {
+     "n": 60,
+     "topOnePrecision": {
+      "interval": [
+       0.3463,
+       0.5911
+      ],
+      "k": 28,
+      "n": 60,
+      "share": 0.4667
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.6277,
+       0.8422
+      ],
+      "k": 45,
+      "n": 60,
+      "share": 0.75
+     }
+    },
+    "nearness": {
+     "n": 60,
+     "topOnePrecision": {
+      "interval": [
+       0.0361,
+       0.1807
+      ],
+      "k": 5,
+      "n": 60,
+      "share": 0.0833
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.2273,
+       0.4594
+      ],
+      "k": 20,
+      "n": 60,
+      "share": 0.3333
+     }
+    },
+    "word": {
+     "n": 60,
+     "topOnePrecision": {
+      "interval": [
+       0.2709,
+       0.5098
+      ],
+      "k": 23,
+      "n": 60,
+      "share": 0.3833
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.5577,
+       0.7869
+      ],
+      "k": 41,
+      "n": 60,
+      "share": 0.6833
+     }
+    }
+   },
+   "onThePairsNearnessCouldRead": {
+    "both": {
+     "n": 499,
+     "topOnePrecision": {
+      "interval": [
+       0.118,
+       0.18
+      ],
+      "k": 73,
+      "n": 499,
+      "share": 0.1463
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.2889,
+       0.371
+      ],
+      "k": 164,
+      "n": 499,
+      "share": 0.3287
+     }
+    },
+    "encoder": {
+     "n": 499,
+     "topOnePrecision": {
+      "interval": [
+       0.1234,
+       0.1865
+      ],
+      "k": 76,
+      "n": 499,
+      "share": 0.1523
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.2812,
+       0.3628
+      ],
+      "k": 160,
+      "n": 499,
+      "share": 0.3206
+     }
+    },
+    "nearness": {
+     "n": 499,
+     "topOnePrecision": {
+      "interval": [
+       0.0183,
+       0.049
+      ],
+      "k": 15,
+      "n": 499,
+      "share": 0.0301
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.0821,
+       0.1363
+      ],
+      "k": 53,
+      "n": 499,
+      "share": 0.1062
+     }
+    },
+    "word": {
+     "n": 499,
+     "topOnePrecision": {
+      "interval": [
+       0.1071,
+       0.167
+      ],
+      "k": 67,
+      "n": 499,
+      "share": 0.1343
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.2582,
+       0.3381
+      ],
+      "k": 148,
+      "n": 499,
+      "share": 0.2966
+     }
+    }
+   },
+   "oncePerPressReleaseAnyStorysSentence": {
+    "both": {
+     "n": 183,
+     "topOnePrecision": {
+      "interval": [
+       0.3256,
+       0.4657
+      ],
+      "k": 72,
+      "n": 183,
+      "share": 0.3934
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.6466,
+       0.7762
+      ],
+      "k": 131,
+      "n": 183,
+      "share": 0.7158
+     }
+    },
+    "encoder": {
+     "n": 183,
+     "topOnePrecision": {
+      "interval": [
+       0.3411,
+       0.4822
+      ],
+      "k": 75,
+      "n": 183,
+      "share": 0.4098
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.6352,
+       0.7662
+      ],
+      "k": 129,
+      "n": 183,
+      "share": 0.7049
+     }
+    },
+    "word": {
+     "n": 183,
+     "topOnePrecision": {
+      "interval": [
+       0.2895,
+       0.4269
+      ],
+      "k": 65,
+      "n": 183,
+      "share": 0.3552
+     },
+     "topThreeRecall": {
+      "interval": [
+       0.5787,
+       0.7156
+      ],
+      "k": 119,
+      "n": 183,
+      "share": 0.6503
+     }
+    }
+   },
+   "pairs": 499,
+   "pressReleases": 183,
+   "reading": "A news file holds all of a press release's stories with no fixed line between them, so the text searched is the whole file and the right answer is the one sentence that holds that story's coded statement: with several stories in a file, a candidate that finds another story's statement is counted wrong. This is the reading that claims less.",
+   "searchedTextsOverOneWindow": 339
+  },
+  "order": [
+   "InSciOut hand codes (the substitute for SciFact, set aside by decision D3)",
+   "the engine's own restatement pairs (made by shared words, so they favor word matching)",
+   "RIGOURATE: not released, skipped"
+  ],
+  "rigourate": "not released; skipped",
+  "scifact": "set aside (decision D3, its license); the script takes no SciFact input in this run"
+ },
+ "guessesWrittenBeforeTheRun": {
+  "on the engine's own pairs word matching has top-three recall over 0.9": {
+   "found": {
+    "elife": 0.6317,
+    "peer": 0.5573
+   },
+   "held": {
+    "elife": false,
+    "peer": false
+   }
+  },
+  "under half of firm-report key claims in a summary or conclusion have an evidence sentence in the body, against over 70% for peer papers": {
+   "found": {
+    "firm": 0.3489,
+    "peer": 0.3665
+   },
+   "held": false
+  },
+  "where linked, the summary claim is one step or more stronger than its sentence in 20% to 35% of cases in both kinds": {
+   "found": {
+    "firm": 0.1433,
+    "peer": 0.1619
+   },
+   "held": false
+  }
+ },
+ "readings": {
+  "body": "The body is every statement the engine keeps that lies outside every such section, headed or positional. Sentences the engine sets aside as not claims are not searched.",
+  "check": "After the linked sentence is taken out the same sentence cannot be linked again; the count that can differ from zero is the new sentence having the same words as the one taken out (a repeated sentence), which is reported.",
+  "claimStep": "The claim's step is the engine's hedge-aware step for the claim (buildGap with hedgeLowered: the strongest of its statements); the linked sentence's step is the same rule on that one statement. The difference from the claim's own statement in the section is given beside it.",
+  "moreThanOneHolder": "Where more than one sentence holds a coded statement exactly, the first is the right answer and the others count as wrong.",
+  "newsFiles": "texts.jsonl holds one news file a press release, with all its stories and no fixed line between them. Direction A does not need the stories apart (the claim is the coded statement itself). For nearness the claim's place is its place in the whole news file, which is the story's own place only where the file holds one story; that subset is reported apart.",
+  "pairsAreNotIndependent": "Several news stories share one press release and so one right answer. Wilson intervals treat pairs as independent; the interval of a difference resamples whole press releases.",
+  "region": "A key claim sits in a summary or conclusion when one of its statements (method statements left out) lies inside a section the engine's own section reader found by a heading (src/engine/claims/sections.js through result.salience.sections and sectionAt; kinds abstract, executive summary, highlights, key takeaways, summary, conclusions and the other closing kinds). Claims that sit only in the reader's positional fallbacks (the opening or closing paragraphs of a document with no such heading) are reported apart and are not in the lead figures: the reading that claims less.",
+  "theCutOnOtherText": "The cut is a mean rank read on InSciOut, where the claim is a coder's fragment and the text searched is one press release (median 28 sentences). A mean rank of 1 says only that word matching and the encoder put the same sentence first; it does not say how alike the claim and that sentence are, and a body sentence that repeats the claim meets it at once. Nothing here measures the cut's precision on reports, and on InSciOut it is below the bar.",
+  "windows": "Word matching computes its word weights within each window of at most 1,000 tokens and ranks all sentences of all windows together. The encoder reads one sentence at a time, so windows do not change its scores. Nearness does not use windows."
+ },
+ "seed": 20261222,
+ "vP14": {
+  "encoderAtLeastFivePointsAbove": true,
+  "encoderMinusWordMatching": 0.0782,
+  "encoderTopThreeRecall": 0.6301,
+  "holds": false,
+  "insideSixtyToSeventyFivePercent": false,
+  "readOn": "InSciOut, news statement into the press release (a substitute for SciFact, which decision D3 sets aside)",
+  "wordMatchingTopThreeRecall": 0.5519
+ }
+}

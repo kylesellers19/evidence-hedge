@@ -1,0 +1,497 @@
+{
+ "stamp": "RECALL BELOW THRESHOLD (0.76) — NOT INTERPRETABLE",
+ "t": 0.48,
+ "chosen": {
+  "t": 0.48,
+  "case": 3,
+  "rule": "no t reached recall 0.90: the t at maximum combined recall (the smallest such t)",
+  "interpretable": false,
+  "achievedRecall": 0.7647,
+  "stamp": "RECALL BELOW THRESHOLD (0.76) — NOT INTERPRETABLE"
+ },
+ "engine": "f7298d9 (union fields at 6d90758)",
+ "ledgerTag": "gc-A0",
+ "seed": 20261220,
+ "constants": {
+  "MIN_CLUSTER_SIZE": 3,
+  "DATED_SHARE_MIN": 0.5,
+  "MIN_STRATUM_N": 10,
+  "notARateAtOrBelow": 11
+ },
+ "partA": {
+  "clustersAtMinSize": 17954,
+  "excluded": {
+   "impure": 13742,
+   "impure+unstable": 1646,
+   "unstable": 633
+  },
+  "kept": 1933
+ },
+ "partB": {
+  "stamp": "RECALL BELOW THRESHOLD (0.76) — NOT INTERPRETABLE",
+  "documents": 1813,
+  "strata": {
+   "class": {
+    "firm-vendor": 1582,
+    "government": 9,
+    "news-outlet": 2,
+    "nonprofit-research": 73,
+    "peer-reviewed-journal": 1,
+    "trade-press": 20,
+    "unknown": 126
+   },
+   "classEngine": {
+    "firm-vendor": 1280,
+    "government": 9,
+    "news-outlet": 2,
+    "nonprofit-research": 73,
+    "peer-reviewed-journal": 1,
+    "trade-press": 20,
+    "unknown": 428
+   },
+   "type": {
+    "Annual or impact report": 1,
+    "Industry or market report": 383,
+    "Marketing material": 96,
+    "News article": 59,
+    "Opinion or commentary": 160,
+    "Other": 113,
+    "Press release": 11,
+    "Research report": 708,
+    "Survey report": 19,
+    "White paper": 263
+   },
+   "year": {
+    "1999": 1,
+    "2000": 3,
+    "2001": 2,
+    "2002": 2,
+    "2003": 2,
+    "2004": 1,
+    "2005": 3,
+    "2006": 3,
+    "2007": 3,
+    "2008": 3,
+    "2009": 5,
+    "2010": 4,
+    "2011": 6,
+    "2012": 6,
+    "2013": 5,
+    "2014": 8,
+    "2015": 20,
+    "2016": 44,
+    "2017": 30,
+    "2018": 56,
+    "2019": 74,
+    "2020": 104,
+    "2021": 103,
+    "2022": 198,
+    "2023": 221,
+    "2024": 153,
+    "2025": 137,
+    "2026": 110
+   }
+  },
+  "yearView": {
+   "datedShareByType": {
+    "White paper": 0.2015,
+    "Research report": 0.8291,
+    "Industry or market report": 0.9869,
+    "Survey report": 0.9474,
+    "Other": 0.7168,
+    "Marketing material": 0.8229,
+    "Annual or impact report": 1.0,
+    "Press release": 0.8182,
+    "Opinion or commentary": 0.7438,
+    "News article": 0.5932
+   },
+   "excludedTypes": {
+    "White paper": 0.2015
+   },
+   "datedDocuments": 1360,
+   "datedDocumentsInYearView": 1307,
+   "dateSource": "source_unknown (every existing date; none added in Phase 1)"
+  }
+ },
+ "partC": {
+  "stamp": "RECALL BELOW THRESHOLD (0.76) — NOT INTERPRETABLE",
+  "readings": "every rate twice, resolved-linked and proximity-linked, never pooled; own-study links in their own column",
+  "resolved": {
+   "clustersWithAnyReach": 100,
+   "reachQuartiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "memberWeightedReach": 0.0357
+  },
+  "proximity": {
+   "clustersWithAnyReach": 182,
+   "reachQuartiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "memberWeightedReach": 0.0383
+  },
+  "ownStudy": {
+   "clustersWithAnyReach": 224,
+   "reachQuartiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "memberWeightedReach": 0.0493
+  },
+  "unresolvedMarker": {
+   "clustersWithAnyReach": 119,
+   "reachQuartiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "memberWeightedReach": 0.0244
+  },
+  "speaker": {
+   "clustersWithAnyReach": 18,
+   "reachQuartiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "memberWeightedReach": 0.0022
+  },
+  "keywordOnly": {
+   "clustersWithAnyReach": 103,
+   "reachQuartiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "memberWeightedReach": 0.0206
+  }
+ },
+ "partD": {
+  "stamp": "RECALL BELOW THRESHOLD (0.76) — NOT INTERPRETABLE",
+  "primary": "resolved",
+  "note": "Regions are positions on the two axes, split at each axis's median across clusters. The high-prevalence, low-citation region is not named: it reads two ways (a claim repeated and not defended, or a claim that needs no defence in this genre), and the restricted comparison in Part F cannot separate them.",
+  "resolved": {
+   "spearman": {
+    "n": 1933,
+    "rho": 0.084,
+    "ciFisher": [
+     0.0383,
+     0.1294
+    ],
+    "ciBootstrap": [
+     0.035,
+     0.1328
+    ]
+   },
+   "spearmanIndependent": {
+    "n": 1933,
+    "rho": 0.0896,
+    "ciFisher": [
+     0.0439,
+     0.135
+    ],
+    "ciBootstrap": [
+     0.0415,
+     0.1398
+    ]
+   },
+   "medianPrevalence": 0.001654715940430226,
+   "medianCitation": 0.0,
+   "regions": {
+    "prevalence-high/citation-high": 51,
+    "prevalence-high/citation-low": 669,
+    "prevalence-low/citation-high": 49,
+    "prevalence-low/citation-low": 1164
+   },
+   "zeroCitationClusters": 1833,
+   "medianNote": "the median citation rate across clusters is 0, so citation-high means any member reaches a rung",
+   "spearmanFirmVendorOnly": {
+    "n": 1898,
+    "rho": 0.02,
+    "ciFisher": [
+     -0.0263,
+     0.0663
+    ],
+    "ciBootstrap": [
+     -0.0327,
+     0.0719
+    ]
+   }
+  },
+  "proximity": {
+   "spearman": {
+    "n": 1933,
+    "rho": 0.0323,
+    "ciFisher": [
+     -0.0137,
+     0.078
+    ],
+    "ciBootstrap": [
+     -0.0118,
+     0.0775
+    ]
+   },
+   "spearmanIndependent": {
+    "n": 1933,
+    "rho": 0.0177,
+    "ciFisher": [
+     -0.0283,
+     0.0635
+    ],
+    "ciBootstrap": [
+     -0.0262,
+     0.0626
+    ]
+   },
+   "medianPrevalence": 0.001654715940430226,
+   "medianCitation": 0.0,
+   "regions": {
+    "prevalence-high/citation-high": 76,
+    "prevalence-high/citation-low": 644,
+    "prevalence-low/citation-high": 106,
+    "prevalence-low/citation-low": 1107
+   },
+   "zeroCitationClusters": 1751,
+   "medianNote": "the median citation rate across clusters is 0, so citation-high means any member reaches a rung",
+   "spearmanFirmVendorOnly": {
+    "n": 1898,
+    "rho": 0.0476,
+    "ciFisher": [
+     0.0012,
+     0.0937
+    ],
+    "ciBootstrap": [
+     0.0007,
+     0.0919
+    ]
+   }
+  },
+  "prevalenceByClass": {
+   "firm-vendor": {
+    "k": 1291,
+    "n": 1582,
+    "rate": 0.8161,
+    "ci": [
+     0.7962,
+     0.8344
+    ],
+    "meanKeptClustersPerDocument": 5.114
+   },
+   "government": {
+    "k": 7,
+    "n": 9,
+    "rate": null,
+    "note": "not a rate: eleven documents or fewer",
+    "ci": null,
+    "meanKeptClustersPerDocument": 5.333
+   },
+   "news-outlet": {
+    "k": 2,
+    "n": 2,
+    "rate": null,
+    "note": "not a rate: eleven documents or fewer",
+    "ci": null,
+    "meanKeptClustersPerDocument": 11.0
+   },
+   "nonprofit-research": {
+    "k": 66,
+    "n": 73,
+    "rate": 0.9041,
+    "ci": [
+     0.815,
+     0.9528
+    ],
+    "meanKeptClustersPerDocument": 8.411
+   },
+   "peer-reviewed-journal": {
+    "k": 1,
+    "n": 1,
+    "rate": null,
+    "note": "not a rate: eleven documents or fewer",
+    "ci": null,
+    "meanKeptClustersPerDocument": 1.0
+   },
+   "trade-press": {
+    "k": 17,
+    "n": 20,
+    "rate": 0.85,
+    "ci": [
+     0.6396,
+     0.9476
+    ],
+    "meanKeptClustersPerDocument": 14.45
+   },
+   "unknown": {
+    "k": 88,
+    "n": 126,
+    "rate": 0.6984,
+    "ci": [
+     0.6134,
+     0.7717
+    ],
+    "meanKeptClustersPerDocument": 2.675
+   }
+  },
+  "spearmanFirmFrequency": {
+   "resolved": {
+    "n": 1933,
+    "rho": 0.0333,
+    "ciFisher": [
+     -0.0126,
+     0.0791
+    ],
+    "ciBootstrap": [
+     -0.0101,
+     0.08
+    ]
+   },
+   "proximity": {
+    "n": 1933,
+    "rho": 0.0789,
+    "ciFisher": [
+     0.0332,
+     0.1244
+    ],
+    "ciBootstrap": [
+     0.0315,
+     0.1287
+    ]
+   }
+  },
+  "prediction2": {
+   "topN": 20,
+   "documentIncidences": {
+    "firm-vendor": 892,
+    "government": 2,
+    "nonprofit-research": 2,
+    "peer-reviewed-journal": 1,
+    "trade-press": 14,
+    "unknown": 19
+   },
+   "firmVendorShare": 0.9591,
+   "corpusFirmVendorShare": 0.8726,
+   "topClustersFromOneFirm": 11,
+   "topClustersMostlyOneFirm": 20,
+   "byFirmFrequency": {
+    "topN": 20,
+    "documentIncidences": {
+     "firm-vendor": 323,
+     "nonprofit-research": 7,
+     "peer-reviewed-journal": 1,
+     "trade-press": 11,
+     "unknown": 10
+    },
+    "firmVendorShare": 0.9176,
+    "overlapWithDocumentTop20": 2
+   }
+  }
+ },
+ "partF": {
+  "stamp": "RECALL BELOW THRESHOLD (0.76) — NOT INTERPRETABLE",
+  "firmVendorDocuments": 1582,
+  "nonprofitDocuments": 73,
+  "unknownDocuments": 126,
+  "unknownShareOfComparisonSet": 0.0707,
+  "unknownPrinted": false,
+  "resolution": {
+   "engine": 1385,
+   "firm:firm-vendor": 7,
+   "host:firm-vendor": 295,
+   "still unknown": 126
+  },
+  "clustersTested": 0,
+  "clustersHeldOut": 1933,
+  "minStratumN": 10,
+  "underpowered": "UNDERPOWERED: 73 nonprofit-research documents against 1582 firm-or-vendor; 0 of 1933 clusters have 10 documents on each side. Differences below are descriptive, not evidence of a difference between the classes.",
+  "pooledSecondary": {
+   "unit": "document-cluster incidence",
+   "note": "secondary reading; incidences within one document are not independent, so the interval is narrower than it should be; descriptive only",
+   "resolved": {
+    "firmVendor": [
+     276,
+     8090
+    ],
+    "nonprofit": [
+     9,
+     614
+    ],
+    "firmVendorRate": 0.0341,
+    "nonprofitRate": 0.0147,
+    "difference": -0.0195,
+    "ciTooNarrow": [
+     -0.0276,
+     -0.006
+    ]
+   },
+   "proximity": {
+    "firmVendor": [
+     300,
+     8090
+    ],
+    "nonprofit": [
+     39,
+     614
+    ],
+    "firmVendorRate": 0.0371,
+    "nonprofitRate": 0.0635,
+    "difference": 0.0264,
+    "ciTooNarrow": [
+     0.0092,
+     0.049
+    ]
+   },
+   "ownStudy": {
+    "firmVendor": [
+     458,
+     8090
+    ],
+    "nonprofit": [
+     20,
+     614
+    ],
+    "firmVendorRate": 0.0566,
+    "nonprofitRate": 0.0326,
+    "difference": -0.024,
+    "ciTooNarrow": [
+     -0.0366,
+     -0.0062
+    ]
+   },
+   "resolvedIndependent": {
+    "firmVendor": [
+     273,
+     8090
+    ],
+    "nonprofit": [
+     9,
+     614
+    ],
+    "firmVendorRate": 0.0337,
+    "nonprofitRate": 0.0147,
+    "difference": -0.0191,
+    "ciTooNarrow": [
+     -0.0272,
+     -0.0056
+    ]
+   }
+  }
+ },
+ "clustersNote": "per-cluster prevalence lists only the strata the cluster's documents fall in; each stratum's n is in partB.strata; a rate over eleven documents or fewer is null"
+}

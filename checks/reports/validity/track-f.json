@@ -1,0 +1,704 @@
+{
+ "A6 again": {
+  "documentsWhoseMarkersAllPointAtAWeakDesign": 0,
+  "documentsWithAnyMarkerAtAKnownDesign": 35,
+  "documentsWithMarkersAdded": 187,
+  "furthestGapImproves: today": {
+   "interval": [
+    0.3479,
+    0.5036
+   ],
+   "k": 64,
+   "n": 151,
+   "share": 0.4238
+  },
+  "furthestGapImproves: with cited designs": {
+   "interval": [
+    0.3479,
+    0.5036
+   ],
+   "k": 64,
+   "n": 151,
+   "share": 0.4238
+  },
+  "markersAdded": 1141,
+  "markersPointingAtAnEntryWithAKnownDesign": 49,
+  "of the weak-design documents, improves: today": {
+   "interval": [
+    null,
+    null
+   ],
+   "k": 0,
+   "n": 0,
+   "share": null
+  },
+  "of the weak-design documents, improves: with cited designs": {
+   "interval": [
+    null,
+    null
+   ],
+   "k": 0,
+   "n": 0,
+   "share": null
+  },
+  "of those, improves: today": {
+   "interval": [
+    0.1268,
+    0.4336
+   ],
+   "k": 7,
+   "n": 28,
+   "share": 0.25
+  },
+  "of those, improves: with cited designs": {
+   "interval": [
+    0.1268,
+    0.4336
+   ],
+   "k": 7,
+   "n": 28,
+   "share": 0.25
+  }
+ },
+ "F1": {
+  "all tried": {
+   "byDoiWrittenInTheEntry": 212,
+   "byTitle": 278,
+   "inPubMed": {
+    "interval": [
+     0.126,
+     0.1727
+    ],
+    "k": 131,
+    "n": 886,
+    "share": 0.1479
+   },
+   "lookupFailed": 0,
+   "resolved": {
+    "interval": [
+     0.5202,
+     0.5855
+    ],
+    "k": 490,
+    "n": 886,
+    "share": 0.553
+   },
+   "tried": 886,
+   "withADesignFromEitherSource": {
+    "interval": [
+     0.1429,
+     0.1918
+    ],
+    "k": 147,
+    "n": 886,
+    "share": 0.1659
+   },
+   "withAnAbstract": {
+    "interval": [
+     0.3468,
+     0.4105
+    ],
+    "k": 335,
+    "n": 886,
+    "share": 0.3781
+   },
+   "withAnIndexerLabel": {
+    "interval": [
+     0.0165,
+     0.0373
+    ],
+    "k": 22,
+    "n": 886,
+    "share": 0.0248
+   }
+  },
+  "entriesInTheCorpus": 23792,
+  "list: a6 (queued 860)": {
+   "byDoiWrittenInTheEntry": 29,
+   "byTitle": 104,
+   "inPubMed": {
+    "interval": [
+     0.1086,
+     0.1993
+    ],
+    "k": 35,
+    "n": 236,
+    "share": 0.1483
+   },
+   "lookupFailed": 0,
+   "resolved": {
+    "interval": [
+     0.4998,
+     0.6253
+    ],
+    "k": 133,
+    "n": 236,
+    "share": 0.5636
+   },
+   "tried": 236,
+   "withADesignFromEitherSource": {
+    "interval": [
+     0.1307,
+     0.2272
+    ],
+    "k": 41,
+    "n": 236,
+    "share": 0.1737
+   },
+   "withAnAbstract": {
+    "interval": [
+     0.2776,
+     0.3972
+    ],
+    "k": 79,
+    "n": 236,
+    "share": 0.3347
+   },
+   "withAnIndexerLabel": {
+    "interval": [
+     0.0144,
+     0.0599
+    ],
+    "k": 7,
+    "n": 236,
+    "share": 0.0297
+   }
+  },
+  "list: keyLinked (queued 81)": {
+   "byDoiWrittenInTheEntry": 1,
+   "byTitle": 32,
+   "inPubMed": {
+    "interval": [
+     0.1556,
+     0.3375
+    ],
+    "k": 19,
+    "n": 81,
+    "share": 0.2346
+   },
+   "lookupFailed": 0,
+   "resolved": {
+    "interval": [
+     0.307,
+     0.5162
+    ],
+    "k": 33,
+    "n": 81,
+    "share": 0.4074
+   },
+   "tried": 81,
+   "withADesignFromEitherSource": {
+    "interval": [
+     0.0596,
+     0.1979
+    ],
+    "k": 9,
+    "n": 81,
+    "share": 0.1111
+   },
+   "withAnAbstract": {
+    "interval": [
+     0.2512,
+     0.4541
+    ],
+    "k": 28,
+    "n": 81,
+    "share": 0.3457
+   },
+   "withAnIndexerLabel": {
+    "interval": [
+     0.0127,
+     0.1033
+    ],
+    "k": 3,
+    "n": 81,
+    "share": 0.037
+   }
+  },
+  "list: linked (queued 4000)": {
+   "byDoiWrittenInTheEntry": 172,
+   "byTitle": 194,
+   "inPubMed": {
+    "interval": [
+     0.1455,
+     0.2119
+    ],
+    "k": 89,
+    "n": 505,
+    "share": 0.1762
+   },
+   "lookupFailed": 0,
+   "resolved": {
+    "interval": [
+     0.6842,
+     0.7619
+    ],
+    "k": 366,
+    "n": 505,
+    "share": 0.7248
+   },
+   "tried": 505,
+   "withADesignFromEitherSource": {
+    "interval": [
+     0.1877,
+     0.26
+    ],
+    "k": 112,
+    "n": 505,
+    "share": 0.2218
+   },
+   "withAnAbstract": {
+    "interval": [
+     0.4458,
+     0.5326
+    ],
+    "k": 247,
+    "n": 505,
+    "share": 0.4891
+   },
+   "withAnIndexerLabel": {
+    "interval": [
+     0.0211,
+     0.0532
+    ],
+    "k": 17,
+    "n": 505,
+    "share": 0.0337
+   }
+  },
+  "list: sample (queued 1500)": {
+   "byDoiWrittenInTheEntry": 20,
+   "byTitle": 42,
+   "inPubMed": {
+    "interval": [
+     0.0494,
+     0.1115
+    ],
+    "k": 21,
+    "n": 281,
+    "share": 0.0747
+   },
+   "lookupFailed": 0,
+   "resolved": {
+    "interval": [
+     0.1761,
+     0.2727
+    ],
+    "k": 62,
+    "n": 281,
+    "share": 0.2206
+   },
+   "tried": 281,
+   "withADesignFromEitherSource": {
+    "interval": [
+     0.0409,
+     0.099
+    ],
+    "k": 18,
+    "n": 281,
+    "share": 0.0641
+   },
+   "withAnAbstract": {
+    "interval": [
+     0.1282,
+     0.2153
+    ],
+    "k": 47,
+    "n": 281,
+    "share": 0.1673
+   },
+   "withAnIndexerLabel": {
+    "interval": [
+     0.0055,
+     0.036
+    ],
+    "k": 4,
+    "n": 281,
+    "share": 0.0142
+   }
+  },
+  "list: sample, entries with no DOI written in them (DOIs were tried first, so the tried part over-represents them)": {
+   "byDoiWrittenInTheEntry": 0,
+   "byTitle": 42,
+   "inPubMed": {
+    "interval": [
+     0.0351,
+     0.0926
+    ],
+    "k": 15,
+    "n": 261,
+    "share": 0.0575
+   },
+   "lookupFailed": 0,
+   "resolved": {
+    "interval": [
+     0.1213,
+     0.2104
+    ],
+    "k": 42,
+    "n": 261,
+    "share": 0.1609
+   },
+   "tried": 261,
+   "withADesignFromEitherSource": {
+    "interval": [
+     0.0293,
+     0.0833
+    ],
+    "k": 13,
+    "n": 261,
+    "share": 0.0498
+   },
+   "withAnAbstract": {
+    "interval": [
+     0.0817,
+     0.1593
+    ],
+    "k": 30,
+    "n": 261,
+    "share": 0.1149
+   },
+   "withAnIndexerLabel": {
+    "interval": [
+     0.006,
+     0.0387
+    ],
+    "k": 4,
+    "n": 261,
+    "share": 0.0153
+   }
+  },
+  "queued": 5927,
+  "tried": 886
+ },
+ "F2": {
+  "abstractsTheDesignReaderRead": {
+   "interval": [
+    0.3466,
+    0.4545
+   ],
+   "k": 125,
+   "n": 313,
+   "share": 0.3994
+  },
+  "accuracyBeside": "the design reader is right in 76.5% of the PubMed abstracts it reads (Track B2); the indexers' label is the reference there",
+  "class": {
+   "case_single_site": 32,
+   "cohort_longitudinal": 10,
+   "cross_sectional_survey": 34,
+   "none": 739,
+   "quasi_experimental": 8,
+   "rct": 7,
+   "review_synthesis": 50,
+   "simulation_model": 6
+  },
+  "designSource": {
+   "design reader": 125,
+   "indexers": 22,
+   "none": 739
+  }
+ },
+ "F3": {
+  "aec": {
+   "claimsWhoseGapMoved": {
+    "all": 27,
+    "larger": 3,
+    "smaller": 23
+   },
+   "claimsWhoseLimitMoved": {
+    "all": 44,
+    "down": 7,
+    "up": 37
+   },
+   "documents": 1854,
+   "furthestGapMoved": {
+    "larger": 0,
+    "ofDocumentsWithACitedDesign": {
+     "interval": [
+      0.0,
+      0.2588
+     ],
+     "k": 0,
+     "n": 11,
+     "share": 0.0
+    },
+    "ofScoredDocuments": {
+     "interval": [
+      0.0,
+      0.0036
+     ],
+     "k": 0,
+     "n": 1062,
+     "share": 0.0
+    },
+    "smaller": 0
+   },
+   "linksGivenADesign": 66,
+   "statusChanged": 0,
+   "withACitedDesignInPlace": 15
+  },
+  "peer": {
+   "claimsWhoseGapMoved": {
+    "all": 62,
+    "larger": 4,
+    "smaller": 57
+   },
+   "claimsWhoseLimitMoved": {
+    "all": 113,
+    "down": 12,
+    "up": 101
+   },
+   "documents": 150,
+   "furthestGapMoved": {
+    "larger": 0,
+    "ofDocumentsWithACitedDesign": {
+     "interval": [
+      0.0,
+      0.0876
+     ],
+     "k": 0,
+     "n": 40,
+     "share": 0.0
+    },
+    "ofScoredDocuments": {
+     "interval": [
+      0.0,
+      0.0294
+     ],
+     "k": 0,
+     "n": 127,
+     "share": 0.0
+    },
+    "smaller": 0
+   },
+   "linksGivenADesign": 186,
+   "statusChanged": 0,
+   "withACitedDesignInPlace": 46
+  }
+ },
+ "F4": {
+  "aec": {
+   "bothSaySo": 15,
+   "citingStatementsThatAreAdvice(left out of the strength reader's figure)": 5,
+   "conclusionFrom": {
+    "labeled": 2,
+    "last sentences": 111
+   },
+   "kappa, hedge-aware": 0.3095,
+   "kappaBetweenTheTwoReaders(on pairs both read)": 0.3919,
+   "pairsWithAnAbstract": 113,
+   "theReportSaysMore: published model": {
+    "interval": [
+     0.1928,
+     0.3536
+    ],
+    "k": 30,
+    "n": 113,
+    "share": 0.2655
+   },
+   "theReportSaysMore: strength reader, hedge-aware scale": {
+    "interval": [
+     0.1779,
+     0.3393
+    ],
+    "k": 27,
+    "n": 108,
+    "share": 0.25
+   },
+   "theReportSaysMore: strength reader, today's scale": {
+    "interval": [
+     0.162,
+     0.3194
+    ],
+    "k": 25,
+    "n": 108,
+    "share": 0.2315
+   }
+  },
+  "beside it: kappa 0.40 or more on firm-report pairs, today's scale": false,
+  "both": {
+   "bothSaySo": 66,
+   "citingStatementsThatAreAdvice(left out of the strength reader's figure)": 29,
+   "conclusionFrom": {
+    "labeled": 6,
+    "last sentences": 550
+   },
+   "kappa, hedge-aware": 0.2366,
+   "kappaBetweenTheTwoReaders(on pairs both read)": 0.3039,
+   "pairsWithAnAbstract": 556,
+   "theReportSaysMore: published model": {
+    "interval": [
+     0.2107,
+     0.282
+    ],
+    "k": 136,
+    "n": 556,
+    "share": 0.2446
+   },
+   "theReportSaysMore: strength reader, hedge-aware scale": {
+    "interval": [
+     0.2496,
+     0.3266
+    ],
+    "k": 151,
+    "n": 527,
+    "share": 0.2865
+   },
+   "theReportSaysMore: strength reader, today's scale": {
+    "interval": [
+     0.2387,
+     0.3148
+    ],
+    "k": 145,
+    "n": 527,
+    "share": 0.2751
+   }
+  },
+  "holdsUp(300 pairs; kappa 0.40 or more on all pairs, both claim scales)": false,
+  "meetsTheMinimumOf300": true,
+  "pairsInAll": 556,
+  "peer": {
+   "bothSaySo": 51,
+   "citingStatementsThatAreAdvice(left out of the strength reader's figure)": 24,
+   "conclusionFrom": {
+    "labeled": 4,
+    "last sentences": 439
+   },
+   "kappa, hedge-aware": 0.2195,
+   "kappaBetweenTheTwoReaders(on pairs both read)": 0.2834,
+   "pairsWithAnAbstract": 443,
+   "theReportSaysMore: published model": {
+    "interval": [
+     0.2019,
+     0.2811
+    ],
+    "k": 106,
+    "n": 443,
+    "share": 0.2393
+   },
+   "theReportSaysMore: strength reader, hedge-aware scale": {
+    "interval": [
+     0.2542,
+     0.3413
+    ],
+    "k": 124,
+    "n": 419,
+    "share": 0.2959
+   },
+   "theReportSaysMore: strength reader, today's scale": {
+    "interval": [
+     0.2452,
+     0.3315
+    ],
+    "k": 120,
+    "n": 419,
+    "share": 0.2864
+   }
+  },
+  "stamp": "pair comparisons by these readers were measured on InSciOut (Track D3): the strength reader's direction agrees with the coders' at kappa 0.20 (hedge-aware) and 0.13 (today's scale), the published model at 0.30; sentence-level macro-F1 0.70 and 0.87 on Yu's labels"
+ },
+ "F5": {
+  "aec": {
+   "medianHighestSimilarity": 2.711,
+   "pairs": 113,
+   "second threshold": {
+    "interval": [
+     0.2161,
+     0.3816
+    ],
+    "k": 33,
+    "n": 113,
+    "share": 0.292
+   },
+   "the cited abstract does not appear to address this: primary threshold": {
+    "interval": [
+     0.0303,
+     0.1224
+    ],
+    "k": 7,
+    "n": 113,
+    "share": 0.0619
+   }
+  },
+  "peer": {
+   "medianHighestSimilarity": 2.812,
+   "pairs": 443,
+   "second threshold": {
+    "interval": [
+     0.2295,
+     0.3118
+    ],
+    "k": 119,
+    "n": 443,
+    "share": 0.2686
+   },
+   "the cited abstract does not appear to address this: primary threshold": {
+    "interval": [
+     0.0139,
+     0.0439
+    ],
+    "k": 11,
+    "n": 443,
+    "share": 0.0248
+   }
+  },
+  "threshold": {
+   "model": "copenlu/spiced",
+   "primary: test pairs against a seeded re-pairing": {
+    "balancedAccuracy": 0.8141,
+    "threshold": 1.4577
+   },
+   "revision": "c32c33ade11aea83eab9e69f0683840a885f28d7",
+   "second: pairs rated 3 or more against pairs rated under 3": {
+    "balancedAccuracy": 0.8534,
+    "ratedAlike": 200,
+    "ratedNot": 440,
+    "threshold": 2.3386
+   },
+   "testPairs": 640
+  }
+ },
+ "V-P11": {
+  "firm-report statements linked to any entry (the most the second half could be)": {
+   "interval": [
+    0.0063,
+    0.0068
+   ],
+   "k": 2970,
+   "n": 453603,
+   "share": 0.0065
+  },
+  "first half holds (15% to 35%)": false,
+  "first half: sample entries that resolve to a work with a design": {
+   "interval": [
+    0.0409,
+    0.099
+   ],
+   "k": 18,
+   "n": 281,
+   "share": 0.0641
+  },
+  "of the linked statements, those whose entry was tried": {
+   "interval": [
+    0.0971,
+    0.1194
+   ],
+   "k": 320,
+   "n": 2970,
+   "share": 0.1077
+  },
+  "sampleTriedOf1500": 281,
+  "second half holds (under 5%)": true,
+  "second half: firm-report statements linked to an entry with a known design": {
+   "interval": [
+    0.0001,
+    0.0002
+   ],
+   "k": 59,
+   "n": 453603,
+   "share": 0.0001
+  }
+ },
+ "_comment": "Validity battery Track F (research repo validity/f_analysis.py): what the reference entries point at. Counts and statistics only. The lookup is partial: Crossref's open service answers about one title query every seven seconds, so entries were tried in a fixed order until the run's end; every figure says how many entries it rests on.",
+ "seed": 20261222
+}

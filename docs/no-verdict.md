@@ -97,7 +97,7 @@ The List now matches the brief: it names the reports weighed and gives no verdic
 
 ## The quote under each of the eight items
 
-Dec. 24, 2026. Branch `own-work-quote`, cut from `main` at `af5a369`. Not merged: merging deploys the site, and that waits for Kyle's word.
+Dec. 24, 2026. Branch `own-work-quote`, cut from `main` at `af5a369`. Merged to `main` and deployed on Dec. 24, 2026, on Kyle's word ("Merge and deploy").
 
 Seen on the live site: a sample report's "How the work was done" quoted the one-word heading "Methodology", with the sentence that says how the work was done right under it. The reader took the first match, and a heading comes first.
 

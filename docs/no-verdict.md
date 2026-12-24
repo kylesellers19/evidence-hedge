@@ -94,3 +94,20 @@ The List now matches the brief: it names the reports weighed and gives no verdic
 - The table still has the gap's columns, and anyone with the public key can read them. Readers' entries added while the gap build was live (none on Dec. 23) and any added from here on have a distance there.
 - Compare firms still says it is being rebuilt. It was left alone.
 - The "Added." line could not be looked at in a browser without adding an entry to the live table. It is held from source.
+
+## The quote under each of the eight items
+
+Dec. 24, 2026. Branch `own-work-quote`, cut from `main` at `af5a369`. Not merged: merging deploys the site, and that waits for Kyle's word.
+
+Seen on the live site: a sample report's "How the work was done" quoted the one-word heading "Methodology", with the sentence that says how the work was done right under it. The reader took the first match, and a heading comes first.
+
+| Where | Before | Now |
+|---|---|---|
+| The quote (`ownWorkOf` in `src/engine/ownWork.js`) | The first sentence that matched, a heading included | The first match that is a sentence. A heading is a short line (`HEADING_MAX_WORDS`, the sentence splitter's own figure) that does not end in a full stop, question mark or exclamation mark (`isHeading`) |
+| When a heading is all that matched | The heading, quoted as if it were the sentence | The heading, under the words "Named in a heading only:" (`OWN_WORK_HEADING_ONLY` in `gapCopy.js`; the item has `headingOnly`) |
+| Whether an item is found, and its count | Any match | Unchanged: a heading still counts |
+| Method, "What a report says about its own work" | Said the first sentence is quoted | Adds that a heading is not quoted when a sentence matched too |
+
+`check:brieftop` holds it: on two made documents, on the rendered section, and on every corpus and fixture document (no item quotes a heading unless a heading is all that matched). Fixture C's brief moved in two places and was re-recorded: "Who did the work" is now marked as named in a heading only, and "Who paid for it" quotes a sentence where it quoted a heading.
+
+Not changed: which sentence is quoted when several sentences match. On the same sample, "What was asked or measured" quotes the first sentence with "questionnaire" in it, not the later one that states the question. Choosing the best of several matches is a ranking, and this reader has none; the section's opening line tells the reader a match can be a sentence about something else.

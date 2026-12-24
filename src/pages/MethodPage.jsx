@@ -618,7 +618,8 @@ export default function MethodPage() {
             Before any claim is weighed, a reader needs to know what was done. A brief looks for eight things a
             report can say about its own work: who did it, how it was done, how many were studied, who or what
             was studied, when, who paid for it, what was asked or measured, and the limits it states. For each
-            it quotes the first sentence that says it, or says “Not found”.
+            it quotes the first sentence that says it, or says “Not found”. A heading is not quoted when a sentence
+            matched too; when a heading is all that matched, the brief says so.
           </p>
           <p>
             The eight come from two published checklists: AACODS (authority, accuracy, coverage, objectivity,

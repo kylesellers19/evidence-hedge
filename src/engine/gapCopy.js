@@ -222,6 +222,10 @@ export const noVerdictHeadline = (noun = 'document') => `What this ${noun} claim
 // The line under the title of “What it says about its own work”. PROVISIONAL — not ratified.
 export const OWN_WORK_DEK = 'Eight things a reader needs to weigh a report’s findings, each with the first sentence we matched. A match can be a sentence about something else, so read it. “Not found” means we matched none; the report may say it in words we do not read.'
 
+// Shown above the quote when the only match for an item is a heading.
+// PROVISIONAL — not ratified (wording).
+export const OWN_WORK_HEADING_ONLY = 'Named in a heading only:'
+
 /** One key claim's line in the gap section. */
 export function keyClaimLine(k) {
   if (k.gap == null) return 'It rests on its own study, whose design can’t be read.'

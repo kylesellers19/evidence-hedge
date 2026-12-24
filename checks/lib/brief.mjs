@@ -71,7 +71,7 @@ export function briefOf(run) {
     },
     // What the report says about its own work (engine/ownWork.js): each item,
     // whether a sentence states it, and that sentence, hashed.
-    ownWork: result.ownWork ? result.ownWork.items.map((i) => ({ item: i.label, found: i.found, quotes: i.quotes.map((q) => textHash(q)) })) : null,
+    ownWork: result.ownWork ? result.ownWork.items.map((i) => ({ item: i.label, found: i.found, headingOnly: i.headingOnly, quotes: i.quotes.map((q) => textHash(q)) })) : null,
     // The gap, claim by claim: each key claim's line, and every scored claim
     // counted by distance. No distance stands for the document.
     gap: result.gap ? {

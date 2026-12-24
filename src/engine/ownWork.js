@@ -26,7 +26,7 @@
 // words these lists lack. It never says whether a claim is true.
 // ─────────────────────────────────────────────────────────────────────────────
 import { segmentDocument } from './measure/segment.js'
-import { splitSentences } from './extractClaims.js'
+import { splitSentences, HEADING_MAX_WORDS } from './extractClaims.js'
 
 const MONTH = '(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan\\.?|Feb\\.?|Mar\\.?|Apr\\.?|Jun\\.?|Jul\\.?|Aug\\.?|Sept?\\.?|Oct\\.?|Nov\\.?|Dec\\.?|spring|summer|fall|autumn|winter|Q[1-4]|(?:19|20)\\d\\d)'
 const APPROX = '(?:more\\s+than\\s+|over\\s+|nearly\\s+|approximately\\s+|about\\s+|some\\s+|almost\\s+)?'
@@ -95,15 +95,26 @@ export const ITEM_LABEL = {
 // PROVISIONAL — not ratified: sentences quoted under an item that is found.
 export const OWN_WORK_QUOTES = 1
 
+// A heading, as the sentence splitter sets one apart (extractClaims.js): a
+// short line that does not end as a sentence does. A heading can match a cue
+// ("Methodology"), and it counts toward the item being found, but it is not
+// the sentence that says the thing: the quote is the first match that is a
+// sentence. Only when every match is a heading is a heading quoted, and the
+// item says so (headingOnly), so the page can.
+const ENDS_AS_SENTENCE = /[.!?]["'”’)\]]*$/
+export const isHeading = (s) => s.trim().split(/\s+/).length <= HEADING_MAX_WORDS && !ENDS_AS_SENTENCE.test(s.trim())
+
 /**
  * @param {string} body  the document's body, as analyze() segments it
  * @param {string[]} [sentences]  the body's sentences, when already split
- * @returns {{ items: { key: string, label: string, found: boolean, count: number, quotes: string[] }[], found: number, of: number }}
+ * @returns {{ items: { key: string, label: string, found: boolean, count: number, quotes: string[], headingOnly: boolean }[], found: number, of: number }}
  */
 export function ownWorkOf(body, sentences = splitSentences(body)) {
   const items = ITEMS.map((key) => {
     const hits = sentences.filter((s) => RES[key].some((re) => re.test(s)))
-    return { key, label: ITEM_LABEL[key], found: hits.length > 0, count: hits.length, quotes: hits.slice(0, OWN_WORK_QUOTES) }
+    const said = hits.filter((s) => !isHeading(s))
+    const headingOnly = hits.length > 0 && said.length === 0
+    return { key, label: ITEM_LABEL[key], found: hits.length > 0, count: hits.length, quotes: (headingOnly ? hits : said).slice(0, OWN_WORK_QUOTES), headingOnly }
   })
   return { items, found: items.filter((i) => i.found).length, of: items.length }
 }

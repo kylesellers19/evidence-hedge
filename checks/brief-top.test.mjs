@@ -20,6 +20,9 @@
 //      The List and the add-to-list panel print no distance, score or
 //      "Earlier build" mark either (docs/no-verdict.md, "The List"): read
 //      from source, and from both rendered to markup.
+//      Its own work (engine/ownWork.js): an item quotes a sentence, not a
+//      heading, unless a heading is all that matched, and then the page says
+//      "Named in a heading only:".
 //   3. Every anchor a brief links to exists on the Method page, rendered to
 //      markup: #argument and #background, #score-1 … #score-10, the count
 //      labels, each flag type, each document signal any standard or hybrid can
@@ -35,7 +38,8 @@ import { loadFixture, FIXTURES } from './lib/fixtures.mjs'
 import { routeDocument } from '../src/rubrics/route.js'
 import { judgmentFor } from '../src/rubrics/index.js'
 import { analyze } from '../src/engine/analyze.js'
-import { noVerdictHeadline } from '../src/engine/gapCopy.js'
+import { noVerdictHeadline, OWN_WORK_HEADING_ONLY } from '../src/engine/gapCopy.js'
+import { ownWorkOfDocument, isHeading } from '../src/engine/ownWork.js'
 import { briefTop, statsOf, ANCHORS, scoreAnchor, standardAnchor } from '../src/components/results/briefTop.js'
 import { RUBRIC_ORDER, getRubric, HYBRIDS } from '../src/rubrics/index.js'
 import { FLAG_ORDER } from '../src/engine/patterns.js'
@@ -111,6 +115,8 @@ function noVerdict(result, top, rubric) {
 let bad = []
 let unfollowed = []
 let unled = []
+let headings = []
+let quotedHeadings = 0
 for (const r of runs) {
   const route = routeDocument(r.text, { sourceUrl: r.sourceUrl })
   const { rubric } = judgmentFor(route.profile.genre.roles, route.judgment.genres)
@@ -119,10 +125,27 @@ for (const r of runs) {
   if (!reconciles(top, result.summary.verdict).all) bad.push(`${r.id}: ${top.headline} | ${JSON.stringify(top.stats)}`)
   if (!scoreFollows(result)) unfollowed.push(`${r.id}: ${result.documentScore.score} from ${statsOf(result).flagged} of ${statsOf(result).claims}`)
   if (!noVerdict(result, top, rubric)) unled.push(`${r.id}: ${top.headline} | ${top.scoreLine} | ${JSON.stringify(top.stats)}`)
+  // An item's quote is a heading only when a heading is all that matched.
+  for (const i of result.ownWork?.items || []) {
+    if (i.headingOnly) quotedHeadings++
+    if (i.quotes.some(isHeading) !== i.headingOnly || (i.found && i.quotes.length === 0)) headings.push(`${r.id}: ${i.key}`)
+  }
 }
 log(`the engine's count sentence reconciles with the stats row on ${runs.length} corpus and fixture documents`, bad.length === 0, bad.slice(0, 3).join(' · '))
 log(`the score follows from the sentence counts The List keeps on ${runs.length} corpus and fixture documents`, unfollowed.length === 0, unfollowed.slice(0, 3).join(' · '))
 log(`no verdict: the top has no box, furthest claim or count sentence, and names the advice it leaves out, on ${runs.length} corpus and fixture documents`, unled.length === 0, unled.slice(0, 3).join(' · '))
+log(`its own work: no item quotes a heading when a sentence matched too, on ${runs.length} corpus and fixture documents (${quotedHeadings} items matched a heading only)`, headings.length === 0, headings.slice(0, 3).join(' · '))
+
+// The same rule on two made documents: a heading over the sentence that says
+// it, and a heading with no such sentence under it.
+{
+  const item = (text, key) => ownWorkOfDocument(text).items.find((i) => i.key === key)
+  const said = 'We surveyed 1,204 office workers across 14 firms in March 2026 using an online questionnaire.'
+  const both = item(`A report on offices\n\nMethodology\n\n${said} The sample is not nationally representative.\n\nFindings\n\nMost of them sat near a window.`, 'how')
+  log('its own work: a heading and a sentence both match, and the sentence is quoted', both.found && both.count >= 2 && both.quotes[0] === said && !both.headingOnly, both.quotes[0] === said ? '' : JSON.stringify(both))
+  const only = item('A report on offices\n\nMethodology\n\nOffices with more daylight have more productive employees, and people like them.\n\nFindings\n\nMost of them sat near a window.', 'how')
+  log('its own work: only a heading matches, so it is quoted and the item says so', only.found && only.quotes[0] === 'Methodology' && only.headingOnly, only.headingOnly ? '' : JSON.stringify(only))
+}
 
 // The latest corpus-audit ledger that records the new top (gitignored).
 const AUDIT = join(ROOT, 'checks', 'data', 'audit')
@@ -152,14 +175,25 @@ async function bundle(entry, name, define = {}) {
   })
   return import(pathToFileURL(out).href)
 }
-const { renderMethod } = await bundle(`
+const { renderMethod, renderOwnWork } = await bundle(`
   import React from 'react'
   import { renderToStaticMarkup } from 'react-dom/server'
   import { MemoryRouter } from 'react-router-dom'
   import MethodPage from './src/pages/MethodPage.jsx'
+  import OwnWorkSection from './src/components/results/OwnWorkSection.jsx'
   const wrap = (el) => renderToStaticMarkup(React.createElement(MemoryRouter, null, el))
   export const renderMethod = () => wrap(React.createElement(MethodPage))
+  export const renderOwnWork = (ownWork) => wrap(React.createElement(OwnWorkSection, { result: { ownWork } }))
 `, 'render')
+
+// The page says when a heading is all that matched, and only then.
+{
+  const page = (text) => renderOwnWork(ownWorkOfDocument(text)).replace(/<[^>]+>/g, ' ')
+  const under = 'We surveyed 1,204 office workers across 14 firms in March 2026 using an online questionnaire.'
+  log('its own work, on the page: “Named in a heading only:” shows when only a heading matched, and not when a sentence did',
+    page('A report on offices\n\nMethodology\n\nOffices with more daylight have more productive employees, and people like them.').includes(OWN_WORK_HEADING_ONLY)
+    && !page(`A report on offices\n\nMethodology\n\n${under}`).includes(OWN_WORK_HEADING_ONLY))
+}
 
 // ── 2. no verdict mark: the component is gone, and the page renders none ────
 log('the brief has no verdict mark: no component, and the results page imports none',

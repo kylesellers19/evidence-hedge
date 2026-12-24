@@ -41,7 +41,7 @@ import { routeDocument } from '../src/rubrics/route.js'
 import { judgmentFor } from '../src/rubrics/index.js'
 import { analyze } from '../src/engine/analyze.js'
 import { briefTop } from '../src/components/results/briefTop.js'
-import { DISCLAIMER, TRUTH_WORDS, gapHeadline, gapBox, designLine, keyClaimLine, distributionOf, sourcePhrase, medianClause, gapHeadlineWithMedian, GAP_REASONS, GAP_REASONS_SHORT, gapReasonCode, gapLabel, medianWords, HEDGE_NOTE, OWN_WORK_DEK } from '../src/engine/gapCopy.js'
+import { DISCLAIMER, TRUTH_WORDS, gapHeadline, gapBox, designLine, keyClaimLine, distributionOf, sourcePhrase, medianClause, gapHeadlineWithMedian, GAP_REASONS, GAP_REASONS_SHORT, gapReasonCode, gapLabel, medianWords, HEDGE_NOTE, OWN_WORK_DEK, OWN_WORK_HEADING_ONLY } from '../src/engine/gapCopy.js'
 import { CLAIM_LEVELS, ADVICE_LEVELS, CLAIM_MAX_GAP, ADVICE_MAX_GAP } from '../src/engine/design/ceilings.js'
 
 let ok = true
@@ -108,7 +108,7 @@ for (const r of runs) {
   // 1. Every string, minus the claims' own words (quoted, never ours).
   const strings = [
     gapHeadline(g, { noun: rubric.documentNoun, gateHeadline: result.summary.verdict }), designLine(g),
-    gapBox(g, result.whole)?.score, gapBox(g, result.whole)?.summary, top.headline, top.design, HEDGE_NOTE, OWN_WORK_DEK, ...(result.ownWork?.items || []).map((i) => i.label),
+    gapBox(g, result.whole)?.score, gapBox(g, result.whole)?.summary, top.headline, top.design, HEDGE_NOTE, OWN_WORK_DEK, OWN_WORK_HEADING_ONLY, ...(result.ownWork?.items || []).map((i) => i.label),
     ...g.keyGaps.map(keyClaimLine), ...distributionOf(g).map((d) => d.label),
     // The headline with the median joined to it (consolidation Part E).
     gapHeadlineWithMedian(g, { noun: rubric.documentNoun, gateHeadline: result.summary.verdict }),

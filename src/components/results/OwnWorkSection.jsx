@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { METHOD, ANCHORS } from './briefTop.js'
-import { OWN_WORK_DEK } from '../../engine/gapCopy.js'
+import { OWN_WORK_DEK, OWN_WORK_HEADING_ONLY } from '../../engine/gapCopy.js'
 
 // What the report says about its own work (no-verdict change set): eight
 // items, each with the first sentence that states it, read from
@@ -23,6 +23,8 @@ export default function OwnWorkSection({ result }) {
           <div key={item.key} data-found={item.found ? '' : undefined}>
             <dt>{item.label}</dt>
             <dd>
+              {/* Only a heading matched: say so, since a heading names the thing without saying it. */}
+              {item.headingOnly && <span className="eh-ownwork-none">{OWN_WORK_HEADING_ONLY}</span>}
               {item.found
                 ? item.quotes.map((q, i) => <q key={i}>{q}</q>)
                 : <span className="eh-ownwork-none">Not found</span>}

@@ -1,7 +1,7 @@
 {
   "fixture": "fixture-c-gensler-fandom-2026",
-  "recorded": "2026-12-23",
-  "engine_commit": "953daf1-dirty",
+  "recorded": "2026-12-24",
+  "engine_commit": "18be17c-dirty",
   "source": "The brief Kyle pasted on 2026-11-08 from the app at build e3fc8a7 (src unchanged since dc34856), recorded with --write and checked against the paste field by field: header, counts, judgment, profile, the 5 signals, the 3 patterns and their 8 example lines, the distribution and the 21 provenance entries.",
   "brief": {
     "header": {
@@ -16,6 +16,7 @@
       {
         "item": "Who did the work",
         "found": true,
+        "headingOnly": true,
         "quotes": [
           "d7013cba47b5"
         ]
@@ -23,6 +24,7 @@
       {
         "item": "How the work was done",
         "found": true,
+        "headingOnly": false,
         "quotes": [
           "ccd3b593b8d2"
         ]
@@ -30,6 +32,7 @@
       {
         "item": "How many were studied",
         "found": true,
+        "headingOnly": false,
         "quotes": [
           "098b1c1eb585"
         ]
@@ -37,6 +40,7 @@
       {
         "item": "Who or what was studied",
         "found": true,
+        "headingOnly": false,
         "quotes": [
           "9a7401c32f4b"
         ]
@@ -44,6 +48,7 @@
       {
         "item": "When the work was done",
         "found": true,
+        "headingOnly": false,
         "quotes": [
           "56b63ec01001"
         ]
@@ -51,13 +56,15 @@
       {
         "item": "Who paid for it",
         "found": true,
+        "headingOnly": false,
         "quotes": [
-          "b43dcef9a886"
+          "9d6286854a5d"
         ]
       },
       {
         "item": "What was asked or measured",
         "found": true,
+        "headingOnly": false,
         "quotes": [
           "80e69a22e355"
         ]
@@ -65,6 +72,7 @@
       {
         "item": "The limits it states",
         "found": true,
+        "headingOnly": false,
         "quotes": [
           "7874880e0338"
         ]

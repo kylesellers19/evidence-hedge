@@ -32,9 +32,12 @@ const SUPER_DIGITS = '⁰¹²³⁴⁵⁶⁷⁸⁹'
 /** "⁷,¹²" → "7,12" */
 export const fromSuperscript = (s) => s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (d) => String(SUPER_DIGITS.indexOf(d)))
 
-// Reference entries.
+// Reference entries. The year keeps its suffix ("2013a") apart.
 export const REF_NUMBER = /^\s*\[?(\d{1,3})[\].)]?\s+/
-export const REF_YEAR = /\(((?:19|20)\d{2})[a-z]?\)|\b((?:19|20)\d{2})[a-z]?\b/
+export const REF_YEAR = /\(((?:19|20)\d{2})([a-z])?\)|\b((?:19|20)\d{2})([a-z])?\b/
+// A Vancouver / EHP author: the surname, then initials that are not part of it
+// ("Allen JG,", "Hedge A.", "Brian JE Jr.").
+export const VANCOUVER_AUTHOR = /^([A-Z][\p{L}'’-]+)\s[A-Z]{1,3}(?:\s(?:Jr|Sr|II|III|IV))?(?=,\s|\.\s)/u
 // "(Allen et al. 2016)", "(Allen & Ma, 2016; Satish et al. 2012)", "Satish et al. (2012)":
-// each surname-year pair.
-export const AUTHOR_YEAR_PAIR = /([A-Z][\p{L}'’-]+)(?:\s+(?:et\s+al\.?|and|&)(?:\s+[A-Z][\p{L}'’-]+)?)?,?\s*\(?((?:19|20)\d{2})[a-z]?\)?/gu
+// each surname with its year, or its years ("Satish et al. 2004, 2008").
+export const AUTHOR_YEAR_PAIR = /([A-Z][\p{L}'’-]+)(?:\s+(?:et\s+al\.?|and|&)(?:\s+[A-Z][\p{L}'’-]+)?)?,?\s*\(?((?:19|20)\d{2}[a-z]?(?:,\s*(?:19|20)\d{2}[a-z]?)*)\)?/gu

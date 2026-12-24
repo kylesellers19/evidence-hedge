@@ -25,6 +25,7 @@ import { FINITE_VERB } from '../nonClaimFilter.js'
 
 export const REFERENCE_MIN_POSITION = 0.4 // PROVISIONAL — not ratified
 export const REFERENCE_CUE_MIN = 3        // PROVISIONAL — not ratified (cue types for an entry)
+export const SMALL_CAPS_SPLITS_MAX = 2    // PROVISIONAL — not ratified (spaces inside a small-caps heading)
 const LOOKAHEAD = 1500
 
 const compile = (list) => list.map((src) => new RegExp(src, 'iu'))
@@ -33,7 +34,19 @@ const CUES = Object.fromEntries(Object.entries(REFERENCE_CUES).map(([k, v]) => [
 CUES.authorList = REFERENCE_CUES.authorList.map((src) => new RegExp(src, 'u'))
 const CASE_FREE = new Set(['correspondence', 'license', 'contributors', 'dates', 'chartNote'])
 const FRONT = Object.entries(FRONT_MATTER).map(([rule, list]) => [rule, CASE_FREE.has(rule) ? compile(list) : list.map((s) => new RegExp(s, 'u'))])
-const HEADING_RE = new RegExp(`\\b(?:${REFERENCE_HEADINGS.map(escapeRe).join('|')})\\b`, 'g')
+// A heading set in small caps reads in mixed case in PDF text, split where the
+// case changes ("Refe R ences", EHP). The pattern takes each heading's letters
+// in either case with a space allowed between them; isHeading keeps the listed
+// forms and mixed-case ones split at most SMALL_CAPS_SPLITS_MAX times, never
+// letter-spaced capitals ("R E F E R E N C E S" is CADRE's running header).
+const loose = (h) => h.split(' ').map((w) => escapeRe(w[0]) + [...w.slice(1)].map((c) => `[ ]?[${c.toLowerCase()}${c.toUpperCase()}]`).join('')).join('\\s+')
+const HEADING_RE = new RegExp(`\\b(?:${[...new Set(REFERENCE_HEADINGS.map(loose))].join('|')})\\b`, 'g')
+const HEADING_WORDS = new Map(REFERENCE_HEADINGS.map((h) => [h.toLowerCase().replace(/\s+/g, ''), h.split(' ').length]))
+function isHeading(s) {
+  if (REFERENCE_HEADINGS.includes(s)) return true
+  const words = HEADING_WORDS.get(s.toLowerCase().replace(/\s+/g, ''))
+  return !!words && /[a-z]/.test(s) && /[A-Z]/.test(s.slice(1)) && s.split(/\s+/).length - words <= SMALL_CAPS_SPLITS_MAX
+}
 const PROSE_AFTER = /^\s*(?:to|of|for|in|on|and|from|are|is|were|was|that|which|cited|section|below|above|list)\b/i
 // A table-of-contents line: the heading followed on the same line by a page or range.
 // ("References 94-117"), not the first numbered entry ("References 1. Kellert, S.").
@@ -50,10 +63,18 @@ export function isReferenceEntry(s) {
   return cues.length >= 2 && (cues.includes('authorList') || cues.includes('journalCite'))
 }
 
+// An author-year entry opens with its authors and year (EHP, Harvard): "Allen JG,
+// Satish U, et al. 2016.", "ACGIH (American Conference …). 2015.", "U.S.
+// Environmental Protection Agency (EPA). 1999." A title follows the year, never
+// a volume, page, e-locator or bracket: "Sci Total Environ. 2012. 426:113–119."
+// is a journal inside a PMC entry. Never split after "U.S." inside a head.
+// PROVISIONAL — not ratified.
+const DATED_HEAD = String.raw`[A-Z](?:[^.()\n]|\([^()\n]{1,160}\)|(?<=\b[A-Z])\.){0,200}?\.\s(?:19|20)\d{2}[a-z]?\.\s(?!\[|e?\d+\s*[:(;,.–-])`
+
 // A list number stays with its entry: "1. Kellert, S. R." is not split after "1.".
 function splitEntries(text) {
   return text
-    .split(/\n\n+|(?<=\.)\s+(?=\d{1,3}\.\s+[A-Z][\p{L}'’-]+,)|(?<=\.)(?<!(?:^|\s)\d{1,3}\.)\s+(?=[A-Z][\p{L}'’-]+,\s(?:[A-Z]\.\s?)+)|(?<=\])\s+(?=\.?[A-Z0-9(])/u)
+    .split(new RegExp(String.raw`\n\n+|(?<=\.)\s+(?=\d{1,3}\.\s+[A-Z][\p{L}'’-]+,)|(?<=\.)(?<!(?:^|\s)\d{1,3}\.)\s+(?=[A-Z][\p{L}'’-]+,\s(?:[A-Z]\.\s?)+)|(?<=\.)(?<!(?:^|\s)\d{1,3}\.|\b[A-Z]\.)\s+(?=${DATED_HEAD})|(?<=\])\s+(?=\.?[A-Z0-9(])`, 'u'))
     .map((s) => s.replace(/\s+/g, ' ').trim())
     .filter((s) => s.length > 8)
 }
@@ -97,7 +118,7 @@ function proseResumes(t, from, limit) {
 
 export function segmentDocument(text) {
   const t = text || ''
-  const heads = [...t.matchAll(HEADING_RE)].filter((m) => opensList(t, m))
+  const heads = [...t.matchAll(HEADING_RE)].filter((m) => isHeading(m[0]) && opensList(t, m))
   const first = heads.findIndex((m) => m.index >= t.length * REFERENCE_MIN_POSITION)
   if (first < 0) return { body: t, references: [], cut: -1 }
   // One list runs to the end. With more, each but the last ends where prose resumes.

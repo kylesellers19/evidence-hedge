@@ -1,0 +1,137 @@
+{
+  "_comment": "EHP reference lists (after the PDF ingest fix): the app reads 7 (Allen 2016) and 2 (Satish 2012) reference entries against GROBID's 37 and 43, so no author-year marker resolves. Step 0 findings and predictions, committed before any fix code entered src/. Every value PROVISIONAL — not ratified.",
+  "baseline": {
+    "app": "308cbe1 (engine af3c2e7)",
+    "research": "evidence-hedge-research 642dfcd (reports/grobid-agreement-af3c2e7.json)",
+    "checks": "npm run check: 468 PASS, exit 0"
+  },
+  "step0": {
+    "heading": "EHP sets the heading 'References' in small caps. pdf.js gives three touching items: 'Refe' (h 9.5), 'R' and 'ences' (h 7.1). They are body-size on the list's page (modal 7.5, so not glued as script), and reconstruction joins items with a space, so the text reads 'Refe R ences'. HEADING_RE is case-sensitive ('References', 'REFERENCES'), so segmentDocument finds no list on either paper: cut -1.",
+    "whatTheSevenAndTwoAre": "All 7 (Allen) and 2 (Satish) entries come in by the 'pattern' path: sentence fragments of the list that the body filter dropped as reference entries, all journal tails with no author or year ('Indoor Air 7(3):158–172, doi:…', 'ASHRAE Transactions 103(2):244–255.'). The rest of each list stays in the body: Allen 165 of 422 units and 76 of 306 claims, Satish 182 of 432 units and 84 of 314 claims come from after the heading. None of those claims carries a marker link.",
+    "entrySplit": "Even with the heading read, splitEntries has no rule for the EHP form 'Surname AB, Surname CD, et al. Year.' (or 'ACRONYM (Expansion). Year.', 'Organization Name. Year.'); its author rule needs 'Surname, S.' (APA). With a plain heading substituted, Allen splits into 3 chunks (one per paragraph) and Satish's heading is rejected (the 1,500-character lookahead is one chunk, so fewer than 2 of 6 entries read as references).",
+    "parse": "parseReferences takes Vancouver initials into firstAuthor ('Allen JG') and gives null where the initials are one letter ('Hedge A', 'Bloch-Salisbury E'). resolveMarker splits on spaces, so 'Allen JG' would still resolve; but the research adapter keys app entries by norm(firstAuthor)[:12] ('allenjg') against GROBID's surname ('allen'), so its same-target count would stay 0 with every entry read.",
+    "yearSuffix": "REF_YEAR and AUTHOR_YEAR_PAIR drop the year suffix, so 'ASHRAE 2013b' would resolve to the ASHRAE 2013a entry with high confidence.",
+    "smallType": "Ruled out as a cause on these two papers. The lists are set at 7.5 px (Allen) and 6.5 px (Satish), but that is the modal size of their last pages, nothing follows them, and the whole list is in order after the heading. One displacement: on Satish p7 the running head ('Environmental Health Perspectives • volume 120 … Effects of CO 2 on decision-making performance') is read between columns 2 and 3, inside the Cleckner 2006 entry. Allen's page footer follows its list.",
+    "letterSpaced": "Allen's 'ASHRAE. 2013b.' entry is in the PDF's own text items as 'A S H R A E . 2 0 1 3 b .' (pdf.js gives the spaces). Not repaired by this change.",
+    "trueListSize": "Entries counted from the PDF's hanging indents (first line 11–12 px left of the rest), plus the 3 Satish entries the indent count missed and GROBID found: Allen 39, Satish 43. GROBID: 37 and 43.",
+    "markers": "Allen 34 marker links on 26 claims, Satish 52 on 29. Every one has a surname-year match in the true list (located in the app's text by its hanging-indent starts).",
+    "otherDocuments": "Scanned the 15 corpus documents present (3 absent from the cache), Fixtures A–C and the three uploads. Fixture A has letter-spaced capitals 'R E F E R E N C E S' 23 times past 40% of its text, so the heading rule must not accept letter-spaced capitals. The corpus copy of Allen (PMC text) has 11 'Journal. Year. volume' spans in its list ('Sci Total Environ. 2012. 426:113-119.', 'Environ Res J 4 (1/2). 2009. [ Google Scholar ]'), so an entry split before 'Name. Year.' must not fire when a volume, page, e-locator or bracket follows the year. No document has a mixed-case heading, and no rejected heading candidate (Fixture C has 1) has a dated author head in its lookahead. Fixture A has 0 year-suffixed markers; corpus Allen has 3, all resolving to an entry whose year has no suffix."
+  },
+  "seenBeforeWriting": "Only the input measurements above: the text the app reads, pdf.js items, GROBID's TEI, and regex scans for the forms the fix will target. No fix code was written or run; no fixture, check or GROBID comparison was run on a fix.",
+  "plan": [
+    "segment.js: a reference heading may be set in small caps as PDF text renders it: mixed case, split at most twice by a single space ('Refe R ences', 'RefeRences'). Letter-spaced capitals ('R E F E R E N C E S') stay unmatched, as now.",
+    "segment.js splitEntries: split before an author-year entry head, 'Surname AB, Surname CD, et al. 2016.', 'ACRONYM (Expansion). 2016.' or 'Organization Name. 2016.', when the year is followed by a title, not by a volume, page, e-locator or bracket.",
+    "references.js parseReferences: the first author of a Vancouver head is the surname without its initials ('Allen JG' → 'Allen', 'Hedge A' → 'Hedge', 'Brian JE Jr' → 'Brian').",
+    "references.js: entries keep the year suffix ('2013a'); a marker with a suffix resolves only to an entry with the same suffix or none."
+  ],
+  "predictions": {
+    "uploads": {
+      "_basis": "checks/export-academic.mjs on the new engine (run.analysis.references, parsed).",
+      "references": {
+        "_basis": "true list 39 and 43. Allen: −1 (ASHRAE 2013b stays inside the 2013a entry), +1 (the page footer after the list) → 39 expected. Satish: +2 (the running head between columns, and the tail of Cleckner 2006 after it) → 45 expected.",
+        "allen-ehp-2016": [36, 41],
+        "satish-ehp-2012": [42, 47]
+      },
+      "referencesByPattern": {
+        "_basis": "fragments dropped from the body as reference entries; the list is no longer in the body",
+        "allen-ehp-2016": [0, 2],
+        "satish-ehp-2012": [0, 2]
+      },
+      "entriesWithFirstAuthorAndYear": {
+        "allen-ehp-2016": [32, 39],
+        "satish-ehp-2012": [38, 43]
+      },
+      "units": {
+        "_basis": "baseline 422 and 432, less the sentences after the heading (165, 182)",
+        "allen-ehp-2016": [252, 262],
+        "satish-ehp-2012": [245, 255]
+      },
+      "claims": {
+        "_basis": "baseline 306 and 314, less the claims after the heading (76, 84)",
+        "allen-ehp-2016": [226, 234],
+        "satish-ehp-2012": [226, 234]
+      },
+      "markerLinks": {
+        "_basis": "unchanged: no marker link comes from after the heading",
+        "allen-ehp-2016": [34, 34],
+        "satish-ehp-2012": [52, 52]
+      },
+      "markerLinksResolved": {
+        "_basis": "baseline 0 and 0. Allen: 'ASHRAE 2013b' cannot resolve (its entry is letter-spaced); ambiguous resolutions still count as resolved.",
+        "allen-ehp-2016": [30, 34],
+        "satish-ehp-2012": [47, 52]
+      },
+      "claimsWithAResolvedMarker": {
+        "allen-ehp-2016": [23, 26],
+        "satish-ehp-2012": [26, 29]
+      },
+      "jcu-timber-pilot": "unchanged: 49 references (40 numbered), 69 marker links, 56 resolved"
+    },
+    "grobidComparison": {
+      "_basis": "research repo adapters/grobid.py --app-commit <new engine commit>, native GROBID 0.9.1 (reports/deviations-cs4.md). GROBID's side is the same TEI as on af3c2e7.",
+      "appReferences": {
+        "allen-ehp-2016": [36, 41],
+        "satish-ehp-2012": [42, 47],
+        "jcu-timber-pilot": [49, 49]
+      },
+      "mappedToUnits": {
+        "_basis": "the body before the heading is unchanged",
+        "allen-ehp-2016": [21, 21],
+        "satish-ehp-2012": [30, 30],
+        "jcu-timber-pilot": [27, 27]
+      },
+      "unitLevelAgreement": {
+        "_basis": "baseline 0.567, 0.903, 0.583; units with markers are all before the heading",
+        "allen-ehp-2016": [0.54, 0.6],
+        "satish-ehp-2012": [0.87, 0.93],
+        "jcu-timber-pilot": [0.583, 0.583]
+      },
+      "sameTargets": {
+        "_basis": "baseline 0, 0, 8, of units both sides link (17, 28, 21). Limited by GROBID's own parse (22 of 24 and 32 of 33 of its callout sentences have every callout targeted; it reads 'Brian JE Jr' as surname 'Je', several organization entries with no surname, and merges some entries), by sentences with several callouts (all must match), and by the adapter's key collisions between same-surname, same-year entries.",
+        "allen-ehp-2016": [8, 15],
+        "satish-ehp-2012": [16, 26],
+        "jcu-timber-pilot": [8, 8]
+      }
+    },
+    "fixtures": {
+      "_basis": "node checks/benchmark.mjs on the new engine, compared with benchmark-af3c2e7.json; checks/reports/links-<commit>.json",
+      "fixture-a-cadre": "unchanged: claims 242, flags 148 / 3 / 16, score 1, references 105, markers resolved 41 of 88 (0.466)",
+      "fixture-b-pew-report": "unchanged: claims 231, flags 9 / 0 / 3, score 7.3, no reference list",
+      "fixture-c-gensler-fandom-2026": "unchanged: claims 397, flags 212 / 5 / 23, score 1, brief target unchanged (npm run check:targets)",
+      "benchmarkCompare": "0 metrics changed",
+      "corpusAllen": "the corpus copy of Allen (PMC text): references 28 and markers resolved 19 of 45, unchanged"
+    },
+    "checks": "npm run check passes (468 PASS plus the new linkage tests) and npm run build succeeds"
+  },
+  "addendum": {
+    "_comment": "Found after the predictions above were committed (484be4a), before any fix code: committed on its own before the code.",
+    "step0b": "AUTHOR_YEAR_PAIR pairs one surname with one year, so a year list after one author ('(Kajtar et al. 2003, 2006)', '(…; Satish et al. 2004, 2008; …)') resolves only its first year. Scan of every document above: only the Satish upload has the form, in 3 author-year tokens. The narrative form 'Kajtar et al. (2003, 2006)' (2 claims, Satish) gets no token from the same-sentence detector (its 'year' pattern is one year), so it makes no marker link at all.",
+    "fix": "resolveMarker reads a year list after one author as one cite per year. The narrative year list is left for later: giving it a token changes the citations grading reads.",
+    "predictions": {
+      "markerLinks": {
+        "_basis": "replaces predictions.uploads.markerLinks: 3 more cites on the Satish upload",
+        "allen-ehp-2016": [34, 34],
+        "satish-ehp-2012": [55, 55]
+      },
+      "markerLinksResolved": {
+        "_basis": "replaces predictions.uploads.markerLinksResolved",
+        "allen-ehp-2016": [30, 34],
+        "satish-ehp-2012": [50, 55]
+      },
+      "otherDocuments": "no change from the year list on any other document (none has the form)"
+    }
+  },
+  "addendum2": {
+    "_comment": "Found while running the fix code (uncommitted) on the two uploads, before this piece was written: committed on its own before its code. The uploads' other numbers were already seen at this point (Allen 39 references, 32 of 34 markers resolved; Satish 45, 55 of 55; JCU unchanged); this addendum predicts only what the ranking change moves.",
+    "step0c": "resolveMarker accepts an entry whose first author is the cited surname, or whose first 100 characters contain it, and takes the first hit in list order. On the Satish upload 'Satish et al. 2009' hits 'Krishnamurthy S, Satish U, … 2009' (Satish as co-author) before 'Satish U, … 2009', so it resolves to the wrong entry, with low confidence; 2 links there are ambiguous. Current ambiguous resolved links elsewhere: Fixture A 1 of 41, corpus Allen 3 of 19 (its PMC entries parse no first author).",
+    "fix": "Entries whose first author is the cited surname outrank entries that only contain it; ambiguity is counted within the winning group.",
+    "predictions": {
+      "satishAmbiguous": [0, 1],
+      "satishSatish2009": "resolves to the 'Satish U, … 2009' entry, high confidence",
+      "allenAmbiguous": [0, 0],
+      "resolvedCounts": "unchanged everywhere (ranking changes the target, not whether one is found)",
+      "fixture-a-cadre": "resolved 41 of 88 unchanged; ambiguous [0, 1]; flags and score unchanged",
+      "corpusAllen": "unchanged (19 resolved, 3 ambiguous)"
+    }
+  }
+}

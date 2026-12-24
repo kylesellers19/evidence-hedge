@@ -9,7 +9,7 @@
 // unresolved-marker link, never a silent miss. Rubric-invariant.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { REF_NUMBER, REF_YEAR, AUTHOR_YEAR_PAIR } from './lexicons/linkage.js'
+import { REF_NUMBER, REF_YEAR, VANCOUVER_AUTHOR, AUTHOR_YEAR_PAIR } from './lexicons/linkage.js'
 
 /**
  * @typedef {Object} ReferenceEntry
@@ -18,6 +18,7 @@ import { REF_NUMBER, REF_YEAR, AUTHOR_YEAR_PAIR } from './lexicons/linkage.js'
  * @property {?number} number       for numbered lists
  * @property {?string} firstAuthor  surname (or the organization) for author-year lists
  * @property {?string} year
+ * @property {?string} yearSuffix   "a" in "2013a"
  * @property {?string} doi
  * @property {?string} url
  */
@@ -28,14 +29,15 @@ export function parseReferences(texts) {
     const text = String(raw).replace(/\s+/g, ' ').trim()
     const num = text.match(REF_NUMBER)
     const rest = num ? text.slice(num[0].length) : text
-    const author = rest.match(/^([A-Z][\p{L}'’-]+(?:\s+[A-Z][\p{L}'’-]+){0,5}?)(?=,|\.\s|\s+\(|\s+et\s+al|\s+and\s|\s+&)/u)
+    const author = rest.match(VANCOUVER_AUTHOR) || rest.match(/^([A-Z][\p{L}'’-]+(?:\s+[A-Z][\p{L}'’-]+){0,5}?)(?=,|\.\s|\s+\(|\s+et\s+al|\s+and\s|\s+&)/u)
     const year = rest.slice(0, 240).match(REF_YEAR)
     return {
       index,
       text: text.slice(0, 240),
       number: num ? Number(num[1]) : null,
       firstAuthor: author ? author[1] : null,
-      year: year ? (year[1] || year[2]) : null,
+      year: year ? (year[1] || year[3]) : null,
+      yearSuffix: year ? (year[2] || year[4] || null) : null,
       doi: (text.match(/\b10\.\d{4,}\/[^\s,;]+/) || [null])[0]?.replace(/[.)]+$/, '') || null,
       url: (text.match(/https?:\/\/[^\s)]+/) || [null])[0],
     }
@@ -62,14 +64,23 @@ export function resolveMarker(anchor, entries) {
       return { cite: `[${n}]`, entry: hits[0] || null, ambiguous: hits.length > 1 }
     })
   }
+  // A year list after one author ("Satish et al. 2004, 2008") is one cite per
+  // year. A suffix ("2013b") matches the same suffix, or an entry without one.
+  // An entry led by the cited surname outranks one that only names it
+  // ("Krishnamurthy S, Satish U, … 2009" for "Satish et al. 2009").
   const out = []
   for (const m of anchor.raw.matchAll(AUTHOR_YEAR_PAIR)) {
-    const [cite, surname, year] = m
+    const [cite, surname, list] = m
     const s = norm(surname)
-    const hits = entries.filter((e) => e.year === year && (
-      (e.firstAuthor && norm(e.firstAuthor).split(/\s+/).some((w) => w === s)) ||
-      new RegExp(`\\b${s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(norm(e.text.slice(0, 100)))))
-    out.push({ cite: cite.trim(), entry: hits[0] || null, ambiguous: hits.length > 1 })
+    const led = (e) => !!e.firstAuthor && norm(e.firstAuthor).split(/\s+/).some((w) => w === s)
+    const names = new RegExp(`\\b${s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`)
+    const years = list.split(/,\s*/)
+    for (const y of years) {
+      const [, year, suffix] = y.match(/^(\d{4})([a-z])?$/)
+      const hits = entries.filter((e) => e.year === year && (!suffix || !e.yearSuffix || e.yearSuffix === suffix) && (led(e) || names.test(norm(e.text.slice(0, 100)))))
+      const best = hits.some(led) ? hits.filter(led) : hits
+      out.push({ cite: years.length > 1 ? `${cite.slice(0, cite.indexOf(list))}${y}` : cite.trim(), entry: best[0] || null, ambiguous: best.length > 1 })
+    }
   }
   return out
 }

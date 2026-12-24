@@ -19,6 +19,11 @@
 //      against a numbered reference list they are citation markers and the
 //      sentence reads as cited; with no list they make no link and leave the
 //      sentence's attribution alone. A numbered entry keeps its number.
+//   6. Author-year lists in the EHP form (synthetic): a small-caps heading as
+//      PDF text renders it ("Refe R ences") cuts the list, letter-spaced capitals
+//      do not; "Surname AB, Surname CD. Year." entries split one by one, a PMC
+//      "Journal. Year. volume" inside an entry does not; the first author is
+//      the surname; markers resolve, with year suffixes and year lists.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
@@ -32,7 +37,7 @@ import { LINK_BASES } from '../src/engine/linkEvidence.js'
 import { getRubric } from '../src/rubrics/index.js'
 import { splitSentences } from '../src/engine/extractClaims.js'
 import { segmentDocument } from '../src/engine/measure/segment.js'
-import { parseReferences } from '../src/engine/references.js'
+import { parseReferences, resolveMarker } from '../src/engine/references.js'
 
 let failed = 0
 const check = (name, ok, detail = '') => {
@@ -79,6 +84,52 @@ for (const doc of loadCorpus()) {
   const b = analyze(noted, getRubric('research'), 'standard')
   const n = b.claims.find((x) => x.text.includes('in their jobs.¹'))
   check('with no reference or notes list a superscript makes no link', !!n && !n.evidence.links.length && n.attribution.label !== 'cited-other', n ? `${n.evidence.status}, ${n.attribution.label}` : 'claim not found')
+}
+
+// 6. Author-year lists in the EHP form (synthetic documents; invented entries)
+{
+  const filler = Array.from({ length: 40 }, (_, i) => `Office layouts vary widely across the ${i + 1} sites that were visited during the year.`).join(' ')
+  const list = [
+    'AQC (Air Quality Council). 2015. 2015 Guide to Exposure Values. Springfield, IL:AQC.',
+    'Moreau JP, Okafor N, Lind ST, Baker BJ, et al. 2012. Corrosion in homes with imported board. Sci Total Environ 426:113–119.',
+    'Moreau JP, Vance P. 2015. Green buildings and health. Curr Environ Health Rep 2(3):250–258.',
+    'HVS (Heating and Ventilation Society). 2013a. Standard 62.1-2013. Ventilation for Acceptable Air. Atlanta, GA:HVS.',
+    'HVS (Heating and Ventilation Society). 2013b. Handbook of Fundamentals. Atlanta, GA:HVS.',
+    'Hale A. 2009. Indoor environmental quality and productivity. Environ Res J 4(1):1–9.',
+    'Bryce-Tolland E, Lansing R. 2000. Acute changes in carbon dioxide levels. Psychophysiology 37(4):418–426.',
+    'Brennan JE Jr. 1998. Carbon dioxide and the cerebral circulation. Anesthesiology 88(5):1365–1386.',
+    'U.S. Environmental Protection Agency (EPA). 1999. Compendium Method TO-11A. Cincinnati, OH:EPA.',
+    'State Energy Commission. 2008. 2008 Building Energy Efficiency Standards. Sacramento, CA:State Energy Commission.',
+    'Kerrigan S, Satterly U, Fox T. 2009. Decision making in sleep-deprived workers. Sleep Med 10(4):100–109.',
+    'Satterly U, Kerrigan S, Dunn M. 2009. Decision making and allergy medication. Allergy 64(2):200–209.',
+    'Satterly U, Dunn M. 2004. Simulated performance and rhinitis. Allergy 59(4):415–420.',
+    'Satterly U, Dunn M, Hale A. 2008. Simulated performance and sleep apnea. J Clin Sleep Med 4(3):220–228.',
+  ]
+  const body = `${filler}\n\nVentilation standards were set to save energy (AQC 2015; Moreau et al. 2012). Moreau et al. (2015) reviewed green building outcomes. The handbook values apply (HVS 2013b). Earlier work found similar effects (Satterly et al. 2004, 2008). Sleep loss lowered decision scores (Satterly et al. 2009). ${filler}`
+  const doc = `${body}\n\nRefe R ences\n\n${list.slice(0, 7).join(' ')}\n\n${list.slice(7).join(' ')}`
+  const seg = segmentDocument(doc)
+  check('a small-caps heading as PDF text renders it ("Refe R ences") cuts the reference list', seg.cut === doc.indexOf('Refe R ences'), `cut ${seg.cut}`)
+  check('"Surname AB, Surname CD. Year." entries split one by one, "U.S." kept', seg.references.length === list.length && seg.references.every((e, i) => e === list[i]), `${seg.references.length} entries, first mismatch: ${JSON.stringify(seg.references.find((e, i) => e !== list[i]))}`)
+  const spaced = `${body}\n\nR E F E R E N C E S\n\n${list.join(' ')}`
+  check('letter-spaced capitals ("R E F E R E N C E S", a running header) are not a heading', segmentDocument(spaced).cut === -1)
+  const pmc = 'References\n\n.Moreau JP, Okafor N, Lind ST, Baker BJ, et al. Corrosion in homes with imported board.. Sci Total Environ. 2012. 426:113-119. [ Google Scholar ] .Moreau JP, Vance P. Green buildings and health.. Curr Environ Health Rep. 2015. 2(3):250-258. [ Google Scholar ] .Hale A. Indoor environmental quality and productivity.. Environ Res J 4 (1/2). 2009. [ Google Scholar ]'
+  const pmcEntries = segmentDocument(`${body}\n\n${pmc}`).references
+  check('a PMC "Journal. Year. volume" inside an entry is not an entry head', pmcEntries.length === 3, `${pmcEntries.length} entries`)
+
+  const entries = parseReferences(list)
+  const by = (i) => (entries[i] ? `${entries[i].firstAuthor}:${entries[i].year}${entries[i].yearSuffix || ''}` : 'missing')
+  check('the first author is the surname, without Vancouver initials', [1, 5, 6, 7].map(by).join(' ') === 'Moreau:2012 Hale:2009 Bryce-Tolland:2000 Brennan:1998', [1, 5, 6, 7].map(by).join(' '))
+  check('an entry keeps its year suffix', by(3) === 'HVS:2013a' && by(4) === 'HVS:2013b', `${by(3)} ${by(4)}`)
+  const at = (raw) => resolveMarker({ type: 'author-year', raw }, entries).map((r) => (r.entry ? r.entry.index : null))
+  check('a suffixed year resolves to its own entry ("HVS 2013b")', at('(HVS 2013b)').join() === '4', at('(HVS 2013b)').join())
+  check('a year list after one author is one cite per year ("Satterly et al. 2004, 2008")', at('(Satterly et al. 2004, 2008)').join() === '12,13', at('(Satterly et al. 2004, 2008)').join())
+  const led = resolveMarker({ type: 'author-year', raw: '(Satterly et al. 2009)' }, entries)[0]
+  check('an entry led by the cited surname outranks one that only names it', led.entry?.index === 11 && !led.ambiguous, JSON.stringify({ index: led.entry?.index, ambiguous: led.ambiguous }))
+
+  const a = analyze(doc, getRubric('research'), 'standard')
+  const markers = a.claims.flatMap((c) => c.evidence.links.filter((l) => l.basis === 'marker'))
+  check('author-year markers resolve against the EHP-form list', markers.length >= 6 && markers.every((l) => l.target.kind === 'reference'), markers.map((l) => `${l.anchor}→${l.target.index ?? l.target.kind}`).join('; '))
+  check('…and no reference entry is read as a claim', !a.claims.some((c) => list.some((e) => e.includes(c.text.slice(0, 40)))), `${a.claims.length} claims`)
 }
 
 const PRED = JSON.parse(readFileSync(join(ROOT, 'checks', 'cs4-predictions.json'), 'utf8')).predictions

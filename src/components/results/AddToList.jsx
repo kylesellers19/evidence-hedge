@@ -36,7 +36,7 @@ export default function AddToList({ text, meta, result }) {
     setErrors(found)
     if (Object.keys(found).length) return
     setStatus('sending')
-    const entry = buildEntry(draft, { reading, engine: ENGINE_VERSION, docHash: await docHash(text), stats: statsOf(result) })
+    const entry = buildEntry(draft, { reading, engine: ENGINE_VERSION, docHash: await docHash(text), stats: statsOf(result), score: result.documentScore?.score ?? null })
     const res = await addToList(entry)
     setStatus(res.ok ? 'added' : res.reason === 'duplicate' ? 'duplicate' : 'failed')
   }
@@ -68,9 +68,9 @@ export default function AddToList({ text, meta, result }) {
       <p className="label-tag">The List</p>
       <h2 id="addlist-h" className="eh-addlist-h">Add this report to The List</h2>
       <p className="eh-addlist-dek">
-        The List names every report added, with its firm, industry, type and publication date, so anyone
-        can find and sort them. It gives no verdict on a report. Fill in who published it and when; the
-        engine cannot read those reliably.
+        The List shows every report added with its score, firm, industry, type and publication date, so
+        anyone can find and sort them. Fill in who published it and when; the engine cannot read those
+        reliably.
       </p>
 
       <form onSubmit={submit} noValidate className="eh-addlist-form">
@@ -105,11 +105,11 @@ export default function AddToList({ text, meta, result }) {
       </form>
 
       <p className="eh-addlist-note">
-        We send only these details, the counts, the engine build, a fingerprint of the text (a one-way
-        hash that keeps the same report from being listed twice) and one reading the table requires of
-        every entry: how far the report’s furthest key claim goes past its evidence and on which scale,
-        or why that wasn’t measured. That reading is stored with the entry, and The List does not show
-        it. The counts are how many statements were weighed and how many each flag marks. The text
+        We send only these details, the report’s score, the counts, the engine build, a fingerprint of
+        the text (a one-way hash that keeps the same report from being listed twice) and one reading the
+        table requires of every entry: how far the report’s furthest key claim goes past its evidence
+        and on which scale, or why that wasn’t measured. That reading is stored with the entry, and The
+        List does not show it. The counts are how many statements were weighed and how many each flag marks. The text
         itself stays in your browser.
         The entry is public, and adding it means you accept the{' '}
         <Link to="/legal#adding">terms for The List</Link>.

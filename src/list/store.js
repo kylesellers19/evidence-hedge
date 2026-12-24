@@ -11,11 +11,11 @@
 // (entries as fromRow gives them: camelCase), and the add form on the evidence
 // brief is not shown.
 //
-// The List gives no verdict on a report (docs/no-verdict.md): a page asks the
-// table for no score and no gap, though the table still holds both columns.
+// A page asks the table for each entry's score and its claim counts, and for
+// no gap, though the table still holds the gap's columns (docs/no-verdict.md).
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { NO_FILTERS, matches, restFilter } from './filter.js'
+import { NO_FILTERS, matches, restFilter, median } from './filter.js'
 import { rowOf, fromRow, countsFileMap, withFileCounts } from './entry.js'
 
 // The three flag counts (docs/the-list.sql version 3): how many of an entry's
@@ -26,15 +26,15 @@ const FLAG_COLUMNS = 'unsupported,overconfident,overreach'
 const URL_BASE = (import.meta.env.VITE_SUPABASE_URL || '').replace(/\/+$/, '')
 const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || ''
 const TABLE = `${URL_BASE}/rest/v1/list_entries`
-// What a page of The List asks for. The table also holds a 0–10 score (to
-// Dec. 2026) and the gap's columns (docs/the-list.sql version 4); The List
-// shows neither, so a page asks for neither.
-const COLUMNS = 'id,created_at,company,industry,report_type,report_name,published_on,published_precision,engine,source_url,origin,claims,flagged'
+// What a page of The List asks for. The table also holds the gap's columns
+// (docs/the-list.sql version 4); The List does not show the gap, so a page
+// does not ask for it.
+const COLUMNS = 'id,created_at,company,industry,report_type,report_name,published_on,published_precision,score,engine,source_url,origin,claims,flagged'
 // The table before its version 2 block has run.
-const COLUMNS_V1 = 'id,created_at,company,industry,report_type,report_name,published_on,engine'
+const COLUMNS_V1 = 'id,created_at,company,industry,report_type,report_name,published_on,score,engine'
 export const PAGE_SIZE = 50
 // The List's sort keys, as the table's columns.
-const COLUMN_OF = { company: 'company', industry: 'industry', reportType: 'report_type', reportName: 'report_name', publishedOn: 'published_on' }
+const COLUMN_OF = { company: 'company', industry: 'industry', reportType: 'report_type', reportName: 'report_name', publishedOn: 'published_on', score: 'score' }
 
 export const LIST_IS_LIVE = Boolean(URL_BASE && KEY)
 
@@ -101,13 +101,14 @@ export async function loadPage({ sorts = [], filters = NO_FILTERS, offset = 0, l
   return { rows, total: Number.isFinite(total) ? total : offset + rows.length }
 }
 
-// How many reports one firm has on The List, whatever the filters. Resolves
-// { count }: the firm's line says nothing else about its reports.
+// Every report from one firm, as a count and the median score of those that
+// have one, whatever the filters. Resolves { count, median }.
 export async function loadFirm(company) {
-  if (!LIST_IS_LIVE) return { count: (await loadList()).filter((r) => r.company === company).length }
-  const res = await fetch(`${TABLE}?select=id&company=eq.${encodeURIComponent(company)}&limit=5000`, { headers: headers() })
+  const of = (rows) => ({ count: rows.length, median: median(rows.filter((r) => r.score != null).map((r) => Number(r.score))) })
+  if (!LIST_IS_LIVE) return of((await loadList()).filter((r) => r.company === company))
+  const res = await fetch(`${TABLE}?select=score&company=eq.${encodeURIComponent(company)}&limit=5000`, { headers: headers() })
   if (!res.ok) throw new Error(`list_entries: ${res.status}`)
-  return { count: (await res.json()).length }
+  return of(await res.json())
 }
 
 // Every entry the compare tool can weigh, with the columns it needs, paged as

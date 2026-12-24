@@ -727,9 +727,13 @@ export default function MethodPage() {
             no study of its own”).
           </p>
           <p className="eh-note">
-            The 0–10 score below is how reports were read before December 2026. A brief now shows no score
-            and no verdict, and The List shows neither a score nor a distance for any report. Every rule in this section is provisional, and none has yet been checked against
-            people’s own picks of a document’s key claims.
+            <Link to="/list">The List</Link> shows the 0–10 score below for every report on it. A brief
+            shows no score and no verdict: it shows the counts and each key claim. In our own tests the
+            score rose in about three of four documents when citation marks were added and nothing else
+            changed, and on research papers whose editors had graded the strength of their evidence it did
+            not follow the grades. So it is a count of wording against the evidence given, and a first pass.
+            Every rule in this section is provisional, and none has yet been checked against people’s own
+            picks of a document’s key claims.
           </p>
 
           <h2 id="score">From flags to a score</h2>
@@ -890,7 +894,7 @@ export default function MethodPage() {
           </p>
           <p>
             A report reaches <Link to="/list">The List</Link> only if you add it from the bottom of its evidence
-            brief. Then we send the details you confirm, the counts, the engine build, a one-way fingerprint
+            brief. Then we send the details you confirm, the report’s score, the counts, the engine build, a one-way fingerprint
             of the text that keeps the same report from being listed twice, and one reading the table
             requires of every entry: how far the report’s furthest key claim goes past its evidence and on
             which scale, or why that wasn’t measured. That reading is stored with the entry, and The List

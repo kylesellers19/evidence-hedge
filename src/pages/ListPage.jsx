@@ -4,21 +4,22 @@ import { usePageTitle } from '../components/layout/SiteLayout.jsx'
 import { LIST_FIELDS, MAX_SORTS, DIR_WORDS, INDUSTRIES, REPORT_TYPES, fieldByKey } from '../list/fields.js'
 import { clickHeading, setLevel, defaultDir } from '../list/sort.js'
 import { apDatePartial } from '../list/entry.js'
-import { NO_FILTERS, ORIGINS, isFiltered, readParams, writeParams, searchWords } from '../list/filter.js'
+import { NO_FILTERS, ORIGINS, SCORE_BANDS, isFiltered, readParams, writeParams, searchWords } from '../list/filter.js'
 import { loadPage, loadFirm, LIST_IS_LIVE, PAGE_SIZE } from '../list/store.js'
 import ListViews from '../list/ListViews.jsx'
-import { GAP_HREF } from '../components/results/briefTop.js'
+import { METHOD, scoreAnchor } from '../components/results/briefTop.js'
 
 /**
- * The List — every report weighed and added: its firm, industry, report type,
- * name and publication date. It gives no verdict on a report, as the brief
- * gives none (docs/no-verdict.md): no score, no distance, nothing that ranks
- * one report against another.
+ * The List — every report weighed and added, with its score: the 0–10 score
+ * (src/engine/scoreDocument.js) and, under it, the count of claims it comes
+ * from. The score was off The List from Dec. 21 to Dec. 24, 2026, first for
+ * the gap and then for nothing; Kyle put it back (docs/no-verdict.md, "The
+ * score on The List"). The List shows no gap.
  *
  * A Delgam data table: sans, tabular figures, a dark rule under the headings,
- * hairlines between rows. Search firm and report names, narrow by industry,
- * report type and who added the entry, or select a firm's name for that firm
- * alone. Sort by up to three
+ * hairlines between rows, the score right-aligned with a grey bar beside it.
+ * Search firm and report names, narrow by industry, report type, score and
+ * who added the entry, or select a firm's name for that firm alone. Sort by up to three
  * columns, from the controls above the table or from the headings
  * (Shift-click adds a column as the next level). The address holds every
  * choice (src/list/filter.js), so a view can be shared and Back undoes it.
@@ -39,7 +40,7 @@ export default function ListPage() {
   const [loading, setLoading] = useState(true)
   const [failed, setFailed] = useState(false)
   const [more, setMore] = useState(false)
-  const [firm, setFirm] = useState(null) // { company, count } for a firm's view
+  const [firm, setFirm] = useState(null) // { company, count, median } for a firm's view
   const [text, setText] = useState(filters.q)
   const findRef = useRef(null)
 
@@ -107,8 +108,9 @@ export default function ListPage() {
         <p className="eh-dek">
           Each entry is a report run through Evidence Hedge: by a reader who chose to add it, or by us, when we
           weighed every freely available report from the architecture, engineering and construction firms in
-          our corpus. The List names each one by firm, industry, report type, name and publication date. It
-          gives no verdict on a report, and the <Link to={GAP_HREF}>Method</Link> page says why.
+          our corpus. The score runs from 1 to 10. It starts from ten times the share of a report’s claims
+          that are worded no more firmly than the evidence given for them allows. It is not a judgment of
+          whether a report’s conclusions are right.
         </p>
       </header>
 
@@ -136,6 +138,8 @@ export default function ListPage() {
               options={[['', 'Any industry'], ...INDUSTRIES.map((v) => [v, v])]} />
             <Filter label="Report type" value={filters.type} onChange={(v) => setFilter('type', v)}
               options={[['', 'Any type'], ...REPORT_TYPES.map((v) => [v, v])]} />
+            <Filter label="Score" value={filters.score} onChange={(v) => setFilter('score', v)}
+              options={[['', 'Any score'], ...SCORE_BANDS.map((b) => [b.key, b.label])]} />
             <Filter label="Show" value={filters.show} onChange={(v) => setFilter('show', v)} options={ORIGINS} />
             {filtered && (
               <button type="button" className="eh-button is-quiet eh-listclear" onClick={clearFilters}>
@@ -149,7 +153,10 @@ export default function ListPage() {
         {filters.firm && (
           <p className="eh-list-firm">
             <strong>{filters.firm}</strong>
-            {firm?.company === filters.firm && firm.count > 0 && ` has ${num(firm.count)} ${firm.count === 1 ? 'report' : 'reports'} on The List.`}{' '}
+            {firm?.company === filters.firm && firm.count > 0 && (
+              <>{` has ${num(firm.count)} ${firm.count === 1 ? 'report' : 'reports'} on The List`}
+                {firm.median != null && `, with a median score of ${firm.median.toFixed(1)}`}.</>
+            )}{' '}
             <button type="button" className="eh-inlinebutton" onClick={() => setFilter('firm', '')}>Show every firm</button>
           </p>
         )}
@@ -225,6 +232,9 @@ export default function ListPage() {
                     {r.origin === 'audit' && <span className="eh-list-origin">Corpus audit</span>}
                   </td>
                   <td className="eh-list-date">{apDatePartial(r.publishedOn, r.publishedPrecision)}</td>
+                  <td className="n eh-list-score" title={r.score != null && r.engine ? `Scored by engine ${r.engine}` : undefined}>
+                    <ScoreCell entry={r} />
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -252,15 +262,27 @@ export default function ListPage() {
         {shown.length > 0 && (
           <>
             <p className="eh-small">
+              Under each score is the count it starts from: the claims that hold, of the claims weighed. A
+              problem with the report as a whole takes a point off, so a score can sit below its count. Point
+              at a score to see the engine build that produced it. The rules behind every score are
+              provisional, and the <Link to={`${METHOD}#score`}>Method</Link> page lists each one.
+            </p>
+            <p className="eh-small">
+              The score counts wording against the evidence a report gives. In our own tests it rose in about
+              three of four documents when citation marks were added and nothing else changed, so a report can
+              score higher by citing more. Read it as a first pass, and to see a report claim by
+              claim, <Link to="/">weigh it</Link>.
+            </p>
+            <p className="eh-small">
               A firm’s name shows only that firm’s reports, and a report’s name links to the report itself,
-              where we have a link. To see how a report’s claims sit against their evidence,{' '}
-              <Link to="/">weigh it</Link>: the evidence brief shows that claim by claim.
-              {LIST_IS_LIVE && <> To add a report, use the form at the bottom of its brief.</>}
+              where we have a link.
+              {LIST_IS_LIVE && <> To add a report, use the form at the bottom of its evidence brief.</>}
             </p>
             {filters.show !== 'reader' && (
               <p className="eh-small">
-                Reports marked “Corpus audit” were weighed as their PDFs upload. How we collected them, read
-                each one and checked the engine against them is in <a href={AUDIT_REPORT}>the audit report</a>.
+                Reports marked “Corpus audit” were weighed as their PDFs upload, by the engine build named on
+                each score. How we collected them, read each one and checked the engine against them is
+                in <a href={AUDIT_REPORT}>the audit report</a>.
               </p>
             )}
           </>
@@ -275,7 +297,7 @@ const num = (n) => Number(n).toLocaleString('en-US')
 // The filters a count line names by their column, joined as Delgam joins a
 // list: no serial comma.
 function narrowedBy(f) {
-  const names = [f.industry && 'industry', f.type && 'report type'].filter(Boolean)
+  const names = [f.industry && 'industry', f.type && 'report type', f.score && 'score'].filter(Boolean)
   if (!names.length) return ''
   return `, narrowed by ${names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0]}`
 }
@@ -340,6 +362,28 @@ function SortControls({ sorts, onChange }) {
         </button>
       )}
     </fieldset>
+  )
+}
+
+// The score, with the count it starts from under it. The figure links to
+// what it means on Method: a brief's scale is in whole numbers, so The List's
+// 2.5 links to the 3. An entry with fewer claims than the score needs has
+// none (scoreDocument.js MIN_CLAIMS), and says so.
+function ScoreCell({ entry }) {
+  const { score, claims, flagged } = entry
+  if (score == null) return <span className="eh-score-none">No score</span>
+  const pct = Math.max(0, Math.min(1, (score - 1) / 9)) * 100
+  const shown = Math.round(score)
+  return (
+    <span className="eh-score-cell">
+      <span className="eh-score">
+        <span className="eh-score-bar" aria-hidden="true"><span style={{ width: `${pct}%` }} /></span>
+        <Link className="eh-score-num eh-score-link" to={`${METHOD}#${scoreAnchor(shown)}`} aria-label={`Score ${score.toFixed(1)}: what a ${shown} means`}>{score.toFixed(1)}</Link>
+      </span>
+      {claims != null && flagged != null && claims > 0 && (
+        <span className="eh-score-count">{num(claims - flagged)} of {num(claims)} claims hold</span>
+      )}
+    </span>
   )
 }
 

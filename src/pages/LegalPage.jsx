@@ -48,7 +48,7 @@ export function PrivacyDetails() {
       </li>
       <li>
         <strong>The List.</strong> Opening The List asks a database hosted by Supabase for its entries.
-        Adding a report sends the details you confirm, the counts, the engine build, a one-way
+        Adding a report sends the details you confirm, the report’s score, the counts, the engine build, a one-way
         fingerprint of the text, which keeps the same report from being listed twice, and one reading
         the table requires of every entry: how far the report’s furthest key claim goes past its
         evidence and on which scale, or why that wasn’t measured. That reading is stored with the
@@ -145,12 +145,12 @@ export default function LegalPage() {
         <h2 id="list">The List</h2>
         <p>
           <Link to="/list">The List</Link> is public. It holds reports we weighed in our own audit and
-          reports that readers added, each with its publisher’s name and the report’s name, type and date.
-          It shows no score and no gap for a report. An entry there is not a rating of the firm that
-          published the report, of the people who wrote it or of the firm’s other work. The database
-          behind it still holds the 0–10 score a report was given before December 2026, and the one
-          reading sent with a report added since; The List shows neither. A comparison of firms describes
-          their reports on The List, not the firms.
+          reports that readers added, each with its publisher’s name, the report’s name, type and date, and
+          its score. A score there describes one document as one build of the engine read it. It is not a
+          rating of the firm that published the report, of the people who wrote it or of the firm’s other
+          work. The database behind it also holds the one reading sent with a report a reader adds, how
+          far its furthest key claim goes past its evidence; The List does not show that. A comparison of
+          firms describes their reports on The List in the same way, not the firms.
         </p>
         <p>
           Company names, report titles and trademarks belong to their owners, and we use them only to say

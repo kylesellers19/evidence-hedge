@@ -111,3 +111,36 @@ Seen on the live site: a sample report's "How the work was done" quoted the one-
 `check:brieftop` holds it: on two made documents, on the rendered section, and on every corpus and fixture document (no item quotes a heading unless a heading is all that matched). Fixture C's brief moved in two places and was re-recorded: "Who did the work" is now marked as named in a heading only, and "Who paid for it" quotes a sentence where it quoted a heading.
 
 Not changed: which sentence is quoted when several sentences match. On the same sample, "What was asked or measured" quotes the first sentence with "questionnaire" in it, not the later one that states the question. Choosing the best of several matches is a ranking, and this reader has none; the section's opening line tells the reader a match can be a sentence about something else.
+
+## The score on The List
+
+Dec. 24, 2026. Branch `list-score`, cut from `main` at `4ab4464`. Not merged: merging deploys the site, and that waits for Kyle's word.
+
+Kyle, on seeing the live List with five columns and no reading of any report: it shows no score, only a link to each firm's PDF, and reads as a directory for the firms. He wants a score on it. This section puts back the 0–10 score The List showed until Dec. 21, and so reverses "The List" above on that point. The brief is unchanged: it still gives no verdict.
+
+No SQL was run and nothing was written to the table. The score never left it: all 1,809 entries hold the score, the claims weighed and the claims flagged that the corpus audit gave them (engine `5b40af6`), and the page had stopped asking for them.
+
+| Where | From Dec. 23 | Now |
+|---|---|---|
+| The table (`src/pages/ListPage.jsx`, `src/list/fields.js`) | Five columns | Six: the last is "Score", the figure to one decimal place with its bar, linked to what it means on Method, and under it the count it starts from ("188 of 416 claims hold"). A report with too few claims for a score says "No score" |
+| Filters and sort (`src/list/filter.js`) | Industry, report type, who added it | A "Score" filter with five ranges, named by their numbers alone ("3 to 4"); the score is a sort. An address from before Dec. 21 with `score=` or a sort by the score works again |
+| A firm's line (`src/list/store.js`) | Its number of reports | Its number of reports and the median score of those that have one |
+| What a page asks the table | No score | The score, with the claims and flagged counts it already asked for. Still no gap column |
+| The page's words | "It gives no verdict on a report" | What the score is, that it is not a judgment of whether a report's conclusions are right, and one finding from the validity battery (below) |
+| A new entry (`src/list/entry.js`, `AddToList.jsx`) | The furthest key claim's distance and scale, or the reason | The same, and the report's 0–10 score when it has one, so an added report shows a score too |
+| `/legal`, Method, the form's note | Said The List shows no score | Say The List shows the score, that a score describes one document as one build of the engine read it, and that an entry sends the score |
+
+What the validity battery found about this score, which is why the brief does not lead with it (`docs/validity/SCORECARD.md` on branch `validity-battery`, row "Old 0–10 score"): it rose in 74% of documents when citation marks were added and nothing else changed; it has no edit of its own target to be tested on, and removing citations lowered it in only 25% to 33% of documents; on papers whose editors had graded the strength of evidence it did not follow the grades (rank correlation 0.03 or less); it was the most repeatable of the document figures (0.80 across halves of a document's pages, 0.97 across two extractions). The List's note and Method's note on the score state the first of these, and Method the third. They are on the page because the score now sits beside firms' names.
+
+### Decisions, each with its alternative
+
+| # | Decision | Alternative, and why not |
+|---|---|---|
+| S1 | The 0–10 score, as before Dec. 21 | The count alone ("188 of 416 claims hold"), which is the same reading with no scale. Kyle asked for a score, and the count is shown under it |
+| S2 | The score's ranges are named by their numbers, not by the words the brief once used for them | The words (strong, mixed, weak and the rest). The brief no longer uses them, and a word is a verdict where a number is a count |
+| S3 | The gap stays off The List | Putting it back. The battery found it does not hold up as one number for a document, and no entry has one |
+| S4 | The page states one test finding against its own score | Saying nothing. The score is public and beside named firms; a reader should know a report can raise it by citing more |
+| S5 | The report's name still links to the report | Dropping the link. Kyle's complaint was that the link was all The List offered; with the score beside it, the link is how a reader checks one. His to reverse |
+| S6 | Entries keep the score the audit gave them, from engine `5b40af6` | Scoring all 1,809 again on today's engine. That is a corpus run and a write to the table, which needs his word |
+
+`check:list` and `check:brieftop` hold the six columns, the filter, the sort, the firm's median, the query, what an entry sends and the three texts that say so.

@@ -1,23 +1,35 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Finding reports on The List: a search, three filters and a firm.
+// Finding reports on The List: a search, four filters and a firm.
 //
 // The search matches firm and report names a word at a time. Every word has to
 // appear in one or the other, ignoring case, so "perkins and will" finds
 // Perkins&Will. Words are runs of letters and digits, and "and" is dropped, so
 // nothing a reader types can reach the table's query as anything but a word.
-// The filters narrow by industry, report type and who added the entry. A firm
-// is one company's exact name, set from that name in the table. None of them
-// judges a report: The List gives no verdict on one (docs/no-verdict.md).
+// The filters narrow by industry, report type, a range of the score and who
+// added the entry. A firm is one company's exact name, set from that name in
+// the table.
 //
 // Every choice lives in the page's address, so a search can be shared and Back
-// undoes it: q, firm, industry, type, show and sort. An address from before,
-// with a score band, a gap band or a sort by the gap, is read without it
-// (RETIRED). Pure: imported by the page, the store and checks/list.test.mjs.
+// undoes it: q, firm, industry, type, score, show and sort. An address from
+// before, with a gap band or a sort by the gap, is read without it (RETIRED). Pure: imported by the page, the store and checks/list.test.mjs.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { INDUSTRIES, REPORT_TYPES, MAX_SORTS, fieldByKey } from './fields.js'
+import { BAND_THRESHOLDS } from '../engine/scoreDocument.js'
 
-export const NO_FILTERS = { q: '', firm: '', industry: '', type: '', show: '' }
+export const NO_FILTERS = { q: '', firm: '', industry: '', type: '', score: '', show: '' }
+
+// The score's ranges, highest first, each from its threshold up to the next
+// one's (src/engine/scoreDocument.js): a 2.5 shows as a 3 and sits in "3 to
+// 4". The address names a range by the threshold's key; the page names it by
+// its numbers alone, since The List gives a score and no word for it.
+export const SCORE_BANDS = BAND_THRESHOLDS.map((t, i) => {
+  const max = i ? BAND_THRESHOLDS[i - 1].min : null
+  const lo = Math.ceil(t.min)
+  const hi = max === null ? 10 : Math.ceil(max) - 1
+  return { key: t.band, label: `${lo} to ${hi}`, min: t.min, max }
+})
+const bandByKey = Object.fromEntries(SCORE_BANDS.map((b) => [b.key, b]))
 
 export const ORIGINS = [
   ['', 'All reports'],
@@ -51,6 +63,8 @@ export function matches(entry, f) {
   if (f.industry && entry.industry !== f.industry) return false
   if (f.type && entry.reportType !== f.type) return false
   if (f.show && (entry.origin || 'reader') !== f.show) return false
+  const band = bandByKey[f.score]
+  if (band && !(entry.score != null && entry.score >= band.min && (band.max === null || entry.score < band.max))) return false
   return true
 }
 
@@ -68,18 +82,22 @@ export function restFilter(f, { origin = true } = {}) {
   if (f.industry) parts.push(eq('industry', f.industry))
   if (f.type) parts.push(eq('report_type', f.type))
   if (origin && f.show) parts.push(eq('origin', f.show))
+  const band = bandByKey[f.score]
+  if (band) {
+    parts.push(`score=gte.${band.min}`)
+    if (band.max !== null) parts.push(`score=lt.${band.max}`)
+  }
   return parts.map((p) => `&${p}`).join('')
 }
 
 // ── the address ──────────────────────────────────────────────────────────────
 
-const OWN = ['q', 'firm', 'industry', 'type', 'show', 'sort']
-// Choices The List no longer offers: read as nothing, so they never narrow
+const OWN = ['q', 'firm', 'industry', 'type', 'score', 'show', 'sort']
+// A choice The List no longer offers: read as nothing, so it never narrows
 // what is shown, and dropped from the address the next time it is written.
-// score held a band of the 0–10 score; gap held a band of the furthest key
-// claim's distance. A sort by either is dropped the same way, since neither
-// is a column (fields.js).
-export const RETIRED = ['score', 'gap']
+// gap held a band of the furthest key claim's distance. A sort by the gap is
+// dropped the same way, since it is not a column (fields.js).
+export const RETIRED = ['gap']
 
 // The filters and sort an address asks for. Anything it names that The List
 // does not have is ignored.
@@ -90,6 +108,7 @@ export function readParams(params) {
     firm: get('firm').slice(0, 120),
     industry: INDUSTRY_OF[get('industry')] || '',
     type: TYPE_OF[get('type')] || '',
+    score: bandByKey[get('score')] ? get('score') : '',
     show: ORIGINS.some(([v]) => v && v === get('show')) ? get('show') : '',
   }
   const sorts = []
@@ -108,7 +127,15 @@ export function writeParams(params, { filters, sorts }) {
   if (filters.firm) next.set('firm', filters.firm)
   if (filters.industry) next.set('industry', slug(filters.industry))
   if (filters.type) next.set('type', slug(filters.type))
+  if (filters.score) next.set('score', filters.score)
   if (filters.show) next.set('show', filters.show)
   if (sorts.length) next.set('sort', sorts.map((s) => `${s.key}.${s.dir}`).join(','))
   return next
+}
+
+export function median(values) {
+  const v = values.filter(Number.isFinite).sort((a, b) => a - b)
+  if (!v.length) return null
+  const mid = v.length >> 1
+  return v.length % 2 ? v[mid] : (v[mid - 1] + v[mid]) / 2
 }

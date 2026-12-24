@@ -9,14 +9,14 @@
 // (requiredReadingOf). The document's text never leaves the browser; a check
 // holds that (checks/list.test.mjs).
 //
-// The List gives no verdict on a report (docs/no-verdict.md) and shows no
-// reading of one. The table still refuses an entry that has neither a 0–10
-// score nor a gap (docs/the-list.sql version 4: list_entries_score_or_gap and
-// the insert policy), and its definition is not changed here, so the form
-// sends the least those rules let through: the furthest key claim's distance
-// and its scale, or why it wasn't measured. It no longer sends the median key
-// claim or the count of claims that stay within their evidence. The form's
-// note, Method's "Your document" and /legal say so.
+// The List shows each report's 0–10 score (result.documentScore), so the form
+// sends it. A report with too few claims has no score, and the table refuses
+// an entry that has neither a score nor a gap (docs/the-list.sql version 4:
+// list_entries_score_or_gap and the insert policy), so the form also sends
+// the furthest key claim's distance and its scale, or why it wasn't measured.
+// The List does not show that reading. The form sends no median key claim and
+// no count of claims that stay within their evidence. The form's note,
+// Method's "Your document" and /legal say so.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { INDUSTRIES, REPORT_TYPES, REPORT_TYPE_FOR_FORM } from './fields.js'
@@ -103,10 +103,12 @@ export function validateEntry(draft, { today = new Date().toISOString().slice(0,
 
 // The record sent to The List. Only these fields; never the text. reading is
 // the table's required reading (requiredReadingOf); stats is the sentence
-// counts the flags are counted in (src/components/results/briefTop.js statsOf).
-export function buildEntry(draft, { reading, engine, docHash, stats = null }) {
+// counts the flags are counted in (src/components/results/briefTop.js statsOf);
+// score is the report's 0–10 score, or null when it has too few claims for one.
+export function buildEntry(draft, { reading, engine, docHash, stats = null, score = null }) {
   const count = (v) => (Number.isInteger(v) && v >= 0 ? v : null)
   return {
+    score: Number.isFinite(score) && score >= 1 && score <= 10 ? Math.round(score * 10) / 10 : null,
     company: clean(draft.company),
     industry: draft.industry,
     reportType: draft.reportType,
@@ -127,9 +129,9 @@ export function buildEntry(draft, { reading, engine, docHash, stats = null }) {
 }
 
 // An entry as the table answers it (snake_case), as the site reads it. score
-// is the 0–10 score of an entry from before Dec. 2026, which only Compare
-// firms asks for; an entry added since has none. The site reads no gap: the
-// table's gap columns are never asked for (store.js), and none is kept here.
+// is its 0–10 score, which The List shows and Compare firms reads; a report
+// with too few claims has none. The site reads no gap: the table's gap columns
+// are never asked for (store.js), and none is kept here.
 const numOrNull = (v) => (v == null ? null : Number(v))
 export const fromRow = (r) => ({
   id: r.id,
@@ -186,8 +188,9 @@ export function withFileCounts(entries, map) {
 
 // The row an entry becomes: its details, the table's required reading, its
 // build and fingerprint, and, for a table that has the columns, its statement
-// and flag counts. No score, no median key claim and no count of claims that
-// hold: those columns stay empty (docs/the-list.sql version 4 allows it).
+// and flag counts, and its score when it has one. No median key claim and no
+// count of claims that hold: those columns stay empty (docs/the-list.sql
+// version 4 allows it).
 export function rowOf(entry, { counts = false } = {}) {
   const row = {
     company: entry.company,
@@ -202,6 +205,7 @@ export function rowOf(entry, { counts = false } = {}) {
     engine: entry.engine,
     doc_hash: entry.docHash,
   }
+  if (entry.score != null) row.score = entry.score
   if (counts && countsHold(entry)) {
     Object.assign(row, {
       claims: entry.claims,

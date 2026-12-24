@@ -117,7 +117,7 @@ const cacheDir = join(AEC, 'text-cache')
 // The page texts the site keeps for an upload (extractFile: extractPdf's pages,
 // before the header strip), beside the text cache. Null when they don't
 // rebuild the cached text exactly, so a page never comes from other text.
-async function readPdfPages(path) {
+export async function readPdfPages(path) {
   const bytes = readFileSync(path)
   const base = `${sha(bytes).slice(0, 24)}-${ingestKey}`
   const side = join(cacheDir, `${base}.pages.json`)
@@ -165,7 +165,7 @@ export async function textOf(doc) {
 // ── the site's gates and pipeline ────────────────────────────────────────────
 // Landing page (upload: extractFileDocument's gate, then a non-empty check;
 // link: fetchLink's; paste: the paste gate), then BranchRoute's validateText.
-function gate(text, mode) {
+export function gate(text, mode) {
   if (!text.trim()) return 'empty'
   const first = mode === 'upload' ? validateText(text, { path: 'file' }) : validateText(text, { path: mode })
   if (!first.ok && !(mode === 'upload' && first.reason === 'empty')) return first.reason

@@ -1,6 +1,6 @@
 {
-  "recorded": "2026-12-20",
-  "engine_commit": "53575d1-dirty",
+  "recorded": "2026-12-24",
+  "engine_commit": "38991ce",
   "rows": {
     "allen-ehp-2016": [
       {
@@ -875,16 +875,16 @@
         "kind": "reference",
         "grade": "linked",
         "rung": "audited",
-        "claims": 36,
+        "claims": 37,
         "reaches": "absolute",
         "pastIt": 0,
-        "overreach": 0
+        "overreach": 1
       },
       {
         "kind": "reference",
         "grade": "linked",
         "rung": "third-party",
-        "claims": 23,
+        "claims": 24,
         "reaches": "assertive",
         "pastIt": 0,
         "overreach": 3
@@ -911,10 +911,10 @@
         "kind": "unresolved",
         "grade": "loose",
         "rung": "third-party",
-        "claims": 16,
+        "claims": 14,
         "reaches": "assertive",
         "pastIt": 0,
-        "overreach": 1
+        "overreach": 0
       },
       {
         "kind": "unresolved",

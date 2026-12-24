@@ -114,7 +114,7 @@ Not changed: which sentence is quoted when several sentences match. On the same 
 
 ## The score on The List
 
-Dec. 24, 2026. Branch `list-score`, cut from `main` at `4ab4464`. Not merged: merging deploys the site, and that waits for Kyle's word.
+Dec. 24, 2026. Branch `list-score`, cut from `main` at `4ab4464`. Merged to `main` and deployed on Dec. 24, 2026, on Kyle's word ("Go").
 
 Kyle, on seeing the live List with five columns and no reading of any report: it shows no score, only a link to each firm's PDF, and reads as a directory for the firms. He wants a score on it. This section puts back the 0–10 score The List showed until Dec. 21, and so reverses "The List" above on that point. The brief is unchanged: it still gives no verdict.
 

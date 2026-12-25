@@ -44,6 +44,47 @@
   height: auto;
 }
 
+/* The words and the box: one column, centered while the page is stacked. */
+.eh-landing-copy {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Wide screens: two halves across the page, the words and the box on the
+   left, the loop on the right, each centered on the other. The text turns
+   flush left, as a column beside a figure reads. */
+@media (min-width: 960px) {
+  .eh-landing-inner {
+    max-width: var(--eh-wide);
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 56px;
+  }
+  .eh-landing-copy {
+    order: 1;
+    flex: 1 1 0;
+    max-width: 500px;
+    align-items: flex-start;
+  }
+  .eh-landing-loop {
+    order: 2;
+    flex: 1 1 0;
+  }
+  .eh-landing-copy .eh-landing-hed {
+    margin-top: 0;
+    text-align: left;
+  }
+  .eh-landing-copy .eh-landing-dek {
+    text-align: left;
+  }
+  .eh-landing-copy > .eh-disclosure {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
 /* A kicker, as on delgam.org: small bold sans capitals, lightly tracked. */
 .eh-microlabel {
   font-family: var(--eh-sans);

@@ -15,7 +15,8 @@ import "../styles/landing.css";
  *
  * First paint shows only: the loop (what the tool does, in under ten seconds),
  * the italic serif headline, its dek and a quiet input panel, under the site
- * masthead. One decision on
+ * masthead. On a wide screen the words and the panel take the left half of
+ * the page and the loop the right; on a narrow one they stack, loop first. One decision on
  * screen: give the tool a document. The panel takes it any of three ways with
  * no mode to pick: paste text into the box, paste a link into the same box, or
  * drop a file anywhere on the page (or click "Upload a file"). On submit, the
@@ -137,12 +138,14 @@ export default function LandingPage({ onAnalyze }) {
           />
         </picture>
 
+        {/* The words and the box. On a wide screen they take the left half
+            and the loop the right; on a narrow one the loop sits above them. */}
+        <div className="eh-landing-copy">
         {/* The only prominent text on the page. */}
         <h1 className="eh-landing-hed">The evidence–assertion gap is where we hedge.</h1>
         <p className="eh-landing-dek">
           Find out where research falls short—across academic publications, conference proceedings,
-          press releases, and corporate reports. Where evidence is selectively presented, claims
-          overstate findings, and conclusions aren’t justified by the underlying data.
+          press releases, and corporate reports.
         </p>
 
         <div className={"eh-input-panel" + (dragging ? " is-dragging" : "")}>
@@ -197,6 +200,7 @@ export default function LandingPage({ onAnalyze }) {
         <p className="eh-disclosure" style={{ marginTop: 20 }}>
           <Link to="/conferences" style={{ color: "var(--eh-accent)", textDecoration: "underline" }}>Explore conference reviews</Link> — selected claims, linked evidence and the limits of each finding.
         </p>
+        </div>
 
         <input
           ref={fileRef}

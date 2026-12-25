@@ -8,7 +8,7 @@
    This file only consumes them. */
 
 /* ═══════════════ LANDING — "a single question in a white room" ═══════════════
-   First paint contains ONLY: the mark, the italic serif headline with its dek
+   First paint contains ONLY: the loop, the italic serif headline with its dek
    and the quiet input panel, under the site masthead (src/components/layout/),
    which floats over this page and carries the name. Nothing else. */
 
@@ -28,6 +28,20 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+/* The loop: a GIF on the paper's own colour, so it has no edge. It is drawn
+   at twice this size, for sharp text on dense screens. */
+.eh-landing-loop {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+}
+
+.eh-landing-loop img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* A kicker, as on delgam.org: small bold sans capitals, lightly tracked. */
@@ -200,6 +214,10 @@
 @media (max-width: 479px) {
   .eh-landing {
     padding: 48px 16px;
+  }
+  /* The masthead's links wrap to two lines here; the loop starts under them. */
+  .eh-landing-loop {
+    margin-top: 20px;
   }
   .eh-upload {
     padding: 10px 13px;

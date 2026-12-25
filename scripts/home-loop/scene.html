@@ -1,0 +1,313 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Evidence Hedge: the homepage loop</title>
+<!--
+  The scene behind the homepage's looping GIF (src/assets/home-loop.gif).
+  Every frame is a pure function of time, frame(t), so scripts/home-loop.mjs
+  can capture it exactly. Opened in a browser by itself, it plays live.
+
+  Five beats in 9.6 seconds:
+    1  a page is read and its claims are marked, one at a time
+    2  the claims leave the page and take their places in the argument
+    3  each claim is set against its evidence; what runs past it turns red
+    4  two readings, the presentation and the core argument, become one
+    5  the question the tool is for
+-->
+<style>
+  @font-face {
+    font-family: "EH Serif";
+    font-style: italic;
+    font-weight: 200 900;
+    src: url("../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-italic.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "EH Sans";
+    font-style: normal;
+    font-weight: 100 900;
+    src: url("../../node_modules/@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2") format("woff2");
+  }
+  html, body { margin: 0; background: #fdfdfc; }
+  canvas { display: block; width: 480px; height: 340px; }
+</style>
+<canvas id="c"></canvas>
+<script>
+const W = 480, H = 340, SCALE = 2;
+const T = 9.6; // seconds; scripts/home-loop.mjs reads this
+
+// The site's tokens (src/index.css) and the research hue (src/rubrics/accents.js).
+const C = {
+  paper: "#fdfdfc", white: "#ffffff", ink: "#1a1a1a", soft: "#565a62",
+  hair: "#e2e3e6", rule: "#c4c7cd", text: "#d6d8dc",
+  accent: "#1b63a8", over: "#8C2F39",
+};
+const SERIF = '"EH Serif", Georgia, serif';
+const SANS = '"EH Sans", "Helvetica Neue", Arial, sans-serif';
+
+const canvas = document.getElementById("c");
+canvas.width = W * SCALE;
+canvas.height = H * SCALE;
+const ctx = canvas.getContext("2d");
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const out = (x) => 1 - Math.pow(1 - x, 3);
+const lerp = (a, b, p) => a + (b - a) * p;
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, p) => {
+  const [x, y] = [hex(a), hex(b)];
+  return `rgb(${x.map((v, i) => Math.round(lerp(v, y[i], p))).join(",")})`;
+};
+
+// ── Beat 1: the page ──────────────────────────────────────────────────────
+const PAGE = { x: 150, y: 20, w: 180, h: 250 };
+const LINE = { x: 166, w: 148, y0: 40, step: 15.5, h: 5 };
+const LINES = [0.55, 1, 0.94, 1, 0.9, 0.48, 1, 0.96, 1, 0.88, 0.97, 1, 0.4, 1, 0.7];
+const lineY = (i) => LINE.y0 + i * LINE.step;
+const SCAN = { from: 0.3, to: 1.5 };
+
+// ── Beat 2: the argument. Node 0 is the core claim; 1–2 support it; 3–6
+// support those. `line`, `off` say where the claim sat on the page; `f` is how
+// far its evidence reaches along it.
+const NODES = [
+  { cx: 240, y: 54, w: 132, h: 12, f: 0.58, line: 2, off: 0 },
+  { cx: 132, y: 126, w: 104, h: 10, f: 0.8, line: 4, off: 34 },
+  { cx: 348, y: 126, w: 104, h: 10, f: 0.55, line: 6, off: 0 },
+  { cx: 72, y: 198, w: 76, h: 9, f: 1, line: 8, off: 70 },
+  { cx: 192, y: 198, w: 76, h: 9, f: 0.62, line: 9, off: 0 },
+  { cx: 288, y: 198, w: 76, h: 9, f: 1, line: 11, off: 60 },
+  { cx: 408, y: 198, w: 76, h: 9, f: 0.45, line: 13, off: 18 },
+];
+const KIDS = [[0, [1, 2]], [1, [3, 4]], [2, [5, 6]]];
+const FLY = { from: 1.6, dur: 0.7, stagger: 0.04 };
+
+// ── Beat 3: evidence, from the smallest claims up to the core one.
+const EVID = [4.2, 3.75, 3.9, 3.0, 3.12, 3.24, 3.36]; // start, by node
+const EVID_DUR = 0.42;
+
+// ── Beat 4: the two readings.
+const SHRINK = { from: 4.9, to: 5.5, s: 0.56, tx: 4, ty: 75 };
+const METER = { x: 278, w: 180, y1: 110, y2: 158, h: 7, present: 0.72, core: 0.58, both: 0.64 };
+
+const CAPTIONS = [
+  [0.1, 1.7, "Claim by claim."],
+  [1.75, 2.95, "The argument, in order."],
+  [3.0, 4.85, "What each claim stands on."],
+  [4.9, 7.6, "How it is presented. How well it holds."],
+];
+const CLOSE = { out: 7.6, in: 7.85, hold: 9.3 };
+
+function rect(x, y, w, h, fill, alpha = 1) {
+  if (alpha <= 0 || w <= 0 || h <= 0) return;
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = fill;
+  ctx.fillRect(x, y, w, h);
+  ctx.globalAlpha = 1;
+}
+
+function label(text, x, y, alpha, { font, color = C.soft, align = "center", track = "0px" }) {
+  if (alpha <= 0) return;
+  ctx.globalAlpha = alpha;
+  ctx.font = font;
+  ctx.letterSpacing = track;
+  ctx.fillStyle = color;
+  ctx.textAlign = align;
+  ctx.textBaseline = "alphabetic";
+  ctx.fillText(text, x, y);
+  ctx.letterSpacing = "0px";
+  ctx.globalAlpha = 1;
+}
+const KICKER = { font: `600 9.5px ${SANS}`, track: "0.8px" };
+
+function drawPage(t) {
+  const a = seg(t, 0, 0.3) * (1 - seg(t, 1.55, 2.0));
+  if (a <= 0) return;
+  rect(PAGE.x, PAGE.y, PAGE.w, PAGE.h, C.white, a);
+  ctx.globalAlpha = a;
+  ctx.strokeStyle = C.rule;
+  ctx.lineWidth = 1;
+  ctx.strokeRect(PAGE.x + 0.5, PAGE.y + 0.5, PAGE.w - 1, PAGE.h - 1);
+  ctx.globalAlpha = 1;
+  LINES.forEach((f, i) => {
+    // The first line is the page's heading.
+    rect(LINE.x, lineY(i) - (i ? 0 : 1), LINE.w * f, LINE.h + (i ? 0 : 2), i ? C.text : C.rule, a);
+  });
+  // The reading line.
+  const p = seg(t, SCAN.from, SCAN.to);
+  const sa = seg(t, SCAN.from, SCAN.from + 0.12) * (1 - seg(t, SCAN.to - 0.05, SCAN.to + 0.1));
+  rect(PAGE.x + 1, lerp(PAGE.y + 12, PAGE.y + PAGE.h - 12, p), PAGE.w - 2, 1.5, C.accent, sa * a * 0.9);
+}
+
+// When the reading line reaches a claim's line.
+const markedAt = (n) => {
+  const y = lineY(n.line) + LINE.h / 2;
+  const p = (y - (PAGE.y + 12)) / (PAGE.h - 24);
+  return lerp(SCAN.from, SCAN.to, p);
+};
+
+function drawNodes(t, alpha) {
+  NODES.forEach((n, i) => {
+    const m = markedAt(n);
+    const mark = out(seg(t, m, m + 0.2));
+    if (mark <= 0) return;
+    const fly = ease(seg(t, FLY.from + i * FLY.stagger, FLY.from + i * FLY.stagger + FLY.dur));
+    const x = lerp(LINE.x + n.off, n.cx - n.w / 2, fly);
+    const y = lerp(lineY(n.line), n.y, fly);
+    const w = lerp(n.w * 0.84, n.w, fly) * (fly > 0 ? 1 : mark);
+    const h = lerp(LINE.h, n.h, fly);
+
+    // A tick in the page's margin while the claim is still on it.
+    rect(PAGE.x + 6, lineY(n.line), 3, LINE.h, C.accent, mark * (1 - seg(t, 1.5, 1.7)) * alpha);
+
+    // The claim, and the part of it that runs past its evidence.
+    const done = seg(t, EVID[i] + EVID_DUR - 0.05, EVID[i] + EVID_DUR + 0.2);
+    const held = w * n.f;
+    rect(x, y, w, h, C.ink, alpha);
+    if (n.f < 1 && done > 0) rect(x + held, y, w - held, h, mix(C.ink, C.over, done), alpha);
+
+    // Its evidence, on a track beneath.
+    const track = seg(t, EVID[i] - 0.15, EVID[i]);
+    const fill = out(seg(t, EVID[i], EVID[i] + EVID_DUR));
+    rect(x, y + h + 4, w, 3, C.hair, track * alpha);
+    rect(x, y + h + 4, held * fill, 3, C.accent, alpha);
+  });
+}
+
+function drawLinks(t, alpha) {
+  ctx.strokeStyle = C.rule;
+  ctx.lineWidth = 1;
+  KIDS.forEach(([p, kids], k) => {
+    const from = k === 0 ? 2.3 : 2.45;
+    const grow = ease(seg(t, from, from + 0.5));
+    if (grow <= 0) return;
+    const a = NODES[p];
+    const top = a.y + a.h + 11;
+    const bottom = NODES[kids[0]].y - 5;
+    const mid = Math.round((top + bottom) / 2) + 0.5;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    ctx.rect(0, top, W, (bottom - top) * grow);
+    ctx.clip();
+    ctx.beginPath();
+    ctx.moveTo(a.cx + 0.5, top);
+    ctx.lineTo(a.cx + 0.5, mid);
+    kids.forEach((c) => {
+      ctx.moveTo(a.cx + 0.5, mid);
+      ctx.lineTo(NODES[c].cx + 0.5, mid);
+      ctx.lineTo(NODES[c].cx + 0.5, bottom);
+    });
+    ctx.stroke();
+    ctx.restore();
+  });
+}
+
+function drawReadings(t, alpha) {
+  const { x, w, y1, y2, h } = METER;
+  const a = seg(t, 5.35, 5.65) * alpha;
+  if (a <= 0) return;
+  const kick = { ...KICKER, align: "left" };
+
+  label("THE PRESENTATION", x, y1 - 7, a, kick);
+  rect(x, y1, w, h, C.hair, a);
+  rect(x, y1, w * METER.present * out(seg(t, 5.65, 6.2)), h, C.ink, alpha);
+
+  label("THE CORE ARGUMENT", x, y2 - 7, a, kick);
+  rect(x, y2, w, h, C.hair, a);
+  rect(x, y2, w * METER.core * out(seg(t, 6.25, 6.8)), h, C.accent, alpha);
+
+  // One scale. A mark drops from each reading, and the two close into one.
+  const s = seg(t, 6.75, 6.95) * alpha;
+  label("ONE READING", x, 203, s, kick);
+  rect(x, 216, w, 1, C.rule, s);
+  rect(x, 212, 1, 9, C.rule, s);
+  rect(x + w - 1, 212, 1, 9, C.rule, s);
+  const drop = ease(seg(t, 6.8, 7.05));
+  const join = ease(seg(t, 7.05, 7.4));
+  const at = (f) => x + w * lerp(f, METER.both, join);
+  if (drop > 0) {
+    rect(at(METER.present) - 1, lerp(y1, 210, drop), 2, lerp(h, 13, drop), C.ink, alpha * (1 - join * 0.999));
+    rect(at(METER.core) - 1, lerp(y2, 210, drop), 2, lerp(h, 13, drop), mix(C.accent, C.ink, join), alpha);
+    rect(at(METER.both) - 1.5, 209, 3, 15, C.ink, alpha * seg(join, 0.85, 1));
+  }
+}
+
+function drawCaptions(t) {
+  CAPTIONS.forEach(([a, b, text]) => {
+    label(text, W / 2, 316, seg(t, a, a + 0.2) * (1 - seg(t, b - 0.2, b)), {
+      font: `italic 500 19px ${SERIF}`, color: C.ink,
+    });
+  });
+}
+
+function drawClose(t) {
+  const a = seg(t, CLOSE.in, CLOSE.in + 0.3) * (1 - seg(t, CLOSE.hold, T - 0.02));
+  if (a <= 0) return;
+  const rise = (1 - out(seg(t, CLOSE.in, CLOSE.in + 0.5))) * 6;
+  label("Ingenuity, insight and innovation.", W / 2, 158 + rise, a, {
+    font: `italic 500 28px ${SERIF}`, color: C.ink, track: "-0.2px",
+  });
+  rect(W / 2 - 18, 176 + rise, 36, 1, C.rule, a);
+  label("Which marketing, research and studies", W / 2, 202 + rise, a, { font: `400 13.5px ${SANS}` });
+  label("add to the discourse?", W / 2, 221 + rise, a, { font: `400 13.5px ${SANS}` });
+}
+
+function frame(t) {
+  t = ((t % T) + T) % T;
+  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = C.paper;
+  ctx.fillRect(0, 0, W, H);
+
+  const alpha = 1 - seg(t, CLOSE.out, CLOSE.out + 0.3);
+  drawPage(t);
+
+  // The argument, which steps aside in beat 4 to make room for the readings.
+  const p = ease(seg(t, SHRINK.from, SHRINK.to));
+  const s = lerp(1, SHRINK.s, p);
+  ctx.save();
+  ctx.translate(lerp(0, SHRINK.tx, p), lerp(0, SHRINK.ty, p));
+  ctx.scale(s, s);
+  drawLinks(t, alpha);
+  drawNodes(t, alpha);
+  label("CORE CLAIM", 240, 44, seg(t, 2.5, 2.8) * (1 - seg(t, 4.85, 5.05)) * alpha, KICKER);
+  // What each reading is read from: all of it, then the core claim alone.
+  const whole = seg(t, 5.6, 5.75) * (1 - seg(t, 6.2, 6.35)) * alpha;
+  const core = seg(t, 6.2, 6.35) * (1 - seg(t, 6.85, 7.0)) * alpha;
+  ctx.lineWidth = 1 / s;
+  if (whole > 0) {
+    ctx.globalAlpha = whole;
+    ctx.strokeStyle = C.soft;
+    ctx.strokeRect(22, 40, 436, 186);
+  }
+  if (core > 0) {
+    ctx.globalAlpha = core;
+    ctx.strokeStyle = C.accent;
+    ctx.lineWidth = 1.5 / s;
+    ctx.strokeRect(162, 42, 156, 44);
+  }
+  ctx.globalAlpha = 1;
+  ctx.restore();
+
+  drawReadings(t, alpha);
+  drawCaptions(t);
+  drawClose(t);
+}
+
+window.loop = { T, W, H, SCALE, frame, png: (t) => (frame(t), canvas.toDataURL("image/png")) };
+
+const ready = Promise.all([
+  document.fonts.load(`italic 500 19px ${SERIF}`),
+  document.fonts.load(`600 9.5px ${SANS}`),
+  document.fonts.load(`400 13.5px ${SANS}`),
+]);
+window.loop.ready = ready.then(() => true);
+
+if (location.hash !== "#capture") {
+  ready.then(() => {
+    const t0 = performance.now();
+    const tick = (now) => { frame((now - t0) / 1000); requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+}
+</script>

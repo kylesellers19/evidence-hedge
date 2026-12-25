@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import ParticleMark from "../components/ParticleMark.jsx";
+import homeLoop from "../assets/home-loop.gif";
+import homeLoopStill from "../assets/home-loop.png";
 import { extractFileDocument, ACCEPT_ATTR } from "../ingest/extractFile.js";
 import { ExtractionError } from "../ingest/errors.js";
 import { normalizeText } from "../ingest/normalizer.js";
@@ -12,8 +13,9 @@ import "../styles/landing.css";
 /**
  * LandingPage — the app's front door. "A single question in a white room."
  *
- * First paint shows only: the animated mark, the italic serif headline, its
- * dek and a quiet input panel, under the site masthead. One decision on
+ * First paint shows only: the loop (what the tool does, in under ten seconds),
+ * the italic serif headline, its dek and a quiet input panel, under the site
+ * masthead. One decision on
  * screen: give the tool a document. The panel takes it any of three ways with
  * no mode to pick: paste text into the box, paste a link into the same box, or
  * drop a file anywhere on the page (or click "Upload a file"). On submit, the
@@ -121,8 +123,19 @@ export default function LandingPage({ onAnalyze }) {
   return (
     <main className="eh-landing" {...dropProps}>
       <div className="eh-landing-inner">
-        {/* The masthead carries the name; the mark is the identity. */}
-        <ParticleMark size={300} />
+        {/* What the tool does, as a 9.6-second loop: claims marked one at a
+            time, set in the order of the argument, each against its evidence,
+            then the two readings. scripts/home-loop.mjs writes both files; a
+            visitor who asks for reduced motion gets the still. */}
+        <picture className="eh-landing-loop">
+          <source srcSet={homeLoopStill} media="(prefers-reduced-motion: reduce)" />
+          <img
+            src={homeLoop}
+            width={480}
+            height={340}
+            alt="An animation of what Evidence Hedge does. A page is read and its claims are marked one at a time. The claims are set in the order of the argument, under its core claim. Each is set against its evidence, and the part that runs past the evidence turns red. Two readings follow, how the argument is presented and how well its core holds, and they become one. It ends on the words: Ingenuity, insight and innovation. Which marketing, research and studies add to the discourse?"
+          />
+        </picture>
 
         {/* The only prominent text on the page. */}
         <h1 className="eh-landing-hed">The evidence–assertion gap is where we hedge.</h1>

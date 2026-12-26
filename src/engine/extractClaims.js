@@ -22,6 +22,32 @@ import { escapeRe } from './signals/util.js'
 // also ends at its paragraph break, so it never runs into the sentence below
 // it; a next paragraph that starts in lower case still continues it.
 const ABBREV = /\b(?:e\.g|i\.e|vs|etc|al|Dr|Mr|Mrs|Ms|Inc|Ltd|Corp|Fig|No|pp|cf)\.$/i
+// "U.S." (U.K., U.N.) can end a sentence or sit inside a name, so it is not in
+// ABBREV: "across the U.S. The market …" is two sentences, "the U.S. Census
+// Bureau" is one name. It rejoins what follows when that opens with the name of
+// a public body, or when nothing but "The U.S." or "According to the U.S."
+// stands before it, which is no sentence. A word that can also open a sentence
+// of its own (Congress, EPA) rejoins unless the country closes a phrase of
+// place ("in the U.S."). Read from what follows "U.S." in the cached firm
+// reports, Dec. 26, 2026. PROVISIONAL — not ratified.
+const COUNTRY_END = /\b(?:U\.\s?S|U\.\s?K|U\.\s?N)\.$/
+const COUNTRY_ALONE = /^["'“(›•]*(?:(?:according\s+to|per|source:)\s+)?(?:the\s+)?U\.\s?[SKN]\.$/i
+const COUNTRY_OF_PLACE = /\b(?:in|across|throughout|within|around|outside|over|to|from)\s+the\s+(?:\w+\s+)?U\.\s?[SKN]\.$/i
+const PUBLIC_BODY = new RegExp('^(?:' + [
+  'Departments?\\b', 'Dept\\b', 'Bureau\\s+of\\b', 'Census\\b', 'Office\\s+(?:of|for)\\b', 'Environmental\\s+Protection\\b',
+  'Energy\\s+(?:Information|Department|Administration)\\b', 'General\\s+(?:Services|Accounting)\\b', 'Government\\s+Accountability\\b',
+  'Geological\\s+Survey\\b', 'Green\\s+Building\\s+Council\\b', 'Chamber\\s+of\\b', 'Army\\b', 'Navy\\b', 'Air\\s+Force\\b', 'Marine\\s+Corps\\b', 'Coast\\s+Guard\\b',
+  'Senate\\b', 'House\\s+of\\b', 'Supreme\\s+Court\\b', 'Treasury\\b', 'Postal\\s+Service\\b', 'Forest\\s+Service\\b', 'Fish\\s+(?:and|&)\\s+Wildlife\\b',
+  'Food\\s+and\\s+Drug\\b', 'Federal\\s+(?:Reserve|Highway|Transit|Aviation|Railroad|Emergency|Energy|Housing|Trade)\\b', 'Customs\\s+(?:and|&)\\b',
+  'Small\\s+Business\\s+Administration\\b', 'Securities\\s+and\\s+Exchange\\b', 'National\\s+(?:Institutes?|Library|Park|Oceanic|Science|Renewable|Weather|Center|Highway)\\b',
+  'Centers\\s+for\\s+Disease\\b', 'Access\\s+Board\\b', 'Global\\s+Change\\b', 'International\\s+Trade\\b', 'Surgeon\\s+General\\b',
+  'Environment\\s+Programme\\b', 'Sustainable\\s+Development\\s+Goals\\b',
+].join('|') + ')', 'i')
+const PUBLIC_BODY_OR_OPENER = /^(?:Congress(?:ional)?|Government|EPA|DOE|DOT|GSA|HUD|FDA|CDC|EIA|USDA)\b/i
+const endsInsideName = (before, after) => COUNTRY_END.test(before) && (
+  PUBLIC_BODY.test(after)
+  || (COUNTRY_ALONE.test(before) && /^[A-Z]/.test(after))
+  || (PUBLIC_BODY_OR_OPENER.test(after) && !COUNTRY_OF_PLACE.test(before)))
 export const HEADING_MAX_WORDS = 12 // PROVISIONAL — not ratified
 const ENDS_OR_LEADS_ON = /[.!?:;,]["'”’)]?$/
 
@@ -48,7 +74,7 @@ function splitBlock(text) {
   // Re-join fragments that split on a known abbreviation.
   const out = []
   for (const frag of rough) {
-    if (out.length && ABBREV.test(out[out.length - 1])) {
+    if (out.length && (ABBREV.test(out[out.length - 1]) || endsInsideName(out[out.length - 1], frag))) {
       out[out.length - 1] += ' ' + frag
     } else {
       out.push(frag)

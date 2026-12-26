@@ -24,6 +24,16 @@ log('a short open paragraph ends at its break',
   JSON.stringify(splitSentences('Key Findings\n\nCosts rose 4% in the quarter.')) === JSON.stringify(['Key Findings', 'Costs rose 4% in the quarter.']))
 log('a lower-case next paragraph still continues it',
   splitSentences('Costs for steel and\n\nconcrete rose 4% in the quarter.').length === 1)
+// "U.S." inside a name does not end the sentence; at the end of one it does.
+for (const t of ['According to the U.S. Census Bureau, 27.6 million people worked from home in 2021.', 'The U.S. EPA estimates that buildings use 30 percent of energy.',
+  'Data from the U.S. Energy Information Administration show a rise.', 'In March 2020, the U.S. Army Corps of Engineers published a document.', 'The U.S. Workplace Survey found a rise.', 'The U.K. Department for Education set the rule.'])
+  log(`"U.S." inside a name does not split: ${t.slice(0, 44)}`, splitSentences(t).length === 1, JSON.stringify(splitSentences(t)))
+for (const t of ['Demand rose across the U.S. The market is tight.', 'It fell in the U.S. In Germany it rose.', 'Prices rose in the U.S. Congress passed a bill in May.', 'Rents fell in the U.K. We expect more.'])
+  log(`GUARD: "U.S." at a sentence's end still splits: ${t.slice(0, 40)}`, splitSentences(t).length === 2, JSON.stringify(splitSentences(t)))
+{
+  const [c] = extractClaims('According to the U.S. Census Bureau, 27.6 million people worked from home in 2021.', { minClaimLength: 10, sensitivity: 0.3 }, { rubricId: 'corporate' })
+  log('a claim attributed to a U.S. agency keeps its source', !!c && c.citations.some((x) => x.type === 'phrase'), JSON.stringify(c))
+}
 log('label: no closing punctuation, no finite verb', isLabel('Safety Management in the Construction Industry 2023'))
 log('GUARD: an open headline with a verb is not a label', !isLabel('Market outlook remains positive as demand grows'))
 log('GUARD: a closed sentence is never a label', !isLabel('Costs per square foot up 4% in the quarter.'))

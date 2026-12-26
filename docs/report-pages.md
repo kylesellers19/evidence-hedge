@@ -46,6 +46,8 @@ The run of Dec. 24, 2026, engine build `38991ce` (the last commit that changed w
 | Reports whose key claims could not be measured | 762 |
 | Size of the files | 14 MB |
 
+Run again on Dec. 26, 2026, engine build `c17f7a0`, after the fix that keeps "the U.S. Census Bureau" in one sentence (`src/engine/extractClaims.js`): 1,809 pages, none without. 237 pages changed, from the same source texts; which reports state a method did not. 427,854 words quoted on all pages, 500 at most on one, and no page with a string outside its excerpts that repeats eight of the report's words. The scores in the table were not touched.
+
 The build copies the app's shell to every report's address (`vite.config.js`, from the index), so an address opened directly, shared or reloaded answers with a 200. The first deploy (`6ec7fec`) lacked this: a report opened from The List worked, and the same address opened directly showed the page but answered 404, which keeps search engines from indexing it and can break link previews.
 
 `npm run check:reportpages` holds the counts, the caps, the addresses and the row's links.

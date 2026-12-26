@@ -34,6 +34,18 @@ for (const t of ['Demand rose across the U.S. The market is tight.', 'It fell in
   const [c] = extractClaims('According to the U.S. Census Bureau, 27.6 million people worked from home in 2021.', { minClaimLength: 10, sensitivity: 0.3 }, { rubricId: 'corporate' })
   log('a claim attributed to a U.S. agency keeps its source', !!c && c.citations.some((x) => x.type === 'phrase'), JSON.stringify(c))
 }
+{
+  const block = '¹Independent Researcher, Boston, MA, United States,²U.S. General Services Administration, Washington, DC, United States,³School of Architecture, Carnegie Mellon University, Pittsburgh, PA, United States'
+  const first = 'Natural light in offices improves sleep and reduces reported stress.'
+  const parts = splitSentences(`${block}\n\n${first}`)
+  log('an affiliation block ends at its paragraph break', parts[parts.length - 1] === first, JSON.stringify(parts))
+  const kept = extractClaims(`${block}\n\n${first}`, { minClaimLength: 10, sensitivity: 0.3 }, { rubricId: 'research' }).map((c) => c.text)
+  log('the block is no claim and the sentence after it is', JSON.stringify(kept) === JSON.stringify([first]), JSON.stringify(kept))
+  const cut = splitSentences(`Participants were seated in the same office for six full days and worked at their own desks from nine to five\n\n${block}\n\n${first}`)
+  log('a block at a page foot is not stuck to the text before it', cut.length > 2 && !/Independent/.test(cut[0]) && cut[cut.length - 1] === first, JSON.stringify(cut))
+  log('GUARD: long prose that names a university still runs on across a break',
+    splitSentences('2 In a study of offices, schools and homes, researchers at the University of Leeds found that people work better in rooms with\n\nNorth light.').length === 1)
+}
 log('label: no closing punctuation, no finite verb', isLabel('Safety Management in the Construction Industry 2023'))
 log('GUARD: an open headline with a verb is not a label', !isLabel('Market outlook remains positive as demand grows'))
 log('GUARD: a closed sentence is never a label', !isLabel('Costs per square foot up 4% in the quarter.'))

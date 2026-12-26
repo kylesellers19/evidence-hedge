@@ -10,7 +10,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { isDropped, demotionPenalty, isTitleCaseHeading, classifyNonClaim, FINITE_VERB as PROBE_VERB } from './nonClaimFilter.js'
-import { nonClaimRule, sectionOpenedBy } from './measure/segment.js'
+import { nonClaimRule, sectionOpenedBy, isAffiliationBlock } from './measure/segment.js'
 import { escapeRe } from './signals/util.js'
 
 /** @typedef {import('./types.js').ExtractionConfig} ExtractionConfig */
@@ -21,6 +21,8 @@ import { escapeRe } from './signals/util.js'
 // ends a sentence nor leads into the next (a heading, a label, a cover line)
 // also ends at its paragraph break, so it never runs into the sentence below
 // it; a next paragraph that starts in lower case still continues it.
+// A block of author affiliations stands apart from the text on both sides,
+// whatever its length (measure/segment.js).
 const ABBREV = /\b(?:e\.g|i\.e|vs|etc|al|Dr|Mr|Mrs|Ms|Inc|Ltd|Corp|Fig|No|pp|cf)\.$/i
 // "U.S." (U.K., U.N.) can end a sentence or sit inside a name, so it is not in
 // ABBREV: "across the U.S. The market …" is two sentences, "the U.S. Census
@@ -56,9 +58,15 @@ export function splitSentences(text) {
   const blocks = []
   let open = []
   paras.forEach((p, i) => {
-    open.push(p)
     const next = paras[i + 1]
-    if (next && !/^\p{Ll}/u.test(next) && !ENDS_OR_LEADS_ON.test(p) && p.split(' ').length <= HEADING_MAX_WORDS) {
+    const breaks = next && !/^\p{Ll}/u.test(next) && !ENDS_OR_LEADS_ON.test(p)
+    const affiliations = breaks && isAffiliationBlock(p)
+    if (affiliations && open.length) {
+      blocks.push(open.join(' '))
+      open = []
+    }
+    open.push(p)
+    if (affiliations || (breaks && p.split(' ').length <= HEADING_MAX_WORDS)) {
       blocks.push(open.join(' '))
       open = []
     }

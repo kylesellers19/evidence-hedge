@@ -148,6 +148,16 @@ function isAffiliationFragment(s) {
   return INSTITUTION.test(s) && (s.match(/,/g) || []).length >= 2 && !FINITE_VERB.test(s)
 }
 
+// A paragraph of affiliations, each behind its author's mark ("¹School of
+// Architecture, The University of Sheffield, Sheffield, UK,²…"). It closes with
+// no stop, so the sentence splitter ends it at its own paragraph break;
+// otherwise it runs into the abstract's first sentence, and the two are kept
+// or dropped as one. PROVISIONAL — not ratified.
+const AFFILIATION_MARK = /^(?:[⁰¹²³⁴⁵⁶⁷⁸⁹]{1,2}|\d{1,2}|[*†‡§]|[a-z](?=\s))\s?(?=\p{Lu})/u
+export function isAffiliationBlock(p) {
+  return AFFILIATION_MARK.test(p) && isAffiliationFragment(p)
+}
+
 // ── Sections (IMRaD and report equivalents) ─────────────────────────────────
 // A heading may stand alone or lead the next sentence in reader/PDF text
 // ("Results Green Building and Cognitive Function The TVOC levels were …").

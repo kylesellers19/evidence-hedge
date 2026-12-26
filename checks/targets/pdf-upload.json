@@ -1,7 +1,7 @@
 {
  "_about": "What a reader's upload of each PDF gives in the browser: the app's extractPdf on pdfjs-dist's browser build, then normalizeDocument and analyze() with no link. Hashes (sha256, first 12 hex) of the file, each page's text and the document text, so no fixture text is stored. checks/pdf-upload.test.mjs holds Node's legacy build to it; checks/lib/upload-record.mjs says how to re-record in the browser.",
- "recorded": "2026-11-10",
- "engine_commit": "8a2154f",
+ "recorded": "2026-12-26",
+ "engine_commit": "c17f7a0",
  "recorded_in": "node: readPdfPages, pdfjs-dist legacy build",
  "documents": {
   "fixture-a-cadre": {
@@ -76,7 +76,7 @@
   "fixture-b-pew-report": {
    "pdf": "fixtures/cache/fixture-b-pew-report.pdf",
    "file": "247d46d0e0d1",
-   "claims": 259,
+   "claims": 257,
    "text": "5e386043bb4a",
    "pages": [
     "8567c2dbc225",

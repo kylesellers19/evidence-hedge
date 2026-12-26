@@ -1,14 +1,14 @@
 {
-  "recorded": "2026-12-24",
-  "engine_commit": "38991ce",
+  "recorded": "2026-12-26",
+  "engine_commit": "c17f7a0",
   "documents": {
     "allen-ehp-2016": {
       "counts": {
-        "backed": 72,
+        "backed": 71,
         "overstates": 0,
-        "fact": 38,
+        "fact": 36,
         "cautious": 4,
-        "method": 115
+        "method": 113
       },
       "rows": [
         [
@@ -27,7 +27,7 @@
         ],
         [
           "Citations it never lists",
-          12,
+          11,
           0,
           0,
           0
@@ -64,17 +64,17 @@
           "Nothing",
           0,
           0,
-          34,
+          32,
           4
         ]
       ],
       "checkFirst": [
-        214,
-        218,
-        193,
-        185,
+        209,
+        213,
+        188,
+        180,
         4,
-        186
+        181
       ]
     },
     "hsph-press-2015": {
@@ -506,13 +506,6 @@
         [
           "A citation nearby",
           1,
-          0,
-          0,
-          0
-        ],
-        [
-          "Its own data or figures",
-          0,
           1,
           0,
           0
@@ -723,7 +716,7 @@
       "counts": {
         "backed": 169,
         "overstates": 4,
-        "fact": 47,
+        "fact": 45,
         "cautious": 6,
         "method": 33
       },
@@ -781,16 +774,16 @@
           "Nothing",
           0,
           0,
-          46,
+          44,
           6
         ]
       ],
       "checkFirst": [
-        220,
-        228,
-        242,
+        219,
         227,
-        222,
+        240,
+        226,
+        221,
         2
       ]
     }

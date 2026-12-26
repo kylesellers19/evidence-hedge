@@ -1,13 +1,13 @@
 {
-  "recorded": "2026-12-24",
-  "engine_commit": "38991ce",
+  "recorded": "2026-12-26",
+  "engine_commit": "c17f7a0",
   "rows": {
     "allen-ehp-2016": [
       {
         "kind": "reference",
         "grade": "linked",
         "rung": "peer-reviewed",
-        "claims": 3,
+        "claims": 4,
         "reaches": "absolute",
         "pastIt": 0,
         "overreach": 0
@@ -196,7 +196,7 @@
         "kind": "unresolved",
         "grade": "loose",
         "rung": "primary",
-        "claims": 14,
+        "claims": 13,
         "reaches": "absolute",
         "pastIt": 0,
         "overreach": 0
@@ -241,9 +241,9 @@
         "kind": "none",
         "grade": "none",
         "rung": "unsourced",
-        "claims": 137,
+        "claims": 132,
         "reaches": "hedged",
-        "pastIt": 34,
+        "pastIt": 32,
         "overreach": 0
       }
     ],
@@ -679,22 +679,13 @@
     ],
     "co2meter-plants": [
       {
-        "kind": "own-implied",
-        "grade": "loose",
-        "rung": "internal",
-        "claims": 1,
-        "reaches": "measured",
-        "pastIt": 0,
-        "overreach": 1
-      },
-      {
         "kind": "proximity",
         "grade": "loose",
         "rung": "internal",
-        "claims": 1,
+        "claims": 2,
         "reaches": "measured",
         "pastIt": 0,
-        "overreach": 0
+        "overreach": 1
       },
       {
         "kind": "unnamed",
@@ -1158,9 +1149,9 @@
         "kind": "none",
         "grade": "none",
         "rung": "unsourced",
-        "claims": 76,
+        "claims": 74,
         "reaches": "hedged",
-        "pastIt": 46,
+        "pastIt": 44,
         "overreach": 0
       }
     ]

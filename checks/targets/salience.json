@@ -9,8 +9,8 @@
    "weakest": "429c7d8093f9bdb2",
    "coverage": "heading",
    "background": [
-    33,
-    214
+    31,
+    209
    ]
   },
   "gold:hsph-press-2015": {
@@ -156,8 +156,8 @@
    "weakest": "3334ae0fbb9dbd53",
    "coverage": "fallback",
    "background": [
-    47,
-    200
+    45,
+    198
    ]
   },
   "fixture:fixture-c-gensler-fandom-2026": {
@@ -179,7 +179,7 @@
    "coverage": "heading",
    "background": [
     41,
-    205
+    204
    ]
   }
  }

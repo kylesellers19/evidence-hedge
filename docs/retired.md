@@ -18,6 +18,12 @@ Retired means: the code is not on `main` and will not be built on; a tag holds t
 
 Branches that were already inside `main` (thirty of them, from `domain-cutover` to `own-work-quote`) were left as they are. They hold nothing `main` lacks.
 
+Added Dec. 26, 2026:
+
+| Line | What it held | Decision | Why |
+|---|---|---|---|
+| `outside-check` | A ninth item under "What it says about its own work": whether anyone checked the work | Not shipped (code at tag `outside-check-tested`); record in `docs/outside-check.md` | Its pass marks were written first. On reports held back for the test the quoted sentence was right 83% to 85% of the time against a mark of 85%, and 75% to 79% without one journal that repeats the same line |
+
 ## The research repository
 
 All four of its unmerged branches merged into its `main` without a conflict (`c145d89`): `ehp-references-63124ff` (the comparison rerun for the reference-list fix above), `propagation` (the claim propagation engine and the claim-unit work), `record` (the package that writes The Record's figures) and `validity-battery` (the battery's data handling, models and lock file). The lock file kept every branch's entries, and every Python file compiles. Nothing there was retired. That repository is private and deploys nothing.

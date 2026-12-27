@@ -65,6 +65,7 @@ export default function ReportPage() {
         <Link to={firmList}>{page.firm}</Link>
         {page.type && <> · {page.type}</>}
         {date && <> · {date}</>}
+        {' · '}<a href={page.source.page || page.source.url} rel="noopener noreferrer">Get the report from its publisher</a>
       </p>
 
       <dl className="eh-titleblock">
@@ -236,10 +237,10 @@ export default function ReportPage() {
       <section className="es" aria-labelledby="custody-title">
         <h2 id="custody-title" className="es-title">Where this came from</h2>
         <dl className="eh-ownwork eh-custody">
-          <div><dt>The report</dt><dd><a href={page.source.url} rel="noopener noreferrer">{page.firm}’s own copy</a>{page.source.pages ? `, ${num(page.source.pages)} pages` : ''}, {num(page.source.words)} words as we read it</dd></div>
+          <div><dt>The report</dt><dd>{page.source.page && <><a href={page.source.page} rel="noopener noreferrer">The page we found it on</a>{' · '}</>}<a href={page.source.url} rel="noopener noreferrer">{page.source.page ? 'The PDF' : `${page.firm}’s own copy`}</a>{page.source.pages ? `, ${num(page.source.pages)} pages` : ''}, {num(page.source.words)} words as we read it</dd></div>
           <div><dt>Text we read</dt><dd><code>{page.source.textSha256}</code> (SHA-256 of the text after it was taken from the PDF)</dd></div>
           <div><dt>Read by</dt><dd>Engine build <code>{page.run.engine}</code> on {apDatePartial(page.run.ranOn, 'day')}, as the site reads an uploaded PDF</dd></div>
-          <div><dt>Not held</dt><dd>We keep no archived copy of the file and no record of when it was fetched. If the firm changes or removes it, this page describes the earlier file.</dd></div>
+          <div><dt>What we keep</dt><dd>This site does not host the report, and we have no record of when it was fetched. We keep the text we read, unpublished, so we can read it again. If the firm changes or removes the file, this page describes the earlier one.</dd></div>
         </dl>
         <p className="eh-stats-note">
           The report’s own words appear here only as excerpts of up to {EXCERPT_WORDS} words, {EXCERPT_TOTAL} words a page at most, each beside

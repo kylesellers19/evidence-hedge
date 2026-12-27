@@ -31,7 +31,8 @@ import { readFileSync, writeFileSync, appendFileSync, readdirSync, existsSync, m
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ROOT } from '../checks/lib/corpus.mjs'
-import { listDocuments, textOf, siteRun, engineSig } from './audit-corpus.mjs'
+import { listDocuments, textOf, pagesOf as savedPagesOf, siteRun, engineSig } from './audit-corpus.mjs'
+import { TEXT_ONLY } from './lib/text-store.mjs'
 import { reconstructPage } from '../src/ingest/extractPdf.js'
 import { normalizeDocument } from '../src/ingest/normalizer.js'
 import { sha256, engineContentHash, placeUnits, claimFields, publicUnit, codePointIndex } from '../checks/lib/export-fields.mjs'
@@ -74,7 +75,7 @@ for (const f of readdirSync(join(ROOT, 'checks', 'data', 'aec')).filter((f) => /
 async function exportDoc(doc, base) {
   const got = await textOf(doc)
   const text = got.text
-  const pages = await pagesOf(doc.pdf)
+  const pages = TEXT_ONLY || !existsSync(doc.pdf) ? await savedPagesOf(doc) : await pagesOf(doc.pdf)
   const pagesConsistent = normalizeDocument(pages) === text
   const reportId = sha256(text)
   const run = siteRun(text, '')

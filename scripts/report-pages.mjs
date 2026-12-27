@@ -28,7 +28,7 @@ import { join, dirname } from 'node:path'
 import { createHash } from 'node:crypto'
 import { execSync } from 'node:child_process'
 import { ROOT } from '../checks/lib/corpus.mjs'
-import { listDocuments, textOf, siteRun, keyOf, readPdfPages, gate } from './audit-corpus.mjs'
+import { listDocuments, textOf, siteRun, keyOf, pagesOf, gate } from './audit-corpus.mjs'
 import { briefOf } from '../checks/lib/brief.mjs'
 import { pageLocator } from '../src/engine/pages.js'
 import { keyClaimLine } from '../src/engine/gapCopy.js'
@@ -46,6 +46,13 @@ mkdirSync(WORK, { recursive: true })
 const ENGINE = process.env.ENGINE_SHA || execSync('git log -1 --format=%h --abbrev=7 -- src/engine src/rubrics src/ingest', { cwd: ROOT }).toString().trim()
 const sha256 = (s) => createHash('sha256').update(s).digest('hex')
 const wordCount = (s) => (s.match(/\S+/g) || []).length
+
+// The firm's web page a report was found on, for the page to link to. Left out
+// when it no longer answers (scripts/check-web-pages.mjs); the PDF's own
+// address is always kept.
+const CHECKED = join(ROOT, 'checks', 'data', 'aec', 'web-pages.json')
+const webPages = existsSync(CHECKED) ? JSON.parse(readFileSync(CHECKED, 'utf8')).pages : {}
+const webPageOf = (doc) => (/^https?:\/\//.test(doc.page || '') && webPages[doc.page]?.state !== 'gone' ? doc.page : null)
 
 function loadRows() {
   const file = arg('rows')
@@ -66,13 +73,13 @@ function matched(rows) {
 async function pageOf({ row, doc, path }) {
   if (!doc) return { none: 'no document in the corpus has this source address' }
   const got = await textOf(doc)
-  if (got.missing) return { none: 'the PDF is not in the corpus folder' }
+  if (got.missing) return { none: 'neither the PDF nor its saved text is in the corpus folder' }
   const text = got.text
   const refused = gate(text, 'upload')
   if (refused) return { none: `the site would not read it (${refused})` }
   const run = siteRun(text, '')
   const { result, rubric } = run
-  const pages = doc.pdf && existsSync(doc.pdf) ? await readPdfPages(doc.pdf) : null
+  const pages = await pagesOf(doc)
   const brief = briefOf({ analysis: result, rubric, loaded: { pages } })
   const words = wordCount(text)
 
@@ -109,7 +116,7 @@ async function pageOf({ row, doc, path }) {
     path,
     firm: row.company, industry: row.industry, type: row.report_type, title: row.report_name,
     published: row.published_on, precision: row.published_precision || null,
-    source: { url: row.source_url, textSha256: sha256(text), words, pages: pages ? pages.length : null },
+    source: { url: row.source_url, page: webPageOf(doc), textSha256: sha256(text), words, pages: pages ? pages.length : null },
     run: { engine: ENGINE, ranOn: new Date().toISOString().slice(0, 10) },
     header: brief.header,
     counts: brief.counts,
@@ -135,7 +142,7 @@ const LEAK_RUN = 8
 function leaksOf(page, text) {
   const flat = ` ${text.toLowerCase().replace(/\s+/g, ' ')} `
   const excerpts = new Set(excerptsOf(page).map((e) => e.text))
-  const own = new Set([page.title, page.firm, page.source.url])
+  const own = new Set([page.title, page.firm, page.source.url, page.source.page])
   const hits = []
   const walk = (v, at) => {
     if (typeof v === 'string') {

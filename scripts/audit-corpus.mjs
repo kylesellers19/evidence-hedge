@@ -4,7 +4,8 @@
 //   node --max-old-space-size=6144 scripts/audit-corpus.mjs --tag run1 [--shard 1/4] [--only <id>,<id>] [--pages]
 //   node scripts/audit-corpus.mjs --tag run1 --merge
 //
-// The documents: the AEC corpus (checks/data/aec, every manifest PDF), the gold
+// The documents: the AEC corpus (checks/data/aec, every manifest PDF, or its
+// saved text where the PDF is gone: scripts/lib/text-store.mjs), the gold
 // corpus (fixtures/corpus.json), Fixture C and the one academic PDF not already
 // in the gold corpus. Each runs the path the site runs:
 //
@@ -59,6 +60,7 @@ import { judgmentFor, getRubric, RUBRIC_ORDER } from '../src/rubrics/index.js'
 import { classifyPosture } from '../src/engine/classifyPosture.js'
 import { analyze } from '../src/engine/analyze.js'
 import { renderTop } from '../checks/lib/brief-top.mjs'
+import { TEXT_ONLY, storePath, loadSaved, savedText } from './lib/text-store.mjs'
 
 const arg = (name, dflt = null) => {
   const i = process.argv.indexOf(`--${name}`)
@@ -82,7 +84,7 @@ export function listDocuments() {
   const manifest = readdirSync(AEC).filter((f) => /^manifest-.*\.json$/.test(f)).sort()
     .flatMap((f) => JSON.parse(readFileSync(join(AEC, f), 'utf8')))
   for (const m of manifest) {
-    docs.push({ id: `aec:${m.file.replace(/\.pdf$/i, '')}`, corpus: 'aec', url: m.url || '', title: m.title, firm: m.firm, segment: m.segment, published: m.published, mode: 'upload', pdf: join(AEC, 'reports', m.file), alsoLink: true })
+    docs.push({ id: `aec:${m.file.replace(/\.pdf$/i, '')}`, corpus: 'aec', url: m.url || '', title: m.title, firm: m.firm, segment: m.segment, published: m.published, page: m.page || null, mode: 'upload', pdf: join(AEC, 'reports', m.file), saved: storePath(AEC, m.file), alsoLink: true })
   }
   for (const d of loadCorpus()) {
     const base = { id: `gold:${d.id}`, corpus: 'gold', url: d.url || '', title: d.id, gold: d.gold }
@@ -134,6 +136,15 @@ export async function readPdfPages(path) {
   return out
 }
 
+// A corpus report's page texts: from its PDF, or from its saved text when the
+// PDF is not here (or TEXT_ONLY=1). Null when there is neither.
+const useSaved = (doc) => doc.saved && (TEXT_ONLY || !existsSync(doc.pdf))
+export async function pagesOf(doc) {
+  if (doc.mode !== 'upload') return null
+  if (useSaved(doc)) return loadSaved(doc.saved)?.pages ?? null
+  return doc.pdf && existsSync(doc.pdf) ? await readPdfPages(doc.pdf) : null
+}
+
 async function readPdf(path) {
   const bytes = readFileSync(path)
   const cached = join(cacheDir, `${sha(bytes).slice(0, 24)}-${ingestKey}.json`)
@@ -150,6 +161,10 @@ async function readPdf(path) {
 
 export async function textOf(doc) {
   if (doc.mode === 'upload') {
+    if (useSaved(doc)) {
+      const saved = loadSaved(doc.saved)
+      return saved ? { text: savedText(saved) } : { missing: true }
+    }
     if (existsSync(doc.pdf)) return { text: await readPdf(doc.pdf) }
     for (const p of doc.txtFallback || []) if (existsSync(p)) return { text: readFileSync(p, 'utf8'), note: 'supplied text, no PDF' }
     return { missing: true }
@@ -347,7 +362,7 @@ async function main() {
               out.link = { status: 'ok', judgedAs: lr.rubric.label, ...compact(lr), sig: engineSig(lr) }
             }
           }
-          const pages = WANT_PAGES && doc.mode === 'upload' && doc.pdf && existsSync(doc.pdf) ? await readPdfPages(doc.pdf) : null
+          const pages = WANT_PAGES ? await pagesOf(doc) : null
           writeFileSync(join(detailDir, `${out.key}.json`), JSON.stringify(details(doc, text, run, pages)))
         }
       }

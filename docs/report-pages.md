@@ -19,7 +19,7 @@ A page is the evidence brief for one report, as one build of the engine read it,
 5. How far each key claim goes past its evidence, claim by claim.
 6. What each statement stands on: the four counts, the claims to check first, what the statements cite.
 7. How it was judged.
-8. Where it came from: the firm's own copy, the SHA-256 of the text we read, the engine build, the date it was read.
+8. Where it came from: the web page the report was found on and the PDF, the SHA-256 of the text we read, the engine build, the date it was read.
 
 It gives no verdict and no score, as the brief gives none (`docs/no-verdict.md`).
 
@@ -102,9 +102,21 @@ Kyle's standing instruction is to make the decision and say what the other choic
 - **The firm page** at `/list/<firm>`: not built; the address leaves room for it.
 - **Compare firms** still reads the 0–10 score.
 - **Sorting by the reading**, which needs a column in the table.
-- **A report whose PDF the firm changes or removes**: the page describes the earlier file and says it keeps no copy.
+- **A report whose PDF the firm changes or removes**: the page describes the earlier file and says so. The saved text is what is left of it.
+
+## The link to the report, and saved text (Dec. 27, 2026, branch `report-links-saved-text`)
+
+Kyle asked for the link to go to the firm's web page where the report is offered, not to the PDF, and for a corpus that can grow past AEC without a growing store of PDFs.
+
+- **The link.** "Get the report from its publisher", under a report's name, opens the web page the report was found on (`source.page`), or the PDF where there is none. The PDF stays in "Where this came from", and an excerpt's page number still opens the PDF at that page. `scripts/check-web-pages.mjs` asks each web page once whether it still answers: of 1,272, 1,157 do, 21 are gone and are left out, and 94 can't be told, because their sites refuse automated requests; those links stay. Whether each page still offers the report was not checked. Some pages list many reports.
+- **Saved text.** `scripts/save-text.mjs` keeps each PDF's text by page in the gitignored `checks/data/aec/text-store/` (`scripts/lib/text-store.mjs`): 1,881 reports, 103 MB, against 8.8 GB of PDFs. Where a PDF is gone, the corpus scripts read the saved text; `TEXT_ONLY=1` makes them do so where it isn't.
+- **The proof.** All 1,809 pages were made again with `TEXT_ONLY=1`. Apart from `source.page`, every one is the same as the page made from the PDF.
+- **What saved text can't do.** A change to the engine or the normalizer needs no PDF. A change to how a PDF is read does (`extractPdf.js` or a new PDF.js; the update of Dec. 26 changed the text of 14 reports). Without the PDF, a report keeps its earlier reading.
+- **No PDF was deleted**, and nothing here deletes one.
 
 ## Re-running
+
+For new reports, first `node scripts/save-text.mjs checks/data/aec` and `node scripts/check-web-pages.mjs`; `save-text.mjs <dir> --check` says which reports can be read without a PDF.
 
 ```
 node --max-old-space-size=6144 scripts/report-pages.mjs --rows <rows.json> --shard 1/5   # and 2/5 … 5/5

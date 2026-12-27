@@ -77,13 +77,16 @@ if (!existsSync(indexPath)) {
   log(`every report on The List has a page or a reason it has none [${snapshot.length} rows: ${pages} pages, ${Object.keys(index.none).length} with a reason]`,
     without.length === 0 && pages + snapshot.filter((r) => index.none[r.id]).length === snapshot.length, few(without))
 
-  const bad = { cap: [], total: [], count: [], long: [], engine: [], at: [], slug: [], method: [], truth: [], shape: [] }
+  const bad = { cap: [], total: [], count: [], long: [], engine: [], at: [], slug: [], method: [], truth: [], shape: [], web: [] }
   let quoted = 0
   let most = 0
+  let web = 0
   for (const l of listed) {
     if (!files.includes(l.at)) continue
     const page = JSON.parse(readFileSync(join(dir, `${l.at}.json`), 'utf8'))
     if (page.v !== 1 || page.id !== l.id || !page.title || !page.firm || !page.header?.headline || !page.counts || !page.source?.textSha256 || !/^https?:\/\//.test(page.source.url || '')) bad.shape.push(l.at)
+    if (!('page' in (page.source || {})) || (page.source.page !== null && !/^https?:\/\//.test(page.source.page))) bad.web.push(l.at)
+    if (page.source?.page) web++
     const ex = excerptsOf(page)
     const words = ex.map((e) => e.text.split(/\s+/).filter(Boolean).length)
     const total = words.reduce((a, b) => a + b, 0)
@@ -97,7 +100,7 @@ if (!existsSync(indexPath)) {
     if (!/^[a-z0-9]+(-[a-z0-9]+)*\/[a-z0-9]+(-[a-z0-9]+)*$/.test(l.at)) bad.slug.push(l.at)
     if ((page.methodStated ? 1 : 0) !== l.method) bad.method.push(l.at)
     // Strings the engine wrote, outside the excerpts and the report's own name.
-    const own = new Set([...ex.map((e) => e.text), page.title, page.firm, page.source.url])
+    const own = new Set([...ex.map((e) => e.text), page.title, page.firm, page.source.url, page.source.page])
     const lines = []
     const walk = (v) => {
       if (typeof v === 'string') { if (!own.has(v)) lines.push(v) } else if (Array.isArray(v)) { v.forEach(walk) } else if (v && typeof v === 'object') { Object.values(v).forEach(walk) }
@@ -108,6 +111,7 @@ if (!existsSync(indexPath)) {
     if (judged.some((s) => TRUTH_WORDS.test(s))) bad.truth.push(l.at)
   }
   log('every page has its report’s name, firm, source address, text fingerprint, headline and counts', bad.shape.length === 0, few(bad.shape))
+  log(`every page names the firm’s web page it was found on, or says it has none [${web} of ${listed.length} have one]`, bad.web.length === 0, few(bad.web))
   log(`no excerpt is over ${EXCERPT_WORDS} words`, bad.cap.length === 0, few(bad.cap))
   log(`no page quotes more than ${EXCERPT_TOTAL} words or ${EXCERPT_SHARE * 100}% of its report [most on one page: ${most}; ${quoted} words on ${listed.length} pages]`, bad.total.length === 0, few(bad.total))
   log('each page says how many words it quotes', bad.count.length === 0, few(bad.count))
@@ -130,6 +134,7 @@ const reportPage = src('src/pages/ReportPage.jsx')
 log('a report’s page links to the publisher’s own copy, The List, the firm’s other reports and Method, and prints no score',
   /href=\{page\.source\.url\}/.test(reportPage) && /to="\/list"/.test(reportPage) && /to=\{firmList\}/.test(reportPage) && /to=\{METHOD\}/.test(reportPage) &&
   !/documentScore|score\.toFixed|scoreAnchor/.test(reportPage))
+log('a report’s page sends a reader to the web page the report was found on, or to the PDF where there is none', /href=\{page\.source\.page \|\| page\.source\.url\}/.test(reportPage))
 log('a report’s page states the caps it keeps to, from the same constants', /\{EXCERPT_WORDS\}/.test(reportPage) && /\{EXCERPT_TOTAL\}/.test(reportPage))
 
 if (!ok) { console.error('\nReport-page checks failed.'); process.exit(1) }

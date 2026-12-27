@@ -5,7 +5,8 @@
 //   node scripts/weigh-folder.mjs <data-dir>
 //
 // <data-dir> holds manifest-*.json files (arrays of { file, firm, segment,
-// title, published, url }) and the PDFs under <data-dir>/reports/. Each PDF is
+// title, published, url }) and the PDFs under <data-dir>/reports/. A PDF that is
+// gone is read from its saved text (scripts/save-text.mjs). Each PDF is
 // read exactly as an upload is (column-aware pages, then the shared document
 // normalizer), routed to its detected genres and posture, and analyzed twice:
 //   · link   — sourceUrl = the PDF's URL, as when a person pastes the link
@@ -27,6 +28,7 @@ import { normalizeDocument } from '../src/ingest/normalizer.js'
 import { validateText } from '../src/ingest/validateText.js'
 import { routeDocument } from '../src/rubrics/route.js'
 import { analyze } from '../src/engine/analyze.js'
+import { TEXT_ONLY, storePath, loadSaved, savedText } from './lib/text-store.mjs'
 
 const dir = resolve(process.argv[2] || '')
 if (!process.argv[2] || !existsSync(dir)) {
@@ -106,10 +108,11 @@ for (const [i, m] of manifest.entries()) {
   const path = join(dir, 'reports', m.file)
   const base = { ...m, id: m.file.replace(/\.pdf$/i, '') }
   process.stdout.write(`[${i + 1}/${manifest.length}] ${m.file} … `)
-  if (!existsSync(path)) { results.push({ ...base, status: 'missing' }); console.log('missing'); continue }
+  const saved = TEXT_ONLY || !existsSync(path) ? loadSaved(storePath(dir, m.file)) : null
+  if (!saved && (TEXT_ONLY || !existsSync(path))) { results.push({ ...base, status: 'missing' }); console.log('missing'); continue }
   const t0 = Date.now()
   try {
-    const { text, pages } = await readPdf(path)
+    const { text, pages } = saved ? { text: savedText(saved), pages: saved.pages.length } : await readPdf(path)
     const check = validateText(text, { path: 'file' })
     const n = words(text)
     if (!check.ok || n < 150) {
@@ -125,7 +128,7 @@ for (const [i, m] of manifest.entries()) {
     results.push({
       ...base,
       status: 'ok',
-      bytes: statSync(path).size,
+      bytes: saved ? saved.pdfBytes : statSync(path).size,
       pages,
       words: n,
       textSha: createHash('sha256').update(text).digest('hex'),

@@ -4,7 +4,7 @@ Two independent apps share this repo. Each keeps its own dependencies; nothing i
 
 | Path | What | Stack |
 |---|---|---|
-| `/` (root) | Evidence Hedge: client-only document analyzer, deployed to GitHub Pages on every push to `main` | React 18, Vite 5, Tailwind 3, JS |
+| `/` (root) | Evidence Hedge: client-only document analyzer, deployed to GitHub Pages on every push to `main` | React 18, Vite 6, Tailwind 3, JS |
 | `Reference/` | "gigi", a separate reference app (Supabase); not built by CI | React 18, Vite 5 |
 
 ## Commands

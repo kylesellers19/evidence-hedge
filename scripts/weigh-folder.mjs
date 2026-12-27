@@ -46,10 +46,10 @@ const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs')
 const lib = pdfjs.default || pdfjs
 
 // Extracted text is cached under <data-dir>/text-cache, keyed by the PDF's bytes
-// and the ingest code that read it, so a rerun after an engine change skips
-// reading the PDFs again. A change to the ingest code makes new keys.
+// and the ingest code and pdf.js version that read it, so a rerun after an engine
+// change skips reading the PDFs again. A change to either makes new keys.
 const ingestKey = createHash('sha256')
-  .update(['../src/ingest/extractPdf.js', '../src/ingest/normalizer.js'].map((p) => readFileSync(new URL(p, import.meta.url), 'utf8')).join('\0'))
+  .update(['../src/ingest/extractPdf.js', '../src/ingest/normalizer.js'].map((p) => readFileSync(new URL(p, import.meta.url), 'utf8')).concat(lib.version).join('\0'))
   .digest('hex').slice(0, 12)
 const cacheDir = join(dir, 'text-cache')
 mkdirSync(cacheDir, { recursive: true })

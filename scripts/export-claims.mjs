@@ -49,9 +49,9 @@ const PAGES = join(ROOT, 'checks', 'data', 'propagation', 'page-cache')
 mkdirSync(join(OUT, 'texts'), { recursive: true })
 mkdirSync(PAGES, { recursive: true })
 
-const ingestKey = sha256(['../src/ingest/extractPdf.js', '../src/ingest/normalizer.js'].map((p) => readFileSync(new URL(p, import.meta.url), 'utf8')).join('\0')).slice(0, 12)
 const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs')
 const lib = pdfjs.default || pdfjs
+const ingestKey = sha256(['../src/ingest/extractPdf.js', '../src/ingest/normalizer.js'].map((p) => readFileSync(new URL(p, import.meta.url), 'utf8')).concat(lib.version).join('\0')).slice(0, 12)
 
 async function pagesOf(path) {
   const bytes = readFileSync(path)

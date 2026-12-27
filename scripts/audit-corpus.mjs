@@ -111,7 +111,7 @@ export function listPeerDocuments() {
 const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs')
 const lib = pdfjs.default || pdfjs
 // Same key as scripts/weigh-folder.mjs, so its AEC text cache is reused.
-const ingestKey = sha(['../src/ingest/extractPdf.js', '../src/ingest/normalizer.js'].map((p) => readFileSync(new URL(p, import.meta.url), 'utf8')).join('\0')).slice(0, 12)
+const ingestKey = sha(['../src/ingest/extractPdf.js', '../src/ingest/normalizer.js'].map((p) => readFileSync(new URL(p, import.meta.url), 'utf8')).concat(lib.version).join('\0')).slice(0, 12)
 const cacheDir = join(AEC, 'text-cache')
 
 // The page texts the site keeps for an upload (extractFile: extractPdf's pages,

@@ -4,7 +4,7 @@
 // the reader the validity battery tested as Track E5, docs/validity on branch
 // validity-battery). It reads the document and changes nothing in the result.
 //
-// Eight items, each with the sentences that state it:
+// Nine items, each with the sentences that state it:
 //   who     who did the work
 //   how     how the work was done
 //   howMany how many were studied
@@ -13,6 +13,8 @@
 //   paid    who paid for it
 //   asked   what was asked or measured
 //   limits  the limits it states
+//   checked whether anyone checked the work, or that no one did (added
+//           Dec. 26, 2026; not one of the battery's eight: docs/outside-check.md)
 //
 // Basis: AACODS, the grey-literature checklist (authority, accuracy, coverage,
 // objectivity, date, significance; Tyndall, 2010), and the disclosure items of
@@ -32,6 +34,9 @@ const MONTH = '(?:January|February|March|April|May|June|July|August|September|Oc
 const APPROX = '(?:more\\s+than\\s+|over\\s+|nearly\\s+|approximately\\s+|about\\s+|some\\s+|almost\\s+)?'
 const UNITS = '(?:respondents|participants|interviews|interviewees|responses|executives|employees|workers|professionals|firms|companies|organi[sz]ations|households|consumers|adults|leaders|buildings|projects|properties|offices|sites|patients|students|teachers|schools|hospitals|homes|cities|occupants|tenants|owners|architects|engineers|contractors|developers|investors|managers|people|individuals|members|residents)'
 const DID = '(?:surveyed|interviewed|analy[sz]ed|polled|collected|measured|monitored|reviewed|model(?:l)?ed|simulated|sampled|tracked|examined|compared|studied|tested|benchmarked|audited|assessed|evaluated)'
+
+const CHECKED_NOUN = '(?:reports?|study|paper|publication|document|draft|manuscript|findings|results|methods|methodology|guide|guidance|article|survey|white\\s+paper|analysis|data)'
+const NOT_ETHICS = '(?![^.]{0,90}\\b(?:institutional\\s+review|IRB|ethics?|ethical)\\b)'
 
 // PROVISIONAL — not ratified: each item's cues (regular expressions, case ignored).
 export const OWN_WORK_CUES = {
@@ -82,6 +87,24 @@ export const OWN_WORK_CUES = {
     `\\bmay\\s+not\\s+(?:be\\s+generali[sz]able|reflect|generali[sz]e|sum|add\\s+up|total)\\b`, `\\bsample\\s+(?:size\\s+)?(?:is|was)\\s+(?:small|limited)\\b`,
     `\\b(?:does|do|did)\\s+not\\s+(?:imply|establish|prove|demonstrate)\\s+caus`, `\\bconfidence\\s+(?:interval|level)\\b`, `\\bfurther\\s+(?:research|study)\\s+is\\s+needed\\b`,
   ],
+  // Each cue ties the check to this document: its own noun, a reviewers' list
+  // or byline, thanks to its reviewers, its journal, or a line saying its data
+  // was not verified. Not an ethics board's approval. docs/outside-check.md.
+  checked: [
+    `^\\W*(?:(?:peer|technical|external|independent|expert|scientific)[\\s-]+)?reviewers?\\s*(?::|\\.{3,}|$)`,
+    `^\\W*(?:(?:peer|technically|externally|independently)[\\s-]+)?(?:reviewed|verified)\\s+by\\s*:`, `^\\W*checked\\s+by\\s*:\\s*(?!checker)\\w`,
+    `\\b(?:this|the|our|these)\\s+(?:[\\w’'-]+\\s+){0,2}${CHECKED_NOUN}\\s+(?:has|have|was|were|is|are)\\s+(?:(?:not|also|been|then|further|independently|externally|formally|technically)\\s+){0,3}(?:peer[- ]reviewed|(?:reviewed|verified|validated|audited|assured|checked|vetted)\\s+(?:and\\s+\\w+\\s+)?by)\\b${NOT_ETHICS}`,
+    `\\bjournals?\\b[^.]{0,90}\\b(?:is|are)\\s+(?:an?\\s+)?(?:(?:fully|externally|double|blind|scholarly|international)[\\s,-]+){0,3}peer[- ]review`, `\\b(?:papers|articles)\\s+published\\s+in\\b[^.]{0,60}\\bare\\s+peer[- ]review`,
+    `\\b(?:thank\\w*|acknowledg\\w*|grateful\\w*|appreciation|gratitude)\\b[^.]{0,220}\\b(?:reviewers?|peer[- ]review\\w*|technical\\s+review|review(?:ed|ing)\\s+(?:this|the|earlier|early|drafts?))\\b`,
+    `\\b(?:reviewers?|peer[- ]review\\w*)\\b[^.]{0,120}\\b(?:thank\\w*|acknowledg\\w*|this\\s+(?:report|study|paper|guide|publication|document))\\b(?![^.]{0,20}\\bjournal\\b)`,
+    `\\b(?:information|data|report|figures|findings|materials?|sources|statements?)\\b[^.]{0,140}\\b(?:has|have|had|was|were|is|are)\\s+not\\s+(?:been\\s+)?(?:independently\\s+)?(?:checked|verified|audited)\\b`,
+    `\\b(?:has|have|did)\\s+not\\s+(?:sought\\s+to\\s+)?(?:independently\\s+)?(?:verif(?:y|ied)|audit(?:ed)?|check(?:ed)?)\\s+(?:the|this|any|such|all)\\b[^.]{0,60}\\b(?:information|data|accuracy|figures)\\b`,
+    `\\banonymous\\s+(?:peer\\s+)?reviewers?\\b`, `\\b(?:authors?|contributors?|editors?)\\s+(?:and\\s+)?(?:peer\\s+)?reviewers\\b`, `\\breviewers\\s+and\\s+contributors\\b`,
+    `\\b(?:methods?|methodology|scenarios?|items|questionnaire|survey|instrument|report|findings|results)\\b[^.]{0,120}\\b(?:reviewed|validated|verified)\\s+by\\s+(?:an?\\s+|the\\s+|our\\s+)?(?:[\\w-]+\\s+){0,3}(?:steering\\s+group|advisory\\s+(?:group|board|panel|committee)|panel|experts)\\b${NOT_ETHICS}`,
+    `\\b(?:following|after)\\s+(?:an?\\s+)?(?:(?:external|independent|technical)\\s+)?peer\\s+review\\b`,
+    `\\bcritical(?:ly)?\\s+review(?:ed)?\\s+(?:panel|statement|by)\\b`,
+    `\\bindependent\\s+(?:(?:limited|practitioner|auditor|accountant)[’'s]*\\s+)*assurance\\s+(?:report|statement|opinion)\\b`, `\\b(?:limited|reasonable)\\s+assurance\\s+(?:engagement|over|on|of|report|conclusion)\\b`,
+  ],
 }
 export const ITEMS = Object.keys(OWN_WORK_CUES)
 const RES = Object.fromEntries(ITEMS.map((k) => [k, OWN_WORK_CUES[k].map((src) => new RegExp(src, 'i'))]))
@@ -90,6 +113,7 @@ const RES = Object.fromEntries(ITEMS.map((k) => [k, OWN_WORK_CUES[k].map((src) =
 export const ITEM_LABEL = {
   who: 'Who did the work', how: 'How the work was done', howMany: 'How many were studied', whom: 'Who or what was studied',
   when: 'When the work was done', paid: 'Who paid for it', asked: 'What was asked or measured', limits: 'The limits it states',
+  checked: 'Whether the work was checked',
 }
 
 // PROVISIONAL — not ratified: sentences quoted under an item that is found.

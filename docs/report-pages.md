@@ -50,6 +50,8 @@ Run again on Dec. 26, 2026, engine build `c17f7a0`, after the fix that keeps "th
 
 And again the same day, engine build `d2c95ef`, after the fix that keeps a block of author affiliations apart from the text around it: 1,809 pages, none without; 22 changed, from the same source texts, and which reports state a method did not. 427,841 words quoted on all pages, 500 at most on one, and no page with a string outside its excerpts that repeats eight of the report's words. The scores in the table were not touched.
 
+And again after the package updates (`04fbaee`, PDF.js 6.1.200 to 6.5.438; no engine file changed, so the run was stamped by hand with `ENGINE_SHA=04fbaee`): 1,809 pages, none without. 14 reports' text reads differently, because PDF.js 6.1 dropped periods, dot leaders and some digits in some fonts (two differ only in spacing); 11 of them show different findings, and which reports state a method did not change. 427,792 words quoted on all pages, 500 at most on one, and no page with a string outside its excerpts that repeats eight of the report's words. The scores in the table were not touched.
+
 The build copies the app's shell to every report's address (`vite.config.js`, from the index), so an address opened directly, shared or reloaded answers with a 200. The first deploy (`6ec7fec`) lacked this: a report opened from The List worked, and the same address opened directly showed the page but answered 404, which keeps search engines from indexing it and can break link previews.
 
 `npm run check:reportpages` holds the counts, the caps, the addresses and the row's links.

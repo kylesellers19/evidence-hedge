@@ -11,6 +11,7 @@ import RubricBranch from './pages/RubricBranch.jsx'
 import ResultsPage from './pages/ResultsPage.jsx'
 import ListPage from './pages/ListPage.jsx'
 import MethodPage from './pages/MethodPage.jsx'
+import WhyPage from './pages/WhyPage.jsx'
 import ContactPage from './pages/ContactPage.jsx'
 import LegalPage from './pages/LegalPage.jsx'
 import PrivacyPage from './pages/PrivacyPage.jsx'
@@ -106,6 +107,7 @@ export default function App() {
         <Route path="/conferences/*" element={<Suspense fallback={<main className="eh-page"><p className="eh-col" role="status">Loading conference research…</p></main>}><ConferenceRoutes /></Suspense>} />
         <Route path="/record" element={<Suspense fallback={<main className="eh-page"><p className="eh-col" role="status">Loading the record…</p></main>}><RecordPage /></Suspense>} />
         <Route path="/method" element={<MethodPage />} />
+        <Route path="/why" element={<WhyPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/legal" element={<LegalPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />

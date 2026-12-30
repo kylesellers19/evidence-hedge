@@ -1,0 +1,38 @@
+{
+  "_comment": "Written by scripts/philosophy-figures.mjs from the files named beside each count. Do not edit by hand.",
+  "citationRaised": {
+    "k": 139,
+    "n": 187,
+    "source": "checks/reports/validity/track-a.json",
+    "field": "table[\"A6:citation-stuffing\"].candidates.score.better",
+    "engine": "8f7ee81"
+  },
+  "firmerMoved": {
+    "k": 3,
+    "n": 79,
+    "source": "checks/reports/validity/track-a.json",
+    "field": "table[\"A1:firmer\"].candidates.score.moved",
+    "engine": "8f7ee81"
+  },
+  "methodFell": {
+    "k": 302,
+    "n": 324,
+    "source": "checks/reports/validity/track-a.json",
+    "field": "table[\"A4:method-removal\"].candidates.method.worse",
+    "engine": "8f7ee81"
+  },
+  "markedRight": {
+    "k": 51,
+    "n": 189,
+    "source": "checks/reports/validity/track-b.json",
+    "field": "B3.agreement[\"primary:today\"].fullEngine.pastLimitRight",
+    "engine": "8f7ee81"
+  },
+  "methodStated": {
+    "k": 784,
+    "n": 1809,
+    "source": "public/list-reports/index.json",
+    "field": "reports whose third value is 1, of all reports",
+    "engine": "04fbaee"
+  }
+}

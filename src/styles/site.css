@@ -397,6 +397,47 @@
   }
 }
 
+/* ── The essay by itself (/why) ────────────────────────────────────────────
+   Printed, it is a writing sample: the essay and the fine print, on Letter
+   paper. The page name sits on the body, so the fine print follows the last
+   paragraph on the same sheet instead of starting one of its own. */
+@page essay {
+  size: letter;
+  margin: 0.9in 1.4in;
+}
+@media print {
+  body:has(.eh-why) {
+    page: essay;
+  }
+  .eh-page.eh-why {
+    padding-top: 0;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+  .eh-why .eh-col,
+  body:has(.eh-why) .eh-foot-in {
+    max-width: none;
+    padding: 0;
+  }
+  .eh-why .eh-hed {
+    font-size: 24pt;
+  }
+  .eh-why p {
+    orphans: 3;
+    widows: 3;
+  }
+  .eh-why a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .eh-why a[href^='http']::after {
+    content: ' (' attr(href) ')';
+  }
+  .eh-why-more {
+    display: none;
+  }
+}
+
 /* ── The List ──────────────────────────────────────────────────────────── */
 
 .eh-sr-only:not(:focus-within) {

@@ -30,9 +30,12 @@ import { DISCLAIMER, DESIGN_NAMES, SCALE_LINES, stepsWords } from '../engine/gap
 import { PERMITS } from '../engine/design/ceilings.js'
 import { UNKNOWN_TARGET_DISCOUNT } from '../engine/design/targets.js'
 import SCALE from './method-scale.json'
+import Philosophy from './method/Philosophy.jsx'
+import { FIGURES, percent } from './method/figures.js'
 
 /**
  * Method — how Evidence Hedge weighs a document, after Delgam's method page:
+ * the essay that says why it exists (method/Philosophy.jsx, also at /why), then
  * the steps as a numbered spine, then each step in full, one paragraph worked
  * through by the live engine, the score's arithmetic, what it cannot see, how
  * it is tested and its sources.
@@ -40,7 +43,8 @@ import SCALE from './method-scale.json'
  * No figure on this page is typed into the copy. Weights, thresholds, ladders,
  * ceilings, scenarios and sources are imported from the engine and rubric
  * modules; the worked example runs analyze() as the page renders; benchmark
- * results are read from the committed benchmark report. Change the engine and
+ * results are read from the committed benchmark report, and the December 2026
+ * tests from philosophy-figures.json. Change the engine and
  * this page changes with it.
  */
 
@@ -110,7 +114,7 @@ const SIGNAL_COPY = {
   'unsupportable': ['Sentences that no evidence could settle: an effect with no size, scope or test (“design can change lives”), a possibility with nothing that would show it false (“this may have profound implications”), or a stock phrase such as “now more than ever”. A sentence that gives a figure, a group, a period, a method or a comparison can be checked, so it is not one of them; nor is one that says what was not tested.', 'counted'],
   'self-citation-dominance': ['The publisher cites itself at least as often as it cites anyone else.', 'note'],
   'register-mismatch': [`The text borrows the vocabulary of research while ${pct(REGISTER_MISMATCH_SHARE)} or more of its strongly stated claims sit below the third-party rung.`, 'flag'],
-  'per-claim-sourcing': ['Fewer than half of the strongly stated claims carry any source.', 'flag'],
+  'per-claim-sourcing': ['Fewer than half of the strongly stated claims have a source.', 'flag'],
   'label-transparency': ['No opinion, analysis or sponsored label appears at the top.', 'note'],
   'method-disclosure': ['The piece never says how the reporting was done: documents reviewed, people interviewed, records obtained or data analyzed.', 'note'],
   'perspective-plurality': ['One voice at most is quoted or named as a source.', 'note'],
@@ -139,7 +143,7 @@ const STEPS = [
   ['Decide whose finding each claim is', 'Tell the document’s own results from the work it cites, the people it quotes and the lines that belong to no one.', 'attribution', 'whose'],
   ['Find and grade the evidence', 'Link each claim to what backs it and place that evidence on the standard’s ladder.', 'evidence linkage and grading', 'evidence'],
   ['Measure how strongly each claim is stated', 'Read its certainty, how much cause it claims and how firmly it advises.', 'certainty, causal register and recommendation strength', 'strength'],
-  ['Flag claims that outrun their evidence', 'Compare each claim’s strength with what its evidence and the study design can carry.', 'mismatch detection', 'flags'],
+  ['Flag claims that outrun their evidence', 'Compare each claim’s strength with what its evidence and the study design can support.', 'mismatch detection', 'flags'],
   ['Check the document as a whole, then measure its gap', 'Look for what a sentence-by-sentence reading misses, then find the key claims and count how many steps each goes past what its evidence could show.', 'document signals and the gap', 'signals'],
 ]
 
@@ -170,17 +174,14 @@ export default function MethodPage() {
         </header>
 
         <div className="eh-col">
-          <p>
-            Most misleading reports are not wrong so much as sure. A survey of a few hundred people becomes
-            “companies that adopt hybrid work grow faster,” and a vendor’s own pilot becomes “proven to cut
-            costs.” The statement may even be true, but nothing on the page shows it. Evidence Hedge looks for
-            that gap one statement at a time, and it judges a research paper, a press release, a news story and
-            a marketing page each against the evidence its own genre can reasonably be expected to show.
-          </p>
+          <div id="philosophy">
+            <Philosophy />
+          </div>
+          <p className="eh-small"><Link to="/why">Read the essay by itself</Link></p>
           <p>
             It does not check facts, rate a publisher’s reputation or decide whether a conclusion is right. A
             careful report built on thin evidence can stay within it, because it says so; a confident report
-            built on strong evidence can too. What goes past is confidence the evidence does not carry.
+            built on strong evidence can too. What goes past is confidence the evidence does not support.
             Everything runs in your browser, by fixed rules, so the same text always gets the same reading.
           </p>
           <p className="eh-note">
@@ -201,7 +202,7 @@ export default function MethodPage() {
               <li><a href="#evidence">Finding and grading the evidence</a></li>
               <li><a href="#strength">How strongly a claim is stated</a></li>
               <li><a href="#flags">When a claim outruns its evidence</a></li>
-              <li><a href="#design">What the study design can carry</a></li>
+              <li><a href="#design">What the study design can support</a></li>
               <li><a href="#signals">Checks on the whole document</a></li>
               <li><a href="#argument">The argument and the background</a></li>
               <li><a href="#score">From flags to a score</a></li>
@@ -307,8 +308,8 @@ export default function MethodPage() {
             drop a genre and change the posture.
           </p>
           <p>
-            The posture changes how the brief is worded: what the document is read as, the note under the
-            headline and the verdict sentence. It never changes which claims are flagged or the score: every
+            The posture changes how the brief is worded: what the document is read as and the note under the
+            headline. It never changes which claims are flagged or the score: every
             claim is judged at its genre’s strictest posture. Changing the genres does change the standard,
             and so it can change the flags and the score.
           </p>
@@ -461,7 +462,7 @@ export default function MethodPage() {
           <h2 id="flags">When a claim outruns its evidence</h2>
           <p>
             Every standard sets a ceiling for each rung of its ladder: the most certainty that grade of evidence
-            can carry. Under the research standard an unsourced statement may only be stated tentatively, while
+            allows. Under the research standard an unsourced statement may only be stated tentatively, while
             a peer-reviewed finding may be stated outright. A claim above its ceiling is flagged, in one of
             three ways.
           </p>
@@ -473,7 +474,7 @@ export default function MethodPage() {
             </dd>
             <dt id={ANCHORS.flag('overconfident')}>Overconfident relative to source</dt>
             <dd>
-              The claim cites something, but that grade of evidence cannot carry the certainty it asserts. On a
+              The claim cites something, but that grade of evidence cannot support the certainty it asserts. On a
               brief it is counted as a claim that cites too little.
             </dd>
             <dt id={ANCHORS.flag('causal-overreach')}>Causal overreach</dt>
@@ -493,7 +494,7 @@ export default function MethodPage() {
             return (
               <div className="eh-table-scroll eh-break" key={r.id} id={standardAnchor(r.id)}>
                 <table className="eh-data eh-ceilings">
-                  <caption>{r.label}: the strongest certainty each rung may carry</caption>
+                  <caption>{r.label}: the strongest certainty each rung allows</caption>
                   <thead>
                     <tr>
                       <th scope="col">Rung</th>
@@ -563,7 +564,7 @@ export default function MethodPage() {
           </p>
 
           {/* ── 8 ─────────────────────────────────────────────────────────── */}
-          <h2 id="design">What the study design can carry</h2>
+          <h2 id="design">What the study design can support</h2>
           <p>
             Causal overreach needs to know what kind of study stands behind a document. We read the design
             from positive evidence only: sentences that describe the document’s own study (“we randomly
@@ -754,8 +755,14 @@ export default function MethodPage() {
 
           <h2 id="score">From flags to a score</h2>
           <p>
+            Outside this page, a reader still meets the 0–10 score in one place, <Link to="/list/compare">Compare
+            firms</Link>, and in <a href="#testing">our tests</a> the score rose
+            in {percent(FIGURES.citationRaised)} of documents when citation marks were added and nothing else
+            changed.
+          </p>
+          <p>
             The score is the share of a document’s claims that hold, on a scale of {W.MAX}. A claim{' '}
-            <strong>holds</strong> when it carries no flag: it is stated no more firmly than its evidence
+            <strong>holds</strong> when it shows no flag: it is stated no more firmly than its evidence
             allows, and it claims no more cause, or firmer advice, than the design of the study behind it
             supports. A claim with two flags counts once, and a claim that does not hold counts the same
             whatever its <a href="#severity">level</a>.
@@ -779,8 +786,8 @@ export default function MethodPage() {
           </ol>
           <p>
             Every claim is judged once, at its standard’s strictest setting, so the counts at the top of a brief
-            are the counts the score is made from, and the brief shows the sum (“82 of 200 claims hold, which
-            gives 4.1 of 10”). What a document is read as changes the wording of its brief, never the flags or
+            are the counts the score is made from, and when the brief had a score it showed the sum (“82 of 200
+            claims hold, which gives 4.1 of 10”). What a document is read as changes the wording of its brief, never the flags or
             the score. On a firm’s document or a press release, the document’s own data count one step lower on
             the evidence ladder, as self-reported, until someone else checks them. The score never reads the date
             or anything random, so the same text and the same standard always produce the same score.
@@ -792,7 +799,7 @@ export default function MethodPage() {
               <tbody>
                 {BAND_THRESHOLDS.map((b) => (
                   <tr key={b.band}>
-                    <td>{cap(b.band)}</td>
+                    <td>{bandWord(b.band)}</td>
                     <td className="n">{b.min.toFixed(1)}</td>
                     <td>{SUMMARY[b.band]?.('report')}</td>
                   </tr>
@@ -832,7 +839,7 @@ export default function MethodPage() {
             <li><strong>Whether a source says what the claim says.</strong> Citations are graded by their kind, not read. A claim that misstates the study it cites is graded as if it did not.</li>
             <li><strong>The quality of a cited study.</strong> A DOI earns the same rung whether it points to a strong trial or a weak one.</li>
             <li><strong>Numbers, tables and charts.</strong> Statistics are not recomputed, and figures are read only through their captions and “Source:” lines.</li>
-            <li><strong>Links on pages read through the reader service.</strong> Text returned by r.jina.ai carries no links, so a web page’s hyperlinks cannot count as evidence there.</li>
+            <li><strong>Links on pages read through the reader service.</strong> Text returned by r.jina.ai has no links, so a web page’s hyperlinks cannot count as evidence there.</li>
             <li><strong>The echo of someone else’s overreach.</strong> A quoted, attributed sentence is the speaker’s claim, so a story that quotes an overreaching source is not flagged for it.</li>
             <li><strong>Every restatement.</strong> A claim said twice in different words counts once only when the wording is close. Against a looser reading, we join about seven in ten of the restatements it joins, and fewer in marketing and opinion pieces, so a claim restated in very different words can count twice.</li>
             <li><strong>Every misreading.</strong> Word lists miss things. A sentence can be mistaken for a method statement and escape a flag, and a causal verb can be read as a noun.</li>
@@ -856,8 +863,13 @@ export default function MethodPage() {
           </p>
           <Benchmarks />
           <p>
-            We have not yet measured, against human judgments of our own documents, how often a flag is right
-            or how many flags the engine misses. Until we have, read a flag as a place to look, not a verdict.
+            In our December 2026 tests, adding citation marks to a document and changing nothing else raised
+            the 0–10 score in {percent(FIGURES.citationRaised)} of documents, and wording one main claim more
+            firmly moved the score in {percent(FIGURES.firmerMoved)}. In published medical abstracts that
+            people had labeled, {percent(FIGURES.markedRight)} of the sentences the tool marked as going past
+            their evidence did go past it. No set of firm-report sentences labeled by people exists, so on
+            firm reports we do not know how often a mark is right. Read a mark as a place to look, not a
+            verdict.
           </p>
 
           {/* ── 13b ───────────────────────────────────────────────────────── */}
@@ -1210,6 +1222,10 @@ const BAND_MEANING = {
   weak: 'Most of its claims go beyond their evidence.',
   failing: 'Few of its claims stay within their evidence.',
 }
+// The bands as the page prints them, where the engine's own name for one is a
+// word the page does not use.
+const BAND_WORDS = { carried: 'supported' }
+const bandWord = (band) => cap(BAND_WORDS[band] || band)
 const SCALE_NOTE = {
   10: 'A 10 and a 9 give the same verdict.',
   8: `A 7 and an 8 give the same verdict. Writing from personal experience, which is not weighed, gets ${W.GATE_SCORE} and shows as ${Math.round(W.GATE_SCORE)}.`,
@@ -1223,7 +1239,14 @@ function ScoreScale() {
     <>
       <h2 id="scale">What makes a 1 through a 10</h2>
       <p>
-        A brief shows the score rounded to the nearest whole number. The score is ten times the share of a
+        Outside this page, only <Link to="/list/compare">Compare firms</Link> still shows the score these
+        numbers describe, and in <a href="#testing">our tests</a> the score rose
+        in {percent(FIGURES.citationRaised)} of documents when citation marks were added and nothing else
+        changed.
+      </p>
+      <p>
+        A brief no longer shows the score; this section rounds it to the nearest whole number, as a brief
+        did. The score is ten times the share of a
         document’s claims that hold, less {W.DOC_PROBLEM} point for each problem with the document as a whole,
         at most {W.DOC_PROBLEM_CAP} (see <a href="#score">From flags to a score</a>). So each number stands for
         a share of claims that hold, and a problem with the whole document moves it down one number. A
@@ -1284,7 +1307,7 @@ function ScaleEntry({ n }) {
       : `${n * 10 - 5}% to ${n * 10 + 5}% of its claims hold, with no problem in the document as a whole; with one, ${n * 10 + 5}% to ${Math.min(100, n * 10 + 15)}%.`
   return (
     <li id={scoreAnchor(n)} className="eh-scale-entry">
-      <h3><span className="eh-scale-n">{n}</span> {cap(band)}</h3>
+      <h3><span className="eh-scale-n">{n}</span> {bandWord(band)}</h3>
       <p><strong>{BAND_MEANING[band]}</strong> {SCALE_NOTE[n] || ''}</p>
       <p>{holds}</p>
       <p className="eh-scale-example">

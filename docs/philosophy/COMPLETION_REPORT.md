@@ -1,6 +1,6 @@
 # The essay that opens the Method page: completion report
 
-Session of Dec. 30, 2026. Branch `philosophy`, pushed and not merged; nothing is published. The Method page now opens on the essay, `/why` shows the same essay by itself, and the page's other sections no longer contradict it. The essay is set exactly as given: the rendered text was compared with the message, character for character. All 38 check scripts pass. The 37 that existed before print the same lines as before, apart from the name of the commit, and no engine, rubric, List or target file moved.
+Session of Dec. 30, 2026. Branch `philosophy`, merged to `main` the same day on Kyle's word ("Merge and publish"). The Method page now opens on the essay, `/why` shows the same essay by itself, and the page's other sections no longer contradict it. The essay is set exactly as given: the rendered text was compared with the message, character for character. All 38 check scripts pass. The 37 that existed before print the same lines as before, apart from the name of the commit, and no engine, rubric, List or target file moved.
 
 ## What changed, by file
 
@@ -75,7 +75,7 @@ Screenshots are in `docs/philosophy/screens/9bd1786/`, at 1440, 768 and 390 pixe
 
 Answered on Dec. 30, 2026, in Kyle's words: "date it nov 14 -- no byline -- yes compare firms -- and yes add sentence when done".
 
-1. **Merge to `main`, which publishes the essay under his name.** Still open: the answer gave a date, not a yes to the merge. `/why` and the print now say Nov. 14, 2026. The tests the essay describes ran on Dec. 22 and 23, 2026, and "How we test it" calls them the December 2026 tests, so the date comes before the work the essay reports.
+1. **Merge to `main`, which publishes the essay under his name.** Merged on Dec. 30, 2026 ("Merge and publish"). `/why` and the print say Nov. 14, 2026. The tests the essay describes ran on Dec. 22 and 23, 2026, and "How we test it" calls them the December 2026 tests, so the date comes before the work the essay reports. Kyle was told so before the merge.
 2. **A line under the byline about Gensler, HKS and HLW.** No line. "No byline" was read as the answer to this question, so his name stays above the essay beside the date.
 3. **Compare firms.** It goes on ranking firms by the score. Nothing changes.
 4. **A sentence of results from the language-model test.** Yes, once the test has results. The sentence is Kyle's to write or approve, and has to pass `check:philosophy`.

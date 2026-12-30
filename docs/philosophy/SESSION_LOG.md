@@ -65,3 +65,7 @@ The text was not changed. Two statements are worth Kyle's eye, and are in the co
 - **The print ran to four sheets**, the last with only the fine print. The print type went from 11.5 to 11 points and the margins were trimmed. It is three sheets, with the fine print under the last paragraph.
 - **`check:records` failed once.** The checks were run four at a time to save time, and that check compares itself with a file `check:linkage` writes, so it cannot run beside it. Alone and in order it passes. `npm run check` runs them in order and was never affected.
 - **The first phone screenshot of "How we test it" stopped above the new paragraph.** The script now takes a taller picture.
+
+## After the report, the same day
+
+Kyle answered the report's four questions; the answers are at its end. The essay's date went from Dec. 30 to Nov. 14, 2026 (`WRITTEN` in `src/pages/WhyPage.jsx`), and the screenshots and the print were made again at `9bd1786`. All 38 check scripts pass there.

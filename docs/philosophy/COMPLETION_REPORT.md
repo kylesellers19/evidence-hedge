@@ -56,7 +56,7 @@ Session of Dec. 30, 2026. Branch `philosophy`, pushed and not merged; nothing is
 
 ## The look
 
-Screenshots are in `docs/philosophy/screens/5276f70/`, at 1440, 768 and 390 pixels; each was read. The essay's longest line is 74 characters. No heading runs past two lines at 390. The contents list is 321 pixels tall on a 900-pixel screen. The print is `docs/philosophy/why-evidence-hedge-exists.pdf`: three Letter pages.
+Screenshots are in `docs/philosophy/screens/9bd1786/`, at 1440, 768 and 390 pixels; each was read. The essay's longest line is 74 characters. No heading runs past two lines at 390. The contents list is 321 pixels tall on a 900-pixel screen. The print is `docs/philosophy/why-evidence-hedge-exists.pdf`: three Letter pages.
 
 ## What went wrong
 
@@ -73,7 +73,9 @@ Screenshots are in `docs/philosophy/screens/5276f70/`, at 1440, 768 and 390 pixe
 
 ## Decisions that are Kyle's alone
 
-1. Merge to `main`, which publishes the essay under his name. The byline says Dec. 30, 2026, the day of the commit.
-2. Whether a line under the byline says he has worked at Gensler, HKS and HLW, all of which have reports on The List. The essay does not say so.
-3. Whether Compare firms should go on ranking firms by a score the essay says was withdrawn.
-4. Once the language-model test has results, whether one sentence of results joins the paragraph on artificial intelligence.
+Answered on Dec. 30, 2026, in Kyle's words: "date it nov 14 -- no byline -- yes compare firms -- and yes add sentence when done".
+
+1. **Merge to `main`, which publishes the essay under his name.** Still open: the answer gave a date, not a yes to the merge. `/why` and the print now say Nov. 14, 2026. The tests the essay describes ran on Dec. 22 and 23, 2026, and "How we test it" calls them the December 2026 tests, so the date comes before the work the essay reports.
+2. **A line under the byline about Gensler, HKS and HLW.** No line. "No byline" was read as the answer to this question, so his name stays above the essay beside the date.
+3. **Compare firms.** It goes on ranking firms by the score. Nothing changes.
+4. **A sentence of results from the language-model test.** Yes, once the test has results. The sentence is Kyle's to write or approve, and has to pass `check:philosophy`.

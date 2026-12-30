@@ -56,7 +56,7 @@ Session of Dec. 30, 2026. Branch `philosophy`, merged to `main` the same day on 
 
 ## The look
 
-Screenshots are in `docs/philosophy/screens/9bd1786/`, at 1440, 768 and 390 pixels; each was read. The essay's longest line is 74 characters. No heading runs past two lines at 390. The contents list is 321 pixels tall on a 900-pixel screen. The print is `docs/philosophy/why-evidence-hedge-exists.pdf`: three Letter pages.
+Screenshots are in `docs/philosophy/screens/4d0d77e/`, at 1440, 768 and 390 pixels; each was read. The essay's longest line is 74 characters. No heading runs past two lines at 390. The contents list is 321 pixels tall on a 900-pixel screen. The print is `docs/philosophy/why-evidence-hedge-exists.pdf`: three Letter pages.
 
 ## What went wrong
 
@@ -75,7 +75,7 @@ Screenshots are in `docs/philosophy/screens/9bd1786/`, at 1440, 768 and 390 pixe
 
 Answered on Dec. 30, 2026, in Kyle's words: "date it nov 14 -- no byline -- yes compare firms -- and yes add sentence when done".
 
-1. **Merge to `main`, which publishes the essay under his name.** Merged on Dec. 30, 2026 ("Merge and publish"). `/why` and the print say Nov. 14, 2026. The tests the essay describes ran on Dec. 22 and 23, 2026, and "How we test it" calls them the December 2026 tests, so the date comes before the work the essay reports. Kyle was told so before the merge.
-2. **A line under the byline about Gensler, HKS and HLW.** No line. "No byline" was read as the answer to this question, so his name stays above the essay beside the date.
+1. **Merge to `main`, which publishes the essay under his name.** Merged on Dec. 30, 2026 ("Merge and publish"). It was published dated Nov. 14, 2026, and the date came off later the same day ("this thing doesn't need a date"). `/why` and the print show his name alone.
+2. **A line under the byline about Gensler, HKS and HLW.** No line. "No byline" was read as the answer to this question, so his name stays above the essay.
 3. **Compare firms.** It goes on ranking firms by the score. Nothing changes.
 4. **A sentence of results from the language-model test.** Yes, once the test has results. The sentence is Kyle's to write or approve, and has to pass `check:philosophy`.

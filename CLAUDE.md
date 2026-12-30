@@ -10,7 +10,7 @@ Two independent apps share this repo. Each keeps its own dependencies; nothing i
 ## Commands
 
 Evidence Hedge (repo root):
-- `npm run check` (37 check scripts) · `npm run build`
+- `npm run check` (38 check scripts) · `npm run build`
 - `node scripts/weigh-folder.mjs <dir>`: weighs a folder of PDFs (manifest-*.json plus reports/) linked and uploaded, as the AEC corpus in the gitignored `checks/data/aec/`; it caches extracted text in `<dir>/text-cache`. When another session is editing the engine, run it from a `git archive` of the commit with `ENGINE_SHA=<sha>`.
 
 - `node scripts/save-text.mjs <dir>`: saves each corpus PDF's text by page (`<dir>/text-store/`, gitignored), so the corpus scripts can read a report whose PDF is gone; `--check` verifies it, and `TEXT_ONLY=1` ignores the PDFs. Only a change to how a PDF is read (`extractPdf.js`, PDF.js) needs the PDFs again. `node scripts/check-web-pages.mjs` tests the web pages that report pages link to (`docs/report-pages.md`).

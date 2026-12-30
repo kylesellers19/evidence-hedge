@@ -1,0 +1,134 @@
+{
+  "base": "http://localhost:4174",
+  "lineMax": 75,
+  "runs": [
+    {
+      "path": "/method",
+      "width": 1440,
+      "height": 900,
+      "longest": 74,
+      "average": 64,
+      "drawn": 108,
+      "over75": 0,
+      "headings": {
+        "h1": 2,
+        "most": {
+          "text": "How Evidence Hedge weighs a document",
+          "lines": 2
+        }
+      },
+      "toc": 321,
+      "sideways": 0,
+      "essayFont": "19px / 30.4px \"Source Serif 4 Variable\", \"Source Serif 4\", Georgia, \"Times New Roman\", serif",
+      "essayTop": 433,
+      "errors": []
+    },
+    {
+      "path": "/why",
+      "width": 1440,
+      "height": 900,
+      "longest": 74,
+      "average": 64,
+      "drawn": 108,
+      "over75": 0,
+      "headings": {
+        "h1": 1,
+        "most": {
+          "text": "Why Evidence Hedge exists",
+          "lines": 1
+        }
+      },
+      "toc": null,
+      "sideways": 0,
+      "essayFont": "19px / 30.4px \"Source Serif 4 Variable\", \"Source Serif 4\", Georgia, \"Times New Roman\", serif",
+      "essayTop": 95,
+      "errors": []
+    },
+    {
+      "path": "/method",
+      "width": 768,
+      "height": 1024,
+      "longest": 74,
+      "average": 64,
+      "drawn": 108,
+      "over75": 0,
+      "headings": {
+        "h1": 2,
+        "most": {
+          "text": "How Evidence Hedge weighs a document",
+          "lines": 2
+        }
+      },
+      "toc": 321,
+      "sideways": 0,
+      "essayFont": "19px / 30.4px \"Source Serif 4 Variable\", \"Source Serif 4\", Georgia, \"Times New Roman\", serif",
+      "essayTop": 433,
+      "errors": []
+    },
+    {
+      "path": "/why",
+      "width": 768,
+      "height": 1024,
+      "longest": 74,
+      "average": 64,
+      "drawn": 108,
+      "over75": 0,
+      "headings": {
+        "h1": 1,
+        "most": {
+          "text": "Why Evidence Hedge exists",
+          "lines": 1
+        }
+      },
+      "toc": null,
+      "sideways": 0,
+      "essayFont": "19px / 30.4px \"Source Serif 4 Variable\", \"Source Serif 4\", Georgia, \"Times New Roman\", serif",
+      "essayTop": 95,
+      "errors": []
+    },
+    {
+      "path": "/method",
+      "width": 390,
+      "height": 844,
+      "longest": 44,
+      "average": 37,
+      "drawn": 183,
+      "over75": 0,
+      "headings": {
+        "h1": 2,
+        "most": {
+          "text": "How Evidence Hedge weighs a document",
+          "lines": 2
+        }
+      },
+      "toc": 586,
+      "sideways": 0,
+      "essayFont": "18px / 28.8px \"Source Serif 4 Variable\", \"Source Serif 4\", Georgia, \"Times New Roman\", serif",
+      "essayTop": 470,
+      "errors": []
+    },
+    {
+      "path": "/why",
+      "width": 390,
+      "height": 844,
+      "longest": 44,
+      "average": 37,
+      "drawn": 183,
+      "over75": 0,
+      "headings": {
+        "h1": 2,
+        "most": {
+          "text": "Why Evidence Hedge exists",
+          "lines": 2
+        }
+      },
+      "toc": null,
+      "sideways": 0,
+      "essayFont": "18px / 28.8px \"Source Serif 4 Variable\", \"Source Serif 4\", Georgia, \"Times New Roman\", serif",
+      "essayTop": 87,
+      "errors": []
+    }
+  ],
+  "pdf": "docs/philosophy/why-evidence-hedge-exists.pdf",
+  "failures": []
+}

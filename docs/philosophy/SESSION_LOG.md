@@ -1,6 +1,6 @@
 # The essay that opens the Method page: session log
 
-Session of Dec. 30, 2026, unattended. Branch `philosophy`, worktree `.claude/worktrees/philosophy`, from `main` at `a9c36f6`, tag `philosophy-baseline` on that commit. `npm run check` passed before the first edit (36 scripts).
+Session of Dec. 30, 2026, unattended. Branch `philosophy`, worktree `.claude/worktrees/philosophy`, from `main` at `a9c36f6`, tag `philosophy-baseline` on that commit. `npm run check` passed before the first edit (37 scripts; `CLAUDE.md` said 36 and now gives the count with the new one, 38).
 
 ## Step 0: inventory
 

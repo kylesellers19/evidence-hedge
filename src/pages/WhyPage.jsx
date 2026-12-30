@@ -4,8 +4,8 @@ import { apDate } from '../list/entry.js'
 import Philosophy from './method/Philosophy.jsx'
 
 const TITLE = 'Why Evidence Hedge exists'
-// The day the essay was committed. Move it only when the essay's text changes.
-const WRITTEN = '2026-12-30'
+// The date Kyle gave the essay (Dec. 30, 2026). It is not the day of the commit.
+const WRITTEN = '2026-11-14'
 
 /**
  * The Method page's opening essay at an address of its own, /why, so it can be
